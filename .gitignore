@@ -6,3 +6,6 @@ target/
 .classpath
 .settings/
 jdogo-benchmarks/benchmarks/
+__pycache__/
+*.pyc
+node_modules/

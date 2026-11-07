@@ -102,8 +102,9 @@ public class Demo {
 ```
 jdogo/
 ├── jdogo-api                          # Core interfaces, configurations, and type references
-├── jdogo-schema                       # Schema definitions, evolution validator, and registry
-├── jdogo-core                         # Lexer, MethodHandle introspector, codecs, and mapper
+├── jdogo-schema                       # Schema definitions, evolution validator, and in-memory registry
+├── jdogo-schema-jdbc                  # Persistent JDBC SQL schema registry (Postgres/MySQL/H2)
+├── jdogo-core                         # Lexer, MethodHandle introspector, codecs, GraalVM native metadata
 ├── jdogo-formats/
 │   ├── jdogo-compact                  # Tabular compact format codec
 │   ├── jdogo-typed                    # Strong typed wire codec
@@ -114,14 +115,21 @@ jdogo/
 │   └── jdogo-optimizer                # Heuristic candidate selection & audit engine
 ├── jdogo-context/
 │   ├── jdogo-context-core             # Snapshots, atomic deltas, and diff engine
-│   └── jdogo-context-store            # Tenant-isolated in-memory store with TTL
+│   ├── jdogo-context-store            # Tenant-isolated in-memory store with TTL
+│   └── jdogo-context-store-redis      # Distributed Redis context store with TTL & version index
 ├── jdogo-integrations/
 │   ├── jdogo-spring-boot-starter      # Spring Boot 3 auto-configuration
 │   ├── jdogo-spring-ai                # Spring AI prompt compaction
-│   └── jdogo-mcp                      # Model Context Protocol tool compaction
+│   ├── jdogo-mcp                      # Model Context Protocol tool compaction
+│   └── jdogo-jackson                  # Jackson ObjectMapper module & JsonNode tree codec
+├── jdogo-cli                          # Command-line interface (compact, decode, tokens, diff)
+├── jdogo-playground                   # Embedded web playground with live token reduction meter
 ├── jdogo-legacy                       # Preserved JDogo 1.0.0 DOC code & compatibility tests
 ├── jdogo-benchmarks                   # JMH benchmarks and empirical token suite
-└── jdogo-examples                     # End-to-end runnable AI demo
+├── jdogo-examples                     # End-to-end runnable AI demo
+└── sdk/
+    ├── python/                        # Zero-dependency Python 3.9+ SDK (LangChain, LlamaIndex, DSPy)
+    └── typescript/                    # Zero-dependency TypeScript / Node / Browser SDK
 ```
 
 ---
@@ -142,6 +150,13 @@ Detailed technical documentation is available in [`docs/`](docs/):
 - [Spring Boot Integration](docs/integrations/spring-boot.md)
 - [Spring AI Prompt Compaction](docs/integrations/spring-ai.md)
 - [Model Context Protocol (MCP) Integration](docs/integrations/mcp.md)
+- [Jackson Databind Integration](docs/integrations/jackson.md)
+- [Redis Distributed Context Store](docs/context/redis-store.md)
+- [JDBC Schema Registry](docs/schema/jdbc-registry.md)
+- [Python SDK Reference](docs/sdk/python.md)
+- [TypeScript SDK Reference](docs/sdk/typescript.md)
+- [JDogo CLI Tool](docs/cli/jdogo-cli.md)
+- [Interactive Web Playground](docs/tools/playground.md)
 - [Migration Guide (v1 to v2)](docs/migration/v1-to-v2.md)
 - [Security & Threat Model](docs/security.md)
 
