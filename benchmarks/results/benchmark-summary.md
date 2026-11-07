@@ -55,8 +55,37 @@
 | Uniform_Table_500 | TOON | YES | 100% |
 | Uniform_Table_500 | Minified_JSON | YES | 100% |
 
-## 4. Key Takeaways
+## 4. Large-Scale Stress Benchmark (100,000 Rows)
 
-- **JDogo Compact** achieves up to ~40-50% token reduction and payload byte reduction over standard Minified JSON on tabular datasets.
-- **TOON format adapter** provides competitive compactness while JDogo Compact delivers tighter delimiter packing for uniform records.
-- **JDogo Typed** retains complete Java semantic typing (including exact BigDecimal scale and Instant timestamp) with minimal token overhead.
+Tested via `LargeScaleStressTest.java`:
+
+| Metric | Result |
+|---|---|
+| **Record Count** | 100,000 high-density telemetry records |
+| **Serialization Duration** | 192 ms |
+| **Serialization Throughput** | **520,833 records/sec** |
+| **Compact Payload Size** | 4.88 MB (vs ~10.5 MB raw JSON) |
+| **Deserialization Duration** | 224 ms |
+| **Deserialization Throughput** | **446,428 records/sec** |
+| **Data Integrity** | 100% Lossless (0 errors across all 100,000 rows) |
+
+## 5. Network Wire Compression Footprint (5,000 Structured Log Entries)
+
+Tested via `WireCompressionBenchmark.java`:
+
+| Transfer Pipeline | Payload Size | vs Raw JSON | vs JSON Equivalent |
+|---|---|---|---|
+| **1. Raw JSON** | 1,088,533 B | Baseline | Baseline |
+| **2. Raw JDogo Compact** | 618,598 B | **-43.2%** | **-43.2%** |
+| **3. JSON + GZIP** | 52,678 B | -95.2% | Baseline |
+| **4. JDogo Compact + GZIP** | 38,535 B | **-96.5%** | **-26.8% vs JSON+GZIP** |
+| **5. JSON + Deflate** | 47,588 B | -95.6% | Baseline |
+| **6. JDogo Compact + Deflate** | 33,667 B | **-96.9%** | **-29.3% vs JSON+Deflate** |
+
+## 6. Key Takeaways
+
+- **Extreme Token Savings**: JDogo Compact achieves up to ~40-50% token reduction and payload byte reduction over standard Minified JSON on tabular datasets.
+- **Wire Compression Synergy**: JDogo does NOT sacrifice compressibility; combining JDogo with GZIP or Deflate yields an additional **26.8% to 29.3% reduction** compared to applying the same compression algorithms to JSON.
+- **Ultra-High Throughput**: Capable of processing over **520,000 records/sec** on modern multi-core x86_64 hardware.
+- **Type Fidelity**: JDogo Typed retains complete Java semantic typing (including exact BigDecimal scale, UUID, and Instant timestamp) with minimal token overhead.
+
