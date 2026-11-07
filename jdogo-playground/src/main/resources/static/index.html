@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JDogo 2.0 Interactive Playground</title>
+  <title>JDogo 2.0 Interactive Playground & Studio</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -12,6 +12,8 @@
       --accent: #6366f1;
       --accent-hover: #4f46e5;
       --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --code-bg: #090d16;
@@ -22,55 +24,91 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 24px;
+      padding: 20px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
     .logo {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: #fff;
     }
     .badge {
       background: linear-gradient(135deg, #6366f1, #a855f7);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       padding: 3px 8px;
       border-radius: 9999px;
       font-weight: 600;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .tab-btn.active {
+      color: #fff;
+      background: var(--card-bg);
+      border-color: var(--border);
     }
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .stat-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px;
+      padding: 14px;
       text-align: center;
     }
     .stat-label {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-bottom: 4px;
     }
     .stat-val {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: #fff;
     }
@@ -80,8 +118,9 @@
     .presets {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .preset-btn, .action-btn {
       background: var(--card-bg);
@@ -108,9 +147,9 @@
     .main-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      height: calc(100vh - 280px);
-      min-height: 400px;
+      gap: 18px;
+      flex: 1;
+      min-height: 440px;
     }
     .panel {
       display: flex;
@@ -124,11 +163,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
-      background: rgba(0,0,0,0.2);
+      padding: 10px 16px;
+      background: rgba(0,0,0,0.25);
       border-bottom: 1px solid var(--border);
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13px;
     }
     .editor {
       flex: 1;
@@ -143,6 +182,86 @@
       resize: none;
       outline: none;
       white-space: pre;
+      line-height: 1.6;
+    }
+
+    /* Modal / Drawer */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 90%;
+      max-width: 680px;
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .close-btn:hover { color: #fff; }
+    .snippet-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .snippet-code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+      color: #38bdf8;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    /* Diff View */
+    .diff-container {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      gap: 16px;
+    }
+    .diff-container.active {
+      display: flex;
+    }
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      flex: 1;
+      min-height: 420px;
     }
   </style>
 </head>
@@ -151,62 +270,140 @@
   <header>
     <div class="logo">
       <span>🐕 JDogo 2.0</span>
-      <span class="badge">Playground</span>
+      <span class="badge">Studio & Playground</span>
     </div>
-    <div style="font-size: 13px; color: var(--text-muted);">
-      Ultra-compact LLM-optimized tabular serialization & context engine
+    <div class="header-actions">
+      <button class="action-btn" onclick="openSchemaModal()">📋 Schema Inspector</button>
+      <button class="action-btn" onclick="openExportModal()">💻 Code Export</button>
+      <a href="https://github.com/khaledmos3ad/jdogo" target="_blank" class="action-btn" style="text-decoration:none;">GitHub</a>
     </div>
   </header>
 
-  <div class="stats-bar">
-    <div class="stat-card">
-      <div class="stat-label">Original JSON Tokens</div>
-      <div class="stat-val" id="stat-json-tokens">0</div>
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tab-btn-compact" onclick="switchTab('compact')">⚡ Serialization & Token Savings</button>
+    <button class="tab-btn" id="tab-btn-diff" onclick="switchTab('diff')">🔄 State Delta & Diff Visualizer</button>
+  </div>
+
+  <!-- Tab 1: Compaction & Token Savings -->
+  <div id="tab-compact-content" style="display:flex; flex-direction:column; flex:1;">
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-label">Original JSON Tokens</div>
+        <div class="stat-val" id="stat-json-tokens">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">JDogo Tokens</div>
+        <div class="stat-val" id="stat-jdogo-tokens">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Token Savings</div>
+        <div class="stat-val reduction" id="stat-reduction">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Byte Reduction</div>
+        <div class="stat-val reduction" id="stat-byte-reduction">0%</div>
+      </div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">JDogo Tokens</div>
-      <div class="stat-val" id="stat-jdogo-tokens">0</div>
+
+    <div class="presets">
+      <span style="font-size: 13px; color: var(--text-muted); margin-right: 8px;">Presets:</span>
+      <button class="preset-btn" onclick="loadPreset('users')">Users Roster</button>
+      <button class="preset-btn" onclick="loadPreset('ecommerce')">E-Commerce Products</button>
+      <button class="preset-btn" onclick="loadPreset('iot')">IoT Telemetry</button>
+      <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
+        <label style="font-size: 13px; color: var(--text-muted);">Mode:</label>
+        <select id="modeSelect" class="preset-btn" onchange="runCompaction()">
+          <option value="COMPACT">COMPACT (Tabular)</option>
+          <option value="TYPED">TYPED (Strict Schema)</option>
+        </select>
+        <button class="action-btn primary" onclick="runCompaction()">⚡ Compact</button>
+      </div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">Token Savings</div>
-      <div class="stat-val reduction" id="stat-reduction">0%</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Byte Reduction</div>
-      <div class="stat-val reduction" id="stat-byte-reduction">0%</div>
+
+    <div class="main-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <span>Standard JSON Input</span>
+          <button class="preset-btn" onclick="formatInputJson()">Format JSON</button>
+        </div>
+        <textarea id="jsonInput" class="editor" spellcheck="false"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span>JDogo Output</span>
+          <button class="preset-btn" onclick="copyOutput('jdogoOutput')">Copy</button>
+        </div>
+        <textarea id="jdogoOutput" class="editor" readonly spellcheck="false"></textarea>
+      </div>
     </div>
   </div>
 
-  <div class="presets">
-    <span style="font-size: 13px; color: var(--text-muted); margin-right: 8px;">Presets:</span>
-    <button class="preset-btn" onclick="loadPreset('users')">Users Roster</button>
-    <button class="preset-btn" onclick="loadPreset('ecommerce')">E-Commerce Products</button>
-    <button class="preset-btn" onclick="loadPreset('iot')">IoT Telemetry</button>
-    <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
-      <label style="font-size: 13px; color: var(--text-muted);">Mode:</label>
-      <select id="modeSelect" class="preset-btn" onchange="runCompaction()">
-        <option value="COMPACT">COMPACT</option>
-        <option value="TYPED">TYPED</option>
-      </select>
-      <button class="action-btn primary" onclick="runCompaction()">⚡ Compact</button>
+  <!-- Tab 2: Delta Diff Visualizer -->
+  <div id="tab-diff-content" class="diff-container">
+    <div class="presets">
+      <span style="font-size: 13px; color: var(--text-muted); margin-right: 8px;">Delta Context Presets:</span>
+      <button class="preset-btn" onclick="loadDiffPreset('user_update')">User Profile Mutation</button>
+      <button class="preset-btn" onclick="loadDiffPreset('iot_telemetry')">IoT Sensor Stream</button>
+      <div style="margin-left: auto;">
+        <button class="action-btn primary" onclick="computeDelta()">🔄 Compute Delta Diff</button>
+      </div>
+    </div>
+
+    <div class="diff-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <span>Base State Snapshot (JSON)</span>
+        </div>
+        <textarea id="diffBaseInput" class="editor" spellcheck="false"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span>Target State Snapshot (JSON)</span>
+        </div>
+        <textarea id="diffTargetInput" class="editor" spellcheck="false"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span>Calculated Context Delta (Wire Format)</span>
+          <button class="preset-btn" onclick="copyOutput('diffDeltaOutput')">Copy</button>
+        </div>
+        <textarea id="diffDeltaOutput" class="editor" readonly spellcheck="false"></textarea>
+      </div>
     </div>
   </div>
 
-  <div class="main-grid">
-    <div class="panel">
-      <div class="panel-header">
-        <span>Standard JSON Input</span>
-        <button class="preset-btn" onclick="formatInputJson()">Format JSON</button>
+  <!-- Code Export Modal -->
+  <div class="modal-overlay" id="exportModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">💻 Code Integration Snippets</div>
+        <button class="close-btn" onclick="closeExportModal()">&times;</button>
       </div>
-      <textarea id="jsonInput" class="editor" spellcheck="false"></textarea>
+      <div class="snippet-tabs">
+        <button class="preset-btn" onclick="setExportLang('python')">Python</button>
+        <button class="preset-btn" onclick="setExportLang('typescript')">TypeScript / JS</button>
+        <button class="preset-btn" onclick="setExportLang('java')">Java (Spring Boot)</button>
+        <button class="preset-btn" onclick="setExportLang('curl')">cURL</button>
+      </div>
+      <div class="snippet-code" id="exportSnippetCode"></div>
+      <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+        <button class="action-btn primary" onclick="copySnippet()">Copy Snippet</button>
+      </div>
     </div>
+  </div>
 
-    <div class="panel">
-      <div class="panel-header">
-        <span>JDogo Output</span>
-        <button class="preset-btn" onclick="copyOutput()">Copy</button>
+  <!-- Schema Modal -->
+  <div class="modal-overlay" id="schemaModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">📋 Inferred JDogo Schema</div>
+        <button class="close-btn" onclick="closeSchemaModal()">&times;</button>
       </div>
-      <textarea id="jdogoOutput" class="editor" readonly spellcheck="false"></textarea>
+      <div class="snippet-code" id="schemaContent"></div>
     </div>
   </div>
 
@@ -232,9 +429,46 @@
       ], null, 2)
     };
 
+    const DIFF_PRESETS = {
+      user_update: {
+        base: JSON.stringify({ userId: 101, username: "alex", email: "alex@old.com", status: "pending", loginCount: 1 }, null, 2),
+        target: JSON.stringify({ userId: 101, username: "alex", email: "alex@new.com", status: "active", loginCount: 2, lastLogin: "2026-11-07T12:00:00Z" }, null, 2)
+      },
+      iot_telemetry: {
+        base: JSON.stringify({ deviceId: "sensor-01", temp: 22.1, humidity: 45.0, state: "nominal" }, null, 2),
+        target: JSON.stringify({ deviceId: "sensor-01", temp: 31.8, humidity: 42.1, state: "critical", alert: true }, null, 2)
+      }
+    };
+
+    function switchTab(tab) {
+      if (tab === 'compact') {
+        document.getElementById('tab-btn-compact').classList.add('active');
+        document.getElementById('tab-btn-diff').classList.remove('active');
+        document.getElementById('tab-compact-content').style.display = 'flex';
+        document.getElementById('tab-diff-content').classList.remove('active');
+      } else {
+        document.getElementById('tab-btn-diff').classList.add('active');
+        document.getElementById('tab-btn-compact').classList.remove('active');
+        document.getElementById('tab-compact-content').style.display = 'none';
+        document.getElementById('tab-diff-content').classList.add('active');
+        if (!document.getElementById('diffBaseInput').value) {
+          loadDiffPreset('user_update');
+        }
+      }
+    }
+
     function loadPreset(key) {
       document.getElementById('jsonInput').value = PRESETS[key] || '';
       runCompaction();
+    }
+
+    function loadDiffPreset(key) {
+      const p = DIFF_PRESETS[key];
+      if (p) {
+        document.getElementById('diffBaseInput').value = p.base;
+        document.getElementById('diffTargetInput').value = p.target;
+        computeDelta();
+      }
     }
 
     function formatInputJson() {
@@ -246,8 +480,8 @@
       }
     }
 
-    function copyOutput() {
-      const out = document.getElementById('jdogoOutput');
+    function copyOutput(elementId) {
+      const out = document.getElementById(elementId);
       out.select();
       navigator.clipboard.writeText(out.value);
     }
@@ -275,9 +509,82 @@
         document.getElementById('stat-reduction').innerText = data.tokenReductionPct + '%';
         document.getElementById('stat-byte-reduction').innerText = data.byteReductionPct + '%';
       } catch (err) {
-        // Fallback local estimation if server endpoint not reachable
         document.getElementById('jdogoOutput').value = "Server error or connection failed: " + err.message;
       }
+    }
+
+    async function computeDelta() {
+      const baseStr = document.getElementById('diffBaseInput').value;
+      const targetStr = document.getElementById('diffTargetInput').value;
+      try {
+        const base = JSON.parse(baseStr || "{}");
+        const target = JSON.parse(targetStr || "{}");
+
+        const res = await fetch('/api/diff', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ base, target })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('diffDeltaOutput').value = data.delta;
+        } else {
+          document.getElementById('diffDeltaOutput').value = "Error calculating diff";
+        }
+      } catch (e) {
+        document.getElementById('diffDeltaOutput').value = "Error parsing JSON: " + e.message;
+      }
+    }
+
+    // Export Modal
+    let currentExportLang = 'python';
+    function openExportModal() {
+      document.getElementById('exportModal').classList.add('open');
+      setExportLang(currentExportLang);
+    }
+    function closeExportModal() {
+      document.getElementById('exportModal').classList.remove('open');
+    }
+    function setExportLang(lang) {
+      currentExportLang = lang;
+      const codeEl = document.getElementById('exportSnippetCode');
+      if (lang === 'python') {
+        codeEl.innerText = `# 1. Install: pip install jdogo\nimport jdogo\n\ndata = [\n    {"id": 1, "name": "Alice"},\n    {"id": 2, "name": "Bob"}\n]\n\n# Compress to ultra-compact string\ncompact_str = jdogo.dumps(data)\nprint(compact_str)\n\n# Decode back\nrestored = jdogo.loads(compact_str)`;
+      } else if (lang === 'typescript') {
+        codeEl.innerText = `// 1. Install: npm install jdogo\nimport { stringify, parse, StreamingJDogoDecoder } from "jdogo";\n\nconst data = [{ id: 1, name: "Alice" }];\nconst compactStr = stringify(data);\nconst decoded = parse(compactStr);\n\n// Or stream LLM tokens directly:\nconst decoder = new StreamingJDogoDecoder();\nconst rows = decoder.feed(chunk);`;
+      } else if (lang === 'java') {
+        codeEl.innerText = `// 1. Maven: com.jdogo:jdogo-core:2.0.0\nJDogoMapper mapper = JDogoCoreMapper.create();\n\nString payload = mapper.encode(records);\nList<User> list = mapper.decode(payload, new TypeReference<List<User>>() {});`;
+      } else if (lang === 'curl') {
+        codeEl.innerText = `curl -X POST http://localhost:8090/api/compact?mode=COMPACT \\\n  -H "Content-Type: application/json" \\\n  -d '[{"id":1,"name":"Alice"},{"id":2,"name":"Bob"}]'`;
+      }
+    }
+    function copySnippet() {
+      navigator.clipboard.writeText(document.getElementById('exportSnippetCode').innerText);
+      alert("Snippet copied to clipboard!");
+    }
+
+    // Schema Modal
+    function openSchemaModal() {
+      try {
+        const input = document.getElementById('jsonInput').value;
+        const parsed = JSON.parse(input);
+        const item = Array.isArray(parsed) && parsed.length > 0 ? parsed[0] : parsed;
+        let out = "=== Inferred JDogo Schema Definition ===\n\n";
+        for (const [k, v] of Object.entries(item)) {
+          let t = typeof v;
+          if (v === null) t = "null (nullable)";
+          else if (Array.isArray(v)) t = "List<" + (v.length > 0 ? typeof v[0] : "Any") + ">";
+          else if (t === "number") t = Number.isInteger(v) ? "Int32 / Int64" : "Double";
+          out += `  • ${k.padEnd(16)} : ${t}\n`;
+        }
+        document.getElementById('schemaContent').innerText = out;
+        document.getElementById('schemaModal').classList.add('open');
+      } catch (e) {
+        alert("Please provide valid JSON in the input panel first.");
+      }
+    }
+    function closeSchemaModal() {
+      document.getElementById('schemaModal').classList.remove('open');
     }
 
     // Initialize with users preset

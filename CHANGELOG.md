@@ -31,18 +31,19 @@ Major architectural rewrite and modernization of the JDogo serialization engine 
 - **Schema Management**:
   - `jdogo-schema`: Schema definition builder, evolution rules (`BACKWARD`, `FORWARD`, `FULL`), SHA-256 fingerprinting.
   - `jdogo-schema-jdbc`: Persistent ANSI SQL schema registry with automatic DDL table creation.
+- **Cross-Language SDKs**:
+  - `sdk/python`: Zero-dependency Python 3.9+ SDK with `dumps`, `loads`, `calculate_savings`, `optimize_prompt`, and AI adapters (`JDogoDocumentCompressor`, `JDogoOutputParser`, `wrap_tool_function` for LangChain, LlamaIndex, DSPy).
+  - `sdk/typescript`: Zero-dependency TypeScript/Node/Browser SDK with `StreamingJDogoDecoder`, `decodeStream` async generators for reactive streaming LLM tokens, and npm tarball distribution.
 - **Integrations & Tooling**:
-  - `jdogo-spring-boot-starter`: Auto-configured `HttpMessageConverter` for Spring Boot 3.
+  - `jdogo-spring-boot-starter`: Auto-configured `HttpMessageConverter` for Spring Boot 3 with dual-format content negotiation showcase.
   - `jdogo-spring-ai`: Compaction filter for Spring AI prompt contexts.
   - `jdogo-mcp`: Model Context Protocol tool result compactor.
   - `jdogo-jackson`: Jackson `ObjectMapper` module and `JsonNode` tree codec (`JDogoTreeCodec`).
-  - `jdogo-cli`: Executable CLI tool with subcommands `compact`, `decode`, `tokens`, and `diff`.
-  - `jdogo-playground`: Embedded interactive web playground with real-time token reduction gauge.
-- **Cross-Language SDKs**:
-  - `sdk/python`: Zero-dependency Python 3.9+ SDK with `dumps`, `loads`, `calculate_savings`, and `optimize_prompt`.
-  - `sdk/typescript`: Zero-dependency TypeScript/Node/Browser SDK with CommonJS, types, and tarball packaging.
+  - `jdogo-cli`: Executable CLI tool with subcommands `compact`, `decode`, `tokens`, `diff`, `schema`, `validate`, and `benchmark`.
+  - `jdogo-playground`: Embedded interactive studio with live token gauge, Delta Diff visualizer tab, code export modal, and schema inspector.
 - **Benchmarks & Demos**:
   - `jdogo-benchmarks`: Empirical test suite demonstrating up to 42.3% token savings over Minified JSON and 9.1% over TOON.
+  - Wire compression benchmarks confirming JDogo+GZIP and JDogo+Deflate reduce compressed payloads by an additional 26.8% - 29.3% over JSON+GZIP and JSON+Deflate.
   - 100,000-row stress test achieving 520,000+ records/sec throughput.
   - Python and JavaScript AI agent flight booking integration demos.
 
