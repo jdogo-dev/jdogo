@@ -9,3 +9,8 @@ jdogo-benchmarks/benchmarks/
 __pycache__/
 *.pyc
 node_modules/
+dependency-reduced-pom.xml
+*.egg-info/
+sdk/python/dist/
+sdk/python/build/
+*.tgz
