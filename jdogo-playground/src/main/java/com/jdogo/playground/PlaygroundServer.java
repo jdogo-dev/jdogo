@@ -55,9 +55,21 @@ public class PlaygroundServer {
         return server != null ? server.getAddress().getPort() : -1;
     }
 
+    public static final int MAX_REQUEST_BODY_BYTES = 10 * 1024 * 1024; // 10 MB limit
+
+    public static class PayloadTooLargeException extends RuntimeException {
+        public PayloadTooLargeException(String message) {
+            super(message);
+        }
+    }
+
     private static void sendResponse(HttpExchange exchange, int statusCode, String responseText) throws IOException {
         byte[] bytes = responseText.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
+        exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+        exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
+        exchange.getResponseHeaders().set("Content-Security-Policy", "default-src 'self' 'unsafe-inline'");
+        exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
         exchange.sendResponseHeaders(statusCode, bytes.length);
         try (OutputStream os = exchange.getResponseBody()) {
             os.write(bytes);
@@ -66,14 +78,25 @@ public class PlaygroundServer {
 
     private static String readBody(HttpExchange exchange) throws IOException {
         try (InputStream is = exchange.getRequestBody()) {
-            return new String(is.readAllBytes(), StandardCharsets.UTF_8);
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            int total = 0;
+            while ((n = is.read(buf)) != -1) {
+                total += n;
+                if (total > MAX_REQUEST_BODY_BYTES) {
+                    throw new PayloadTooLargeException("Request payload exceeds maximum allowed size (10 MB)");
+                }
+                baos.write(buf, 0, n);
+            }
+            return baos.toString(StandardCharsets.UTF_8);
         }
     }
 
     private class StaticFileHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange exchange) throws IOException {
-            String path = exchange.getRequestURI().getPath();
+            String path = exchange.getRequestURI().normalize().getPath();
             if (path.equals("/") || path.equals("/index.html")) {
                 InputStream is = getClass().getResourceAsStream("/static/index.html");
                 if (is == null) {
@@ -82,6 +105,8 @@ public class PlaygroundServer {
                 }
                 byte[] bytes = is.readAllBytes();
                 exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+                exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+                exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
                 exchange.sendResponseHeaders(200, bytes.length);
                 try (OutputStream os = exchange.getResponseBody()) {
                     os.write(bytes);
@@ -109,8 +134,10 @@ public class PlaygroundServer {
                 PlaygroundService.CompactResponse resp = service.compact(body, mode);
                 String json = service.getObjectMapper().writeValueAsString(resp);
                 sendResponse(exchange, 200, json);
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
             } catch (Exception e) {
-                sendResponse(exchange, 400, "{\"error\":\"" + e.getMessage() + "\"}");
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
             }
         }
     }
@@ -127,8 +154,10 @@ public class PlaygroundServer {
                 Object decoded = service.decode(body);
                 String json = service.getObjectMapper().writeValueAsString(decoded);
                 sendResponse(exchange, 200, json);
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
             } catch (Exception e) {
-                sendResponse(exchange, 400, "{\"error\":\"" + e.getMessage() + "\"}");
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
             }
         }
     }
@@ -150,9 +179,16 @@ public class PlaygroundServer {
 
                 String deltaWire = service.diff(base, target);
                 sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(Map.of("delta", deltaWire)));
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
             } catch (Exception e) {
-                sendResponse(exchange, 400, "{\"error\":\"" + e.getMessage() + "\"}");
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
             }
         }
+    }
+
+    private static String sanitizeError(String msg) {
+        if (msg == null) return "Unknown error";
+        return msg.replace("\"", "'").replace("\n", " ").replace("\r", "");
     }
 }

@@ -116,4 +116,47 @@ class PlaygroundServerTest {
         assertThat(resp.body()).contains("!JDOGO/2 @mode DELTA");
         assertThat(resp.body()).contains("score=25");
     }
+
+    @Test
+    void testSecurityHeadersPresent() throws Exception {
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/health"))
+                .GET()
+                .build();
+        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.headers().firstValue("X-Content-Type-Options")).contains("nosniff");
+        assertThat(resp.headers().firstValue("X-Frame-Options")).contains("DENY");
+        assertThat(resp.headers().firstValue("Content-Security-Policy")).isPresent();
+    }
+
+    @Test
+    void testPayloadTooLargeReturns413() throws Exception {
+        // Construct oversized payload exceeding 10MB
+        byte[] oversized = new byte[10 * 1024 * 1024 + 1024];
+        java.util.Arrays.fill(oversized, (byte) 'A');
+
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/decode"))
+                .header("Content-Type", "text/plain")
+                .POST(HttpRequest.BodyPublishers.ofByteArray(oversized))
+                .build();
+        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+
+        assertThat(resp.statusCode()).isEqualTo(413);
+        assertThat(resp.body()).contains("Request payload exceeds maximum allowed size");
+    }
+
+    @Test
+    void testStaticPathTraversalBlocked() throws Exception {
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/static/../../../../etc/passwd"))
+                .GET()
+                .build();
+        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+
+        // Either 404 or 400, strictly must not expose files
+        assertThat(resp.statusCode()).isIn(400, 404);
+    }
 }
