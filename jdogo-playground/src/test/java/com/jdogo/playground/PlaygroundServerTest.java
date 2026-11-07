@@ -1,0 +1,119 @@
+package com.jdogo.playground;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+class PlaygroundServerTest {
+
+    private static PlaygroundServer server;
+    private static int port;
+    private static HttpClient client;
+
+    @BeforeAll
+    static void setUp() throws Exception {
+        server = new PlaygroundServer();
+        // Bind to port 0 for ephemeral port allocation
+        server.start(0);
+        port = server.getPort();
+        client = HttpClient.newHttpClient();
+    }
+
+    @AfterAll
+    static void tearDown() {
+        if (server != null) {
+            server.stop();
+        }
+    }
+
+    @Test
+    void testHealthEndpoint() throws Exception {
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/health"))
+                .GET()
+                .build();
+        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("\"status\":\"UP\"");
+    }
+
+    @Test
+    void testStaticIndexPage() throws Exception {
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/"))
+                .GET()
+                .build();
+        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("JDogo 2.0");
+        assertThat(resp.body()).contains("Interactive Playground");
+    }
+
+    @Test
+    void testCompactEndpoint() throws Exception {
+        String json = """
+                [
+                  {"id": 1, "name": "Alice", "role": "admin"},
+                  {"id": 2, "name": "Bob", "role": "developer"}
+                ]
+                """;
+
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/compact?mode=COMPACT"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("payload");
+        assertThat(resp.body()).contains("@id,name,role");
+        assertThat(resp.body()).contains("tokenReductionPct");
+    }
+
+    @Test
+    void testDecodeEndpoint() throws Exception {
+        String jdogoPayload = "@id,name\n1|Alice\n2|Bob";
+
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/decode"))
+                .header("Content-Type", "text/plain")
+                .POST(HttpRequest.BodyPublishers.ofString(jdogoPayload))
+                .build();
+        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("Alice");
+        assertThat(resp.body()).contains("Bob");
+    }
+
+    @Test
+    void testDiffEndpoint() throws Exception {
+        String diffBody = """
+                {
+                  "base": {"user": "alice", "score": 10},
+                  "target": {"user": "alice", "score": 25, "active": true}
+                }
+                """;
+
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/diff"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(diffBody))
+                .build();
+        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("!JDOGO/2 @mode DELTA");
+        assertThat(resp.body()).contains("score=25");
+    }
+}

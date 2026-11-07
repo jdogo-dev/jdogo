@@ -1,0 +1,158 @@
+package com.jdogo.playground;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.jdogo.api.FormatMode;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
+import com.sun.net.httpserver.HttpServer;
+
+import java.io.*;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.Executors;
+
+public class PlaygroundServer {
+
+    private final PlaygroundService service = new PlaygroundService();
+    private HttpServer server;
+
+    public static void main(String[] args) throws Exception {
+        int port = 8080;
+        if (args.length > 0) {
+            try {
+                port = Integer.parseInt(args[0]);
+            } catch (NumberFormatException ignored) {}
+        }
+        PlaygroundServer playgroundServer = new PlaygroundServer();
+        playgroundServer.start(port);
+        System.out.println("🐕 JDogo Playground running at: http://localhost:" + playgroundServer.getPort());
+        System.out.println("Press Ctrl+C to exit.");
+    }
+
+    public synchronized void start(int port) throws IOException {
+        server = HttpServer.create(new InetSocketAddress(port), 0);
+        server.setExecutor(Executors.newCachedThreadPool());
+
+        server.createContext("/", new StaticFileHandler());
+        server.createContext("/api/health", exchange -> sendResponse(exchange, 200, "{\"status\":\"UP\"}"));
+        server.createContext("/api/compact", new CompactHandler());
+        server.createContext("/api/decode", new DecodeHandler());
+        server.createContext("/api/diff", new DiffHandler());
+
+        server.start();
+    }
+
+    public synchronized void stop() {
+        if (server != null) {
+            server.stop(0);
+            server = null;
+        }
+    }
+
+    public synchronized int getPort() {
+        return server != null ? server.getAddress().getPort() : -1;
+    }
+
+    private static void sendResponse(HttpExchange exchange, int statusCode, String responseText) throws IOException {
+        byte[] bytes = responseText.getBytes(StandardCharsets.UTF_8);
+        exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
+        exchange.sendResponseHeaders(statusCode, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+
+    private static String readBody(HttpExchange exchange) throws IOException {
+        try (InputStream is = exchange.getRequestBody()) {
+            return new String(is.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
+    private class StaticFileHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            String path = exchange.getRequestURI().getPath();
+            if (path.equals("/") || path.equals("/index.html")) {
+                InputStream is = getClass().getResourceAsStream("/static/index.html");
+                if (is == null) {
+                    sendResponse(exchange, 404, "404 Not Found");
+                    return;
+                }
+                byte[] bytes = is.readAllBytes();
+                exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+                exchange.sendResponseHeaders(200, bytes.length);
+                try (OutputStream os = exchange.getResponseBody()) {
+                    os.write(bytes);
+                }
+            } else {
+                sendResponse(exchange, 404, "404 Not Found");
+            }
+        }
+    }
+
+    private class CompactHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                String query = exchange.getRequestURI().getQuery();
+                FormatMode mode = FormatMode.COMPACT;
+                if (query != null && query.toUpperCase().contains("MODE=TYPED")) {
+                    mode = FormatMode.TYPED;
+                }
+                String body = readBody(exchange);
+                PlaygroundService.CompactResponse resp = service.compact(body, mode);
+                String json = service.getObjectMapper().writeValueAsString(resp);
+                sendResponse(exchange, 200, json);
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"" + e.getMessage() + "\"}");
+            }
+        }
+    }
+
+    private class DecodeHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                String body = readBody(exchange);
+                Object decoded = service.decode(body);
+                String json = service.getObjectMapper().writeValueAsString(decoded);
+                sendResponse(exchange, 200, json);
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"" + e.getMessage() + "\"}");
+            }
+        }
+    }
+
+    private class DiffHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                String body = readBody(exchange);
+                Map<String, Map<String, Object>> input = service.getObjectMapper().readValue(
+                        body, new TypeReference<>() {}
+                );
+                Map<String, Object> base = input.getOrDefault("base", Collections.emptyMap());
+                Map<String, Object> target = input.getOrDefault("target", Collections.emptyMap());
+
+                String deltaWire = service.diff(base, target);
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(Map.of("delta", deltaWire)));
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"" + e.getMessage() + "\"}");
+            }
+        }
+    }
+}
