@@ -4,20 +4,19 @@
 
   var FORMATS = [
     { id: 'json', label: 'JSON', sub: 'minified baseline', color: '#64748b' },
-    { id: 'jdogo', label: 'JDogo', sub: 'compact codec', color: '#4f46e5' },
-    { id: 'jdogo_typed', label: 'JDogo typed', sub: 'schema-annotated codec', color: '#2563eb' },
-    { id: 'jdogo_opt', label: 'JDogo + optimizer', sub: 'prototype layer', color: '#7c3aed' },
+    { id: 'jdogo', label: 'JDogo', sub: 'schema-in-header codec', color: '#4f46e5' },
+    { id: 'jdogo_typed', label: 'JDogo typed', sub: 'typed envelope', color: '#2563eb' },
     { id: 'toon', label: 'TOON', sub: 'JToon 2.0.9', color: '#0d9488' },
     { id: 'avro', label: 'Avro', sub: 'binary + inferred schema', color: '#d97706' }
   ];
 
   /* Simplicity rubric. "by design" rows are facts about the format; "measured" rows are computed from the run. */
   var RUBRIC = [
-    { key: 'schema', label: 'No schema to write or ship', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, jdogo_opt: 1, toon: 1, avro: 0 } },
-    { key: 'readable', label: 'Human-readable text', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, jdogo_opt: 1, toon: 1, avro: 0 } },
-    { key: 'prompt', label: 'Can be pasted into an LLM prompt as-is', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, jdogo_opt: 1, toon: 1, avro: 0 } },
-    { key: 'setup', label: 'No codegen, registry or schema evolution to manage', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, jdogo_opt: 1, toon: 1, avro: 0 } },
-    { key: 'eco', label: 'Mature, widely supported standard', basis: 'by design', pass: { json: 1, jdogo: 0, jdogo_typed: 0, jdogo_opt: 0, toon: 0.5, avro: 1 } },
+    { key: 'schema', label: 'No schema to write or ship', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, toon: 1, avro: 0 } },
+    { key: 'readable', label: 'Human-readable text', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, toon: 1, avro: 0 } },
+    { key: 'prompt', label: 'Can be pasted into an LLM prompt as-is', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, toon: 1, avro: 0 } },
+    { key: 'setup', label: 'No codegen, registry or schema evolution to manage', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, toon: 1, avro: 0 } },
+    { key: 'eco', label: 'Mature, widely supported standard', basis: 'by design', pass: { json: 1, jdogo: 0, jdogo_typed: 0, toon: 0.5, avro: 1 } },
     { key: 'arbitrary', label: 'Round-trips arbitrary JSON (>= 95% of cases)', basis: 'measured', pass: null }
   ];
 
@@ -262,43 +261,9 @@
     return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: typeof body === 'string' ? body : JSON.stringify(body) }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
   }
 
-  var optApi = {
-    compact: function (body, mode) { return fetch('/api/compact?mode=' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body }).then(function (r) { return r.ok ? r.json() : null; }); },
-    decode: function (text) { return fetch('/api/decode', { method: 'POST', body: text }).then(function (r) { return r.ok ? r.json() : null; }); }
-  };
-
-  /* Adds the "JDogo + optimizer" row (client-side prototype layer, verified lossless by round trip). */
-  async function addOptimizerRow(res) {
-    var jd = fmtOf(res, 'jdogo');
-    var row = { id: 'jdogo_opt', label: 'JDogo + optimizer', encodeOk: false, decodeOk: false, lossless: false, orderKept: false };
-    try {
-      if (!res.dataJson || !window.JDogoOpt) throw new Error('not applicable');
-      var rows = JSON.parse(res.dataJson);
-      if (!Array.isArray(rows) || rows.length < 2 || rows.length > 400 || !rows.every(function (r) { return r && typeof r === 'object' && !Array.isArray(r); })) throw new Error('not applicable');
-      var d1 = await optApi.compact(res.dataJson, 'COMPACT');
-      var r = d1 && await JDogoOpt.optimize(rows, 'COMPACT', optApi, d1);
-      if (r) {
-        var p = r.best.res.payload;
-        var t = await (await fetch('/api/tokens', { method: 'POST', body: p })).json();
-        row = { id: 'jdogo_opt', label: 'JDogo + optimizer', encodeOk: true, decodeOk: true, lossless: true, orderKept: true,
-          bytes: t.bytes, tokensCl100k: t.cl100k, tokensO200k: t.o200k, encodeUs: null, decodeUs: null,
-          sample: p.length > 1600 ? p.slice(0, 1600) + '\n...' : p,
-          note: 'Stages kept: ' + r.stages.slice(2).map(function (s) { return s.label.replace('+ ', ''); }).join(', ') + '. Prototype header syntax; verified by decode + deep compare in the browser.' };
-        // never report a row worse than plain JDogo
-        if (jd && okFmt(jd) && row.tokensCl100k > jd.tokensCl100k) row = Object.assign({}, jd, { id: 'jdogo_opt', label: 'JDogo + optimizer', encodeUs: null, decodeUs: null, note: 'Optimizer found no gain; same as plain JDogo.' });
-        return res.formats.push(row);
-      }
-      if (jd) return res.formats.push(Object.assign({}, jd, { id: 'jdogo_opt', label: 'JDogo + optimizer', encodeUs: null, decodeUs: null, note: 'Optimizer found no gain; same as plain JDogo.' }));
-    } catch (e) {
-      if (jd) return res.formats.push(Object.assign({}, jd, { id: 'jdogo_opt', label: 'JDogo + optimizer', encodeUs: null, decodeUs: null, note: 'Optimizer not applicable here (' + e.message + '); same as plain JDogo.' }));
-    }
-    res.formats.push(row);
-  }
-
   async function runCase(c, perf) {
     var r = await postJson('/api/compare', { caseId: c.id, perf: perf });
     if (!r.ok) throw new Error(r.j && r.j.error || 'request failed');
-    await addOptimizerRow(r.j);
     state.results[c.id] = r.j;
   }
 
@@ -333,8 +298,7 @@
     try {
       var r = await postJson('/api/compare', { data: data, perf: 'full', title: 'Your JSON (from the playground editor)' });
       if (!r.ok) throw new Error(r.j && r.j.error || 'request failed');
-      await addOptimizerRow(r.j);
-      state.results['custom'] = r.j;
+        state.results['custom'] = r.j;
       if (!state.cases.some(function (c) { return c.id === 'custom'; })) state.cases.unshift({ id: 'custom', group: 'Your data', title: r.j.title, description: r.j.description });
       state.selected = 'custom';
       $('cmpStatus').textContent = 'Measured your JSON · see the first row of the matrix';
