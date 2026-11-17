@@ -515,58 +515,349 @@
       gap: 6px;
     }
 
-    /* Showcase Context Banner */
-    .showcase-banner {
+    /* ==========================================================================
+       SELLING THE SOLUTION: VALUE IMPACT BAR & SYNTAX WASTE INSPECTOR
+       ========================================================================== */
+    .output-kpi-bar {
+      height: 38px;
       background-color: var(--surface-subtle);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 0 14px;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
       flex-shrink: 0;
     }
 
-    .showcase-icon {
-      font-size: 20px;
-      line-height: 1;
-      padding-top: 2px;
-      flex-shrink: 0;
-    }
-
-    .showcase-details {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .showcase-header-row {
+    .kpi-group {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 2px;
+      overflow-x: auto;
     }
 
-    .showcase-title {
-      font-size: 12.5px;
+    .kpi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 3px 8px;
+      border-radius: 5px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .kpi-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .kpi-tokens strong {
+      color: var(--success);
       font-weight: 700;
-      color: var(--text-primary);
     }
 
-    .showcase-tag {
+    .kpi-tokens .kpi-sub {
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+
+    .kpi-speed strong {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .kpi-cost strong {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .kpi-calc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--brand-surface);
+      border: 1px solid var(--border);
+      color: var(--brand-text);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+
+    .kpi-calc-btn:hover {
+      background-color: var(--brand);
+      color: var(--brand-contrast);
+    }
+
+    /* Left Panel: Syntax Waste Callout */
+    .syntax-waste-banner {
+      background-color: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      flex-shrink: 0;
+      animation: fadeIn 0.15s ease-out;
+    }
+
+    .waste-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .waste-close-btn {
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 2px 4px;
+    }
+
+    .waste-bar-track {
+      height: 22px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      display: flex;
+      overflow: hidden;
+      font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+      line-height: 22px;
+    }
+
+    .seg-keys {
+      background-color: #ef4444;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .seg-punct {
+      background-color: #f59e0b;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .seg-data {
+      background-color: #10b981;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* Interactive Logo Switcher Dropdown */
+    .logo-picker-dropdown-wrap {
+      position: relative;
+    }
+
+    .nav-logo-box {
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .nav-logo-box:hover {
+      border-color: var(--brand);
+      transform: scale(1.04);
+    }
+
+    .logo-dropdown-caret {
+      position: absolute;
+      bottom: -2px;
+      right: 1px;
+      font-size: 8px;
+      color: var(--text-muted);
+    }
+
+    .logo-picker-menu {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      width: 280px;
+      z-index: 100;
+      animation: fadeIn 0.12s ease;
+    }
+
+    .logo-picker-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      padding: 1px 6px;
-      border-radius: 4px;
+      padding: 6px 8px 4px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .logo-option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      width: 100%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.1s ease;
+    }
+
+    .logo-option-item:hover {
+      background-color: var(--surface-subtle);
+    }
+
+    .logo-option-item.active {
       background-color: var(--brand-surface);
-      color: var(--brand-text);
+    }
+
+    .logo-opt-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: var(--surface);
       border: 1px solid var(--border);
     }
 
-    .showcase-desc {
+    .logo-opt-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .logo-opt-info strong {
       font-size: 11.5px;
+      color: var(--text-primary);
+    }
+
+    .logo-opt-info span {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* ROI Modal Specific Styles */
+    .roi-modal-card {
+      max-width: 720px;
+    }
+
+    .roi-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .roi-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .roi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .roi-slider {
+      width: 100%;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .roi-results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .roi-stat-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .roi-card-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .tag-success { color: var(--success); }
+    .tag-brand { color: var(--brand); }
+
+    .roi-card-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .val-success { color: var(--success-text); }
+    .val-savings { color: var(--brand); }
+
+    .roi-card-sub {
+      font-size: 11px;
       color: var(--text-secondary);
-      line-height: 1.45;
+    }
+
+    .roi-efficiency-box {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .eff-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eff-icon {
+      font-size: 16px;
     }
 
     /* Output View Switcher Tabs */
@@ -1618,10 +1909,54 @@
        ======================================================================== -->
   <nav class="navbar">
     <div class="nav-left">
-      <a href="#" class="nav-brand">
-        <div class="nav-logo-box">
-          <img src="/assets/logo.jpg" alt="JDogo Logo" onerror="this.style.display='none'">
+      <!-- Interactive Logo Picker Dropdown -->
+      <div class="logo-picker-dropdown-wrap">
+        <div class="nav-logo-box" id="logoPickerTrigger" onclick="toggleLogoPicker(event)" title="Click to customize Brand Logo Motif">
+          <img id="navLogoImg" src="/assets/choice3_transparent.png" alt="JDogo Logo" onerror="this.src='/assets/logo.jpg'">
+          <span class="logo-dropdown-caret">▾</span>
         </div>
+
+        <div class="logo-picker-menu" id="logoPickerMenu" style="display:none;">
+          <div class="logo-picker-header">Brand Identity Motif:</div>
+          <button class="logo-option-item active" id="logo-opt-bracket_stack" onclick="selectLogoVariant('bracket_stack')">
+            <img src="/assets/choice3_transparent.png" class="logo-opt-thumb">
+            <div class="logo-opt-info">
+              <strong>Schema Brackets { ▤ }</strong>
+              <span>Sheet 3 Card 09 · JSON into strata</span>
+            </div>
+          </button>
+          <button class="logo-option-item" id="logo-opt-hex_core" onclick="selectLogoVariant('hex_core')">
+            <img src="/assets/choice2_transparent.png" class="logo-opt-thumb">
+            <div class="logo-opt-info">
+              <strong>Hex Core Engine ⬡</strong>
+              <span>Sheet 2 Card 11 · 3D Infrastructure</span>
+            </div>
+          </button>
+          <button class="logo-option-item" id="logo-opt-strata_stack" onclick="selectLogoVariant('strata_stack')">
+            <img src="/assets/choice1_transparent.png" class="logo-opt-thumb">
+            <div class="logo-opt-info">
+              <strong>Strata Stack ▦</strong>
+              <span>Sheet 1 Option 02 · 3-Tier Layered</span>
+            </div>
+          </button>
+          <button class="logo-option-item" id="logo-opt-schema_cube" onclick="selectLogoVariant('schema_cube')">
+            <img src="/assets/choice4_transparent.png" class="logo-opt-thumb">
+            <div class="logo-opt-info">
+              <strong>3D Schema Cube</strong>
+              <span>Sheet 3 Card 02 · White/Blue/Orange</span>
+            </div>
+          </button>
+          <button class="logo-option-item" id="logo-opt-jd_monogram" onclick="selectLogoVariant('jd_monogram')">
+            <img src="/assets/choice5_transparent.png" class="logo-opt-thumb">
+            <div class="logo-opt-info">
+              <strong>JD Monogram</strong>
+              <span>Sheet 1 Option 08 · Modern Monogram</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <a href="#" class="nav-brand" style="gap:6px;">
         <div class="nav-brand-text">
           <span class="nav-title">JDogo 2.0</span>
           <span class="nav-badge">Interactive Playground</span>
@@ -1679,6 +2014,7 @@
       </div>
 
       <div class="nav-util-buttons">
+        <button class="btn btn-sm btn-ghost" onclick="openRoiModal()" title="Calculate Fleet Savings">💰 ROI</button>
         <button class="btn btn-sm btn-ghost" onclick="switchTab('mesh')" title="View Live Service Mesh Flow">Mesh</button>
         <button class="btn btn-sm btn-ghost" onclick="openExportModal()" title="View SDK Code Snippets">Export</button>
         <button class="btn btn-sm btn-ghost" onclick="openSchemaModal()" title="Inspect Inferred Schema">Schema</button>
@@ -1700,6 +2036,7 @@
           <span class="panel-meta" id="inputRecordCount">20 records</span>
         </div>
         <div class="panel-actions">
+          <button class="btn btn-xs btn-ghost" onclick="toggleWasteBanner()" title="Analyze JSON token waste">⚠️ Waste Breakdown</button>
           <button class="btn btn-xs btn-ghost" onclick="formatInputJson()">Prettify</button>
           <button class="btn btn-xs btn-ghost" onclick="minifyInputJson()">Minify</button>
           <button class="btn btn-xs btn-ghost" onclick="document.getElementById('fileUpload').click()">Upload</button>
@@ -1707,6 +2044,19 @@
           <button class="btn btn-xs btn-ghost" onclick="clearInput()">Clear</button>
         </div>
       </header>
+
+      <!-- Syntax Waste Callout Banner (collapsible) -->
+      <div class="syntax-waste-banner" id="syntaxWasteBanner" style="display:none;">
+        <div class="waste-stat-row">
+          <span>⚠️ <strong>Syntax Overhead Detected:</strong> <span id="wastePct">71.0%</span> of this JSON payload consists of repeated keys and delimiter syntax.</span>
+          <span class="waste-close-btn" onclick="toggleWasteBanner()">✕ Close</span>
+        </div>
+        <div class="waste-bar-track">
+          <div class="waste-segment seg-keys" id="barKeys" style="width: 52%;" title="Repeated Object Keys (Hoisted in JDogo)">52% Repeated Keys</div>
+          <div class="waste-segment seg-punct" id="barPunct" style="width: 24%;" title="Delimiters: {}, [], :, ,, quotes">24% Delimiters</div>
+          <div class="waste-segment seg-data" id="barData" style="width: 24%;" title="Actual Pure Data Values">24% Pure Data</div>
+        </div>
+      </div>
 
       <div class="editor-container">
         <textarea id="jsonInput" class="editor-textarea" spellcheck="false" placeholder="Enter or paste JSON payload here..." oninput="debounceCompaction()"></textarea>
@@ -1733,6 +2083,28 @@
           <button class="btn btn-xs btn-ghost" onclick="downloadWireOutput()">Download</button>
         </div>
       </header>
+
+      <!-- Output Value Impact Bar (Selling Point) -->
+      <div class="output-kpi-bar" id="outputKpiBar">
+        <div class="kpi-group">
+          <span class="kpi-chip kpi-tokens" title="Tokens reduced compared to raw JSON">
+            <span class="kpi-label">Tokens:</span>
+            <strong id="kpiTokReduction">⚡ -68.8%</strong>
+            <span class="kpi-sub" id="kpiTokRatio">(2,420 → 755)</span>
+          </span>
+          <span class="kpi-chip kpi-speed" title="Inference generation Time-To-First-Token speedup">
+            <span class="kpi-label">Speedup:</span>
+            <strong id="kpiSpeedup">3.2x Faster TTFT</strong>
+          </span>
+          <span class="kpi-chip kpi-cost" title="Annual estimated savings for 1M requests/mo on GPT-4o">
+            <span class="kpi-label">Est. Savings:</span>
+            <strong id="kpiAnnualSavings">+$24,975 / yr</strong>
+          </span>
+        </div>
+        <button class="kpi-calc-btn" onclick="openRoiModal()" title="Open Interactive LLM Fleet Cost Calculator">
+          <span>💰 Estimate ROI</span>
+        </button>
+      </div>
 
       <!-- View 1: Wire Output -->
       <div class="editor-container" id="view-wire">
@@ -2097,6 +2469,93 @@ compact_wire = jdogo.dumps(large_json_records)
       </div>
       <div class="modal-foot">
         <button class="btn btn-sm" onclick="closeSchemaModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: LLM FLEET COST & LATENCY ROI CALCULATOR (SELLING POINT)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="roiModal">
+    <div class="modal-card roi-modal-card">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:18px;">💰</span>
+          <div>
+            <h3>LLM Fleet Cost & Latency ROI Calculator</h3>
+            <span style="font-size:11.5px; color:var(--text-secondary);">Interactive business case & cluster-wide savings calculator</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="closeRoiModal()">&times;</button>
+      </div>
+
+      <div class="modal-content">
+        <div class="roi-controls-grid">
+          <div class="roi-field">
+            <label class="roi-label">LLM Model Tier:</label>
+            <select class="scenario-select" id="roiModelSelect" style="width:100%;" onchange="updateRoiCalculations()">
+              <option value="2.50" selected>OpenAI GPT-4o ($2.50 / 1M prompt tokens)</option>
+              <option value="3.00">Anthropic Claude 3.5 Sonnet ($3.00 / 1M prompt tokens)</option>
+              <option value="3.50">Google Gemini 1.5 Pro ($3.50 / 1M prompt tokens)</option>
+              <option value="0.15">OpenAI GPT-4o mini ($0.15 / 1M prompt tokens)</option>
+              <option value="15.00">OpenAI o1 Reasoning ($15.00 / 1M prompt tokens)</option>
+            </select>
+          </div>
+
+          <div class="roi-field">
+            <label class="roi-label">Monthly LLM / Swarm Requests: <strong id="roiVolumeDisplay">1.0M / mo</strong></label>
+            <input type="range" class="roi-slider" id="roiVolumeSlider" min="50000" max="10000000" step="50000" value="1000000" oninput="onRoiVolumeChanged(this.value)">
+            <div class="slider-ticks">
+              <span>50k</span>
+              <span>500k</span>
+              <span>2M</span>
+              <span>5M</span>
+              <span>10M / mo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="roi-results-grid">
+          <div class="roi-stat-card card-baseline">
+            <span class="roi-card-tag">Uncompressed JSON</span>
+            <span class="roi-card-val" id="roiCostJson">$6,050</span>
+            <span class="roi-card-sub">per month in prompt tokens</span>
+          </div>
+
+          <div class="roi-stat-card card-jdogo">
+            <span class="roi-card-tag tag-success">⚡ With JDogo 2.0</span>
+            <span class="roi-card-val val-success" id="roiCostJdogo">$1,887</span>
+            <span class="roi-card-sub">per month in prompt tokens</span>
+          </div>
+
+          <div class="roi-stat-card card-savings">
+            <span class="roi-card-tag tag-brand">Net Annual Savings</span>
+            <span class="roi-card-val val-savings" id="roiAnnualSavings">+$49,956</span>
+            <span class="roi-card-sub" id="roiMonthlySavings">+$4,163 saved every month</span>
+          </div>
+        </div>
+
+        <div class="roi-efficiency-box">
+          <div class="eff-item">
+            <span class="eff-icon">⏱️</span>
+            <div>
+              <strong>Streaming Generation Time Eliminated:</strong>
+              <span id="roiTimeSaved">~380 hours / month</span> of agent GPU idle wait time.
+            </div>
+          </div>
+          <div class="eff-item">
+            <span class="eff-icon">📦</span>
+            <div>
+              <strong>Network Wire Reduction:</strong>
+              <span id="roiWireSaved">~5.8 TB / month</span> of uncompressed JSON traffic saved.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-sm" onclick="copyExecutiveSummary()">📋 Copy Executive Pitch Summary (Markdown)</button>
+        <button class="btn btn-sm btn-primary" onclick="closeRoiModal()">Close</button>
       </div>
     </div>
   </div>
@@ -2659,10 +3118,20 @@ public ResponseEntity<String> getCompactData() {
         const jdogoTok = data.tokens;
         const speedup = (data.baselineTokens / Math.max(1, data.tokens)).toFixed(1);
         const annualCalls = 12000000;
-        const avgPrice = 3.50; // $3.50/M tokens
+        const avgPrice = 2.50; // $2.50/M tokens default for GPT-4o
         const jsonCost = Math.round((jsonTok * annualCalls / 1000000.0) * avgPrice);
         const jdogoCost = Math.round((jdogoTok * annualCalls / 1000000.0) * avgPrice);
         const annualSavings = jsonCost - jdogoCost;
+
+        // Output KPI Value Impact Bar (Selling Anchor)
+        const kpiTokReduction = document.getElementById('kpiTokReduction');
+        if (kpiTokReduction) kpiTokReduction.innerText = `⚡ -${data.tokenReductionPct.toFixed(1)}%`;
+        const kpiTokRatio = document.getElementById('kpiTokRatio');
+        if (kpiTokRatio) kpiTokRatio.innerText = `(${jsonTok.toLocaleString()} → ${jdogoTok.toLocaleString()})`;
+        const kpiSpeedup = document.getElementById('kpiSpeedup');
+        if (kpiSpeedup) kpiSpeedup.innerText = `${speedup}x Faster TTFT`;
+        const kpiAnnualSavings = document.getElementById('kpiAnnualSavings');
+        if (kpiAnnualSavings) kpiAnnualSavings.innerText = `+$${Math.round(annualSavings).toLocaleString()} / yr`;
 
         const heroJsonStat = document.getElementById('heroJsonStat');
         if (heroJsonStat) heroJsonStat.innerText = `JSON: ${jsonTok.toLocaleString()} tok ($${Math.round(jsonCost/1000)}k/yr)`;
@@ -2684,6 +3153,10 @@ public ResponseEntity<String> getCompactData() {
         if (hrp) hrp.textContent = `⚡ -${data.tokenReductionPct.toFixed(0)}% Tokens`;
 
         latestMetrics = data;
+
+        // Dynamic Syntax Waste Inspector & Fleet ROI updates
+        updateSyntaxWaste(input, data.payload);
+        updateRoiCalculations();
 
         if (document.getElementById('view-table').classList.contains('active')) {
           renderDataTable();
@@ -3463,6 +3936,239 @@ public ResponseEntity<String> getCompactData() {
     }
 
     /* --------------------------------------------------------------------------
+       SYNTAX WASTE BREAKDOWN ANALYZER
+       -------------------------------------------------------------------------- */
+    function toggleWasteBanner() {
+      const b = document.getElementById('syntaxWasteBanner');
+      if (!b) return;
+      b.style.display = (b.style.display === 'none' || !b.style.display) ? 'block' : 'none';
+    }
+
+    function updateSyntaxWaste(rawInput, wirePayload) {
+      try {
+        const parsed = JSON.parse(rawInput);
+        const isArr = Array.isArray(parsed);
+        const arr = isArr ? parsed : [parsed];
+        if (arr.length > 0 && typeof arr[0] === 'object' && arr[0] !== null) {
+          const keys = Object.keys(arr[0]);
+          const numRows = arr.length;
+          const totalRawBytes = new Blob([rawInput]).size || 1;
+
+          // Repeated object key bytes:
+          let keyBytes = 0;
+          keys.forEach(k => { keyBytes += (k.length + 3) * numRows; }); // "key":
+
+          // Punctuation overhead: delimiters {}, [], commas, quotes
+          let punctBytes = (numRows * (keys.length + 2)) + (numRows > 1 ? numRows : 2);
+
+          // Raw data bytes:
+          let dataBytes = Math.max(0, totalRawBytes - (keyBytes + punctBytes));
+
+          // Percentage breakdowns:
+          let pKeys = Math.min(85, Math.max(10, Math.round((keyBytes / totalRawBytes) * 100)));
+          let pPunct = Math.min(45, Math.max(5, Math.round((punctBytes / totalRawBytes) * 100)));
+          let pData = Math.max(5, 100 - (pKeys + pPunct));
+
+          const sum = pKeys + pPunct + pData;
+          pKeys = Math.round((pKeys / sum) * 100);
+          pPunct = Math.round((pPunct / sum) * 100);
+          pData = 100 - (pKeys + pPunct);
+
+          const wastePct = pKeys + pPunct;
+          const wastePctEl = document.getElementById('wastePct');
+          if (wastePctEl) wastePctEl.textContent = wastePct.toFixed(1) + '%';
+
+          const barKeys = document.getElementById('barKeys');
+          const barPunct = document.getElementById('barPunct');
+          const barData = document.getElementById('barData');
+          if (barKeys) {
+            barKeys.style.width = pKeys + '%';
+            barKeys.textContent = pKeys + '% Repeated Keys';
+          }
+          if (barPunct) {
+            barPunct.style.width = pPunct + '%';
+            barPunct.textContent = pPunct + '% Delimiters';
+          }
+          if (barData) {
+            barData.style.width = pData + '%';
+            barData.textContent = pData + '% Pure Data';
+          }
+        }
+      } catch (e) {}
+    }
+
+    /* --------------------------------------------------------------------------
+       BRAND IDENTITY & LOGO SWITCHER
+       -------------------------------------------------------------------------- */
+    const LOGO_VARIANTS = {
+      'bracket_stack': {
+        name: 'Schema Brackets { ▤ }',
+        sub: 'Sheet 3 Card 09 · JSON into strata',
+        src: '/assets/choice3_transparent.png',
+        fallback: '/assets/choice3_bracket_stack_clean.png'
+      },
+      'hex_core': {
+        name: 'Hex Core Engine ⬡',
+        sub: 'Sheet 2 Card 11 · 3D Infrastructure',
+        src: '/assets/choice2_transparent.png',
+        fallback: '/assets/choice2_hex_core_clean.png'
+      },
+      'strata_stack': {
+        name: 'Strata Stack ▦',
+        sub: 'Sheet 1 Option 02 · 3-Tier Layered',
+        src: '/assets/choice1_transparent.png',
+        fallback: '/assets/choice1_strata_stack_clean.png'
+      },
+      'schema_cube': {
+        name: '3D Schema Cube',
+        sub: 'Sheet 3 Card 02 · White/Blue/Orange',
+        src: '/assets/choice4_transparent.png',
+        fallback: '/assets/choice4_schema_top_clean.png'
+      },
+      'jd_monogram': {
+        name: 'JD Monogram',
+        sub: 'Sheet 1 Option 08 · Modern Monogram',
+        src: '/assets/choice5_transparent.png',
+        fallback: '/assets/choice5_jd_monogram_clean.png'
+      }
+    };
+
+    function toggleLogoPicker(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('logoPickerMenu');
+      if (!menu) return;
+      menu.style.display = (menu.style.display === 'none' || !menu.style.display) ? 'block' : 'none';
+    }
+
+    function selectLogoVariant(key) {
+      const variant = LOGO_VARIANTS[key];
+      if (!variant) return;
+
+      const img = document.getElementById('navLogoImg');
+      if (img) {
+        img.src = variant.src;
+        img.onerror = () => { img.src = variant.fallback; };
+      }
+
+      Object.keys(LOGO_VARIANTS).forEach(k => {
+        const item = document.getElementById('logo-opt-' + k);
+        if (item) {
+          if (k === key) item.classList.add('active');
+          else item.classList.remove('active');
+        }
+      });
+
+      localStorage.setItem('jdogo_logo_pref', key);
+      const menu = document.getElementById('logoPickerMenu');
+      if (menu) menu.style.display = 'none';
+      showToast(`Applied brand motif: ${variant.name}`);
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('logoPickerMenu');
+      const trigger = document.getElementById('logoPickerTrigger');
+      if (menu && menu.style.display === 'block') {
+        if (!menu.contains(e.target) && !trigger.contains(e.target)) {
+          menu.style.display = 'none';
+        }
+      }
+    });
+
+    /* --------------------------------------------------------------------------
+       LLM FLEET COST & LATENCY ROI CALCULATOR
+       -------------------------------------------------------------------------- */
+    function openRoiModal() {
+      document.getElementById('roiModal').classList.add('open');
+      updateRoiCalculations();
+    }
+
+    function closeRoiModal() {
+      document.getElementById('roiModal').classList.remove('open');
+    }
+
+    function onRoiVolumeChanged(val) {
+      const num = parseInt(val, 10);
+      let label = num.toLocaleString();
+      if (num >= 1000000) {
+        label = (num / 1000000).toFixed(1).replace('.0', '') + 'M';
+      } else if (num >= 1000) {
+        label = (num / 1000).toFixed(0) + 'k';
+      }
+      const disp = document.getElementById('roiVolumeDisplay');
+      if (disp) disp.innerText = label + ' / mo';
+      updateRoiCalculations();
+    }
+
+    function updateRoiCalculations() {
+      const volume = parseInt(document.getElementById('roiVolumeSlider').value, 10) || 1000000;
+      const pricePerMillion = parseFloat(document.getElementById('roiModelSelect').value) || 2.50;
+
+      const baseTok = (latestMetrics && latestMetrics.baselineTokens) ? latestMetrics.baselineTokens : 2420;
+      const jdogoTok = (latestMetrics && latestMetrics.tokens) ? latestMetrics.tokens : 755;
+      const tokReductionPct = (latestMetrics && latestMetrics.tokenReductionPct) ? latestMetrics.tokenReductionPct : 68.8;
+
+      const monthlyJsonCost = (baseTok * volume / 1000000.0) * pricePerMillion;
+      const monthlyJdogoCost = (jdogoTok * volume / 1000000.0) * pricePerMillion;
+      const monthlySavings = monthlyJsonCost - monthlyJdogoCost;
+      const annualSavings = monthlySavings * 12;
+
+      // GPU & network idle latency savings:
+      const tokensSavedMonthly = (baseTok - jdogoTok) * volume;
+      const secondsSaved = tokensSavedMonthly / 75.0; // average streaming token speed
+      const hoursSavedMonthly = Math.round(secondsSaved / 3600.0);
+
+      // Wire bandwidth reduction:
+      const rawBytes = document.getElementById('jsonInput').value ? new Blob([document.getElementById('jsonInput').value]).size : 8500;
+      const wireBytes = document.getElementById('jdogoOutput').value ? new Blob([document.getElementById('jdogoOutput').value]).size : 2600;
+      const bytesSavedPerReq = Math.max(0, rawBytes - wireBytes);
+      const totalBytesSavedMonthly = bytesSavedPerReq * volume;
+      const gbSavedMonthly = (totalBytesSavedMonthly / (1024 * 1024 * 1024)).toFixed(1);
+
+      const elCostJson = document.getElementById('roiCostJson');
+      if (elCostJson) elCostJson.innerText = '$' + Math.round(monthlyJsonCost).toLocaleString();
+
+      const elCostJdogo = document.getElementById('roiCostJdogo');
+      if (elCostJdogo) elCostJdogo.innerText = '$' + Math.round(monthlyJdogoCost).toLocaleString();
+
+      const elAnnualSavings = document.getElementById('roiAnnualSavings');
+      if (elAnnualSavings) elAnnualSavings.innerText = '+$' + Math.round(annualSavings).toLocaleString();
+
+      const elMonthlySavings = document.getElementById('roiMonthlySavings');
+      if (elMonthlySavings) elMonthlySavings.innerText = `+$${Math.round(monthlySavings).toLocaleString()} saved every month (${tokReductionPct.toFixed(1)}% reduction)`;
+
+      const elTimeSaved = document.getElementById('roiTimeSaved');
+      if (elTimeSaved) elTimeSaved.innerText = `~${hoursSavedMonthly.toLocaleString()} hours / month`;
+
+      const elWireSaved = document.getElementById('roiWireSaved');
+      if (elWireSaved) elWireSaved.innerText = `~${gbSavedMonthly} GB / month`;
+    }
+
+    function copyExecutiveSummary() {
+      const volume = parseInt(document.getElementById('roiVolumeSlider').value, 10) || 1000000;
+      const modelName = document.getElementById('roiModelSelect').options[document.getElementById('roiModelSelect').selectedIndex].text;
+      const baseTok = latestMetrics.baselineTokens || 2420;
+      const jdogoTok = latestMetrics.tokens || 755;
+      const redPct = latestMetrics.tokenReductionPct ? latestMetrics.tokenReductionPct.toFixed(1) : "68.8";
+      const annualSavings = document.getElementById('roiAnnualSavings').innerText;
+      const timeSaved = document.getElementById('roiTimeSaved').innerText;
+      const wireSaved = document.getElementById('roiWireSaved').innerText;
+
+      const summary = `### JDogo 2.0 LLM Fleet Impact Assessment
+- **Target Model Tier**: ${modelName}
+- **Monthly Workload Volume**: ${volume.toLocaleString()} API calls / month
+- **Baseline Prompt Tokens / Req**: ${baseTok.toLocaleString()} tokens
+- **JDogo Wire Tokens / Req**: ${jdogoTok.toLocaleString()} tokens (${redPct}% reduction)
+- **Net Annual LLM Bill Savings**: ${annualSavings} / year
+- **Developer / Agent Wait Time Saved**: ${timeSaved} (faster TTFT)
+- **Cluster Bandwidth Saved**: ${wireSaved}
+
+*Generated via JDogo Interactive Playground ROI Engine.*`;
+
+      navigator.clipboard.writeText(summary);
+      showToast("Executive pitch copied to clipboard!");
+    }
+
+    /* --------------------------------------------------------------------------
        INITIALIZATION
        -------------------------------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
@@ -3470,6 +4176,9 @@ public ResponseEntity<String> getCompactData() {
       setTheme(savedTheme);
       setupEditor();
       handlePresetSelect('portfolio_swarm');
+
+      const savedLogo = localStorage.getItem('jdogo_logo_pref') || 'bracket_stack';
+      selectLogoVariant(savedLogo);
     });
   </script>
 </body>
