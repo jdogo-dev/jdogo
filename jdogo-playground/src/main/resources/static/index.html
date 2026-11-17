@@ -1,112 +1,92 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="indigo">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JDogo 2.0 Studio & Interactive Playground — High-Performance Serialization & Context Engine</title>
+  <title>JDogo 2.0 — Interactive Playground & Structured Context Engine</title>
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
-       JDOGO 2.0 DESIGN SYSTEM — LUXURY DEVELOPER STUDIO (ZERO GRADIENTS)
+       JDOGO 2.0 — CLEAN CANVAS DESIGN SYSTEM
+       Breathable, spacious, high-legibility interface with zero gradients
        ========================================================================== */
     :root {
-      /* Base Surface Architecture */
-      --bg: #090a0d;
-      --surface-1: #111318;
-      --surface-2: #161922;
-      --surface-3: #1c202b;
-      --surface-hover: #222736;
-      --surface-active: #282f42;
-
-      /* Borders & Dividers */
-      --border-subtle: #191c26;
-      --border-base: #222634;
-      --border-focus: #373e54;
-      --border-strong: #454d68;
+      /* Light Mode Architecture (Default) */
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --surface-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-focus: #94a3b8;
 
       /* Typography */
-      --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --text-1: #f4f5f8;
-      --text-2: #9ea5b5;
-      --text-3: #62697a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
 
-      /* Feedback Colors (True Solid Colors) */
+      /* Accent & Actions */
+      --brand: #4f46e5;
+      --brand-hover: #4338ca;
+      --brand-surface: #eef2ff;
+      --brand-text: #3730a3;
+      --brand-contrast: #ffffff;
+
+      /* Metrics & Feedback */
+      --success: #059669;
+      --success-surface: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+
+      --danger: #dc2626;
+      --danger-surface: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --surface-hover: #334155;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --border-focus: #475569;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --brand: #6366f1;
+      --brand-hover: #4f46e5;
+      --brand-surface: #1e1b4b;
+      --brand-text: #c7d2fe;
+      --brand-contrast: #ffffff;
+
       --success: #10b981;
-      --success-surface: #062b1e;
-      --success-border: #0e593e;
-      --success-text: #6ee7b7;
+      --success-surface: #064e3b;
+      --success-border: #065f46;
+      --success-text: #a7f3d0;
 
       --danger: #ef4444;
-      --danger-surface: #3b1115;
+      --danger-surface: #450a0a;
       --danger-border: #7f1d1d;
-      --danger-text: #fca5a5;
+      --danger-text: #fecaca;
 
-      --warning: #f59e0b;
-      --warning-surface: #331f06;
-      --warning-border: #78350f;
-      --warning-text: #fcd34d;
-
-      --info: #0ea5e9;
-      --info-surface: #072738;
-      --info-border: #0369a1;
-      --info-text: #7dd3fc;
-
-      /* Flagship Theme: Electric Indigo */
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-active: #4338ca;
-      --accent-surface: #1e1b4b;
-      --accent-border: #3730a3;
-      --accent-text: #c7d2fe;
-      --accent-contrast: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
     }
 
-    /* Theme Overrides */
-    [data-theme="monochrome"] {
-      --accent: #f4f5f8;
-      --accent-hover: #e2e4e9;
-      --accent-active: #c7cad1;
-      --accent-surface: #222634;
-      --accent-border: #454d68;
-      --accent-text: #ffffff;
-      --accent-contrast: #090a0d;
-    }
-
-    [data-theme="emerald"] {
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-active: #047857;
-      --accent-surface: #062b1e;
-      --accent-border: #0e593e;
-      --accent-text: #a7f3d0;
-      --accent-contrast: #ffffff;
-    }
-
-    [data-theme="amber"] {
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-active: #b45309;
-      --accent-surface: #2b1a05;
-      --accent-border: #78350f;
-      --accent-text: #fde68a;
-      --accent-contrast: #090a0d;
-    }
-
-    [data-theme="cyan"] {
-      --accent: #06b6d4;
-      --accent-hover: #0891b2;
-      --accent-active: #0e7490;
-      --accent-surface: #082f38;
-      --accent-border: #155e75;
-      --accent-text: #a5f3fc;
-      --accent-contrast: #090a0d;
-    }
-
-    /* Global Reset & Base */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -116,10 +96,10 @@
     html, body {
       height: 100%;
       background-color: var(--bg);
-      color: var(--text-1);
-      font-family: var(--font-ui);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
       font-size: 13px;
-      line-height: 1.45;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -131,111 +111,137 @@
     }
 
     /* ==========================================================================
-       TOP NAVIGATION BAR
+       CLEAN TOP NAVBAR
+       Single unified bar, perfectly balanced, no vertical clutter
        ========================================================================== */
-    header {
-      height: 52px;
-      background-color: var(--surface-1);
-      border-bottom: 1px solid var(--border-base);
+    .navbar {
+      height: 58px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
+      padding: 0 20px;
       flex-shrink: 0;
-      z-index: 20;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
     }
 
-    .brand {
+    .nav-brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      text-decoration: none;
     }
 
-    .brand-logo-frame {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
+    .nav-logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border-strong);
-      background-color: var(--surface-2);
+      background-color: var(--surface);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
 
-    .brand-logo-frame img {
+    .nav-logo-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
 
-    .brand-title {
+    .nav-title-group {
       display: flex;
-      align-items: baseline;
+      flex-direction: column;
+    }
+
+    .nav-title-row {
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
-    .brand-title h1 {
-      font-size: 15px;
+    .nav-title {
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--text-1);
+      color: var(--text-primary);
     }
 
-    .brand-version {
-      font-size: 10px;
-      font-family: var(--font-mono);
-      font-weight: 600;
-      background-color: var(--surface-3);
-      border: 1px solid var(--border-base);
-      color: var(--text-2);
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-
-    .brand-desc {
+    .nav-badge {
       font-size: 11px;
-      color: var(--text-3);
-      display: none;
-    }
-    @media (min-width: 1100px) {
-      .brand-desc { display: inline; }
+      font-weight: 600;
+      font-family: var(--font-mono);
+      background-color: var(--brand-surface);
+      color: var(--brand-text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
     }
 
-    .header-actions {
+    .nav-subtitle {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Center Section: Preset Selector */
+    .nav-center {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .badge-status {
+    .preset-selector-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .select-dropdown {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+      min-width: 260px;
+    }
+
+    .select-dropdown:focus {
+      border-color: var(--brand);
+      background-color: var(--surface);
+    }
+
+    /* Right Section: Metrics & Actions */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .token-savings-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background-color: var(--surface-2);
-      border: 1px solid var(--border-base);
-      padding: 4px 8px;
+      background-color: var(--success-surface);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      padding: 5px 10px;
       border-radius: 6px;
-      font-size: 11px;
-      color: var(--text-2);
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--success);
-    }
-
-    /* Common Button & Select Styling */
-    button, select {
-      font-family: var(--font-ui);
       font-size: 12px;
-      border: none;
-      outline: none;
-      cursor: pointer;
-      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      white-space: nowrap;
     }
 
     .btn {
@@ -243,354 +249,179 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 6px;
+      font-size: 12.5px;
       font-weight: 500;
-      background-color: var(--surface-2);
-      border: 1px solid var(--border-base);
-      color: var(--text-1);
+      font-family: var(--font-sans);
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      cursor: pointer;
       white-space: nowrap;
-      user-select: none;
+      transition: all 0.12s ease;
     }
 
     .btn:hover {
       background-color: var(--surface-hover);
-      border-color: var(--border-focus);
-      color: #ffffff;
-    }
-
-    .btn:active {
-      background-color: var(--surface-active);
+      color: var(--text-primary);
     }
 
     .btn-primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-contrast);
+      background-color: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-contrast);
       font-weight: 600;
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: var(--accent-contrast);
-    }
-
-    .btn-primary:active {
-      background-color: var(--accent-active);
-      border-color: var(--accent-active);
-    }
-
-    .btn-subtle {
-      background-color: transparent;
-      border-color: transparent;
-      color: var(--text-2);
-    }
-
-    .btn-subtle:hover {
-      background-color: var(--surface-2);
-      border-color: var(--border-subtle);
-      color: var(--text-1);
+      background-color: var(--brand-hover);
+      border-color: var(--brand-hover);
+      color: var(--brand-contrast);
     }
 
     .btn-sm {
-      padding: 3px 8px;
-      font-size: 11px;
-      border-radius: 5px;
-    }
-
-    .select-input {
-      background-color: var(--surface-2);
-      border: 1px solid var(--border-base);
-      color: var(--text-1);
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-    .select-input:focus {
-      border-color: var(--border-focus);
-    }
-
-    /* Theme Picker Dropdown */
-    .theme-select {
-      background-color: var(--surface-2);
-      border: 1px solid var(--border-base);
-      color: var(--text-2);
       padding: 4px 8px;
+      font-size: 11.5px;
+    }
+
+    .theme-toggle-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 6px;
-      font-size: 11px;
-    }
-
-    /* ==========================================================================
-       SUB-HEADER COMMAND STRIP (Presets & Workflow Tabs)
-       ========================================================================== */
-    .command-strip {
-      background-color: var(--surface-1);
-      border-bottom: 1px solid var(--border-base);
-      padding: 8px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-    }
-
-    .workflow-tabs {
-      display: flex;
-      gap: 4px;
-      background-color: var(--surface-2);
-      padding: 3px;
-      border-radius: 7px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .tab-pill {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-2);
-      padding: 4px 12px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 500;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 14px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.12s ease;
     }
 
-    .tab-pill:hover {
-      color: var(--text-1);
-    }
-
-    .tab-pill.active {
-      background-color: var(--surface-3);
-      border-color: var(--border-base);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .presets-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      max-width: 100%;
-      padding-bottom: 2px;
-    }
-
-    .presets-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-3);
-      white-space: nowrap;
-      margin-right: 4px;
-    }
-
-    .preset-chip {
-      background-color: var(--surface-2);
-      border: 1px solid var(--border-base);
-      color: var(--text-2);
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.12s ease;
-    }
-
-    .preset-chip:hover {
+    .theme-toggle-btn:hover {
       background-color: var(--surface-hover);
-      border-color: var(--border-focus);
-      color: var(--text-1);
-    }
-
-    .preset-chip.active {
-      background-color: var(--accent-surface);
-      border-color: var(--accent-border);
-      color: var(--accent-text);
-      font-weight: 600;
+      color: var(--text-primary);
     }
 
     /* ==========================================================================
-       HEADS-UP DISPLAY (HUD) LIVE TELEMETRY RIBBON
+       MAIN STUDIO WORKSPACE (TWO SPATIOUS PANES)
+       Takes up the entire viewport without clutter
        ========================================================================== */
-    .hud-ribbon {
-      background-color: var(--bg);
-      border-bottom: 1px solid var(--border-base);
-      padding: 6px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-      gap: 12px;
-      overflow-x: auto;
-    }
-
-    .hud-pipeline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-    }
-
-    .hud-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: var(--surface-1);
-      border: 1px solid var(--border-base);
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hud-pill-label {
-      color: var(--text-3);
-      font-size: 11px;
-      font-family: var(--font-ui);
-      font-weight: 500;
-    }
-
-    .hud-pill-val {
-      font-weight: 600;
-      color: var(--text-1);
-    }
-
-    .hud-arrow {
-      color: var(--text-3);
-      font-size: 11px;
-    }
-
-    .hud-badge-metric {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 5px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hud-badge-success {
-      background-color: var(--success-surface);
-      border: 1px solid var(--success-border);
-      color: var(--success-text);
-    }
-
-    .hud-badge-info {
-      background-color: var(--info-surface);
-      border: 1px solid var(--info-border);
-      color: var(--info-text);
-    }
-
-    .hud-badge-subtle {
-      background-color: var(--surface-1);
-      border: 1px solid var(--border-base);
-      color: var(--text-2);
-    }
-
-    .hud-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* ==========================================================================
-       MAIN STUDIO WORKSPACE (TWO-PANE SPLIT)
-       ========================================================================== */
-    .studio-workspace {
+    .workspace {
       flex: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      min-height: 0; /* Crucial for internal scroll containers */
+      gap: 16px;
+      padding: 16px 20px 20px 20px;
+      min-height: 0;
       background-color: var(--bg);
     }
 
-    @media (max-width: 960px) {
-      .studio-workspace {
+    @media (max-width: 900px) {
+      .workspace {
         grid-template-columns: 1fr;
         grid-template-rows: 1fr 1fr;
         overflow-y: auto;
       }
     }
 
-    .pane {
+    .studio-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       display: flex;
       flex-direction: column;
       min-height: 0;
-      position: relative;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
     }
 
-    .pane-left {
-      border-right: 1px solid var(--border-base);
-    }
-
-    .pane-toolbar {
-      height: 38px;
-      background-color: var(--surface-1);
-      border-bottom: 1px solid var(--border-base);
-      padding: 0 12px;
+    .panel-header {
+      height: 44px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
     }
 
-    .pane-title {
+    .panel-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-2);
     }
 
-    .pane-badge {
+    .panel-meta {
       font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--text-3);
-      text-transform: none;
-      letter-spacing: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
     }
 
-    .pane-actions {
+    .panel-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
 
-    /* Textarea Editors */
-    .editor-wrapper {
+    /* Output View Switcher Tabs */
+    .output-tabs {
+      display: flex;
+      gap: 3px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 2px;
+      border-radius: 6px;
+    }
+
+    .output-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .output-tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .output-tab-btn.active {
+      background-color: var(--surface);
+      color: var(--brand);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Textarea Code Editors */
+    .editor-container {
       flex: 1;
       display: flex;
       position: relative;
-      background-color: var(--bg);
+      background-color: var(--surface);
       min-height: 0;
     }
 
-    .code-editor {
+    .editor-textarea {
       width: 100%;
       height: 100%;
-      background-color: var(--bg);
-      color: var(--text-1);
+      background-color: var(--surface);
+      color: var(--text-primary);
       border: none;
       outline: none;
-      padding: 14px;
+      padding: 16px;
       font-family: var(--font-mono);
       font-size: 12.5px;
       line-height: 1.6;
@@ -599,109 +430,71 @@
       tab-size: 2;
     }
 
-    .code-editor::placeholder {
-      color: var(--text-3);
+    .editor-textarea::placeholder {
+      color: var(--text-muted);
     }
 
-    .pane-statusbar {
-      height: 26px;
-      background-color: var(--surface-1);
-      border-top: 1px solid var(--border-base);
-      padding: 0 12px;
+    .panel-footer {
+      height: 32px;
+      background-color: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-3);
+      font-size: 11.5px;
+      color: var(--text-secondary);
       flex-shrink: 0;
       font-family: var(--font-mono);
     }
 
-    .status-ok {
-      color: var(--text-2);
-    }
-
-    .status-err {
-      color: var(--danger-text);
-      font-weight: 500;
-    }
-
-    /* Right Pane Output View Switcher */
-    .view-switcher {
-      display: flex;
-      gap: 2px;
-      background-color: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      padding: 2px;
-    }
-
-    .view-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-2);
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .view-btn:hover {
-      color: var(--text-1);
-    }
-
-    .view-btn.active {
-      background-color: var(--surface-3);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    /* Output View 2: Interactive Data Grid */
-    .grid-view-container {
+    /* ==========================================================================
+       OUTPUT VIEW 2: CLEAN DATA SPREADSHEET TABLE
+       ========================================================================== */
+    .table-view-wrapper {
       display: none;
       flex-direction: column;
       flex: 1;
       min-height: 0;
-      background-color: var(--bg);
+      background-color: var(--surface);
     }
 
-    .grid-view-container.active {
+    .table-view-wrapper.active {
       display: flex;
     }
 
-    .grid-search-bar {
-      padding: 8px 12px;
-      background-color: var(--surface-1);
-      border-bottom: 1px solid var(--border-base);
+    .table-filter-bar {
+      padding: 8px 14px;
+      background-color: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .search-input {
-      background-color: var(--surface-2);
-      border: 1px solid var(--border-base);
-      color: var(--text-1);
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 11.5px;
+    .table-search-input {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: var(--font-sans);
       width: 240px;
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--border-focus);
+    .table-search-input:focus {
+      border-color: var(--brand);
     }
 
-    .table-scroll-area {
+    .table-scroll-container {
       flex: 1;
       overflow: auto;
-      padding: 0;
     }
 
-    .studio-table {
+    .clean-table {
       width: 100%;
       border-collapse: collapse;
       font-family: var(--font-mono);
@@ -709,92 +502,96 @@
       text-align: left;
     }
 
-    .studio-table th {
-      background-color: var(--surface-1);
-      color: var(--text-2);
-      padding: 8px 12px;
+    .clean-table th {
+      background-color: var(--surface-subtle);
+      color: var(--text-secondary);
+      padding: 8px 14px;
       font-weight: 600;
-      border-bottom: 1px solid var(--border-base);
+      border-bottom: 1px solid var(--border-strong);
       position: sticky;
       top: 0;
       white-space: nowrap;
       cursor: pointer;
       user-select: none;
-      z-index: 5;
     }
 
-    .studio-table th:hover {
-      background-color: var(--surface-2);
-      color: var(--text-1);
-    }
-
-    .studio-table td {
-      padding: 6px 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      white-space: nowrap;
-      color: var(--text-1);
-    }
-
-    .studio-table tr:hover td {
+    .clean-table th:hover {
       background-color: var(--surface-hover);
+      color: var(--text-primary);
     }
 
-    /* Output View 3: Token Breakdown Visualizer */
-    .viz-container {
+    .clean-table td {
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      color: var(--text-primary);
+    }
+
+    .clean-table tr:nth-child(even) td {
+      background-color: rgba(0, 0, 0, 0.015);
+    }
+
+    .clean-table tr:hover td {
+      background-color: var(--surface-subtle);
+    }
+
+    /* ==========================================================================
+       OUTPUT VIEW 3: TOKEN ANALYSIS CARDS
+       ========================================================================== */
+    .analysis-view-wrapper {
       display: none;
       flex-direction: column;
       flex: 1;
       overflow-y: auto;
-      padding: 20px;
-      gap: 20px;
-      background-color: var(--bg);
+      padding: 24px;
+      gap: 18px;
+      background-color: var(--surface);
     }
 
-    .viz-container.active {
+    .analysis-view-wrapper.active {
       display: flex;
     }
 
-    .viz-card {
-      background-color: var(--surface-1);
-      border: 1px solid var(--border-base);
+    .metric-card {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px;
+      padding: 16px 20px;
     }
 
-    .viz-card-title {
+    .metric-card-title {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: var(--text-2);
+      color: var(--text-secondary);
       margin-bottom: 12px;
     }
 
-    .bar-row {
+    .bar-comparison-row {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .bar-label-group {
+    .bar-labels {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
       font-family: var(--font-mono);
     }
 
-    .bar-track {
+    .bar-track-bg {
       width: 100%;
-      height: 22px;
-      background-color: var(--surface-2);
-      border: 1px solid var(--border-base);
+      height: 20px;
+      background-color: var(--surface-hover);
       border-radius: 4px;
       overflow: hidden;
       display: flex;
     }
 
-    .bar-fill-baseline {
+    .bar-fill-json {
       width: 100%;
       background-color: var(--border-strong);
       height: 100%;
@@ -806,605 +603,410 @@
       transition: width 0.3s ease;
     }
 
-    .savings-list {
+    .clean-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       font-size: 12.5px;
-      color: var(--text-2);
+      color: var(--text-secondary);
     }
 
-    .savings-item {
+    .clean-bullets li {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
+      line-height: 1.5;
     }
 
-    .savings-bullet {
+    .check-icon {
       color: var(--success);
       font-weight: bold;
+      flex-shrink: 0;
     }
 
-    /* Output View 4: Context Delta Diff Studio */
-    .delta-workspace {
+    /* ==========================================================================
+       OUTPUT VIEW 4: CONTEXT DELTA DIFF
+       ========================================================================== */
+    .delta-view-wrapper {
       display: none;
-      flex: 1;
       flex-direction: column;
+      flex: 1;
       min-height: 0;
-      background-color: var(--bg);
+      background-color: var(--surface);
     }
 
-    .delta-workspace.active {
+    .delta-view-wrapper.active {
       display: flex;
     }
 
-    .delta-grid {
+    .delta-split-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       flex: 1;
       min-height: 0;
-      border-bottom: 1px solid var(--border-base);
     }
 
-    @media (max-width: 1000px) {
-      .delta-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 1fr;
-        overflow-y: auto;
-      }
-    }
-
-    .delta-pane {
+    .delta-column {
       display: flex;
       flex-direction: column;
       min-height: 0;
-      border-right: 1px solid var(--border-base);
+      border-right: 1px solid var(--border);
     }
 
-    .delta-pane:last-child {
+    .delta-column:last-child {
       border-right: none;
     }
 
-    /* ==========================================================================
-       BOTTOM COLLAPSIBLE DRAWER: TOKEN ECONOMICS & CLOUD ROI
-       ========================================================================== */
-    .roi-drawer {
-      background-color: var(--surface-1);
-      border-top: 1px solid var(--border-base);
-      flex-shrink: 0;
-      transition: max-height 0.2s ease;
-    }
-
-    .roi-toggle-bar {
-      height: 32px;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .roi-toggle-bar:hover {
-      background-color: var(--surface-hover);
-    }
-
-    .roi-toggle-title {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-2);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .roi-drawer-content {
-      display: none;
-      padding: 12px 16px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .roi-drawer.open .roi-drawer-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-
-    @media (max-width: 900px) {
-      .roi-drawer.open .roi-drawer-content {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .roi-field label {
-      display: block;
-      font-size: 11px;
-      color: var(--text-3);
-      margin-bottom: 4px;
-      font-weight: 500;
-    }
-
-    .roi-kpi-card {
-      background-color: var(--surface-2);
-      border: 1px solid var(--border-base);
-      border-radius: 6px;
+    .delta-column-header {
       padding: 8px 12px;
-      text-align: right;
-    }
-
-    .roi-kpi-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      color: var(--text-3);
+      background-color: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
       font-weight: 600;
-    }
-
-    .roi-kpi-val {
-      font-size: 20px;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      color: var(--success);
-      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     /* ==========================================================================
-       MODALS
+       MODALS (SDK Export & Schema)
        ========================================================================== */
-    .modal-overlay {
+    .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background-color: rgba(9, 10, 13, 0.85);
+      background-color: rgba(15, 23, 42, 0.6);
       backdrop-filter: blur(2px);
-      z-index: 100;
+      z-index: 50;
       justify-content: center;
       align-items: center;
       padding: 20px;
     }
 
-    .modal-overlay.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-dialog {
-      background-color: var(--surface-1);
-      border: 1px solid var(--border-strong);
+    .modal-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 8px;
       width: 100%;
-      max-width: 720px;
+      max-width: 680px;
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
       overflow: hidden;
     }
 
-    .modal-header {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border-base);
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background-color: var(--surface-2);
+      background-color: var(--surface-subtle);
     }
 
-    .modal-title {
-      font-size: 13px;
+    .modal-head h3 {
+      font-size: 14px;
       font-weight: 600;
-      color: var(--text-1);
+      color: var(--text-primary);
     }
 
-    .modal-close {
+    .modal-close-btn {
       background: transparent;
       border: none;
-      color: var(--text-3);
-      font-size: 18px;
+      font-size: 20px;
+      color: var(--text-muted);
       cursor: pointer;
     }
 
-    .modal-close:hover {
-      color: var(--text-1);
+    .modal-close-btn:hover {
+      color: var(--text-primary);
     }
 
-    .modal-body {
-      padding: 16px;
+    .modal-content {
+      padding: 18px;
+      max-height: 420px;
       overflow-y: auto;
-      max-height: 480px;
     }
 
-    .code-block {
-      background-color: var(--bg);
-      border: 1px solid var(--border-base);
+    .code-display {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
       border-radius: 6px;
-      padding: 12px;
+      padding: 14px;
       font-family: var(--font-mono);
       font-size: 12px;
-      line-height: 1.55;
-      color: var(--text-1);
+      line-height: 1.6;
+      color: var(--text-primary);
       white-space: pre-wrap;
       overflow-x: auto;
     }
 
-    .modal-footer {
-      padding: 10px 16px;
-      border-top: 1px solid var(--border-base);
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface-subtle);
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      background-color: var(--surface-2);
     }
   </style>
 </head>
 <body>
 
   <!-- ========================================================================
-       TOP HEADER
+       TOP NAVBAR: CLEAN, BREATHABLE, UNCLUTTERED
        ======================================================================== -->
-  <header>
-    <div class="brand">
-      <div class="brand-logo-frame">
-        <img src="/assets/logo.jpg" alt="JDogo" onerror="this.style.display='none'">
+  <nav class="navbar">
+    <a href="#" class="nav-brand">
+      <div class="nav-logo-box">
+        <img src="/assets/logo.jpg" alt="JDogo Logo" onerror="this.style.display='none'">
       </div>
-      <div class="brand-title">
-        <h1>JDogo 2.0</h1>
-        <span class="brand-version">v2.0.0-PRO</span>
+      <div class="nav-title-group">
+        <div class="nav-title-row">
+          <span class="nav-title">JDogo 2.0</span>
+          <span class="nav-badge">Interactive Playground</span>
+        </div>
+        <span class="nav-subtitle">High-Efficiency Data Serialization & Structured Context Engine</span>
       </div>
-      <span class="brand-desc">Interactive Playground & Structured Context Engine</span>
-    </div>
+    </a>
 
-    <div class="header-actions">
-      <div class="badge-status">
-        <span class="status-dot"></span>
-        <span id="serverStatusText">Local Engine Online</span>
-      </div>
-
-      <select class="theme-select" id="themePicker" onchange="setTheme(this.value)">
-        <option value="indigo">Theme: Obsidian Indigo</option>
-        <option value="monochrome">Theme: Monochrome Slate</option>
-        <option value="emerald">Theme: Cyber Emerald</option>
-        <option value="cyan">Theme: High-Tech Cyan</option>
-        <option value="amber">Theme: Solar Amber</option>
+    <!-- Center: Clean Preset Selector -->
+    <div class="nav-center">
+      <span class="preset-selector-label">Dataset:</span>
+      <select class="select-dropdown" id="presetSelect" onchange="handlePresetSelect(this.value)">
+        <optgroup label="Enterprise Serialization Presets">
+          <option value="portfolio_swarm" selected>📊 Hedge Fund Swarm (20 Holdings)</option>
+          <option value="rag_citations">🔍 Legal RAG Vectors (6 Chunks)</option>
+          <option value="k8s_telemetry">☸️ Kubernetes Traces (15 Spans)</option>
+          <option value="ecommerce_catalog">📦 Multi-Region E-Commerce (6 SKUs)</option>
+          <option value="agent_tool_pipeline">🤖 Autonomous Agent Trace (5 Steps)</option>
+        </optgroup>
+        <optgroup label="Context Delta (Diff) Presets">
+          <option value="diff_portfolio">📈 Diff: Portfolio Rebalance (v1 → v2)</option>
+          <option value="diff_k8s">☸️ Diff: K8s Node Autoscaling</option>
+          <option value="diff_agent">🧠 Diff: Agent Memory Progression</option>
+        </optgroup>
       </select>
 
-      <button class="btn btn-subtle btn-sm" onclick="openSchemaModal()">Inferred Schema</button>
-      <button class="btn btn-subtle btn-sm" onclick="openExportModal()">SDK Export</button>
-      <a href="https://github.com/khaledmos3ad/jdogo" target="_blank" class="btn btn-subtle btn-sm" style="text-decoration:none;">GitHub</a>
-    </div>
-  </header>
-
-  <!-- ========================================================================
-       COMMAND & WORKFLOW STRIP
-       ======================================================================== -->
-  <div class="command-strip">
-    <div class="workflow-tabs">
-      <button class="tab-pill active" id="tab-pill-compact" onclick="switchWorkflow('compact')">
-        <span>⚡ Serialization Studio</span>
-      </button>
-      <button class="tab-pill" id="tab-pill-diff" onclick="switchWorkflow('diff')">
-        <span>🔄 Atomic Delta Diff</span>
-      </button>
-    </div>
-
-    <!-- Serialization Presets Ribbon -->
-    <div class="presets-row" id="compact-presets-row">
-      <span class="presets-label">Enterprise Presets:</span>
-      <button class="preset-chip active" onclick="loadCompactPreset('portfolio_swarm', this)">📊 Hedge Fund Swarm (20)</button>
-      <button class="preset-chip" onclick="loadCompactPreset('rag_citations', this)">🔍 Legal RAG Vectors (6)</button>
-      <button class="preset-chip" onclick="loadCompactPreset('k8s_telemetry', this)">☸️ K8s Traces (15)</button>
-      <button class="preset-chip" onclick="loadCompactPreset('ecommerce_catalog', this)">📦 E-Commerce Catalog (6)</button>
-      <button class="preset-chip" onclick="loadCompactPreset('agent_tool_pipeline', this)">🤖 Agent Tool Steps (5)</button>
-    </div>
-
-    <!-- Delta Presets Ribbon (Hidden initially) -->
-    <div class="presets-row" id="diff-presets-row" style="display:none;">
-      <span class="presets-label">Delta Presets:</span>
-      <button class="preset-chip active" onclick="loadDiffPreset('portfolio_rebalance', this)">📈 Swarm Portfolio Rebalance (v1 → v2)</button>
-      <button class="preset-chip" onclick="loadDiffPreset('cluster_autoscaling', this)">☸️ Node Autoscaling & Failover</button>
-      <button class="preset-chip" onclick="loadDiffPreset('agent_memory_drift', this)">🧠 Autonomous Agent Memory Drift</button>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       HEADS-UP DISPLAY (HUD) METRIC STRIP
-       ======================================================================== -->
-  <div class="hud-ribbon" id="compact-hud">
-    <div class="hud-pipeline">
-      <div class="hud-pill">
-        <span class="hud-pill-label">JSON Source</span>
-        <span class="hud-pill-val" id="hudJsonTokens">0</span>
-        <span style="color:var(--text-3); font-size:10px;">tokens</span>
-      </div>
-
-      <span class="hud-arrow">──▶</span>
-
-      <div class="hud-pill">
-        <span class="hud-pill-label">JDogo Wire</span>
-        <span class="hud-pill-val" id="hudJdogoTokens" style="color:var(--success);">0</span>
-        <span style="color:var(--text-3); font-size:10px;">tokens</span>
-      </div>
-
-      <span class="hud-badge-metric hud-badge-success" id="hudTokenReduction">0.0% Reduction</span>
-      <span class="hud-badge-metric hud-badge-info" id="hudByteReduction">0.0% Byte Savings</span>
-      <span class="hud-badge-metric hud-badge-subtle" id="hudRecordsCount">0 Records</span>
-      <span class="hud-badge-metric hud-badge-subtle" id="hudLatency">Latency: ~2ms</span>
-    </div>
-
-    <div class="hud-controls">
-      <select id="modeSelect" class="select-input" onchange="runCompaction()">
-        <option value="COMPACT">Format: COMPACT (Tabular Pipes)</option>
-        <option value="TYPED">Format: TYPED (Strict Schema)</option>
+      <select class="select-dropdown" id="formatModeSelect" style="min-width:130px;" onchange="runCompaction()">
+        <option value="COMPACT">Format: Compact</option>
+        <option value="TYPED">Format: Typed</option>
       </select>
-      <button class="btn btn-primary btn-sm" onclick="runCompaction()">⚡ Compact</button>
     </div>
-  </div>
+
+    <!-- Right: Telemetry Badge & Quick Actions -->
+    <div class="nav-right">
+      <div class="token-savings-badge" id="topSavingsBadge">
+        <span>⚡ 0.0% Token Savings</span>
+      </div>
+
+      <button class="btn btn-sm" onclick="openExportModal()" title="View SDK Code Snippets">Code Export</button>
+      <button class="btn btn-sm" onclick="openSchemaModal()" title="Inspect Inferred Schema">Schema</button>
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Theme">☀️</button>
+      <a href="https://github.com/khaledmos3ad/jdogo" target="_blank" class="btn btn-sm" style="text-decoration:none;">GitHub</a>
+    </div>
+  </nav>
 
   <!-- ========================================================================
-       WORKFLOW 1: SERIALIZATION STUDIO (SPLIT PANES)
+       MAIN STUDIO WORKSPACE: TWO CLEAN, SPACIOUS PANES
        ======================================================================== -->
-  <div class="studio-workspace" id="workspace-compact">
+  <main class="workspace">
     <!-- LEFT PANE: SOURCE JSON -->
-    <div class="pane pane-left">
-      <div class="pane-toolbar">
-        <div class="pane-title">
+    <section class="studio-panel">
+      <header class="panel-header">
+        <div class="panel-title">
           <span>Source Payload (JSON)</span>
-          <span class="pane-badge" id="jsonByteCount">0 B</span>
+          <span class="panel-meta" id="inputRecordCount">0 records</span>
         </div>
-        <div class="pane-actions">
-          <button class="btn btn-subtle btn-sm" onclick="formatInputJson()" title="Prettify JSON">Prettify</button>
-          <button class="btn btn-subtle btn-sm" onclick="minifyInputJson()" title="Minify JSON">Minify</button>
-          <button class="btn btn-subtle btn-sm" onclick="document.getElementById('fileInput').click()" title="Upload File">Upload</button>
-          <input type="file" id="fileInput" style="display:none;" onchange="handleFileUpload(event)">
-          <button class="btn btn-subtle btn-sm" onclick="clearJsonInput()" title="Clear">Clear</button>
+        <div class="panel-actions">
+          <button class="btn btn-sm" onclick="formatInputJson()">Prettify</button>
+          <button class="btn btn-sm" onclick="minifyInputJson()">Minify</button>
+          <button class="btn btn-sm" onclick="document.getElementById('fileUpload').click()">Upload</button>
+          <input type="file" id="fileUpload" style="display:none;" onchange="handleFileUpload(event)">
+          <button class="btn btn-sm" onclick="clearInput()">Clear</button>
         </div>
+      </header>
+
+      <div class="editor-container">
+        <textarea id="jsonInput" class="editor-textarea" spellcheck="false" placeholder="Enter or paste JSON payload here..." oninput="debounceCompaction()"></textarea>
       </div>
 
-      <div class="editor-wrapper">
-        <textarea id="jsonInput" class="code-editor" spellcheck="false" placeholder="Paste or type JSON array of objects here..." oninput="debounceCompaction()"></textarea>
-      </div>
+      <footer class="panel-footer">
+        <span id="jsonStatusText">Status: Valid JSON</span>
+        <span id="jsonSizeText">0 B</span>
+      </footer>
+    </section>
 
-      <div class="pane-statusbar">
-        <span id="jsonStatusText" class="status-ok">Valid JSON structure</span>
-        <span>Auto-compaction enabled (300ms)</span>
-      </div>
-    </div>
-
-    <!-- RIGHT PANE: JDOGO STREAMING OUTPUT -->
-    <div class="pane pane-right">
-      <div class="pane-toolbar">
-        <div class="pane-title">
-          <span>JDogo Output Stream</span>
-          <span class="pane-badge" id="jdogoByteCount">0 B</span>
+    <!-- RIGHT PANE: JDOGO TABBED OUTPUT -->
+    <section class="studio-panel">
+      <header class="panel-header">
+        <div class="output-tabs">
+          <button class="output-tab-btn active" id="tab-wire" onclick="switchTab('wire')">Wire Format</button>
+          <button class="output-tab-btn" id="tab-table" onclick="switchTab('table')">Data Table</button>
+          <button class="output-tab-btn" id="tab-analysis" onclick="switchTab('analysis')">Token Analysis</button>
+          <button class="output-tab-btn" id="tab-delta" onclick="switchTab('delta')">Context Delta</button>
         </div>
-        <div class="pane-actions">
-          <div class="view-switcher">
-            <button class="view-btn active" id="btn-view-wire" onclick="switchOutputView('wire')">Wire Format</button>
-            <button class="view-btn" id="btn-view-grid" onclick="switchOutputView('grid')">Data Table</button>
-            <button class="view-btn" id="btn-view-viz" onclick="switchOutputView('viz')">Visual Breakdown</button>
-          </div>
-          <button class="btn btn-subtle btn-sm" onclick="copyWireOutput()">Copy</button>
-          <button class="btn btn-subtle btn-sm" onclick="downloadWireOutput()">Download</button>
+        <div class="panel-actions">
+          <button class="btn btn-sm btn-primary" onclick="runCompaction()">⚡ Compact</button>
+          <button class="btn btn-sm" onclick="copyWireOutput()">Copy</button>
+          <button class="btn btn-sm" onclick="downloadWireOutput()">Download</button>
         </div>
-      </div>
+      </header>
 
       <!-- View 1: Wire Output -->
-      <div class="editor-wrapper" id="view-wire-container">
-        <textarea id="jdogoOutput" class="code-editor" readonly spellcheck="false"></textarea>
+      <div class="editor-container" id="view-wire">
+        <textarea id="jdogoOutput" class="editor-textarea" readonly spellcheck="false" placeholder="Compact JDogo wire output appears here..."></textarea>
       </div>
 
-      <!-- View 2: Interactive Data Grid -->
-      <div class="grid-view-container" id="view-grid-container">
-        <div class="grid-search-bar">
-          <input type="text" id="gridSearchInput" class="search-input" placeholder="Filter rows in real-time..." oninput="filterTableRows()">
-          <span id="gridRowsCount" style="font-size:11px; color:var(--text-3); font-family:var(--font-mono);">0 rows displayed</span>
+      <!-- View 2: Interactive Table Grid -->
+      <div class="table-view-wrapper" id="view-table">
+        <div class="table-filter-bar">
+          <input type="text" id="tableFilterInput" class="table-search-input" placeholder="Search and filter rows..." oninput="filterTableRows()">
+          <span id="tableRowsMeta" style="font-size:11.5px; color:var(--text-muted); font-family:var(--font-mono);">0 rows</span>
         </div>
-        <div class="table-scroll-area">
-          <table class="studio-table" id="dataTable">
+        <div class="table-scroll-container">
+          <table class="clean-table" id="dataTable">
             <thead id="dataTableHeader"></thead>
             <tbody id="dataTableBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- View 3: Visual Token Breakdown -->
-      <div class="viz-container" id="view-viz-container">
-        <div class="viz-card">
-          <div class="viz-card-title">Token Compaction Efficiency</div>
-          <div class="bar-row">
-            <div class="bar-label-group">
-              <span style="color:var(--text-2);">Standard JSON Payload</span>
-              <span id="vizLabelJson">0 tokens (100%)</span>
+      <!-- View 3: Visual Token Analysis -->
+      <div class="analysis-view-wrapper" id="view-analysis">
+        <div class="metric-card">
+          <div class="metric-card-title">Token Compaction Ratio</div>
+          <div class="bar-comparison-row">
+            <div class="bar-labels">
+              <span>Standard JSON Tokens</span>
+              <span id="analysisJsonTokens">0 tokens (100%)</span>
             </div>
-            <div class="bar-track">
-              <div class="bar-fill-baseline"></div>
+            <div class="bar-track-bg">
+              <div class="bar-fill-json"></div>
             </div>
           </div>
-          <div class="bar-row">
-            <div class="bar-label-group">
-              <span style="color:var(--text-1); font-weight:600;">JDogo Dense Tabular Wire</span>
-              <span id="vizLabelJdogo" style="color:var(--success);">0 tokens (0%)</span>
+          <div class="bar-comparison-row">
+            <div class="bar-labels">
+              <span style="font-weight:600; color:var(--success);">JDogo Wire Tokens</span>
+              <span id="analysisJdogoTokens" style="font-weight:600; color:var(--success);">0 tokens (0%)</span>
             </div>
-            <div class="bar-track">
-              <div class="bar-fill-jdogo" id="vizBarFill"></div>
+            <div class="bar-track-bg">
+              <div class="bar-fill-jdogo" id="analysisBarFill"></div>
             </div>
           </div>
         </div>
 
-        <div class="viz-card">
-          <div class="viz-card-title">Eliminated Structural Redundancies</div>
-          <ul class="savings-list">
-            <li class="savings-item">
-              <span class="savings-bullet">✓</span>
-              <span><strong>Schema Key Lift:</strong> Keys (e.g. <code>"asset_class"</code>, <code>"unrealized_pnl"</code>) are hoisted once to the <code>@header</code> instead of repeating on all records.</span>
+        <div class="metric-card">
+          <div class="metric-card-title">How JDogo Achieves 50–70% Savings</div>
+          <ul class="clean-bullets">
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>Schema Hoisting:</strong> Eliminates repeated dictionary key strings from every single record by declaring the column header once.</span>
             </li>
-            <li class="savings-item">
-              <span class="savings-bullet">✓</span>
-              <span><strong>Syntax Delimiters Stripped:</strong> Eliminates billions of JSON syntax tokens (quotes <code>"</code>, colons <code>:</code>, braces <code>{}</code>, and commas <code>,</code>).</span>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>Syntax Delimiter Stripping:</strong> Strips billions of unnecessary JSON quotes, colons, brackets, and curly braces.</span>
             </li>
-            <li class="savings-item">
-              <span class="savings-bullet">✓</span>
-              <span><strong>Streaming Parser Alignment:</strong> Pipe delimiters (<code>|</code>) map cleanly into LLM BPE token boundaries with minimal sub-token fragmentation.</span>
+            <li>
+              <span class="check-icon">✓</span>
+              <span><strong>LLM BPE Token Boundary Optimization:</strong> Delimited pipe rows align with tokenizer vocabularies with zero fragmentation.</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div class="pane-statusbar">
-        <span id="engineCodecStatus">Streaming Tabular Codec: Optimal</span>
-        <span>Zero-copy memory footprint</span>
+      <!-- View 4: Context Delta Diff -->
+      <div class="delta-view-wrapper" id="view-delta">
+        <div class="delta-split-grid">
+          <div class="delta-column">
+            <div class="delta-column-header">
+              <span>Base State V1</span>
+            </div>
+            <div class="editor-container">
+              <textarea id="diffBaseInput" class="editor-textarea" spellcheck="false" placeholder="Base JSON snapshot..."></textarea>
+            </div>
+          </div>
+          <div class="delta-column">
+            <div class="delta-column-header">
+              <span>Mutated State V2</span>
+              <button class="btn btn-sm btn-primary" onclick="computeDelta()">Compute Diff</button>
+            </div>
+            <div class="editor-container">
+              <textarea id="diffTargetInput" class="editor-textarea" spellcheck="false" placeholder="Target JSON snapshot..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border); height:140px; display:flex; flex-direction:column;">
+          <div class="delta-column-header">
+            <span>Calculated Atomic Delta Wire</span>
+            <button class="btn btn-sm" onclick="copyElementText('diffDeltaOutput')">Copy Delta</button>
+          </div>
+          <div class="editor-container">
+            <textarea id="diffDeltaOutput" class="editor-textarea" readonly spellcheck="false"></textarea>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+
+      <footer class="panel-footer">
+        <span id="outputMetricsText">Latency: ~2ms · Zero-copy streaming</span>
+        <span id="outputSizeText">0 B</span>
+      </footer>
+    </section>
+  </main>
 
   <!-- ========================================================================
-       WORKFLOW 2: DELTA DIFF WORKSPACE (3-COLUMN SPLIT)
+       MODAL: CODE EXPORT
        ======================================================================== -->
-  <div class="delta-workspace" id="workspace-diff">
-    <div class="delta-grid">
-      <!-- Delta Pane 1: Base State V1 -->
-      <div class="delta-pane">
-        <div class="pane-toolbar">
-          <div class="pane-title">
-            <span>Base State V1 (JSON)</span>
-          </div>
-          <div class="pane-actions">
-            <button class="btn btn-subtle btn-sm" onclick="computeDelta()">Compute Diff</button>
-          </div>
-        </div>
-        <div class="editor-wrapper">
-          <textarea id="diffBaseInput" class="code-editor" spellcheck="false" placeholder="Base JSON snapshot..."></textarea>
-        </div>
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Multi-Language Code Integration</h3>
+        <button class="modal-close-btn" onclick="closeExportModal()">&times;</button>
       </div>
-
-      <!-- Delta Pane 2: Target State V2 -->
-      <div class="delta-pane">
-        <div class="pane-toolbar">
-          <div class="pane-title">
-            <span>Mutated State V2 (JSON)</span>
-          </div>
-          <div class="pane-actions">
-            <button class="btn btn-primary btn-sm" onclick="computeDelta()">Compute Diff</button>
-          </div>
-        </div>
-        <div class="editor-wrapper">
-          <textarea id="diffTargetInput" class="code-editor" spellcheck="false" placeholder="Target JSON snapshot..."></textarea>
-        </div>
-      </div>
-
-      <!-- Delta Pane 3: Atomic Delta Wire Output -->
-      <div class="delta-pane">
-        <div class="pane-toolbar">
-          <div class="pane-title">
-            <span>Atomic Delta Wire</span>
-          </div>
-          <div class="pane-actions">
-            <button class="btn btn-subtle btn-sm" onclick="copyElementText('diffDeltaOutput')">Copy Delta</button>
-          </div>
-        </div>
-        <div class="editor-wrapper">
-          <textarea id="diffDeltaOutput" class="code-editor" readonly spellcheck="false"></textarea>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       BOTTOM COLLAPSIBLE DRAWER: TOKEN ECONOMICS & CLOUD ROI
-       ======================================================================== -->
-  <div class="roi-drawer" id="roiDrawer">
-    <div class="roi-toggle-bar" onclick="toggleRoiDrawer()">
-      <div class="roi-toggle-title">
-        <span>💰 Multi-Agent Swarm Token Economics & Cloud ROI Calculator</span>
-        <span style="font-size:10px; color:var(--text-3); font-weight:400;">(Click to expand / collapse)</span>
-      </div>
-      <div style="font-size:12px; color:var(--text-3);" id="roiToggleIcon">▲ Expand</div>
-    </div>
-    <div class="roi-drawer-content">
-      <div class="roi-field">
-        <label>Foundation Model:</label>
-        <select id="roiModel" class="select-input" style="width:100%;" onchange="calculateRoi()">
-          <option value="gpt4o">OpenAI GPT-4o ($5.00 / 1M prompt tokens)</option>
-          <option value="claude35">Claude 3.5 Sonnet ($3.00 / 1M prompt tokens)</option>
-          <option value="gemini15">Gemini 1.5 Pro ($3.50 / 1M prompt tokens)</option>
-          <option value="gpt4omini">OpenAI GPT-4o-mini ($0.15 / 1M prompt tokens)</option>
-        </select>
-      </div>
-
-      <div class="roi-field">
-        <label>Monthly Agent Swarm Calls:</label>
-        <select id="roiVolume" class="select-input" style="width:100%;" onchange="calculateRoi()">
-          <option value="100000">100,000 calls / mo</option>
-          <option value="500000">500,000 calls / mo</option>
-          <option value="1000000" selected>1,000,000 calls / mo</option>
-          <option value="5000000">5,000,000 calls / mo</option>
-          <option value="25000000">25,000,000 calls / mo</option>
-        </select>
-      </div>
-
-      <div class="roi-kpi-card">
-        <div class="roi-kpi-label">Monthly Tokens Saved</div>
-        <div class="roi-kpi-val" id="roiTokensSaved">0 M</div>
-      </div>
-
-      <div class="roi-kpi-card">
-        <div class="roi-kpi-label">Estimated Monthly Savings</div>
-        <div class="roi-kpi-val" id="roiDollarSavings">$0.00 / mo</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       MODAL 1: CODE EXPORT
-       ======================================================================== -->
-  <div class="modal-overlay" id="exportModal">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div class="modal-title">Multi-Language Code Export</div>
-        <button class="modal-close" onclick="closeExportModal()">&times;</button>
-      </div>
-      <div class="modal-body">
+      <div class="modal-content">
         <div style="display:flex; gap:6px; margin-bottom:12px;">
-          <button class="btn btn-sm btn-primary" id="btn-export-python" onclick="setExportLanguage('python')">Python</button>
-          <button class="btn btn-sm" id="btn-export-typescript" onclick="setExportLanguage('typescript')">TypeScript</button>
-          <button class="btn btn-sm" id="btn-export-java" onclick="setExportLanguage('java')">Java</button>
-          <button class="btn btn-sm" id="btn-export-curl" onclick="setExportLanguage('curl')">cURL</button>
+          <button class="btn btn-sm btn-primary" id="btn-lang-python" onclick="setExportLanguage('python')">Python</button>
+          <button class="btn btn-sm" id="btn-lang-typescript" onclick="setExportLanguage('typescript')">TypeScript</button>
+          <button class="btn btn-sm" id="btn-lang-java" onclick="setExportLanguage('java')">Java</button>
+          <button class="btn btn-sm" id="btn-lang-curl" onclick="setExportLanguage('curl')">cURL</button>
         </div>
-        <div class="code-block" id="exportCodeBlock"></div>
+        <div class="code-display" id="exportCodeDisplay"></div>
       </div>
-      <div class="modal-footer">
-        <button class="btn btn-primary btn-sm" onclick="copyExportCode()">Copy Code</button>
-        <button class="btn btn-subtle btn-sm" onclick="closeExportModal()">Close</button>
+      <div class="modal-foot">
+        <button class="btn btn-primary btn-sm" onclick="copyExportSnippet()">Copy Code</button>
+        <button class="btn btn-sm" onclick="closeExportModal()">Close</button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       MODAL 2: INFERRED SCHEMA
+       MODAL: SCHEMA INSPECTOR
        ======================================================================== -->
-  <div class="modal-overlay" id="schemaModal">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div class="modal-title">Inferred JDogo Tabular Schema</div>
-        <button class="modal-close" onclick="closeSchemaModal()">&times;</button>
+  <div class="modal-backdrop" id="schemaModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Inferred JDogo Tabular Schema</h3>
+        <button class="modal-close-btn" onclick="closeSchemaModal()">&times;</button>
       </div>
-      <div class="modal-body">
-        <div class="code-block" id="schemaCodeBlock"></div>
+      <div class="modal-content">
+        <div class="code-display" id="schemaCodeDisplay"></div>
       </div>
-      <div class="modal-footer">
-        <button class="btn btn-subtle btn-sm" onclick="closeSchemaModal()">Close</button>
+      <div class="modal-foot">
+        <button class="btn btn-sm" onclick="closeSchemaModal()">Close</button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       CLIENT APPLICATION LOGIC
+       CLIENT SCRIPT
        ======================================================================== -->
   <script>
-    /* --------------------------------------------------------------------------
-       PRESETS DATASETS
-       -------------------------------------------------------------------------- */
     const PRESETS = {
       portfolio_swarm: JSON.stringify([
         { ticker: "NVDA", asset_class: "EQUITY", shares: 450, avg_cost: 112.50, market_price: 138.20, unrealized_pnl: 11565.00, weight_pct: 12.8, target_pct: 10.0, beta: 1.68, signal: "TRIM" },
@@ -1430,32 +1032,30 @@
       ], null, 2),
 
       rag_citations: JSON.stringify([
-        { chunk_id: "chk-8901", doc_title: "Securities Exchange Act Rule 10b-5", excerpt: "It shall be unlawful for any person, directly or indirectly, by the use of any means or instrumentality of interstate commerce, to employ any device, scheme, or artifice to defraud.", similarity_score: 0.942, source_url: "https://sec.gov/rules/10b-5.htm", author: "SEC Division of Enforcement", published_year: 2024 },
-        { chunk_id: "chk-8902", doc_title: "Basel III Capital Accords Guidelines", excerpt: "Banks must maintain a minimum Total Capital Ratio of 8.0% of risk-weighted assets (RWA), supplemented by a capital conservation buffer of 2.5% common equity tier 1.", similarity_score: 0.918, source_url: "https://bis.org/bcbs/basel3.htm", author: "Basel Committee on Banking Supervision", published_year: 2023 },
+        { chunk_id: "chk-8901", doc_title: "Securities Exchange Act Rule 10b-5", excerpt: "It shall be unlawful for any person, directly or indirectly, by the use of any means or instrumentality of interstate commerce, to employ any device, scheme, or artifice to defraud.", similarity_score: 0.942, source_url: "https://sec.gov/rules/10b-5.htm", author: "SEC Enforcement", published_year: 2024 },
+        { chunk_id: "chk-8902", doc_title: "Basel III Capital Accords Guidelines", excerpt: "Banks must maintain a minimum Total Capital Ratio of 8.0% of risk-weighted assets (RWA), supplemented by a capital conservation buffer of 2.5% common equity tier 1.", similarity_score: 0.918, source_url: "https://bis.org/bcbs/basel3.htm", author: "Basel Committee", published_year: 2023 },
         { chunk_id: "chk-8903", doc_title: "Federal Reserve Stress Testing Framework", excerpt: "The Dodd-Frank Act stress testing regulations require banking organizations with $100B or more in total consolidated assets to undergo comprehensive annual capital supervisory tests.", similarity_score: 0.884, source_url: "https://federalreserve.gov/supervisionreg/dfa-stress-tests.htm", author: "Federal Reserve Board", published_year: 2024 },
-        { chunk_id: "chk-8904", doc_title: "MiFID II Algorithmic Trading Safeguards", excerpt: "An investment firm that engages in algorithmic trading shall store accurate and complete records for at least 5 years of all orders placed, cancelled, or executed across EU venues.", similarity_score: 0.865, source_url: "https://esma.europa.eu/mifid-ii.htm", author: "European Securities and Markets Authority", published_year: 2023 },
-        { chunk_id: "chk-8905", doc_title: "FINRA Rule 2090 Know Your Customer", excerpt: "Every member shall use reasonable diligence, in regard to the opening and maintenance of every account, to know the essential facts concerning every customer and agent authority.", similarity_score: 0.851, source_url: "https://finra.org/rules-guidance/rulebooks/finra-rules/2090", author: "FINRA Regulatory Policy", published_year: 2024 },
-        { chunk_id: "chk-8906", doc_title: "CFTC Cross-Border Swap Regulations", excerpt: "A non-U.S. person that enters into swaps with U.S. persons is subject to transaction-level requirements unless qualifying for substituted compliance exemptions under Section 4s.", similarity_score: 0.839, source_url: "https://cftc.gov/lawregulation/doddfrankorder.htm", author: "CFTC Regulatory Group", published_year: 2023 }
+        { chunk_id: "chk-8904", doc_title: "MiFID II Algorithmic Trading Safeguards", excerpt: "An investment firm that engages in algorithmic trading shall store accurate and complete records for at least 5 years of all orders placed, cancelled, or executed across EU venues.", similarity_score: 0.865, source_url: "https://esma.europa.eu/mifid-ii.htm", author: "ESMA", published_year: 2023 },
+        { chunk_id: "chk-8905", doc_title: "FINRA Rule 2090 Know Your Customer", excerpt: "Every member shall use reasonable diligence, in regard to the opening and maintenance of every account, to know the essential facts concerning every customer and agent authority.", similarity_score: 0.851, source_url: "https://finra.org/rules-guidance/rulebooks/finra-rules/2090", author: "FINRA", published_year: 2024 },
+        { chunk_id: "chk-8906", doc_title: "CFTC Cross-Border Swap Regulations", excerpt: "A non-U.S. person that enters into swaps with U.S. persons is subject to transaction-level requirements unless qualifying for substituted compliance exemptions under Section 4s.", similarity_score: 0.839, source_url: "https://cftc.gov/lawregulation/doddfrankorder.htm", author: "CFTC", published_year: 2023 }
       ], null, 2),
 
       k8s_telemetry: JSON.stringify([
-        { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "00f067aa0ba902b7", service: "api-gateway", method: "POST", path: "/v2/portfolio/rebalance", status: 200, latency_ms: 14.2, pod: "gw-ingress-64fbc-7x9j2", cluster: "us-east-prod-1" },
-        { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "5fb3acbe4aa17651", service: "auth-engine", method: "POST", path: "/v1/mandate/verify", status: 200, latency_ms: 4.8, pod: "autheto-auth-827cb-kl82m", cluster: "us-east-prod-1" },
-        { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "3e03882772591a32", service: "risk-auditor", method: "POST", path: "/v2/audit/var", status: 200, latency_ms: 28.5, pod: "risk-auditor-998db-4p02z", cluster: "us-east-prod-1" },
-        { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "9c82b1704aa21980", service: "order-router", method: "POST", path: "/v1/orders/batch", status: 200, latency_ms: 56.1, pod: "order-exec-1123f-nn82k", cluster: "us-east-prod-1" },
-        { trace_id: "e4d3a2b1098765432109876543210987", span_id: "1a2b3c4d5e6f7a8b", service: "market-data-feed", method: "GET", path: "/v1/quotes/live", status: 200, latency_ms: 1.2, pod: "mkt-feed-3329a-992zz", cluster: "us-east-prod-1" },
-        { trace_id: "e4d3a2b1098765432109876543210987", span_id: "9f8e7d6c5b4a3928", service: "cache-layer", method: "GET", path: "/v1/cache/positions", status: 200, latency_ms: 0.6, pod: "redis-cache-882ab-221lk", cluster: "us-east-prod-1" },
-        { trace_id: "11223344556677889900aabbccddeeff", span_id: "ffeeddccbbaa9988", service: "settlement-svc", method: "POST", path: "/v1/settle/clearing", status: 200, latency_ms: 82.4, pod: "clearing-svc-4401a-pp82m", cluster: "us-east-prod-1" },
-        { trace_id: "11223344556677889900aabbccddeeff", span_id: "aabbccddee001122", service: "notification-svc", method: "POST", path: "/v1/webhook/event", status: 200, latency_ms: 12.0, pod: "notify-daemon-7721a-330px", cluster: "us-east-prod-1" }
+        { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "00f067aa0ba902b7", service: "api-gateway", method: "POST", path: "/v2/portfolio/rebalance", status: 200, latency_ms: 14.2, pod: "gw-ingress-64fbc-7x9j2" },
+        { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "5fb3acbe4aa17651", service: "auth-engine", method: "POST", path: "/v1/mandate/verify", status: 200, latency_ms: 4.8, pod: "autheto-auth-827cb-kl82m" },
+        { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "3e03882772591a32", service: "risk-auditor", method: "POST", path: "/v2/audit/var", status: 200, latency_ms: 28.5, pod: "risk-auditor-998db-4p02z" },
+        { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "9c82b1704aa21980", service: "order-router", method: "POST", path: "/v1/orders/batch", status: 200, latency_ms: 56.1, pod: "order-exec-1123f-nn82k" },
+        { trace_id: "e4d3a2b1098765432109876543210987", span_id: "1a2b3c4d5e6f7a8b", service: "market-data-feed", method: "GET", path: "/v1/quotes/live", status: 200, latency_ms: 1.2, pod: "mkt-feed-3329a-992zz" },
+        { trace_id: "e4d3a2b1098765432109876543210987", span_id: "9f8e7d6c5b4a3928", service: "cache-layer", method: "GET", path: "/v1/cache/positions", status: 200, latency_ms: 0.6, pod: "redis-cache-882ab-221lk" }
       ], null, 2),
 
       ecommerce_catalog: JSON.stringify([
-        { sku: "HW-KBD-PRO-RGB", title: "Apex Wireless Mechanical Keyboard", category: "Peripherals", price: 149.99, discount_pct: 10, stock_us: 1450, stock_eu: 820, stock_ap: 410, weight_kg: 1.15, rating: 4.85 },
-        { sku: "HW-MSE-ULTRA-8K", title: "Viper Ultralight 8000Hz Optical Mouse", category: "Peripherals", price: 89.50, discount_pct: 15, stock_us: 2100, stock_eu: 1200, stock_ap: 950, weight_kg: 0.06, rating: 4.90 },
-        { sku: "HW-MON-34-OLED", title: "Curved 34 QD-OLED 240Hz Ultrawide", category: "Displays", price: 899.00, discount_pct: 5, stock_us: 340, stock_eu: 180, stock_ap: 110, weight_kg: 8.40, rating: 4.95 },
-        { sku: "HW-HUB-TB4-PRO", title: "Thunderbolt 4 Quad 4K Display Dock", category: "Accessories", price: 229.00, discount_pct: 0, stock_us: 680, stock_eu: 430, stock_ap: 290, weight_kg: 0.65, rating: 4.70 },
-        { sku: "HW-MIC-USB-STUDIO", title: "Broadcast XLR/USB Dynamic Microphone", category: "Audio", price: 179.99, discount_pct: 20, stock_us: 910, stock_eu: 540, stock_ap: 310, weight_kg: 0.95, rating: 4.80 },
-        { sku: "HW-CAM-4K-AI", title: "AI Tracking 4K HDR UltraCam", category: "Video", price: 199.50, discount_pct: 10, stock_us: 520, stock_eu: 380, stock_ap: 210, weight_kg: 0.32, rating: 4.65 }
+        { sku: "HW-KBD-PRO-RGB", title: "Apex Wireless Mechanical Keyboard", category: "Peripherals", price: 149.99, discount_pct: 10, stock_us: 1450, stock_eu: 820, stock_ap: 410, rating: 4.85 },
+        { sku: "HW-MSE-ULTRA-8K", title: "Viper Ultralight 8000Hz Optical Mouse", category: "Peripherals", price: 89.50, discount_pct: 15, stock_us: 2100, stock_eu: 1200, stock_ap: 950, rating: 4.90 },
+        { sku: "HW-MON-34-OLED", title: "Curved 34 QD-OLED 240Hz Ultrawide", category: "Displays", price: 899.00, discount_pct: 5, stock_us: 340, stock_eu: 180, stock_ap: 110, rating: 4.95 },
+        { sku: "HW-HUB-TB4-PRO", title: "Thunderbolt 4 Quad 4K Display Dock", category: "Accessories", price: 229.00, discount_pct: 0, stock_us: 680, stock_eu: 430, stock_ap: 290, rating: 4.70 },
+        { sku: "HW-MIC-USB-STUDIO", title: "Broadcast XLR/USB Dynamic Microphone", category: "Audio", price: 179.99, discount_pct: 20, stock_us: 910, stock_eu: 540, stock_ap: 310, rating: 4.80 },
+        { sku: "HW-CAM-4K-AI", title: "AI Tracking 4K HDR UltraCam", category: "Video", price: 199.50, discount_pct: 10, stock_us: 520, stock_eu: 380, stock_ap: 210, rating: 4.65 }
       ], null, 2),
 
       agent_tool_pipeline: JSON.stringify([
@@ -1468,208 +1068,170 @@
     };
 
     const DIFF_PRESETS = {
-      portfolio_rebalance: {
+      diff_portfolio: {
         base: JSON.stringify({
           context_id: "ctx-portfolio-wealth-09",
           tenant_id: "tenant-wealth-global",
           version: 1,
-          portfolio_name: "Strategic Multi-Asset Growth Alpha",
+          portfolio_name: "Strategic Growth Alpha",
           total_nav: 1250000.00,
           cash_usd: 125000.00,
           status: "PENDING_AUDIT",
           target_equities_pct: 0.65,
-          target_cash_pct: 0.10,
-          active_positions: 20,
-          last_audit_timestamp: 1794900000000,
-          risk_status: "WARNING_OVERWEIGHT_NVDA"
+          active_positions: 20
         }, null, 2),
         target: JSON.stringify({
           context_id: "ctx-portfolio-wealth-09",
           tenant_id: "tenant-wealth-global",
           version: 2,
-          portfolio_name: "Strategic Multi-Asset Growth Alpha",
+          portfolio_name: "Strategic Growth Alpha",
           total_nav: 1250000.00,
           cash_usd: 185000.00,
           status: "RISK_AUDITED_REBALANCED",
           target_equities_pct: 0.55,
-          target_cash_pct: 0.15,
           active_positions: 20,
-          last_audit_timestamp: 1794910000000,
-          risk_status: "NOMINAL_OPTIMIZED",
           rebalance_order: "SELL_NVDA_TRIM_BUY_CASH"
         }, null, 2)
       },
 
-      cluster_autoscaling: {
+      diff_k8s: {
         base: JSON.stringify({
           cluster_id: "k8s-prod-us-east-1",
           active_nodes: 12,
-          desired_nodes: 12,
           replica_count: 36,
           traffic_mode: "PRIMARY_ACTIVE",
-          canary_traffic_pct: 0,
           system_load_pct: 48.2,
-          alert_status: "HEALTHY",
-          active_region: "us-east-1a"
+          alert_status: "HEALTHY"
         }, null, 2),
         target: JSON.stringify({
           cluster_id: "k8s-prod-us-east-1",
           active_nodes: 24,
-          desired_nodes: 24,
           replica_count: 72,
           traffic_mode: "CANARY_RAMP",
-          canary_traffic_pct: 25,
           system_load_pct: 86.7,
-          alert_status: "AUTO_SCALED_EXPANDED",
-          active_region: "us-east-1a",
-          standby_region: "us-east-1b"
+          alert_status: "AUTO_SCALED_EXPANDED"
         }, null, 2)
       },
 
-      agent_memory_drift: {
+      diff_agent: {
         base: JSON.stringify({
-          agent_id: "agent-lead-researcher-01",
-          tenant: "global-enterprise",
-          active_goal: "Analyze SEC 10-K filings for cloud AI capital expenditures",
+          agent_id: "agent-researcher-01",
+          active_goal: "Analyze SEC 10-K filings for AI CapEx",
           step_index: 3,
-          completed_tasks: ["scrape_filings", "extract_tables", "run_entity_resolution"],
-          current_focus: "comparing_depreciation_cycles",
-          tokens_in_context: 42100,
-          scratchpad_summary: "Amazon AWS and Microsoft Azure showing 25% CapEx rise in data center H100 clusters."
+          completed_tasks: ["scrape_filings", "extract_tables"],
+          tokens_in_context: 42100
         }, null, 2),
         target: JSON.stringify({
-          agent_id: "agent-lead-researcher-01",
-          tenant: "global-enterprise",
-          active_goal: "Synthesize executive summary on GPU cluster amortizations",
+          agent_id: "agent-researcher-01",
+          active_goal: "Synthesize executive summary on GPU amortizations",
           step_index: 4,
-          completed_tasks: ["scrape_filings", "extract_tables", "run_entity_resolution", "depreciation_variance_model"],
-          current_focus: "drafting_final_memo",
+          completed_tasks: ["scrape_filings", "extract_tables", "depreciation_model"],
           tokens_in_context: 51300,
-          scratchpad_summary: "Amortization cycle shifted from 4 years to 5 years, yielding $1.2B deferred expense adjustment.",
           next_delegation: "send_memo_to_chief_risk_officer"
         }, null, 2)
       }
     };
 
-    /* State Variables */
-    let currentMetrics = { baselineTokens: 0, tokens: 0, byteReductionPct: 0 };
     let debounceTimer = null;
-    let parsedTableRows = [];
-    let parsedColumns = [];
+    let tableRows = [];
+    let tableCols = [];
 
     /* --------------------------------------------------------------------------
-       THEME CONTROLLER
+       THEME MANAGEMENT
        -------------------------------------------------------------------------- */
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = (current === 'light') ? 'dark' : 'light';
+      setTheme(next);
+    }
+
     function setTheme(name) {
       document.documentElement.setAttribute('data-theme', name);
-      document.getElementById('themePicker').value = name;
+      document.getElementById('themeToggleBtn').innerText = (name === 'dark') ? '🌙' : '☀️';
       localStorage.setItem('jdogo_theme', name);
     }
 
     /* --------------------------------------------------------------------------
-       WORKFLOW TAB SWITCHER
+       PRESET HANDLERS
        -------------------------------------------------------------------------- */
-    function switchWorkflow(mode) {
-      const isCompact = (mode === 'compact');
-      document.getElementById('tab-pill-compact').classList.toggle('active', isCompact);
-      document.getElementById('tab-pill-diff').classList.toggle('active', !isCompact);
-
-      document.getElementById('workspace-compact').style.display = isCompact ? 'grid' : 'none';
-      document.getElementById('compact-hud').style.display = isCompact ? 'flex' : 'none';
-      document.getElementById('compact-presets-row').style.display = isCompact ? 'flex' : 'none';
-
-      document.getElementById('workspace-diff').classList.toggle('active', !isCompact);
-      document.getElementById('diff-presets-row').style.display = !isCompact ? 'flex' : 'none';
-
-      if (!isCompact && !document.getElementById('diffBaseInput').value) {
-        loadDiffPreset('portfolio_rebalance', document.querySelector('#diff-presets-row .preset-chip'));
+    function handlePresetSelect(val) {
+      if (val.startsWith('diff_')) {
+        switchTab('delta');
+        const p = DIFF_PRESETS[val];
+        if (p) {
+          document.getElementById('diffBaseInput').value = p.base;
+          document.getElementById('diffTargetInput').value = p.target;
+          computeDelta();
+        }
+      } else {
+        if (document.getElementById('view-delta').classList.contains('active')) {
+          switchTab('wire');
+        }
+        document.getElementById('jsonInput').value = PRESETS[val] || '';
+        onInputUpdated();
+        runCompaction();
       }
     }
 
     /* --------------------------------------------------------------------------
-       OUTPUT MULTI-VIEW SWITCHER
+       TAB SWITCHING
        -------------------------------------------------------------------------- */
-    function switchOutputView(view) {
-      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('view-wire-container').style.display = 'none';
-      document.getElementById('view-grid-container').classList.remove('active');
-      document.getElementById('view-viz-container').classList.remove('active');
+    function switchTab(tab) {
+      ['wire', 'table', 'analysis', 'delta'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        const view = document.getElementById('view-' + t);
+        if (btn && view) {
+          btn.classList.toggle('active', t === tab);
+          view.classList.toggle('active', t === tab);
+          if (t === 'wire') {
+            view.style.display = (t === tab) ? 'flex' : 'none';
+          }
+        }
+      });
 
-      if (view === 'wire') {
-        document.getElementById('btn-view-wire').classList.add('active');
-        document.getElementById('view-wire-container').style.display = 'flex';
-      } else if (view === 'grid') {
-        document.getElementById('btn-view-grid').classList.add('active');
-        document.getElementById('view-grid-container').classList.add('active');
-        renderInteractiveTable();
-      } else if (view === 'viz') {
-        document.getElementById('btn-view-viz').classList.add('active');
-        document.getElementById('view-viz-container').classList.add('active');
+      if (tab === 'table') {
+        renderDataTable();
       }
     }
 
     /* --------------------------------------------------------------------------
-       PRESET LOADERS
+       EDITOR & KEYBOARD LOGIC
        -------------------------------------------------------------------------- */
-    function loadCompactPreset(key, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll('#compact-presets-row .preset-chip').forEach(c => c.classList.remove('active'));
-        btnEl.classList.add('active');
-      }
-      document.getElementById('jsonInput').value = PRESETS[key] || '';
-      onInputChanged();
-      runCompaction();
-    }
-
-    function loadDiffPreset(key, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll('#diff-presets-row .preset-chip').forEach(c => c.classList.remove('active'));
-        btnEl.classList.add('active');
-      }
-      const p = DIFF_PRESETS[key];
-      if (p) {
-        document.getElementById('diffBaseInput').value = p.base;
-        document.getElementById('diffTargetInput').value = p.target;
-        computeDelta();
-      }
-    }
-
-    /* --------------------------------------------------------------------------
-       INPUT SYNTAX & TAB HANDLING
-       -------------------------------------------------------------------------- */
-    function setupEditorKeyHandlers() {
-      const textarea = document.getElementById('jsonInput');
-      textarea.addEventListener('keydown', function(e) {
+    function setupEditor() {
+      const area = document.getElementById('jsonInput');
+      area.addEventListener('keydown', function(e) {
         if (e.key === 'Tab') {
           e.preventDefault();
           const start = this.selectionStart;
           const end = this.selectionEnd;
           this.value = this.value.substring(0, start) + "  " + this.value.substring(end);
           this.selectionStart = this.selectionEnd = start + 2;
-          onInputChanged();
+          onInputUpdated();
           debounceCompaction();
         }
       });
     }
 
-    function onInputChanged() {
+    function onInputUpdated() {
       const val = document.getElementById('jsonInput').value;
       const bytes = new Blob([val]).size;
-      document.getElementById('jsonByteCount').innerText = formatBytes(bytes);
+      document.getElementById('jsonSizeText').innerText = formatBytes(bytes);
 
       try {
         const parsed = JSON.parse(val);
         const count = Array.isArray(parsed) ? parsed.length : 1;
-        document.getElementById('jsonStatusText').innerText = `Valid JSON · ${count} record(s)`;
-        document.getElementById('jsonStatusText').className = "status-ok";
+        document.getElementById('inputRecordCount').innerText = `${count} record(s)`;
+        document.getElementById('jsonStatusText').innerText = "Status: Valid JSON";
+        document.getElementById('jsonStatusText').style.color = "var(--text-secondary)";
       } catch (e) {
-        document.getElementById('jsonStatusText').innerText = `Syntax Error: ${e.message.substring(0, 36)}`;
-        document.getElementById('jsonStatusText').className = "status-err";
+        document.getElementById('inputRecordCount').innerText = "0 records";
+        document.getElementById('jsonStatusText').innerText = "Status: Syntax error in JSON";
+        document.getElementById('jsonStatusText').style.color = "var(--danger)";
       }
     }
 
     function debounceCompaction() {
-      onInputChanged();
+      onInputUpdated();
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(() => {
         runCompaction();
@@ -1680,7 +1242,7 @@
       try {
         const val = JSON.parse(document.getElementById('jsonInput').value);
         document.getElementById('jsonInput').value = JSON.stringify(val, null, 2);
-        onInputChanged();
+        onInputUpdated();
         runCompaction();
       } catch (e) {
         alert("Invalid JSON: " + e.message);
@@ -1691,18 +1253,18 @@
       try {
         const val = JSON.parse(document.getElementById('jsonInput').value);
         document.getElementById('jsonInput').value = JSON.stringify(val);
-        onInputChanged();
+        onInputUpdated();
         runCompaction();
       } catch (e) {
         alert("Invalid JSON: " + e.message);
       }
     }
 
-    function clearJsonInput() {
+    function clearInput() {
       document.getElementById('jsonInput').value = "";
-      onInputChanged();
+      onInputUpdated();
       document.getElementById('jdogoOutput').value = "";
-      document.getElementById('jdogoByteCount').innerText = "0 B";
+      document.getElementById('outputSizeText').innerText = "0 B";
     }
 
     function handleFileUpload(evt) {
@@ -1711,7 +1273,7 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         document.getElementById('jsonInput').value = e.target.result;
-        onInputChanged();
+        onInputUpdated();
         runCompaction();
       };
       reader.readAsText(file);
@@ -1726,19 +1288,15 @@
     }
 
     /* --------------------------------------------------------------------------
-       CORE HTTP CALLS
+       API CALLS: COMPACTION & DELTA
        -------------------------------------------------------------------------- */
     async function runCompaction() {
       const input = document.getElementById('jsonInput').value;
-      const mode = document.getElementById('modeSelect').value;
+      const mode = document.getElementById('formatModeSelect').value;
       if (!input.trim()) return;
 
       const t0 = performance.now();
       try {
-        const parsed = JSON.parse(input);
-        const recordCount = Array.isArray(parsed) ? parsed.length : 1;
-        document.getElementById('hudRecordsCount').innerText = `${recordCount} Records`;
-
         const res = await fetch('/api/compact?mode=' + mode, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1746,7 +1304,7 @@
         });
 
         const duration = Math.max(1, Math.round(performance.now() - t0));
-        document.getElementById('hudLatency').innerText = `Latency: ${duration}ms`;
+        document.getElementById('outputMetricsText').innerText = `Latency: ${duration}ms · Streaming Tabular Codec`;
 
         if (!res.ok) {
           const err = await res.text();
@@ -1758,126 +1316,25 @@
         document.getElementById('jdogoOutput').value = data.payload;
 
         const wireBytes = new Blob([data.payload]).size;
-        document.getElementById('jdogoByteCount').innerText = formatBytes(wireBytes);
+        document.getElementById('outputSizeText').innerText = formatBytes(wireBytes);
 
-        // Update HUD Metrics
-        document.getElementById('hudJsonTokens').innerText = data.baselineTokens.toLocaleString();
-        document.getElementById('hudJdogoTokens').innerText = data.tokens.toLocaleString();
-        document.getElementById('hudTokenReduction').innerText = `⚡ ${data.tokenReductionPct.toFixed(1)}% Reduction`;
-        document.getElementById('hudByteReduction').innerText = `📦 ${data.byteReductionPct.toFixed(1)}% Compaction`;
+        // Update Top Savings Badge
+        document.getElementById('topSavingsBadge').innerHTML = `<span>⚡ ${data.tokenReductionPct.toFixed(1)}% Token Savings</span>`;
 
-        // Update Visualizer
-        document.getElementById('vizLabelJson').innerText = `${data.baselineTokens.toLocaleString()} tokens (100%)`;
+        // Update Analysis Tab
+        document.getElementById('analysisJsonTokens').innerText = `${data.baselineTokens.toLocaleString()} tokens (100%)`;
         const pct = (data.tokens / Math.max(1, data.baselineTokens)) * 100;
-        document.getElementById('vizLabelJdogo').innerText = `${data.tokens.toLocaleString()} tokens (${pct.toFixed(1)}%)`;
-        document.getElementById('vizBarFill').style.width = Math.min(100, Math.max(4, pct)) + '%';
+        document.getElementById('analysisJdogoTokens').innerText = `${data.tokens.toLocaleString()} tokens (${pct.toFixed(1)}%)`;
+        document.getElementById('analysisBarFill').style.width = Math.min(100, Math.max(5, pct)) + '%';
 
-        currentMetrics = data;
-        calculateRoi();
-
-        // Refresh Data Grid if active
-        if (document.getElementById('view-grid-container').classList.contains('active')) {
-          renderInteractiveTable();
+        if (document.getElementById('view-table').classList.contains('active')) {
+          renderDataTable();
         }
       } catch (err) {
-        document.getElementById('jdogoOutput').value = "Server error or connection failed: " + err.message;
+        document.getElementById('jdogoOutput').value = "Connection error: " + err.message;
       }
     }
 
-    /* --------------------------------------------------------------------------
-       INTERACTIVE DATA GRID & FILTERING
-       -------------------------------------------------------------------------- */
-    function renderInteractiveTable() {
-      const wire = document.getElementById('jdogoOutput').value;
-      const thead = document.getElementById('dataTableHeader');
-      const tbody = document.getElementById('dataTableBody');
-      thead.innerHTML = "";
-      tbody.innerHTML = "";
-      parsedTableRows = [];
-      parsedColumns = [];
-
-      if (!wire || !wire.startsWith("@")) {
-        tbody.innerHTML = "<tr><td style='color:var(--text-3); padding:16px;'>No tabular records parsed. Switch to Wire Format to inspect payload.</td></tr>";
-        document.getElementById('gridRowsCount').innerText = "0 rows";
-        return;
-      }
-
-      const lines = wire.split('\n');
-      const headerLine = lines[0].substring(1); // remove leading @
-      parsedColumns = headerLine.split(',').map(s => s.trim());
-
-      const trHead = document.createElement('tr');
-      parsedColumns.forEach((col, idx) => {
-        const th = document.createElement('th');
-        th.innerText = col;
-        th.onclick = () => sortTableByColumn(idx);
-        th.title = "Click to sort";
-        trHead.appendChild(th);
-      });
-      thead.appendChild(trHead);
-
-      for (let i = 1; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line || line.startsWith("#") || line.startsWith("!")) continue;
-        const cells = line.split('|');
-        parsedTableRows.push(cells);
-      }
-
-      displayFilteredRows(parsedTableRows);
-    }
-
-    function displayFilteredRows(rows) {
-      const tbody = document.getElementById('dataTableBody');
-      tbody.innerHTML = "";
-
-      rows.forEach(cells => {
-        const tr = document.createElement('tr');
-        parsedColumns.forEach((_, idx) => {
-          const td = document.createElement('td');
-          td.innerText = idx < cells.length ? cells[idx] : "";
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-
-      document.getElementById('gridRowsCount').innerText = `${rows.length} of ${parsedTableRows.length} rows displayed`;
-    }
-
-    function filterTableRows() {
-      const query = document.getElementById('gridSearchInput').value.toLowerCase().trim();
-      if (!query) {
-        displayFilteredRows(parsedTableRows);
-        return;
-      }
-      const filtered = parsedTableRows.filter(cells => {
-        return cells.some(c => c.toLowerCase().includes(query));
-      });
-      displayFilteredRows(filtered);
-    }
-
-    let sortDirections = {};
-    function sortTableByColumn(colIdx) {
-      const asc = !sortDirections[colIdx];
-      sortDirections[colIdx] = asc;
-
-      parsedTableRows.sort((a, b) => {
-        const valA = a[colIdx] || "";
-        const valB = b[colIdx] || "";
-        const numA = parseFloat(valA);
-        const numB = parseFloat(valB);
-
-        if (!isNaN(numA) && !isNaN(numB)) {
-          return asc ? (numA - numB) : (numB - numA);
-        }
-        return asc ? valA.localeCompare(valB) : valB.localeCompare(valA);
-      });
-
-      filterTableRows();
-    }
-
-    /* --------------------------------------------------------------------------
-       DELTA DIFF CALCULATION
-       -------------------------------------------------------------------------- */
     async function computeDelta() {
       const baseStr = document.getElementById('diffBaseInput').value;
       const targetStr = document.getElementById('diffTargetInput').value;
@@ -1896,44 +1353,104 @@
           const data = await res.json();
           document.getElementById('diffDeltaOutput').value = data.delta;
         } else {
-          document.getElementById('diffDeltaOutput').value = "Error computing delta";
+          document.getElementById('diffDeltaOutput').value = "Error computing diff";
         }
       } catch (e) {
-        document.getElementById('diffDeltaOutput').value = "JSON parse error: " + e.message;
+        document.getElementById('diffDeltaOutput').value = "JSON error: " + e.message;
       }
     }
 
     /* --------------------------------------------------------------------------
-       CLOUD TOKEN ECONOMICS & ROI CALCULATOR
+       INTERACTIVE DATA TABLE
        -------------------------------------------------------------------------- */
-    function toggleRoiDrawer() {
-      const drawer = document.getElementById('roiDrawer');
-      drawer.classList.toggle('open');
-      document.getElementById('roiToggleIcon').innerText = drawer.classList.contains('open') ? "▼ Collapse" : "▲ Expand";
+    function renderDataTable() {
+      const wire = document.getElementById('jdogoOutput').value;
+      const thead = document.getElementById('dataTableHeader');
+      const tbody = document.getElementById('dataTableBody');
+      thead.innerHTML = "";
+      tbody.innerHTML = "";
+      tableRows = [];
+      tableCols = [];
+
+      if (!wire || !wire.startsWith("@")) {
+        tbody.innerHTML = "<tr><td style='color:var(--text-muted); padding:18px;'>No tabular records parsed. Switch to Wire Format to inspect response.</td></tr>";
+        document.getElementById('tableRowsMeta').innerText = "0 rows";
+        return;
+      }
+
+      const lines = wire.split('\n');
+      const headerLine = lines[0].substring(1);
+      tableCols = headerLine.split(',').map(s => s.trim());
+
+      const trHead = document.createElement('tr');
+      tableCols.forEach((col, idx) => {
+        const th = document.createElement('th');
+        th.innerText = col;
+        th.onclick = () => sortTable(idx);
+        th.title = "Click to sort";
+        trHead.appendChild(th);
+      });
+      thead.appendChild(trHead);
+
+      for (let i = 1; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line || line.startsWith("#") || line.startsWith("!")) continue;
+        const cells = line.split('|');
+        tableRows.push(cells);
+      }
+
+      displayRows(tableRows);
     }
 
-    function calculateRoi() {
-      if (!currentMetrics.baselineTokens || !currentMetrics.tokens) return;
-      const model = document.getElementById('roiModel').value;
-      const volume = parseInt(document.getElementById('roiVolume').value, 10);
+    function displayRows(rows) {
+      const tbody = document.getElementById('dataTableBody');
+      tbody.innerHTML = "";
 
-      // Model pricing per 1M prompt tokens (Industry standard 2026)
-      let pricePerMillion = 5.00; // GPT-4o
-      if (model === 'claude35') pricePerMillion = 3.00;
-      else if (model === 'gemini15') pricePerMillion = 3.50;
-      else if (model === 'gpt4omini') pricePerMillion = 0.15;
+      rows.forEach(cells => {
+        const tr = document.createElement('tr');
+        tableCols.forEach((_, idx) => {
+          const td = document.createElement('td');
+          td.innerText = idx < cells.length ? cells[idx] : "";
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
 
-      const savedTokensPerCall = Math.max(0, currentMetrics.baselineTokens - currentMetrics.tokens);
-      const totalTokensSaved = savedTokensPerCall * volume;
-      const tokensMillion = (totalTokensSaved / 1000000.0).toFixed(1);
-      const dollarSavings = (totalTokensSaved / 1000000.0) * pricePerMillion;
+      document.getElementById('tableRowsMeta').innerText = `${rows.length} of ${tableRows.length} rows`;
+    }
 
-      document.getElementById('roiTokensSaved').innerText = `${tokensMillion} M`;
-      document.getElementById('roiDollarSavings').innerText = '$' + dollarSavings.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' / mo';
+    function filterTableRows() {
+      const q = document.getElementById('tableFilterInput').value.toLowerCase().trim();
+      if (!q) {
+        displayRows(tableRows);
+        return;
+      }
+      const filtered = tableRows.filter(row => row.some(cell => cell.toLowerCase().includes(q)));
+      displayRows(filtered);
+    }
+
+    let sortState = {};
+    function sortTable(idx) {
+      const asc = !sortState[idx];
+      sortState[idx] = asc;
+
+      tableRows.sort((a, b) => {
+        const valA = a[idx] || "";
+        const valB = b[idx] || "";
+        const numA = parseFloat(valA);
+        const numB = parseFloat(valB);
+
+        if (!isNaN(numA) && !isNaN(numB)) {
+          return asc ? (numA - numB) : (numB - numA);
+        }
+        return asc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+      });
+
+      filterTableRows();
     }
 
     /* --------------------------------------------------------------------------
-       COPY & DOWNLOAD HELPERS
+       HELPERS: COPY & DOWNLOAD
        -------------------------------------------------------------------------- */
     function copyWireOutput() {
       const el = document.getElementById('jdogoOutput');
@@ -1959,13 +1476,13 @@
     }
 
     /* --------------------------------------------------------------------------
-       EXPORT MODAL
+       MODALS: CODE EXPORT & SCHEMA
        -------------------------------------------------------------------------- */
-    let selectedLang = 'python';
+    let activeExportLang = 'python';
 
     function openExportModal() {
       document.getElementById('exportModal').classList.add('open');
-      setExportLanguage(selectedLang);
+      setExportLanguage(activeExportLang);
     }
 
     function closeExportModal() {
@@ -1973,80 +1490,29 @@
     }
 
     function setExportLanguage(lang) {
-      selectedLang = lang;
+      activeExportLang = lang;
       ['python', 'typescript', 'java', 'curl'].forEach(l => {
-        const btn = document.getElementById('btn-export-' + l);
-        if (btn) {
-          btn.className = (l === lang) ? "btn btn-sm btn-primary" : "btn btn-sm";
-        }
+        const btn = document.getElementById('btn-lang-' + l);
+        if (btn) btn.className = (l === lang) ? "btn btn-sm btn-primary" : "btn btn-sm";
       });
 
-      const block = document.getElementById('exportCodeBlock');
+      const block = document.getElementById('exportCodeDisplay');
       if (lang === 'python') {
-        block.innerText = `# 1. Install official SDK:
-# pip install jdogo
-
-import jdogo
-from jdogo.adapters import JDogoDocumentCompressor, JDogoOutputParser
-
-# High-density compression for LLM prompt context:
-records = ${document.getElementById('jsonInput').value.substring(0, 150)}...
-
-compact_wire = jdogo.dumps(records)
-print("Compressed Wire Payload (saves ~65% tokens):")
-print(compact_wire)
-
-# Ingest LLM streaming output back into typed Python dicts:
-parser = JDogoOutputParser()
-decoded = parser.parse(compact_wire)`;
+        block.innerText = `# 1. Install official SDK:\npip install jdogo\n\nimport jdogo\nfrom jdogo.adapters import JDogoDocumentCompressor, JDogoOutputParser\n\n# Compress complex collections with 50-70% token savings:\nrecords = ${document.getElementById('jsonInput').value.substring(0, 140)}...\n\ncompact_wire = jdogo.dumps(records)\nprint("JDogo Wire Payload:")\nprint(compact_wire)\n\n# Parse LLM tabular stream back into typed dictionaries:\nparser = JDogoOutputParser()\nresults = parser.parse(compact_wire)`;
       } else if (lang === 'typescript') {
-        block.innerText = `// 1. Install official SDK:
-// npm install jdogo
-
-import { stringify, parse, createJDogoStreamTransformer } from "jdogo";
-
-// Fast zero-dependency serialization
-const compactWire = stringify(records);
-const decoded = parse(compactWire);
-
-// Vercel AI SDK Web Streams Integration:
-const response = await fetch('/api/chat');
-const stream = response.body
-  .pipeThrough(new TextDecoderStream())
-  .pipeThrough(createJDogoStreamTransformer());
-
-for await (const row of stream) {
-  console.log("Streamed record:", row);
-}`;
+        block.innerText = `// 1. Install official SDK:\nnpm install jdogo\n\nimport { stringify, parse, createJDogoStreamTransformer } from "jdogo";\n\nconst compactWire = stringify(records);\nconst decoded = parse(compactWire);\n\n// Vercel AI SDK Web Streams Integration:\nconst response = await fetch('/api/chat');\nconst stream = response.body\n  .pipeThrough(new TextDecoderStream())\n  .pipeThrough(createJDogoStreamTransformer());\n\nfor await (const row of stream) {\n  console.log("Streamed row:", row);\n}`;
       } else if (lang === 'java') {
-        block.innerText = `// Maven Dependency: com.jdogo:jdogo-core:2.0.0
-JDogoMapper mapper = JDogoCoreMapper.create();
-
-// 1. Tabular context encoding:
-String compactWire = mapper.encode(records);
-
-// 2. Multi-Agent Swarm Context Sync:
-ContextEngine engine = new ContextEngine();
-ContextSnapshot base = ContextSnapshot.of("ctx-portfolio", "tenant-alpha", 1L, baseState);
-ContextDelta delta = engine.diff(base, targetState);
-
-// 3. Apply atomic delta over wire:
-ContextSnapshot updated = engine.apply(base, delta);`;
+        block.innerText = `// Maven Dependency: com.jdogo:jdogo-core:2.0.0\nJDogoMapper mapper = JDogoCoreMapper.create();\n\n// 1. Tabular context encoding\nString compactWire = mapper.encode(records);\n\n// 2. Multi-Agent Swarm Context Sync\nContextEngine engine = new ContextEngine();\nContextSnapshot base = ContextSnapshot.of("ctx-portfolio", "tenant-alpha", 1L, baseState);\nContextDelta delta = engine.diff(base, targetState);\n\n// 3. Apply atomic delta over wire\nContextSnapshot updated = engine.apply(base, delta);`;
       } else if (lang === 'curl') {
-        block.innerText = `curl -X POST http://localhost:8090/api/compact?mode=COMPACT \\
-  -H "Content-Type: application/json" \\
-  -d '${document.getElementById('jsonInput').value.replace(/'/g, "'\\''")}'`;
+        block.innerText = `curl -X POST http://localhost:8090/api/compact?mode=COMPACT \\\n  -H "Content-Type: application/json" \\\n  -d '${document.getElementById('jsonInput').value.replace(/'/g, "'\\''")}'`;
       }
     }
 
-    function copyExportCode() {
-      navigator.clipboard.writeText(document.getElementById('exportCodeBlock').innerText);
+    function copyExportSnippet() {
+      navigator.clipboard.writeText(document.getElementById('exportCodeDisplay').innerText);
       alert("Code copied to clipboard!");
     }
 
-    /* --------------------------------------------------------------------------
-       SCHEMA MODAL
-       -------------------------------------------------------------------------- */
     function openSchemaModal() {
       try {
         const input = document.getElementById('jsonInput').value;
@@ -2062,7 +1528,7 @@ ContextSnapshot updated = engine.apply(base, delta);`;
           else if (t === "string") t = "String (UTF-8)";
           out += `  • ${k.padEnd(22)} : ${t}\n`;
         }
-        document.getElementById('schemaCodeBlock').innerText = out;
+        document.getElementById('schemaCodeDisplay').innerText = out;
         document.getElementById('schemaModal').classList.add('open');
       } catch (e) {
         alert("Please provide valid JSON in the editor first.");
@@ -2077,10 +1543,10 @@ ContextSnapshot updated = engine.apply(base, delta);`;
        INITIALIZATION
        -------------------------------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem('jdogo_theme') || 'indigo';
+      const savedTheme = localStorage.getItem('jdogo_theme') || 'light';
       setTheme(savedTheme);
-      setupEditorKeyHandlers();
-      loadCompactPreset('portfolio_swarm', document.querySelector('#compact-presets-row .preset-chip'));
+      setupEditor();
+      handlePresetSelect('portfolio_swarm');
     });
   </script>
 </body>
