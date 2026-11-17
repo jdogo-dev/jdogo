@@ -3,28 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JDogo 2.0 Studio & Interactive Playground — High-Performance AI Context & Serialization Engine</title>
+  <title>JDogo 2.0 Studio & Interactive Playground — High-Performance Serialization & Context Engine</title>
   <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
   <style>
     :root {
-      --bg: #0b0f19;
-      --card-bg: #131c2e;
-      --card-hover: #18243c;
-      --border: #22324f;
-      --accent: #06b6d4;
-      --accent-glow: rgba(6, 182, 212, 0.35);
-      --indigo: #6366f1;
-      --indigo-glow: rgba(99, 102, 241, 0.35);
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --code-bg: #070a12;
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --card-hover: #1c2128;
+      --border: #30363d;
+      --border-muted: #21262d;
+      --primary: #1f6feb;
+      --primary-hover: #388bfd;
+      --primary-text: #ffffff;
+      --success: #238636;
+      --success-text: #3fb950;
+      --warning-text: #d29922;
+      --danger-text: #f85149;
+      --text: #f0f6fc;
+      --text-muted: #8b949e;
+      --text-subtle: #6e7681;
+      --code-bg: #090d13;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -32,29 +34,28 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      font-size: 13px;
     }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      position: relative;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .logo-container {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 0 16px var(--accent-glow);
-      border: 1px solid rgba(6, 182, 212, 0.4);
+      border: 1px solid var(--border);
+      background-color: var(--card-bg);
       flex-shrink: 0;
     }
     .logo-img {
@@ -63,12 +64,10 @@
       object-fit: cover;
     }
     .brand-text h1 {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -76,27 +75,44 @@
     .brand-text p {
       font-size: 12px;
       color: var(--text-muted);
-      letter-spacing: 0.2px;
+      font-weight: 400;
     }
     .badge {
-      background: linear-gradient(135deg, var(--accent), var(--indigo));
-      color: #fff;
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 9999px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      -webkit-text-fill-color: #fff;
+      background-color: var(--border-muted);
+      border: 1px solid var(--border);
+      color: #58a6ff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
     }
     .header-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
+    }
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--success-text);
     }
     .tab-bar {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
@@ -105,25 +121,24 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 6px;
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
       transition: all 0.15s ease;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
     .tab-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      background-color: var(--border-muted);
     }
     .tab-btn.active {
-      color: #fff;
-      background: var(--card-bg);
+      color: #ffffff;
+      background-color: var(--card-bg);
       border-color: var(--border);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
     .stats-bar {
       display: grid;
@@ -134,44 +149,43 @@
     .stat-card {
       background-color: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 12px 14px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .stat-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--indigo));
+      text-align: left;
     }
     .stat-label {
       font-size: 11px;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+      font-weight: 600;
     }
     .stat-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-feature-settings: "tnum";
     }
     .stat-val.reduction {
-      color: #34d399;
-      text-shadow: 0 0 12px rgba(52, 211, 153, 0.3);
+      color: var(--success-text);
     }
     .presets {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
       align-items: center;
       flex-wrap: wrap;
     }
+    .preset-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
     .preset-btn, .action-btn {
-      background: var(--card-bg);
+      background-color: var(--card-bg);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 6px 12px;
@@ -185,32 +199,38 @@
       gap: 6px;
     }
     .preset-btn:hover, .action-btn:hover {
-      background: var(--card-hover);
-      border-color: #3b82f6;
-      color: #fff;
+      background-color: var(--card-hover);
+      border-color: #58a6ff;
+      color: #ffffff;
+    }
+    .preset-btn.active-preset {
+      border-color: var(--primary);
+      background-color: #1f2937;
+      color: #58a6ff;
     }
     .action-btn.primary {
-      background: linear-gradient(135deg, #0284c7, #6366f1);
-      border-color: #38bdf8;
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
       font-weight: 600;
-      box-shadow: 0 0 12px var(--accent-glow);
     }
     .action-btn.primary:hover {
-      background: linear-gradient(135deg, #0369a1, #4f46e5);
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
     }
     .main-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
       flex: 1;
       min-height: 440px;
     }
     .panel {
       display: flex;
       flex-direction: column;
-      background: var(--card-bg);
+      background-color: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       overflow: hidden;
     }
     .panel-header {
@@ -218,7 +238,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 14px;
-      background: rgba(0,0,0,0.35);
+      background-color: #11161d;
       border-bottom: 1px solid var(--border);
       font-weight: 600;
       font-size: 12px;
@@ -228,8 +248,8 @@
       flex: 1;
       width: 100%;
       height: 100%;
-      background: var(--code-bg);
-      color: #e2e8f0;
+      background-color: var(--code-bg);
+      color: #e6edf3;
       border: none;
       padding: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -261,9 +281,9 @@
     /* Calculator Bar */
     .calc-bar {
       margin-top: 14px;
-      background: var(--card-bg);
+      background-color: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 12px 18px;
       display: flex;
       align-items: center;
@@ -274,7 +294,7 @@
     .calc-title {
       font-size: 13px;
       font-weight: 700;
-      color: #38bdf8;
+      color: #58a6ff;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -289,8 +309,9 @@
       color: var(--text-muted);
     }
     .calc-stat strong {
-      color: #34d399;
-      font-size: 14px;
+      color: var(--success-text);
+      font-size: 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     /* Modal / Drawer */
@@ -298,8 +319,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(6px);
+      background-color: rgba(1, 4, 9, 0.8);
       z-index: 1000;
       justify-content: center;
       align-items: center;
@@ -308,26 +328,26 @@
       display: flex;
     }
     .modal {
-      background: var(--card-bg);
+      background-color: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       width: 90%;
       max-width: 720px;
-      padding: 24px;
-      box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      box-shadow: 0 16px 32px rgba(1, 4, 9, 0.85);
     }
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
     .modal-title {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
     }
     .close-btn {
       background: transparent;
@@ -336,20 +356,20 @@
       font-size: 20px;
       cursor: pointer;
     }
-    .close-btn:hover { color: #fff; }
+    .close-btn:hover { color: #ffffff; }
     .snippet-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
     }
     .snippet-code {
-      background: var(--code-bg);
+      background-color: var(--code-bg);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 16px;
-      font-family: ui-monospace, monospace;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
-      color: #38bdf8;
+      color: #58a6ff;
       white-space: pre-wrap;
       max-height: 320px;
       overflow-y: auto;
@@ -365,11 +385,15 @@
         <img src="/assets/logo.jpg" alt="JDogo Brand Logo" class="logo-img" onerror="this.style.display='none'">
       </div>
       <div class="brand-text">
-        <h1>JDOGO 2.0 <span class="badge">Swarm & Serialization Engine</span></h1>
-        <p>Ultra-compact tabular serialization & versioned context sync for LLMs, agents, and streaming analytics</p>
+        <h1>JDogo 2.0 <span class="badge">Enterprise Studio</span></h1>
+        <p>Interactive Playground & Structured Context Framework for AI Swarms and High-Throughput Systems</p>
       </div>
     </div>
     <div class="header-actions">
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span>Engine Active (Port 8090)</span>
+      </div>
       <button class="action-btn" onclick="openSchemaModal()">📋 Inferred Schema</button>
       <button class="action-btn" onclick="openExportModal()">💻 Code Export</button>
       <a href="https://github.com/khaledmos3ad/jdogo" target="_blank" class="action-btn" style="text-decoration:none;">GitHub</a>
@@ -409,12 +433,12 @@
 
     <!-- Complex Enterprise Presets -->
     <div class="presets">
-      <span style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin-right: 4px;">Realistic Swarm Presets:</span>
-      <button class="preset-btn" onclick="loadPreset('portfolio_swarm')">📊 Hedge Fund Swarm (20 Holdings)</button>
-      <button class="preset-btn" onclick="loadPreset('rag_citations')">🔍 RAG Vector Retrieval (Semantic Chunks)</button>
-      <button class="preset-btn" onclick="loadPreset('k8s_telemetry')">☸️ K8s Observability (Distributed Traces)</button>
-      <button class="preset-btn" onclick="loadPreset('ecommerce_catalog')">📦 Global E-Commerce (Multi-Warehouse)</button>
-      <button class="preset-btn" onclick="loadPreset('agent_tool_pipeline')">🤖 Agent Tool Execution History</button>
+      <span class="preset-label">Realistic Swarm Presets:</span>
+      <button class="preset-btn active-preset" onclick="loadPreset('portfolio_swarm', this)">📊 Hedge Fund Swarm (20 Holdings)</button>
+      <button class="preset-btn" onclick="loadPreset('rag_citations', this)">🔍 RAG Vector Retrieval (Semantic Chunks)</button>
+      <button class="preset-btn" onclick="loadPreset('k8s_telemetry', this)">☸️ K8s Observability (Distributed Traces)</button>
+      <button class="preset-btn" onclick="loadPreset('ecommerce_catalog', this)">📦 Global E-Commerce (Multi-Warehouse)</button>
+      <button class="preset-btn" onclick="loadPreset('agent_tool_pipeline', this)">🤖 Agent Tool Execution History</button>
       
       <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
         <label style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Format:</label>
@@ -472,10 +496,10 @@
   <!-- Tab 2: Delta Diff Visualizer -->
   <div id="tab-diff-content" class="diff-container">
     <div class="presets">
-      <span style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin-right: 4px;">Complex Delta Presets:</span>
-      <button class="preset-btn" onclick="loadDiffPreset('portfolio_rebalance')">📈 Swarm Portfolio Rebalance (v1 → v2)</button>
-      <button class="preset-btn" onclick="loadDiffPreset('cluster_autoscaling')">☸️ K8s Cluster Node Failover & Autoscaling</button>
-      <button class="preset-btn" onclick="loadDiffPreset('agent_memory_drift')">🧠 Autonomous Agent Goal & Memory Evolution</button>
+      <span class="preset-label">Complex Delta Presets:</span>
+      <button class="preset-btn active-preset" onclick="loadDiffPreset('portfolio_rebalance', this)">📈 Swarm Portfolio Rebalance (v1 → v2)</button>
+      <button class="preset-btn" onclick="loadDiffPreset('cluster_autoscaling', this)">☸️ K8s Cluster Node Failover & Autoscaling</button>
+      <button class="preset-btn" onclick="loadDiffPreset('agent_memory_drift', this)">🧠 Autonomous Agent Goal & Memory Evolution</button>
       <div style="margin-left: auto;">
         <button class="action-btn primary" onclick="computeDelta()">🔄 Compute Delta Diff</button>
       </div>
@@ -703,12 +727,20 @@
       }
     }
 
-    function loadPreset(key) {
+    function loadPreset(key, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('#tab-compact-content .preset-btn').forEach(b => b.classList.remove('active-preset'));
+        btnEl.classList.add('active-preset');
+      }
       document.getElementById('jsonInput').value = PRESETS[key] || '';
       runCompaction();
     }
 
-    function loadDiffPreset(key) {
+    function loadDiffPreset(key, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('#tab-diff-content .preset-btn').forEach(b => b.classList.remove('active-preset'));
+        btnEl.classList.add('active-preset');
+      }
       const p = DIFF_PRESETS[key];
       if (p) {
         document.getElementById('diffBaseInput').value = p.base;
