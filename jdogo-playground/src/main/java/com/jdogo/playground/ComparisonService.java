@@ -97,6 +97,22 @@ public class ComparisonService {
                 w -> jdogoTyped.decode((String) w, Object.class),
                 w -> (String) w, null));
 
+        // JDogo compiled schema: schema is compiled once up front, exactly like Avro.
+        try {
+            long t0 = System.nanoTime();
+            com.jdogo.core.doc.DocCodec.CompiledSchema compiled = com.jdogo.core.doc.DocCodec.compile(tree);
+            long setupNanos = System.nanoTime() - t0;
+            if (compiled != null) {
+                FormatResult jdCompiled = measure("jdogo_compiled", "JDogo (compiled schema)", tree, budgetNs, warmNs,
+                        () -> compiled.encode(tree),
+                        w -> jdogo.decode((String) w, Object.class),
+                        w -> (String) w, null);
+                jdCompiled.setupUs = setupNanos / 1000.0;
+                jdCompiled.note = "Schema compiled once (setup " + String.format("%.1f", jdCompiled.setupUs) + " µs, like Avro). Zero inference during encode.";
+                cr.formats.add(jdCompiled);
+            }
+        } catch (Throwable ignored) {}
+
         cr.formats.add(measure("toon", "TOON (JToon 2.0.9)", tree, budgetNs, warmNs,
                 () -> JToon.encodeJson(jsonMin),
                 w -> mapper.readValue(JToon.decodeToJson((String) w), Object.class),
