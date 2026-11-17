@@ -172,4 +172,35 @@ class PlaygroundServerTest {
         // Either 404 or 400, strictly must not expose files
         assertThat(resp.statusCode()).isIn(400, 404);
     }
+
+    private HttpResponse<String> post(String path, String body) throws Exception {
+        return client.send(HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + path))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    @Test
+    void testCompareCasesList() throws Exception {
+        HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/compare/cases")).GET().build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("t_flat_100").contains("e_empty_array");
+    }
+
+    @Test
+    void testCompareCase() throws Exception {
+        HttpResponse<String> resp = post("/api/compare", "{\"caseId\":\"t_flat_100\",\"perf\":\"light\"}");
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("jdogo").contains("toon").contains("avro").contains("lossless");
+    }
+
+    @Test
+    void testTokensEndpoint() throws Exception {
+        HttpResponse<String> resp = post("/api/tokens", "hello world");
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("cl100k").contains("o200k");
+    }
 }
