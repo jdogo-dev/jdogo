@@ -59,6 +59,19 @@ class PlaygroundServerTest {
     }
 
     @Test
+    void testStaticLogoAsset() throws Exception {
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/assets/logo.jpg"))
+                .GET()
+                .build();
+        HttpResponse<byte[]> resp = client.send(req, HttpResponse.BodyHandlers.ofByteArray());
+
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.headers().firstValue("Content-Type")).contains("image/jpeg");
+        assertThat(resp.body().length).isGreaterThan(1000);
+    }
+
+    @Test
     void testCompactEndpoint() throws Exception {
         String json = """
                 [

@@ -97,22 +97,36 @@ public class PlaygroundServer {
         @Override
         public void handle(HttpExchange exchange) throws IOException {
             String path = exchange.getRequestURI().normalize().getPath();
-            if (path.equals("/") || path.equals("/index.html")) {
-                InputStream is = getClass().getResourceAsStream("/static/index.html");
-                if (is == null) {
-                    sendResponse(exchange, 404, "404 Not Found");
-                    return;
-                }
-                byte[] bytes = is.readAllBytes();
-                exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
-                exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
-                exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
-                exchange.sendResponseHeaders(200, bytes.length);
-                try (OutputStream os = exchange.getResponseBody()) {
-                    os.write(bytes);
-                }
-            } else {
+            if (path.equals("/")) {
+                path = "/index.html";
+            }
+            if (path.contains("..")) {
+                sendResponse(exchange, 400, "Bad Request");
+                return;
+            }
+            String resourcePath = "/static" + path;
+            InputStream is = getClass().getResourceAsStream(resourcePath);
+            if (is == null) {
                 sendResponse(exchange, 404, "404 Not Found");
+                return;
+            }
+            byte[] bytes = is.readAllBytes();
+            String contentType = "application/octet-stream";
+            if (path.endsWith(".html")) contentType = "text/html; charset=utf-8";
+            else if (path.endsWith(".css")) contentType = "text/css; charset=utf-8";
+            else if (path.endsWith(".js")) contentType = "application/javascript; charset=utf-8";
+            else if (path.endsWith(".json")) contentType = "application/json; charset=utf-8";
+            else if (path.endsWith(".jpg") || path.endsWith(".jpeg")) contentType = "image/jpeg";
+            else if (path.endsWith(".png")) contentType = "image/png";
+            else if (path.endsWith(".svg")) contentType = "image/svg+xml";
+            else if (path.endsWith(".ico")) contentType = "image/x-icon";
+
+            exchange.getResponseHeaders().set("Content-Type", contentType);
+            exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+            exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
+            exchange.sendResponseHeaders(200, bytes.length);
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write(bytes);
             }
         }
     }
