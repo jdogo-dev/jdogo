@@ -446,6 +446,19 @@
        ========================================================================== */
     #jdogoOutput, .editor-textarea { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
     #jdogoOutput { white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere; overflow-x: hidden; }
+    .ba-panel { padding: 10px 16px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .ba-head { display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-bottom:8px; font-weight:600; letter-spacing:.02em; }
+    .ba-legend span { margin-left:12px; }
+    .ba-legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+    .ba-row { display:grid; grid-template-columns: 72px 1fr 118px; align-items:center; gap:10px; margin:5px 0; font-size:11px; font-family: var(--font-mono); }
+    .ba-row .ba-name { color: var(--text-muted); font-family: inherit; font-weight:600; }
+    .ba-track { position:relative; height:20px; background: var(--surface-subtle); border-radius:4px; overflow:hidden; }
+    .ba-bar { position:absolute; left:0; height:10px; border-radius:2px; transition: width .5s ease; }
+    .ba-bar.before { top:0; background:#ef4444; }
+    .ba-bar.after { top:10px; background:#10b981; }
+    .ba-val { text-align:right; color: var(--text); line-height:1.15; }
+    .ba-val b { color: var(--success-text); }
+    .ba-val small { display:block; color: var(--text-muted); font-size:10px; }
     .brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; flex-shrink: 0; }
 
     .cat-tabs {
@@ -2142,6 +2155,14 @@
         </button>
       </div>
 
+      <!-- Before / After measured comparison -->
+      <div class="ba-panel" id="baPanel">
+        <div class="ba-head"><span>BEFORE vs AFTER (measured via /api/compact)</span><span class="ba-legend"><span><i style="background:#ef4444"></i>JSON</span><span><i style="background:#10b981"></i>JDogo</span></span></div>
+        <div class="ba-row"><span class="ba-name">Tokens</span><div class="ba-track"><div class="ba-bar before" id="baTokB" style="width:100%"></div><div class="ba-bar after" id="baTokA" style="width:40%"></div></div><div class="ba-val" id="baTokV"></div></div>
+        <div class="ba-row"><span class="ba-name">Bytes</span><div class="ba-track"><div class="ba-bar before" id="baByteB" style="width:100%"></div><div class="ba-bar after" id="baByteA" style="width:40%"></div></div><div class="ba-val" id="baByteV"></div></div>
+        <div class="ba-row"><span class="ba-name">Est. $/yr</span><div class="ba-track"><div class="ba-bar before" id="baCostB" style="width:100%"></div><div class="ba-bar after" id="baCostA" style="width:40%"></div></div><div class="ba-val" id="baCostV"></div></div>
+      </div>
+
       <!-- View 1: Wire Output -->
       <div class="editor-container" id="view-wire">
         <textarea id="jdogoOutput" class="editor-textarea" readonly spellcheck="false" placeholder="Compact JDogo wire output appears here..."></textarea>
@@ -2304,7 +2325,7 @@ compact_wire = jdogo.dumps(large_json_records)
         <div class="metric-card">
           <div class="metric-card-title">
             <span>Row-by-Row Token Compaction Distribution</span>
-            <span style="font-size:11px; color:var(--text-muted); font-weight:400;">Uniform key-hoisting efficiency across all records</span>
+            <span style="font-size:11px; color:var(--text-muted); font-weight:400;">Per-row estimate, scaled to the measured total</span>
           </div>
           <div class="row-compaction-chart-container">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:11px; font-family:var(--font-mono);">
@@ -3379,6 +3400,18 @@ public ResponseEntity<String> getCompactData() {
         const kpiAnnualSavings = document.getElementById('kpiAnnualSavings');
         if (kpiAnnualSavings) kpiAnnualSavings.innerText = `≈ $${(annualSavings/1000).toFixed(1)}k / yr`;
 
+        window.__lastMeasured = data;
+        const setBA = (k, b, a, bl, al, pct) => {
+          const eb = document.getElementById('ba'+k+'B'), ea = document.getElementById('ba'+k+'A'), ev = document.getElementById('ba'+k+'V');
+          if (!eb) return;
+          eb.style.width = '100%';
+          ea.style.width = Math.max(2, (a / Math.max(1, b)) * 100) + '%';
+          ev.innerHTML = `<b>-${pct.toFixed(1)}%</b><small>${bl} → ${al}</small>`;
+        };
+        setBA('Tok', jsonTok, jdogoTok, jsonTok.toLocaleString(), jdogoTok.toLocaleString(), data.tokenReductionPct);
+        setBA('Byte', data.baselineBytes, data.bytes, formatBytes(data.baselineBytes), formatBytes(data.bytes), data.byteReductionPct);
+        setBA('Cost', jsonCost, jdogoCost, '$' + (jsonCost/1000).toFixed(1) + 'k', '$' + (jdogoCost/1000).toFixed(1) + 'k', (annualSavings / Math.max(1, jsonCost)) * 100);
+
         const heroJsonStat = document.getElementById('heroJsonStat');
         if (heroJsonStat) heroJsonStat.innerText = `JSON: ${jsonTok.toLocaleString()} tok ($${Math.round(jsonCost/1000)}k/yr)`;
         const heroJdogoStat = document.getElementById('heroJdogoStat');
@@ -3932,6 +3965,15 @@ public ResponseEntity<String> getCompactData() {
           totalJdogoTokens += jdogoTok;
         }
 
+        const m = window.__lastMeasured;
+        if (m && totalJsonTokens > 0 && totalJdogoTokens > 0) {
+          // Scale per-row estimates so their totals match the measured API totals
+          const kJ = (m.baselineTokens * maxRows / parsed.length) / totalJsonTokens;
+          const kD = (m.tokens * maxRows / parsed.length) / totalJdogoTokens;
+          rowData.forEach(r => { r.jsonTok = Math.max(1, Math.round(r.jsonTok * kJ)); r.jdogoTok = Math.max(1, Math.round(r.jdogoTok * kD)); });
+          totalJsonTokens = rowData.reduce((s, r) => s + r.jsonTok, 0);
+          totalJdogoTokens = rowData.reduce((s, r) => s + r.jdogoTok, 0);
+        }
         const avgReduction = (((totalJsonTokens - totalJdogoTokens) / (totalJsonTokens || 1)) * 100).toFixed(1);
         const labelEl = document.getElementById('rowCompAvgSavings');
         if (labelEl) labelEl.innerText = `Avg Compaction: ${avgReduction}% / row (${maxRows} rows)`;
