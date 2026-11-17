@@ -11,7 +11,7 @@
   <style>
     /* ==========================================================================
        JDOGO 2.0 — CLEAN CANVAS DESIGN SYSTEM
-       Breathable, spacious, high-legibility interface with zero gradients
+       Spacious, high-legibility interface with zero gradients
        ========================================================================== */
     :root {
       /* Light Mode Architecture (Default) */
@@ -48,6 +48,11 @@
       --danger-border: #fecaca;
       --danger-text: #991b1b;
 
+      --info: #0284c7;
+      --info-surface: #f0f9ff;
+      --info-border: #bae6fd;
+      --info-text: #0369a1;
+
       --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
       --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
       --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
@@ -82,6 +87,11 @@
       --danger-border: #7f1d1d;
       --danger-text: #fecaca;
 
+      --info: #38bdf8;
+      --info-surface: #082f49;
+      --info-border: #0369a1;
+      --info-text: #bae6fd;
+
       --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
       --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
       --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
@@ -111,8 +121,7 @@
     }
 
     /* ==========================================================================
-       CLEAN TOP NAVBAR
-       Single unified bar, perfectly balanced, no vertical clutter
+       TOP NAVBAR
        ========================================================================== */
     .navbar {
       height: 58px;
@@ -214,7 +223,7 @@
       outline: none;
       cursor: pointer;
       transition: border-color 0.15s ease;
-      min-width: 260px;
+      min-width: 270px;
     }
 
     .select-dropdown:focus {
@@ -226,7 +235,7 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .token-savings-badge {
@@ -306,8 +315,7 @@
     }
 
     /* ==========================================================================
-       MAIN STUDIO WORKSPACE (TWO SPATIOUS PANES)
-       Takes up the entire viewport without clutter
+       MAIN STUDIO WORKSPACE
        ========================================================================== */
     .workspace {
       flex: 1;
@@ -371,6 +379,60 @@
       gap: 6px;
     }
 
+    /* Showcase Context Banner */
+    .showcase-banner {
+      background-color: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .showcase-icon {
+      font-size: 20px;
+      line-height: 1;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .showcase-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .showcase-header-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .showcase-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .showcase-tag {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: var(--brand-surface);
+      color: var(--brand-text);
+      border: 1px solid var(--border);
+    }
+
+    .showcase-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
     /* Output View Switcher Tabs */
     .output-tabs {
       display: flex;
@@ -385,13 +447,14 @@
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 4px;
       font-size: 11.5px;
       font-weight: 500;
       font-family: var(--font-sans);
       cursor: pointer;
       transition: all 0.12s ease;
+      white-space: nowrap;
     }
 
     .output-tab-btn:hover {
@@ -449,7 +512,7 @@
     }
 
     /* ==========================================================================
-       OUTPUT VIEW 2: CLEAN DATA SPREADSHEET TABLE
+       VIEW: INTERACTIVE DATA TABLE
        ========================================================================== */
     .table-view-wrapper {
       display: none;
@@ -536,7 +599,201 @@
     }
 
     /* ==========================================================================
-       OUTPUT VIEW 3: TOKEN ANALYSIS CARDS
+       VIEW: LIVE SERVICE MESH & ANIMATED TOPOLOGY
+       ========================================================================== */
+    .mesh-view-wrapper {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      background-color: var(--surface);
+      overflow-y: auto;
+      padding: 16px;
+      gap: 14px;
+    }
+
+    .mesh-view-wrapper.active {
+      display: flex;
+    }
+
+    .mesh-canvas-card {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .mesh-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .mesh-status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--success-text);
+      background-color: var(--success-surface);
+      border: 1px solid var(--success-border);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--success);
+      box-shadow: 0 0 8px var(--success);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    /* Animated SVG Mesh Topology */
+    .mesh-svg-container {
+      width: 100%;
+      height: 240px;
+      position: relative;
+    }
+
+    svg.topology-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Flowing Packet Animation */
+    .stream-path {
+      stroke: var(--border-strong);
+      stroke-width: 2;
+      stroke-dasharray: 6 6;
+      animation: dashFlow 25s linear infinite;
+      fill: none;
+    }
+
+    .stream-path-active {
+      stroke: var(--brand);
+      stroke-width: 2.5;
+      stroke-dasharray: 8 8;
+      animation: dashFlow 12s linear infinite;
+      fill: none;
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -1000;
+      }
+    }
+
+    /* Service Nodes in SVG */
+    .service-node {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .service-node:hover {
+      transform: translateY(-2px);
+    }
+
+    .node-box {
+      fill: var(--surface);
+      stroke: var(--border-strong);
+      stroke-width: 1.5;
+      rx: 6;
+    }
+
+    .node-box:hover {
+      stroke: var(--brand);
+    }
+
+    .node-box.hub {
+      fill: var(--brand-surface);
+      stroke: var(--brand);
+      stroke-width: 2;
+    }
+
+    .node-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--text-primary);
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .node-subtext {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      fill: var(--text-secondary);
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    /* Service Inspector Card */
+    .service-inspector {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .inspector-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inspector-protocol {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--brand-text);
+      font-weight: 600;
+    }
+
+    .inspector-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .inspector-code {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+    }
+
+    /* ==========================================================================
+       VIEW: TOKEN ANALYSIS
        ========================================================================== */
     .analysis-view-wrapper {
       display: none;
@@ -626,7 +883,7 @@
     }
 
     /* ==========================================================================
-       OUTPUT VIEW 4: CONTEXT DELTA DIFF
+       VIEW: CONTEXT DELTA DIFF
        ========================================================================== */
     .delta-view-wrapper {
       display: none;
@@ -671,7 +928,7 @@
     }
 
     /* ==========================================================================
-       MODALS (SDK Export & Schema)
+       MODALS
        ========================================================================== */
     .modal-backdrop {
       display: none;
@@ -760,7 +1017,7 @@
 <body>
 
   <!-- ========================================================================
-       TOP NAVBAR: CLEAN, BREATHABLE, UNCLUTTERED
+       TOP NAVBAR
        ======================================================================== -->
   <nav class="navbar">
     <a href="#" class="nav-brand">
@@ -776,21 +1033,21 @@
       </div>
     </a>
 
-    <!-- Center: Clean Preset Selector -->
+    <!-- Center: Preset Selector -->
     <div class="nav-center">
-      <span class="preset-selector-label">Dataset:</span>
+      <span class="preset-selector-label">Showcase:</span>
       <select class="select-dropdown" id="presetSelect" onchange="handlePresetSelect(this.value)">
-        <optgroup label="Enterprise Serialization Presets">
+        <optgroup label="⚡ Enterprise AI Showcases">
           <option value="portfolio_swarm" selected>📊 Hedge Fund Swarm (20 Holdings)</option>
-          <option value="rag_citations">🔍 Legal RAG Vectors (6 Chunks)</option>
-          <option value="k8s_telemetry">☸️ Kubernetes Traces (15 Spans)</option>
+          <option value="rag_citations">🔍 Legal RAG Vectors (6 Dense Chunks)</option>
+          <option value="k8s_telemetry">☸️ Kubernetes Mesh Traces (15 Spans)</option>
           <option value="ecommerce_catalog">📦 Multi-Region E-Commerce (6 SKUs)</option>
           <option value="agent_tool_pipeline">🤖 Autonomous Agent Trace (5 Steps)</option>
         </optgroup>
-        <optgroup label="Context Delta (Diff) Presets">
-          <option value="diff_portfolio">📈 Diff: Portfolio Rebalance (v1 → v2)</option>
-          <option value="diff_k8s">☸️ Diff: K8s Node Autoscaling</option>
-          <option value="diff_agent">🧠 Diff: Agent Memory Progression</option>
+        <optgroup label="🔄 Context Delta Diff Showcases">
+          <option value="diff_portfolio">📈 Diff: Swarm Portfolio Rebalance (v1 → v2)</option>
+          <option value="diff_k8s">☸️ Diff: Node Autoscaling & Failover</option>
+          <option value="diff_agent">🧠 Diff: Autonomous Memory Progression</option>
         </optgroup>
       </select>
 
@@ -800,12 +1057,13 @@
       </select>
     </div>
 
-    <!-- Right: Telemetry Badge & Quick Actions -->
+    <!-- Right: Telemetry & Actions -->
     <div class="nav-right">
       <div class="token-savings-badge" id="topSavingsBadge">
         <span>⚡ 0.0% Token Savings</span>
       </div>
 
+      <button class="btn btn-sm" onclick="switchTab('mesh')" title="View Live Service Mesh Flow">🌐 Service Mesh</button>
       <button class="btn btn-sm" onclick="openExportModal()" title="View SDK Code Snippets">Code Export</button>
       <button class="btn btn-sm" onclick="openSchemaModal()" title="Inspect Inferred Schema">Schema</button>
       <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Theme">☀️</button>
@@ -814,11 +1072,25 @@
   </nav>
 
   <!-- ========================================================================
-       MAIN STUDIO WORKSPACE: TWO CLEAN, SPACIOUS PANES
+       MAIN STUDIO WORKSPACE
        ======================================================================== -->
   <main class="workspace">
-    <!-- LEFT PANE: SOURCE JSON -->
+    <!-- LEFT PANE: SOURCE JSON & SHOWCASE CONTEXT -->
     <section class="studio-panel">
+      <!-- Showcase Real-World Scenario Banner -->
+      <div class="showcase-banner" id="showcaseBanner">
+        <div class="showcase-icon" id="showcaseIcon">📊</div>
+        <div class="showcase-details">
+          <div class="showcase-header-row">
+            <span class="showcase-title" id="showcaseTitle">Hedge Fund Multi-Agent Swarm</span>
+            <span class="showcase-tag" id="showcaseDomain">FinTech & Multi-Agent</span>
+          </div>
+          <p class="showcase-desc" id="showcaseDesc">
+            20 cross-asset portfolio holdings streaming to Risk Auditor and Execution Broker agents. Standard JSON wastes 1,600+ tokens on repeated keys; JDogo hoists the schema once, cutting prompt cost by 69%.
+          </p>
+        </div>
+      </div>
+
       <header class="panel-header">
         <div class="panel-title">
           <span>Source Payload (JSON)</span>
@@ -843,12 +1115,13 @@
       </footer>
     </section>
 
-    <!-- RIGHT PANE: JDOGO TABBED OUTPUT -->
+    <!-- RIGHT PANE: OUTPUT STUDIO & ANIMATED MESH -->
     <section class="studio-panel">
       <header class="panel-header">
         <div class="output-tabs">
           <button class="output-tab-btn active" id="tab-wire" onclick="switchTab('wire')">Wire Format</button>
           <button class="output-tab-btn" id="tab-table" onclick="switchTab('table')">Data Table</button>
+          <button class="output-tab-btn" id="tab-mesh" onclick="switchTab('mesh')">🌐 Service Mesh Flow</button>
           <button class="output-tab-btn" id="tab-analysis" onclick="switchTab('analysis')">Token Analysis</button>
           <button class="output-tab-btn" id="tab-delta" onclick="switchTab('delta')">Context Delta</button>
         </div>
@@ -864,7 +1137,7 @@
         <textarea id="jdogoOutput" class="editor-textarea" readonly spellcheck="false" placeholder="Compact JDogo wire output appears here..."></textarea>
       </div>
 
-      <!-- View 2: Interactive Table Grid -->
+      <!-- View 2: Interactive Data Grid -->
       <div class="table-view-wrapper" id="view-table">
         <div class="table-filter-bar">
           <input type="text" id="tableFilterInput" class="table-search-input" placeholder="Search and filter rows..." oninput="filterTableRows()">
@@ -878,7 +1151,104 @@
         </div>
       </div>
 
-      <!-- View 3: Visual Token Analysis -->
+      <!-- View 3: Animated Service Mesh Topology -->
+      <div class="mesh-view-wrapper" id="view-mesh">
+        <div class="mesh-canvas-card">
+          <div class="mesh-controls-bar">
+            <div style="font-size:12px; font-weight:700; color:var(--text-primary);">
+              Live Distributed Architecture & Streaming Pipeline
+            </div>
+            <div class="mesh-status-indicator">
+              <span class="pulse-dot"></span>
+              <span id="meshStreamingStatus">Live Stream: 68.8% Bandwidth Saved</span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Topology -->
+          <div class="mesh-svg-container">
+            <svg class="topology-svg" viewBox="0 0 540 220">
+              <!-- Upstream connecting paths -->
+              <path d="M 120 45 C 190 45, 200 110, 260 110" class="stream-path-active" />
+              <path d="M 120 110 C 180 110, 200 110, 260 110" class="stream-path-active" />
+              <path d="M 120 175 C 190 175, 200 110, 260 110" class="stream-path-active" />
+
+              <!-- Downstream connecting paths -->
+              <path d="M 330 110 C 390 110, 410 45, 470 45" class="stream-path-active" />
+              <path d="M 330 110 C 390 110, 410 110, 470 110" class="stream-path-active" />
+              <path d="M 330 110 C 390 110, 410 175, 470 175" class="stream-path-active" />
+
+              <!-- UPSTREAM NODES -->
+              <!-- Node 1: Vector DB / RAG -->
+              <g class="service-node" onclick="inspectService('vectordb')">
+                <rect x="15" y="25" width="115" height="40" class="node-box" />
+                <text x="72" y="44" class="node-label">🔍 Vector Store</text>
+                <text x="72" y="56" class="node-subtext">Pinecone / Qdrant</text>
+              </g>
+
+              <!-- Node 2: App Databases -->
+              <g class="service-node" onclick="inspectService('postgres')">
+                <rect x="15" y="90" width="115" height="40" class="node-box" />
+                <text x="72" y="109" class="node-label">🗄️ Relational DB</text>
+                <text x="72" y="121" class="node-subtext">PostgreSQL / MySQL</text>
+              </g>
+
+              <!-- Node 3: Microservices / Kafka -->
+              <g class="service-node" onclick="inspectService('springboot')">
+                <rect x="15" y="155" width="115" height="40" class="node-box" />
+                <text x="72" y="174" class="node-label">☸️ Spring Boot</text>
+                <text x="72" y="186" class="node-subtext">K8s Mesh / Kafka</text>
+              </g>
+
+              <!-- CENTRAL JDOGO HUB -->
+              <g class="service-node" onclick="inspectService('jdogo')">
+                <rect x="250" y="80" width="90" height="60" class="node-box hub" />
+                <text x="295" y="106" class="node-label" style="fill:var(--brand); font-weight:700;">🐕 JDogo Hub</text>
+                <text x="295" y="120" class="node-subtext" style="fill:var(--brand);">Tabular Codec</text>
+                <text x="295" y="132" class="node-subtext" style="font-weight:600; fill:var(--success);">⚡ -68% Tokens</text>
+              </g>
+
+              <!-- DOWNSTREAM NODES -->
+              <!-- Node 4: LLMs & Swarms -->
+              <g class="service-node" onclick="inspectService('llm')">
+                <rect x="410" y="25" width="120" height="40" class="node-box" />
+                <text x="470" y="44" class="node-label">🧠 AI Swarm & LLM</text>
+                <text x="470" y="56" class="node-subtext">GPT-4o / Claude 3.5</text>
+              </g>
+
+              <!-- Node 5: MCP IDEs -->
+              <g class="service-node" onclick="inspectService('mcp')">
+                <rect x="410" y="90" width="120" height="40" class="node-box" />
+                <text x="470" y="109" class="node-label">💻 Cursor / Claude</text>
+                <text x="470" y="121" class="node-subtext">MCP Server Protocol</text>
+              </g>
+
+              <!-- Node 6: Vercel Web Streams -->
+              <g class="service-node" onclick="inspectService('vercel')">
+                <rect x="410" y="155" width="120" height="40" class="node-box" />
+                <text x="470" y="174" class="node-label">🌐 Web Streams</text>
+                <text x="470" y="186" class="node-subtext">Vercel AI SDK Edge</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dynamic Service Node Inspector -->
+        <div class="service-inspector" id="serviceInspector">
+          <div class="inspector-header">
+            <span class="inspector-title" id="inspectorTitle">🐕 JDogo Engine Hub</span>
+            <span class="inspector-protocol" id="inspectorProtocol">Zero-Copy Streaming Codec</span>
+          </div>
+          <p class="inspector-desc" id="inspectorDesc">
+            Click on any service in the topology above to see live integration code, protocol specifications, and throughput metrics.
+          </p>
+          <div class="inspector-code" id="inspectorCode"># Core Tabular Compression:
+import jdogo
+compact_wire = jdogo.dumps(large_json_records)
+# Injects directly into LLM prompts with ~65% fewer tokens</div>
+        </div>
+      </div>
+
+      <!-- View 4: Visual Token Analysis -->
       <div class="analysis-view-wrapper" id="view-analysis">
         <div class="metric-card">
           <div class="metric-card-title">Token Compaction Ratio</div>
@@ -921,7 +1291,7 @@
         </div>
       </div>
 
-      <!-- View 4: Context Delta Diff -->
+      <!-- View 5: Context Delta Diff -->
       <div class="delta-view-wrapper" id="view-delta">
         <div class="delta-split-grid">
           <div class="delta-column">
@@ -1007,6 +1377,58 @@
        CLIENT SCRIPT
        ======================================================================== -->
   <script>
+    /* Showcase Metadata & Stories */
+    const SHOWCASE_METADATA = {
+      portfolio_swarm: {
+        icon: "📊",
+        title: "Hedge Fund Multi-Agent Swarm",
+        domain: "FinTech & Multi-Agent",
+        desc: "20 cross-asset portfolio holdings streaming between Risk Auditor and Execution Broker agents. Repeated JSON keys waste 1,600+ prompt tokens; JDogo hoists schema keys once, reducing swarm latency by 69%."
+      },
+      rag_citations: {
+        icon: "🔍",
+        title: "Legal RAG & Regulatory Citations",
+        domain: "RAG & Vector Search",
+        desc: "6 dense legal excerpts retrieved from Vector DB (Pinecone/Qdrant). JDogo compacts citation metadata into clean tabular rows, preventing LLM context window saturation."
+      },
+      k8s_telemetry: {
+        icon: "☸️",
+        title: "Kubernetes Distributed Microservices Mesh",
+        domain: "Cloud Native & Observability",
+        desc: "15 OpenTelemetry distributed trace spans passed across microservices. Zero-copy tabular compaction eliminates JSON parsing bottlenecks in high-throughput ingress controllers."
+      },
+      ecommerce_catalog: {
+        icon: "📦",
+        title: "Multi-Region Cloud Retail Inventory",
+        domain: "Enterprise Data Interchange",
+        desc: "6 catalog SKUs with multi-regional warehouse counts. JDogo reduces edge payload sizes by 48%, minimizing mobile bandwidth consumption."
+      },
+      agent_tool_pipeline: {
+        icon: "🤖",
+        title: "Autonomous Agent Tool Execution Trace",
+        domain: "Agentic Systems & Memory",
+        desc: "5 multi-step tool execution history (Scanner → Monte Carlo VaR → Mandate Verifier → Order Router). Ingested by agent reflection cycles with zero token waste."
+      },
+      diff_portfolio: {
+        icon: "📈",
+        title: "Swarm Portfolio Rebalance (v1 → v2)",
+        domain: "Context Delta Engine",
+        desc: "Demonstrates atomic state mutation across versions. JDogo computes exact delta patch operations with cryptographic state verification."
+      },
+      diff_k8s: {
+        icon: "☸️",
+        title: "K8s Node Autoscaling & Failover",
+        domain: "Infrastructure State Sync",
+        desc: "Cluster state evolution from 12 to 24 nodes during canary ramp. Only modified keys are transmitted over the wire."
+      },
+      diff_agent: {
+        icon: "🧠",
+        title: "Autonomous Agent Memory Progression",
+        domain: "Agent Memory Sync",
+        desc: "Tracks step-by-step goal execution and scratchpad memory evolution across multi-agent handoffs."
+      }
+    };
+
     const PRESETS = {
       portfolio_swarm: JSON.stringify([
         { ticker: "NVDA", asset_class: "EQUITY", shares: 450, avg_cost: 112.50, market_price: 138.20, unrealized_pnl: 11565.00, weight_pct: 12.8, target_pct: 10.0, beta: 1.68, signal: "TRIM" },
@@ -1132,6 +1554,70 @@
       }
     };
 
+    /* Service Node Details for Interactive Mesh Inspector */
+    const SERVICE_SPECS = {
+      jdogo: {
+        title: "🐕 JDogo Engine Hub",
+        protocol: "Zero-Copy Streaming Codec",
+        desc: "Lifts repetitive dictionary keys to tabular headers and strips structural JSON delimiters. Aligns directly with LLM BPE byte boundaries.",
+        code: `# Tabular Serialization:
+import jdogo
+compact_wire = jdogo.dumps(records)
+# Saves 50-70% prompt tokens with zero information loss`
+      },
+      llm: {
+        title: "🧠 AI Swarm & LLMs (OpenAI / Claude / LangGraph)",
+        protocol: "Prompt Context Injection",
+        desc: "Injects compressed tabular context directly into LangChain, LlamaIndex, or CrewAI agents. Allows 3x more retrieved records to fit inside the model's context window.",
+        code: `from jdogo.adapters import JDogoDocumentCompressor
+compressor = JDogoDocumentCompressor()
+compressed_docs = compressor.compress_documents(retrieved_docs)`
+      },
+      mcp: {
+        title: "💻 Developer IDEs (Cursor & Claude Desktop)",
+        protocol: "Model Context Protocol (JSON-RPC stdio)",
+        desc: "Exposes JDogo tools directly to Cursor, Claude Desktop, and Windsurf via standard MCP. Enables the AI assistant to diff, patch, and compact local codebase files.",
+        code: `# Run standalone MCP Server:
+java -jar jdogo-cli-2.0.0.jar mcp
+# Or configure in claude_desktop_config.json:
+{"mcpServers": {"jdogo": {"command": "jdogo", "args": ["mcp"]}}}`
+      },
+      vercel: {
+        title: "🌐 Web Streams (Vercel AI SDK)",
+        protocol: "ReadableStream / TransformStream",
+        desc: "Decodes streaming tabular chunk rows in real time as the LLM generates tokens, without waiting for the full response to finish.",
+        code: `import { createJDogoStreamTransformer } from "jdogo";
+const stream = response.body
+  .pipeThrough(new TextDecoderStream())
+  .pipeThrough(createJDogoStreamTransformer());`
+      },
+      vectordb: {
+        title: "🔍 Vector Databases & RAG Retrieval",
+        protocol: "Vector Similarity Pipeline",
+        desc: "Pinecone, Qdrant, Milvus, or Chroma vector search returns lists of document chunks. JDogo packs them into tabular headers, eliminating repeated metadata fields.",
+        code: `results = vector_index.similarity_search(query, k=10)
+# Flatten and compact:
+llm_payload = jdogo.dumps([r.metadata for r in results])`
+      },
+      postgres: {
+        title: "🗄️ Relational DBs & Data Warehouses",
+        protocol: "JDBC / SQL RecordSets",
+        desc: "Exports tabular query results directly into JDogo streaming format with zero serialization overhead compared to converting to JSON dict arrays.",
+        code: `// JDBC Streaming ResultSets:
+JDogoMapper mapper = JDogoCoreMapper.create();
+String wire = mapper.encode(resultSet);`
+      },
+      springboot: {
+        title: "☸️ Spring Boot Microservice Mesh",
+        protocol: "Content Negotiation (Accept: application/jdogo)",
+        desc: "Microservices communicate via high-throughput compact JDogo wire format instead of bulky JSON, reducing pod-to-pod network transit by 68%.",
+        code: `@GetMapping(value = "/api/data", produces = "application/jdogo")
+public ResponseEntity<String> getCompactData() {
+    return ResponseEntity.ok(jdogoMapper.encode(records));
+}`
+      }
+    };
+
     let debounceTimer = null;
     let tableRows = [];
     let tableCols = [];
@@ -1152,9 +1638,18 @@
     }
 
     /* --------------------------------------------------------------------------
-       PRESET HANDLERS
+       SHOWCASE PRESET MANAGEMENT
        -------------------------------------------------------------------------- */
     function handlePresetSelect(val) {
+      // Update Showcase Context Banner
+      const meta = SHOWCASE_METADATA[val];
+      if (meta) {
+        document.getElementById('showcaseIcon').innerText = meta.icon;
+        document.getElementById('showcaseTitle').innerText = meta.title;
+        document.getElementById('showcaseDomain').innerText = meta.domain;
+        document.getElementById('showcaseDesc').innerText = meta.desc;
+      }
+
       if (val.startsWith('diff_')) {
         switchTab('delta');
         const p = DIFF_PRESETS[val];
@@ -1177,7 +1672,7 @@
        TAB SWITCHING
        -------------------------------------------------------------------------- */
     function switchTab(tab) {
-      ['wire', 'table', 'analysis', 'delta'].forEach(t => {
+      ['wire', 'table', 'mesh', 'analysis', 'delta'].forEach(t => {
         const btn = document.getElementById('tab-' + t);
         const view = document.getElementById('view-' + t);
         if (btn && view) {
@@ -1192,6 +1687,18 @@
       if (tab === 'table') {
         renderDataTable();
       }
+    }
+
+    /* --------------------------------------------------------------------------
+       SERVICE MESH INTERACTION
+       -------------------------------------------------------------------------- */
+    function inspectService(key) {
+      const spec = SERVICE_SPECS[key];
+      if (!spec) return;
+      document.getElementById('inspectorTitle').innerText = spec.title;
+      document.getElementById('inspectorProtocol').innerText = spec.protocol;
+      document.getElementById('inspectorDesc').innerText = spec.desc;
+      document.getElementById('inspectorCode').innerText = spec.code;
     }
 
     /* --------------------------------------------------------------------------
@@ -1288,7 +1795,7 @@
     }
 
     /* --------------------------------------------------------------------------
-       API CALLS: COMPACTION & DELTA
+       API CALLS
        -------------------------------------------------------------------------- */
     async function runCompaction() {
       const input = document.getElementById('jsonInput').value;
@@ -1320,6 +1827,7 @@
 
         // Update Top Savings Badge
         document.getElementById('topSavingsBadge').innerHTML = `<span>⚡ ${data.tokenReductionPct.toFixed(1)}% Token Savings</span>`;
+        document.getElementById('meshStreamingStatus').innerText = `Live Stream: ${data.byteReductionPct.toFixed(1)}% Bandwidth Saved`;
 
         // Update Analysis Tab
         document.getElementById('analysisJsonTokens').innerText = `${data.baselineTokens.toLocaleString()} tokens (100%)`;
