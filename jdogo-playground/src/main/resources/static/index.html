@@ -2649,7 +2649,7 @@ compact_wire = jdogo.dumps(large_json_records)
     const SHOWCASE_METADATA = {
       portfolio_swarm:     { short: 'Portfolio swarm',     title: 'Multi-agent portfolio handoff', problem: 'Agents pass the same 10 keys on every one of 20 positions.', solution: 'Keys are declared once; each position becomes one pipe-delimited row.' },
       agent_tool_pipeline: { short: 'Tool trace',          title: 'Agent tool-execution trace',    problem: 'Reflection loops re-send full tool history as verbose JSON.', solution: 'Trace compacts to one row per step the model can read directly.' },
-      chat_tool_calls:     { short: 'Chat + tool calls',   title: 'LLM conversation with tool calls', complex: true, problem: 'Chat transcripts nest tool_calls → function → arguments three levels deep.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      chat_tool_calls:     { short: 'Chat + tool calls',   title: 'LLM conversation with tool calls', complex: true, problem: 'Chat transcripts nest tool_calls → function → arguments three levels deep.', solution: 'usage.* becomes dotted columns; tool_calls[]{id,type,function{name,arguments}} is declared once in the header and rows carry only values. Verified lossless.' },
       agent_memory:        { short: 'Agent memory',        title: 'Multi-agent memory & tools',     complex: true, problem: 'Each agent carries tool lists and short/long-term memory objects.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
       llm_guardrails_eval: { short: 'Guardrail evals',     title: 'LLM guardrail benchmark',        problem: 'Batch eval logs repeat every metric name per test.', solution: 'One header, one row per test.' },
       rag_citations:       { short: 'Legal citations',     title: 'Legal RAG citations',            problem: 'Citation metadata is repeated for every retrieved chunk.', solution: 'Flat tabular rows free context-window space for reasoning.' },
@@ -3034,22 +3034,44 @@ public ResponseEntity<String> getCompactData() {
     }
     const _isPrim = v => v === null || ['string', 'number', 'boolean'].includes(typeof v);
     const _isCell = v => _isPrim(v) || (Array.isArray(v) && v.every(_isPrim));
-    /* Array-of-object columns whose elements share one key list get that list
-       declared once in the header: conditions[]{code,display,onset}. */
+    /* Array-of-object columns: the element structure (including child objects and
+       child arrays of objects) is declared once in the header, e.g.
+       tool_calls[]{id,type,function{name,arguments}}, and rows carry only values.
+       Fields whose shape varies between elements (e.g. free-form arguments) stay inline. */
+    const _badName = f => /[,\[\]{}|]/.test(f);
+    function inferShape(elems) {
+      if (!elems.length || !elems.every(_isObj) || !_sameKeys(elems)) return null;
+      const keys = Object.keys(elems[0]);
+      if (!keys.length || keys.some(_badName)) return null;
+      return keys.map(name => {
+        const vals = elems.map(o => o[name]);
+        if (vals.every(v => _isObj(v) && Object.keys(v).length > 0) && _sameKeys(vals)) {
+          const sub = inferShape(vals);
+          if (sub) return { name, kind: 'obj', shape: sub };
+        }
+        if (vals.every(Array.isArray)) {
+          const fl = vals.flat();
+          const sub = fl.length ? inferShape(fl) : null;
+          if (sub) return { name, kind: 'arr', shape: sub };
+        }
+        return { name, kind: 'leaf' };
+      });
+    }
+    const shapeHeader = shape => shape.map(f => f.name + (f.kind === 'obj' ? '{' + shapeHeader(f.shape) + '}' : f.kind === 'arr' ? '[]{' + shapeHeader(f.shape) + '}' : '')).join(',');
+    const encShape = (el, shape) => shape.map(f => f.kind === 'leaf' ? el[f.name] : f.kind === 'obj' ? encShape(el[f.name], f.shape) : el[f.name].map(x => encShape(x, f.shape)));
+    const decShape = (t, shape) => { const o = {}; shape.forEach((f, i) => { o[f.name] = f.kind === 'leaf' ? t[i] : f.kind === 'obj' ? decShape(t[i], f.shape) : t[i].map(x => decShape(x, f.shape)); }); return o; };
     function arrSchemas(flat) {
       const schemas = [];
       const keys = Object.keys(flat[0]);
       keys.forEach(key => {
         const vals = flat.map(r => r[key]);
-        if (!vals.every(Array.isArray)) return;
-        const elems = vals.flat();
-        if (!elems.length || !elems.every(_isObj) || !elems.every(o => Object.keys(o).length > 0)) return;
-        if (!_sameKeys(elems) || !elems.every(o => Object.values(o).every(_isCell))) return;
-        const fields = Object.keys(elems[0]);
-        if (fields.some(f => /[,\[\]{}|]/.test(f))) return;
+        if (!vals.every(v => v === null || Array.isArray(v))) return;
+        const elems = vals.filter(Array.isArray).flat();
+        const fields = inferShape(elems);
+        if (!fields) return;
         const ph = key + '__arr';
         if (keys.includes(ph)) return;
-        schemas.push({ key, ph, fields, header: key + '[]{' + fields.join(',') + '}' });
+        schemas.push({ key, ph, fields, header: key + '[]{' + shapeHeader(fields) + '}' });
       });
       return schemas;
     }
@@ -3060,7 +3082,7 @@ public ResponseEntity<String> getCompactData() {
         Object.keys(r).forEach(k => {
           const s = map[k];
           if (!s) { o[k] = r[k]; return; }
-          o[useHeader ? s.header : s.ph] = r[k].map(el => s.fields.map(f => el[f]));
+          o[useHeader ? s.header : s.ph] = r[k] === null ? null : r[k].map(el => encShape(el, s.fields));
         });
         return o;
       });
@@ -3072,7 +3094,7 @@ public ResponseEntity<String> getCompactData() {
         Object.keys(r).forEach(k => {
           const s = map[k];
           if (!s) { o[k] = r[k]; return; }
-          o[s.key] = r[k].map(t => { const el = {}; s.fields.forEach((f, i) => { el[f] = t[i]; }); return el; });
+          o[s.key] = r[k] === null ? null : r[k].map(t => decShape(t, s.fields));
         });
         return o;
       });
