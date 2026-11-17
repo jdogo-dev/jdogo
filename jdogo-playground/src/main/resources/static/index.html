@@ -3143,6 +3143,7 @@ public ResponseEntity<String> getCompactData() {
     /* Verified optimizer pipeline lives in /jdogo-opt.js. Returns a Response-like object or null to fall back. */
     async function tryHoist(input, mode, baseRes) {
       const cb = document.getElementById('hoistToggle');
+      return null; /* the codec now applies every optimisation itself; stages come from /api/compact */
       if (!cb || !cb.checked || !baseRes.ok || !window.JDogoOpt) return null;
       try {
         const rows = JSON.parse(input);
@@ -3767,22 +3768,30 @@ public ResponseEntity<String> getCompactData() {
       tableRows = [];
       tableCols = [];
 
-      if (!wire || !wire.startsWith("@")) {
+      // The wire format now carries nested structure in its header, so the grid is built from the source JSON.
+      let src = null;
+      try { src = JSON.parse(document.getElementById('jsonInput').value); } catch (e) { src = null; }
+      const list = Array.isArray(src) ? src : (src && typeof src === 'object' ? [src] : null);
+      if (!list || !list.length || !list.every(r => r && typeof r === 'object' && !Array.isArray(r))) {
         tbody.innerHTML = "<tr><td colspan='10' style='color:var(--text-muted); padding:18px;'>No tabular records parsed. Switch to Wire Format to inspect response.</td></tr>";
         document.getElementById('tableRowsMeta').innerText = "0 rows";
         return;
       }
-
-      const lines = wire.split('\n');
-      const headerLine = lines[0].substring(1);
-      tableCols = headerLine.split(',').map(s => s.trim());
-
-      for (let i = 1; i < lines.length; i++) {
-        const line = lines[i].trim();
-        if (!line || line.startsWith("#") || line.startsWith("!")) continue;
-        const cells = line.split('|');
-        tableRows.push(cells);
-      }
+      const cols = [];
+      const flatRows = list.map(r => {
+        const o = {};
+        (function walk(v, path) {
+          if (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length) {
+            Object.keys(v).forEach(k => walk(v[k], path ? path + '.' + k : k));
+          } else {
+            if (!cols.includes(path)) cols.push(path);
+            o[path] = v === null ? '~' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+          }
+        })(r, '');
+        return o;
+      });
+      tableCols = cols;
+      tableRows = flatRows.map(o => cols.map(c => (c in o ? o[c] : '')));
 
       // Compute rich statistical column profiles
       activeColProfiles = computeColumnProfiles(tableRows, tableCols);

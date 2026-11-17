@@ -28,7 +28,8 @@ public class PlaygroundService {
             double tokenReductionPct,
             int baselineBytes,
             int bytes,
-            double byteReductionPct
+            double byteReductionPct,
+            List<Map<String, Object>> stages
     ) {}
 
     public CompactResponse compact(String jsonBody, FormatMode mode) throws Exception {
@@ -42,6 +43,28 @@ public class PlaygroundService {
 
         OptimizedPayload result = optimizer.optimize(data);
 
+        List<Map<String, Object>> stages = new ArrayList<>();
+        if (mode == FormatMode.COMPACT && com.jdogo.core.doc.DocCodec.supports(data)) {
+            Map<String, Object> raw = new LinkedHashMap<>();
+            raw.put("key", "json");
+            raw.put("label", "Raw JSON");
+            raw.put("tokens", result.baselineTokenCount());
+            raw.put("bytes", result.baselineByteSize());
+            raw.put("pct", 0.0);
+            stages.add(raw);
+            for (String[] st : com.jdogo.core.doc.DocCodec.stages(data)) {
+                int tk = com.jdogo.ai.tokenizer.ModelTokenizer.countTokens(st[2], EncodingType.CL100K_BASE);
+                Map<String, Object> m = new LinkedHashMap<>();
+                m.put("key", st[0]);
+                m.put("label", st[1]);
+                m.put("tokens", tk);
+                m.put("bytes", st[2].getBytes(java.nio.charset.StandardCharsets.UTF_8).length);
+                m.put("pct", (1.0 - (double) tk / Math.max(1, result.baselineTokenCount())) * 100.0);
+                m.put("payload", st[2]);
+                stages.add(m);
+            }
+        }
+
         return new CompactResponse(
                 result.content(),
                 result.baselineTokenCount(),
@@ -49,7 +72,8 @@ public class PlaygroundService {
                 result.tokenReductionPercent(),
                 result.baselineByteSize(),
                 result.byteSize(),
-                result.byteReductionPercent()
+                result.byteReductionPercent(),
+                stages
         );
     }
 
