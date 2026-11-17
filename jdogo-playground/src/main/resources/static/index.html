@@ -2035,6 +2035,7 @@
       gap: 8px;
     }
   </style>
+  <link rel="stylesheet" href="/compare.css">
 </head>
 <body>
 
@@ -2050,6 +2051,10 @@
           <span class="nav-badge">Interactive Playground</span>
         </div>
       </a>
+      <div class="view-switch" role="tablist" aria-label="View">
+        <button id="vsPlay" class="active" onclick="setView('play')">Playground</button>
+        <button id="vsCmp" onclick="setView('compare')">Compare</button>
+      </div>
     </div>
 
     <div class="cat-tabs" id="catTabs" role="tablist"></div>
@@ -2495,6 +2500,81 @@ compact_wire = jdogo.dumps(large_json_records)
     </section>
   </main>
 
+  <!-- ========================================================================
+       COMPARE VIEW: JDogo vs JSON vs TOON vs Avro (all numbers measured by /api/compare)
+       ======================================================================== -->
+  <section id="compareView">
+    <div class="cmp-wrap">
+      <div class="cmp-head">
+        <div>
+          <h1>Format comparison</h1>
+          <p>The same data run through JSON, JDogo, TOON and Avro. Size is counted in real BPE tokens and bytes. Speed is measured in-process. Every format must decode back to the original to count as a pass.</p>
+        </div>
+        <div class="cmp-controls">
+          <label>Measure <select id="cmpMetric"><option value="tokens">LLM tokens</option><option value="bytes">Bytes on wire</option></select></label>
+          <label id="cmpTokWrap">Tokenizer <select id="cmpTok"><option value="cl100k">cl100k_base</option><option value="o200k">o200k_base</option></select></label>
+          <label id="cmpSchemaWrap" style="display:none"><input type="checkbox" id="cmpSchema"> Avro incl. schema</label>
+          <label>Timing <select id="cmpPerf2"><option value="light">Quick</option><option value="full">Accurate (slower)</option></select></label>
+          <button class="cmp-btn" id="cmpCustomBtn" title="Uses the JSON currently in the Playground editor">Compare my JSON</button>
+          <button class="cmp-btn primary" id="cmpRunBtn">Run all edge cases</button>
+        </div>
+      </div>
+      <div class="cmp-statusbar"><div id="cmpProgressWrap"><div id="cmpProgress"></div></div><span id="cmpStatus">Ready.</span></div>
+
+      <div>
+        <div class="cmp-section-title"><h2>Scoreboard</h2><span id="cmpScoreNote"></span></div>
+        <div class="cmp-score" id="cmpScore"></div>
+        <div class="cmp-weights">
+          <span>Overall score weights</span>
+          <label>Optimization <input type="range" id="cmpW_opt" min="0" max="100" value="35"><b id="cmpWv_opt">35%</b></label>
+          <label>Reliability <input type="range" id="cmpW_rel" min="0" max="100" value="30"><b id="cmpWv_rel">30%</b></label>
+          <label>Speed <input type="range" id="cmpW_speed" min="0" max="100" value="15"><b id="cmpWv_speed">15%</b></label>
+          <label>Simplicity <input type="range" id="cmpW_simp" min="0" max="100" value="20"><b id="cmpWv_simp">20%</b></label>
+        </div>
+      </div>
+
+      <div>
+        <div class="cmp-section-title"><h2>Edge-case matrix</h2><span>Click a row to see the exact wire output</span></div>
+        <div class="cmp-matrix-wrap" id="cmpMatrix"></div>
+        <div class="cmp-legend">
+          <span><i style="background:rgba(16,185,129,.35)"></i>Smallest lossless result in the row</span>
+          <span><i style="background:#b45309"></i>Lossless, key order changed</span>
+          <span><i style="background:#dc2626"></i>Failed or changed the data</span>
+          <span>Percent shown is the change versus minified JSON</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="cmp-section-title"><h2>Inspect</h2><span>Wire samples, sizes, timings, errors</span></div>
+        <div id="cmpDetail"></div>
+      </div>
+
+      <div>
+        <div class="cmp-section-title"><h2>Throughput at scale</h2><span>2,000-row table</span></div>
+        <div class="cmp-panel" id="cmpPerf"></div>
+      </div>
+
+      <div>
+        <div class="cmp-section-title"><h2>Simplicity rubric</h2><span>Six criteria, half credit for partial</span></div>
+        <div class="cmp-matrix-wrap" id="cmpRubric"></div>
+      </div>
+
+      <div>
+        <div class="cmp-section-title"><h2>How this is measured</h2></div>
+        <div class="cmp-panel"><ul class="cmp-notes">
+          <li><b>Baseline</b> is minified JSON. Pretty-printed JSON is shown in the detail view only.</li>
+          <li><b>Tokens</b> come from JTokkit (real cl100k_base and o200k_base BPE). The main playground's KPI bar uses a lighter regex estimate, so its percentages can differ from these.</li>
+          <li><b>TOON</b> is the reference Java library JToon 2.0.9 (the newest release that runs on Java 17). <b>Avro</b> is Apache Avro 1.12.2 binary encoding with a schema inferred from the data: uniform objects become records, varying or illegal keys become maps, mixed types become unions.</li>
+          <li><b>Avro is binary.</b> For a prompt it would have to be base64 text, so its token column counts the base64 form. Switch to "Bytes on wire" to see raw binary size, with or without the schema.</li>
+          <li><b>JDogo</b> is the compact codec as shipped. <b>JDogo + optimizer</b> is the prototype layer (nested keys, array schemas, constants, dictionary, prefix and delta), verified by decoding in the browser. It has no server-side timing.</li>
+          <li><b>Timing</b> is single-threaded, JIT-warmed, median of repeated runs on one JVM, so the formats are comparable with each other but not with other machines. Runs never overlap.</li>
+          <li><b>Pass</b> means decode(encode(x)) equals x (numbers compared by value). Key order is tracked separately. Cases under 8 JSON tokens are left out of the optimization average because a one-token difference swings the percentage.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- Floating Toast Notifications -->
   <div class="toast-container" id="toastContainer"></div>
 
@@ -2632,6 +2712,7 @@ compact_wire = jdogo.dumps(large_json_records)
        CLIENT SCRIPT
        ======================================================================== -->
   <script src="/jdogo-opt.js"></script>
+  <script src="/compare.js" defer></script>
   <script>
     /* ----------------------------------------------------------------------
        SCENARIO LIBRARY  (categories -> scenarios; `complex` = deeply nested)
@@ -4384,6 +4465,15 @@ public ResponseEntity<String> getCompactData() {
     /* --------------------------------------------------------------------------
        INITIALIZATION
        -------------------------------------------------------------------------- */
+    /* View switch: Playground | Compare */
+    function setView(v) {
+      const cmp = v === 'compare';
+      document.body.classList.toggle('view-compare', cmp);
+      document.getElementById('vsPlay').classList.toggle('active', !cmp);
+      document.getElementById('vsCmp').classList.toggle('active', cmp);
+      if (cmp && window.JDogoCompare) window.JDogoCompare.open();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       const qs = new URLSearchParams(location.search);
       setTheme(qs.get('theme') || localStorage.getItem('jdogo_theme') || 'light');
@@ -4391,6 +4481,7 @@ public ResponseEntity<String> getCompactData() {
       const wanted = qs.get('s');
       handlePresetSelect(wanted && SHOWCASE_METADATA[wanted] ? wanted : 'portfolio_swarm');
       if (qs.get('tab')) switchTab(qs.get('tab'));
+      if (qs.get('view') === 'compare') setView('compare');
 
     });
   </script>

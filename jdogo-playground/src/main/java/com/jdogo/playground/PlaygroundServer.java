@@ -16,6 +16,8 @@ import java.util.concurrent.Executors;
 public class PlaygroundServer {
 
     private final PlaygroundService service = new PlaygroundService();
+    private final ComparisonService comparison = new ComparisonService();
+    private final Object comparisonLock = new Object();   // timings are only meaningful when runs do not overlap
     private HttpServer server;
 
     public static void main(String[] args) throws Exception {
@@ -40,6 +42,9 @@ public class PlaygroundServer {
         server.createContext("/api/compact", new CompactHandler());
         server.createContext("/api/decode", new DecodeHandler());
         server.createContext("/api/diff", new DiffHandler());
+        server.createContext("/api/tokens", new TokensHandler());
+        server.createContext("/api/compare/cases", new CompareCasesHandler());
+        server.createContext("/api/compare", new CompareHandler());
 
         server.start();
     }
@@ -193,6 +198,81 @@ public class PlaygroundServer {
 
                 String deltaWire = service.diff(base, target);
                 sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(Map.of("delta", deltaWire)));
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    private class TokensHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                ComparisonService.Tokens t = comparison.tokens(readBody(exchange));
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(t));
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    private class CompareCasesHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            try {
+                java.util.List<Map<String, Object>> out = new java.util.ArrayList<>();
+                for (ComparisonCases.Case c : ComparisonCases.all()) {
+                    Map<String, Object> m = new java.util.LinkedHashMap<>();
+                    m.put("id", c.id());
+                    m.put("group", c.group());
+                    m.put("title", c.title());
+                    m.put("description", c.description());
+                    m.put("large", c.large());
+                    out.add(m);
+                }
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(out));
+            } catch (Exception e) {
+                sendResponse(exchange, 500, "{\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    private class CompareHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                com.fasterxml.jackson.databind.JsonNode req = service.getObjectMapper().readTree(readBody(exchange));
+                boolean full = "full".equalsIgnoreCase(req.path("perf").asText("light"));
+                ComparisonService.CaseResult result;
+                synchronized (comparisonLock) {
+                    if (req.hasNonNull("caseId")) {
+                        ComparisonCases.Case c = ComparisonCases.find(req.get("caseId").asText()).orElse(null);
+                        if (c == null) {
+                            sendResponse(exchange, 404, "{\"error\":\"Unknown case\"}");
+                            return;
+                        }
+                        result = comparison.run(c.id(), c.group(), c.title(), c.description(), ComparisonCases.toJson(c.data().get()), full);
+                    } else if (req.has("data")) {
+                        String title = req.path("title").asText("Your JSON");
+                        result = comparison.run("custom", "Custom", title, "JSON pasted in the playground editor.", req.get("data").toString(), full);
+                    } else {
+                        sendResponse(exchange, 400, "{\"error\":\"Provide caseId or data\"}");
+                        return;
+                    }
+                }
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(result));
             } catch (PayloadTooLargeException e) {
                 sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
             } catch (Exception e) {
