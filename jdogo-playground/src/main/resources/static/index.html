@@ -459,6 +459,16 @@
     .ba-val { text-align:right; color: var(--text); line-height:1.15; }
     .ba-val b { color: var(--success-text); }
     .ba-val small { display:block; color: var(--text-muted); font-size:10px; }
+    .ba-stages { display:flex; align-items:stretch; gap:6px; margin-top:10px; flex-wrap:wrap; }
+    .ba-stages-label { width:100%; font-size:10px; font-weight:700; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase; }
+    .ba-stage { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:6px 10px; border:1px solid var(--border); background:var(--surface); border-radius:6px; cursor:pointer; font-family:inherit; color:var(--text); text-align:left; }
+    .ba-stage[disabled] { cursor:default; opacity:.8; }
+    .ba-stage.active { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+    .ba-stage-n { font-size:9px; color:var(--text-muted); font-weight:700; }
+    .ba-stage-t { font-size:11px; font-weight:700; }
+    .ba-stage-v { font-size:10px; font-family:var(--font-mono); color:var(--text-muted); }
+    .ba-stage-v b { color:var(--success-text); }
+    .ba-arrow { align-self:center; color:var(--text-muted); font-size:12px; }
     .brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; flex-shrink: 0; }
 
     .cat-tabs {
@@ -2161,6 +2171,7 @@
         <div class="ba-row"><span class="ba-name">Tokens</span><div class="ba-track"><div class="ba-bar before" id="baTokB" style="width:100%"></div><div class="ba-bar after" id="baTokA" style="width:40%"></div></div><div class="ba-val" id="baTokV"></div></div>
         <div class="ba-row"><span class="ba-name">Bytes</span><div class="ba-track"><div class="ba-bar before" id="baByteB" style="width:100%"></div><div class="ba-bar after" id="baByteA" style="width:40%"></div></div><div class="ba-val" id="baByteV"></div></div>
         <div class="ba-row"><span class="ba-name">Est. $/yr</span><div class="ba-track"><div class="ba-bar before" id="baCostB" style="width:100%"></div><div class="ba-bar after" id="baCostA" style="width:40%"></div></div><div class="ba-val" id="baCostV"></div></div>
+        <div class="ba-stages" id="baStages" style="display:none"></div>
       </div>
 
       <!-- View 1: Wire Output -->
@@ -2649,7 +2660,7 @@ compact_wire = jdogo.dumps(large_json_records)
       otel_spans:          { short: 'OTel spans (nested)', title: 'OpenTelemetry spans with attributes', complex: true, problem: 'OTel spans nest resource, attributes and events objects.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
       ecommerce_catalog:   { short: 'Catalog',             title: 'Multi-region catalog & stock',   problem: 'Product feeds repeat field names for every SKU.', solution: 'Header once, one row per SKU.' },
       orders_nested:       { short: 'Orders (nested)',     title: 'Orders with customer, items, shipping', complex: true, problem: 'Orders nest customer → address → geo plus an items[] array.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
-      fhir_patients:       { short: 'FHIR patients',       title: 'FHIR-style patient records',     complex: true, problem: 'Clinical records nest name, conditions[], vitals and medications.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      fhir_patients:       { short: 'FHIR patients',       title: 'FHIR-style patient records',     complex: true, problem: 'Clinical records nest name, conditions[], vitals and medications.', solution: 'Nested paths become dotted columns, and conditions[]{code,display,onset} is declared once in the header; verified lossless and order-preserving.' },
       iot_telemetry:       { short: 'IoT fleet',           title: 'IoT device telemetry',           complex: true, problem: 'Device batches nest site, readings.vib{x,y,z} and alerts[].', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
       diff_portfolio:      { short: 'Portfolio v1 → v2',   title: 'Portfolio rebalance delta',      problem: 'Re-sending full snapshots for small changes wastes context.', solution: 'Send only the changed fields as an atomic delta.' },
       diff_k8s:            { short: 'Cluster failover',    title: 'Cluster state delta',            problem: 'Broadcasting whole cluster state for one node change.', solution: 'Only modified keys travel over the wire.' },
@@ -3021,6 +3032,51 @@ public ResponseEntity<String> getCompactData() {
       const k0 = Object.keys(objs[0]);
       return objs.every(o => { const k = Object.keys(o); return k.length === k0.length && k.every((x, i) => x === k0[i]); });
     }
+    const _isPrim = v => v === null || ['string', 'number', 'boolean'].includes(typeof v);
+    const _isCell = v => _isPrim(v) || (Array.isArray(v) && v.every(_isPrim));
+    /* Array-of-object columns whose elements share one key list get that list
+       declared once in the header: conditions[]{code,display,onset}. */
+    function arrSchemas(flat) {
+      const schemas = [];
+      const keys = Object.keys(flat[0]);
+      keys.forEach(key => {
+        const vals = flat.map(r => r[key]);
+        if (!vals.every(Array.isArray)) return;
+        const elems = vals.flat();
+        if (!elems.length || !elems.every(_isObj) || !elems.every(o => Object.keys(o).length > 0)) return;
+        if (!_sameKeys(elems) || !elems.every(o => Object.values(o).every(_isCell))) return;
+        const fields = Object.keys(elems[0]);
+        if (fields.some(f => /[,\[\]{}|]/.test(f))) return;
+        const ph = key + '__arr';
+        if (keys.includes(ph)) return;
+        schemas.push({ key, ph, fields, header: key + '[]{' + fields.join(',') + '}' });
+      });
+      return schemas;
+    }
+    function applyArrSchemas(flat, schemas, useHeader) {
+      const map = {}; schemas.forEach(s => { map[s.key] = s; });
+      return flat.map(r => {
+        const o = {};
+        Object.keys(r).forEach(k => {
+          const s = map[k];
+          if (!s) { o[k] = r[k]; return; }
+          o[useHeader ? s.header : s.ph] = r[k].map(el => s.fields.map(f => el[f]));
+        });
+        return o;
+      });
+    }
+    function rehydrateArr(rows, schemas) {
+      const map = {}; schemas.forEach(s => { map[s.ph] = s; });
+      return rows.map(r => {
+        const o = {};
+        Object.keys(r).forEach(k => {
+          const s = map[k];
+          if (!s) { o[k] = r[k]; return; }
+          o[s.key] = r[k].map(t => { const el = {}; s.fields.forEach((f, i) => { el[f] = t[i]; }); return el; });
+        });
+        return o;
+      });
+    }
     function hoistRows(rows) {
       if (!Array.isArray(rows) || rows.length < 2 || !rows.every(_isObj) || !_sameKeys(rows)) return null;
       let hoisted = 0;
@@ -3039,9 +3095,11 @@ public ResponseEntity<String> getCompactData() {
         return cols;
       };
       const cols = walk(rows, []);
-      if (!cols || hoisted === 0) return null;
+      if (!cols) return null;
       const flat = rows.map(r => { const o = {}; cols.forEach(p => { o[p.join('.')] = p.reduce((a, k) => a[k], r); }); return o; });
-      return { rows: flat, cols, hoisted };
+      const schemas = arrSchemas(flat);
+      if (hoisted === 0 && schemas.length === 0) return null;
+      return { rows: flat, cols, hoisted, schemas };
     }
     function unflattenRows(flat, cols) {
       return flat.map(r => {
@@ -3056,7 +3114,37 @@ public ResponseEntity<String> getCompactData() {
       const ka = Object.keys(a), kb = Object.keys(b);
       return ka.length === kb.length && ka.every(k => deepEq(a[k], b[k]));
     }
-    /* Returns a Response-like object with merged metrics, or null to fall back. */
+    let _stageSel = null;
+    function renderStages(data) {
+      const el = document.getElementById('baStages');
+      if (!el) return;
+      const st = data.stages;
+      if (!st || st.length < 3) { el.style.display = 'none'; return; }
+      el.style.display = 'flex';
+      const finalKey = st[st.length - 1].key;
+      const active = st.some(s => s.key === _stageSel) ? _stageSel : finalKey;
+      el.innerHTML = '<span class="ba-stages-label">Optimization steps</span>' + st.map((s, i) => {
+        const clickable = s.payload ? ' data-k="' + s.key + '"' : '';
+        return '<button class="ba-stage' + (s.key === active ? ' active' : '') + '"' + clickable + (s.payload ? '' : ' disabled') + '>' +
+          '<span class="ba-stage-n">' + (i + 1) + '</span><span class="ba-stage-t">' + s.label + '</span>' +
+          '<span class="ba-stage-v">' + s.tokens.toLocaleString() + ' tok' + (s.pct ? ' · <b>-' + s.pct.toFixed(1) + '%</b>' : '') + '</span></button>';
+      }).join('<span class="ba-arrow">→</span>');
+      el.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => {
+        _stageSel = b.dataset.k;
+        const s = st.find(x => x.key === _stageSel);
+        document.getElementById('jdogoOutput').value = s.payload;
+        document.getElementById('outputSizeText').innerText = formatBytes(new Blob([s.payload]).size);
+        el.querySelectorAll('.ba-stage').forEach(x => x.classList.toggle('active', x === b));
+      });
+      const cur = st.find(x => x.key === active);
+      if (cur && cur.payload && cur.payload !== data.payload) {
+        document.getElementById('jdogoOutput').value = cur.payload;
+      }
+    }
+    /* Order-aware equality (key order + array order), used for the array-schema stage. */
+    const _sameOrder = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const _post = (mode, body) => fetch('/api/compact?mode=' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+    /* Returns a Response-like object with merged metrics + per-stage numbers, or null to fall back. */
     async function tryHoist(input, mode, baseRes) {
       const cb = document.getElementById('hoistToggle');
       if (!cb || !cb.checked || !baseRes.ok) return null;
@@ -3064,22 +3152,60 @@ public ResponseEntity<String> getCompactData() {
         const rows = JSON.parse(input);
         const hr = hoistRows(rows);
         if (!hr) return null;
-        const r2 = await fetch('/api/compact?mode=' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(hr.rows) });
-        if (!r2.ok) return null;
         const d1 = await baseRes.clone().json();
-        const d2 = await r2.json();
-        if (d2.tokens >= d1.tokens) return null;                       // no gain -> keep plain output
-        const dec = await fetch('/api/decode', { method: 'POST', body: d2.payload });
-        if (!dec.ok) return null;
-        const decoded = await dec.json();
-        if (!deepEq(decoded, hr.rows) || !deepEq(unflattenRows(decoded, hr.cols), rows)) return null; // must be lossless
+        const pct = t => (1 - t / d1.baselineTokens) * 100;
+        const stages = [
+          { key: 'json', label: 'Raw JSON', tokens: d1.baselineTokens, bytes: d1.baselineBytes, pct: 0 },
+          { key: 'plain', label: 'JDogo', tokens: d1.tokens, bytes: d1.bytes, pct: pct(d1.tokens), payload: d1.payload }
+        ];
+        let best = { d: d1, hoisted: 0, arrays: 0 };
+
+        // Stage 3: nested objects -> dotted columns
+        let flatD = null;
+        if (hr.hoisted > 0) {
+          const r2 = await _post(mode, JSON.stringify(hr.rows));
+          if (r2.ok) {
+            const d2 = await r2.json();
+            const dec = await fetch('/api/decode', { method: 'POST', body: d2.payload });
+            if (dec.ok) {
+              const decoded = await dec.json();
+              if (deepEq(decoded, hr.rows) && deepEq(unflattenRows(decoded, hr.cols), rows)) {
+                flatD = d2;
+                stages.push({ key: 'nested', label: '+ Nested keys', tokens: d2.tokens, bytes: d2.bytes, pct: pct(d2.tokens), payload: d2.payload });
+                if (d2.tokens < best.d.tokens) best = { d: d2, hoisted: hr.hoisted, arrays: 0 };
+              }
+            }
+          }
+        }
+
+        // Stage 4: arrays of objects -> schema declared once in the header
+        if (hr.schemas.length) {
+          const r3 = await _post(mode, JSON.stringify(applyArrSchemas(hr.rows, hr.schemas, true)));
+          if (r3.ok) {
+            const d3 = await r3.json();
+            const nlIdx = d3.payload.indexOf('\n');
+            let head = nlIdx < 0 ? d3.payload : d3.payload.slice(0, nlIdx);
+            const rest = nlIdx < 0 ? '' : d3.payload.slice(nlIdx);
+            hr.schemas.forEach(s => { head = head.split(s.header).join(s.ph); });
+            const dec = await fetch('/api/decode', { method: 'POST', body: head + rest });
+            if (dec.ok) {
+              const decoded = await dec.json();
+              const back = unflattenRows(rehydrateArr(decoded, hr.schemas), hr.cols);
+              if (deepEq(back, rows) && _sameOrder(back, rows)) {
+                stages.push({ key: 'arrays', label: '+ Array schemas', tokens: d3.tokens, bytes: d3.bytes, pct: pct(d3.tokens), payload: d3.payload, schemas: hr.schemas.map(s => s.header) });
+                if (d3.tokens < best.d.tokens) best = { d: d3, hoisted: hr.hoisted, arrays: hr.schemas.length };
+              }
+            }
+          }
+        }
+        if (best.d === d1) return null;
         const out = {
-          payload: d2.payload,
-          baselineTokens: d1.baselineTokens, tokens: d2.tokens,
-          tokenReductionPct: (1 - d2.tokens / d1.baselineTokens) * 100,
-          baselineBytes: d1.baselineBytes, bytes: d2.bytes,
-          byteReductionPct: (1 - d2.bytes / d1.baselineBytes) * 100,
-          hoisted: hr.hoisted
+          payload: best.d.payload,
+          baselineTokens: d1.baselineTokens, tokens: best.d.tokens,
+          tokenReductionPct: pct(best.d.tokens),
+          baselineBytes: d1.baselineBytes, bytes: best.d.bytes,
+          byteReductionPct: (1 - best.d.bytes / d1.baselineBytes) * 100,
+          hoisted: best.hoisted, arrays: best.arrays, stages
         };
         return { ok: true, json: async () => out };
       } catch (e) { return null; }
@@ -3151,6 +3277,7 @@ public ResponseEntity<String> getCompactData() {
     }
 
     function handlePresetSelect(val) {
+      _stageSel = null;
       const meta = SHOWCASE_METADATA[val];
       if (!meta) return;
       activeScenario = val;
@@ -3434,7 +3561,8 @@ public ResponseEntity<String> getCompactData() {
         latestMetrics = data;
         updateShape(input);
         const vb = document.getElementById('scenVerify');
-        if (vb) vb.textContent = data.hoisted ? '✓ lossless · ' + data.hoisted + ' nested path' + (data.hoisted > 1 ? 's' : '') + ' hoisted' : '';
+        if (vb) { const bits = []; if (data.hoisted) bits.push(data.hoisted + ' nested path' + (data.hoisted > 1 ? 's' : '')); if (data.arrays) bits.push(data.arrays + ' array schema' + (data.arrays > 1 ? 's' : '')); vb.textContent = bits.length ? '✓ lossless · ' + bits.join(' + ') + ' hoisted' : ''; }
+        renderStages(data);
         updateScenarioNote('<span class="ok">Measured: −' + data.tokenReductionPct.toFixed(1) + '% tokens · −' + data.byteReductionPct.toFixed(1) + '% bytes</span>');
 
         // Dynamic Syntax Waste Inspector & Fleet ROI updates
