@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JDogo 2.0 — Interactive Playground & Structured Context Engine</title>
-  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -444,7 +444,9 @@
     /* ==========================================================================
        CATEGORY TABS + SCENARIO BAR
        ========================================================================== */
-    .brand-logo { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
+    #jdogoOutput, .editor-textarea { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+    #jdogoOutput { white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere; overflow-x: hidden; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; flex-shrink: 0; }
 
     .cat-tabs {
       display: flex;
@@ -2019,7 +2021,7 @@
   <nav class="navbar">
     <div class="nav-left">
       <a href="#" class="nav-brand">
-        <img class="brand-logo" src="/assets/sheet4/opt09_schema_brackets_transparent.png" alt="JDogo" onerror="this.src='/assets/logo.jpg'">
+        <img class="brand-logo" src="/assets/logo.svg" alt="JDogo">
         <div class="nav-brand-text">
           <span class="nav-title">JDogo 2.0</span>
           <span class="nav-badge">Interactive Playground</span>
