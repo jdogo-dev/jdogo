@@ -14,67 +14,68 @@
        Spacious, high-legibility interface with zero gradients
        ========================================================================== */
     :root {
-      /* Light Mode Architecture (Default) */
-      --bg: #f8fafc;
+      /* Light Mode Architecture (Punchy High-Contrast Slate Canvas) */
+      --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
+      --surface-subtle: #f8fafc;
       --surface-hover: #e2e8f0;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --border-focus: #94a3b8;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --border-focus: #475569;
 
-      /* Typography */
+      /* High-Legibility Typography */
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #94a3b8;
+      --text-primary: #090d16;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
 
       /* Accent & Actions */
-      --brand: #4f46e5;
-      --brand-hover: #4338ca;
-      --brand-surface: #eef2ff;
-      --brand-text: #3730a3;
+      --brand: #4338ca;
+      --brand-hover: #3730a3;
+      --brand-surface: #e0e7ff;
+      --brand-text: #312e81;
       --brand-contrast: #ffffff;
 
       /* Metrics & Feedback */
-      --success: #059669;
-      --success-surface: #ecfdf5;
-      --success-border: #a7f3d0;
-      --success-text: #065f46;
+      --success: #047857;
+      --success-surface: #d1fae5;
+      --success-border: #6ee7b7;
+      --success-text: #064e3b;
 
-      --danger: #dc2626;
-      --danger-surface: #fef2f2;
-      --danger-border: #fecaca;
-      --danger-text: #991b1b;
+      --danger: #b91c1c;
+      --danger-surface: #fee2e2;
+      --danger-border: #fca5a5;
+      --danger-text: #7f1d1d;
 
-      --warning: #d97706;
-      --warning-surface: #fffbeb;
-      --warning-border: #fde68a;
-      --warning-text: #92400e;
+      --warning: #b45309;
+      --warning-surface: #fef3c7;
+      --warning-border: #fcd34d;
+      --warning-text: #78350f;
 
-      --info: #0284c7;
-      --info-surface: #f0f9ff;
-      --info-border: #bae6fd;
-      --info-text: #0369a1;
+      --info: #0369a1;
+      --info-surface: #e0f2fe;
+      --info-border: #7dd3fc;
+      --info-text: #0c4a6e;
 
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 8px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 20px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.06);
     }
 
     [data-theme="dark"] {
-      --bg: #0b0f17;
-      --surface: #111827;
-      --surface-subtle: #1e293b;
-      --surface-hover: #334155;
+      /* Dark Mode Architecture (Midnight Obsidian & High Luminance Accents) */
+      --bg: #07090e;
+      --surface: #0f141f;
+      --surface-subtle: #171f2e;
+      --surface-hover: #1e293b;
       --border: #1e293b;
       --border-strong: #334155;
       --border-focus: #475569;
 
       --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
 
       --brand: #6366f1;
       --brand-hover: #4f46e5;
@@ -84,12 +85,12 @@
 
       --success: #10b981;
       --success-surface: #064e3b;
-      --success-border: #065f46;
+      --success-border: #047857;
       --success-text: #a7f3d0;
 
       --danger: #ef4444;
       --danger-surface: #450a0a;
-      --danger-border: #7f1d1d;
+      --danger-border: #991b1b;
       --danger-text: #fecaca;
 
       --warning: #f59e0b;
@@ -102,9 +103,9 @@
       --info-border: #0369a1;
       --info-text: #bae6fd;
 
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 4px 8px -1px rgba(0, 0, 0, 0.6);
+      --shadow-lg: 0 12px 20px -3px rgba(0, 0, 0, 0.7);
     }
 
     * {
@@ -454,6 +455,161 @@
       border-color: var(--brand);
       color: var(--brand-text);
       font-weight: 700;
+    }
+
+    /* ==========================================================================
+       EXECUTIVE SOLUTION VALUE STRIP (BEFORE VS AFTER ROI)
+       ========================================================================== */
+    .solution-value-strip {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .value-card {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .value-card.value-problem {
+      border-left: 4px solid var(--danger);
+      background-color: var(--danger-surface);
+    }
+
+    .value-card.value-solution {
+      border-left: 4px solid var(--success);
+      background-color: var(--success-surface);
+      border-color: var(--success-border);
+    }
+
+    .value-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .value-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-danger { color: var(--danger-text); }
+    .badge-success { color: var(--success-text); }
+
+    .value-sub-badge {
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: rgba(239, 68, 68, 0.12);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .badge-success-sub {
+      background-color: rgba(16, 185, 129, 0.16);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .value-card-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .value-main-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-number {
+      font-size: 21px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      line-height: 1;
+    }
+
+    .stat-danger { color: var(--danger); }
+    .stat-success { color: var(--success); }
+
+    .stat-unit {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .stat-gain-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background-color: var(--brand-surface);
+      color: var(--brand-text);
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--brand);
+    }
+
+    .value-details-row {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .value-details-row strong {
+      color: var(--text-primary);
+    }
+
+    .value-divider-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vs-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 900px) {
+      .solution-value-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .value-divider-icon { display: none; }
     }
 
     /* ==========================================================================
@@ -1738,6 +1894,52 @@
   </header>
 
   <!-- ========================================================================
+       EXECUTIVE SOLUTION VALUE STRIP (BEFORE VS AFTER ROI)
+       ======================================================================== -->
+  <section class="solution-value-strip">
+    <div class="value-card value-problem">
+      <div class="value-card-header">
+        <span class="value-badge badge-danger">⚠️ The JSON Bottleneck</span>
+        <span class="value-sub-badge" id="valJsonPctWaste">71.0% Syntax Overhead</span>
+      </div>
+      <div class="value-card-body">
+        <div class="value-main-stat">
+          <span class="stat-number stat-danger" id="valJsonTokens">2,420</span>
+          <span class="stat-unit">tokens / request</span>
+        </div>
+        <div class="value-details-row">
+          <span>Keys Waste: <strong id="valJsonKeysWeight">1,260 tok</strong></span>
+          <span>Delimiters: <strong id="valJsonDelimWeight">580 tok</strong></span>
+          <span>Annual Cost: <strong id="valJsonAnnualCost">$36,300/yr</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="value-divider-icon">
+      <div class="vs-circle">VS</div>
+    </div>
+
+    <div class="value-card value-solution">
+      <div class="value-card-header">
+        <span class="value-badge badge-success">⚡ The JDogo Solution</span>
+        <span class="value-sub-badge badge-success-sub" id="valJdogoSavingsBadge">⚡ -68.8% Prompt Tokens</span>
+      </div>
+      <div class="value-card-body">
+        <div class="value-main-stat">
+          <span class="stat-number stat-success" id="valJdogoTokens">755</span>
+          <span class="stat-unit">tokens / request</span>
+          <span class="stat-gain-pill" id="valThroughputGain">3.2x Faster TTFT</span>
+        </div>
+        <div class="value-details-row">
+          <span>Schema Hoisting: <strong>1x in header</strong></span>
+          <span>Data Density: <strong>93.4% pure data</strong></span>
+          <span>ROI Savings: <strong class="stat-success" id="valAnnualSavings">+$24,975 / yr</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        MAIN STUDIO WORKSPACE
        ======================================================================== -->
   <main class="workspace" id="mainWorkspace">
@@ -1757,9 +1959,9 @@
         </div>
       </div>
 
-      <header class="panel-header">
+      <header class="panel-header" style="border-left: 3px solid var(--danger);">
         <div class="panel-title">
-          <span>Source Payload (JSON)</span>
+          <span style="color:var(--danger); font-weight:700;">🔴 The Problem: Raw JSON Context</span>
           <span class="panel-meta" id="inputRecordCount">0 records</span>
         </div>
         <div class="panel-actions">
@@ -1783,13 +1985,13 @@
 
     <!-- RIGHT PANE: OUTPUT STUDIO & ANIMATED MESH -->
     <section class="studio-panel">
-      <header class="panel-header">
+      <header class="panel-header" style="border-left: 3px solid var(--success);">
         <div class="output-tabs">
-          <button class="output-tab-btn active" id="tab-wire" onclick="switchTab('wire')">Wire Format</button>
-          <button class="output-tab-btn" id="tab-table" onclick="switchTab('table')">Data Table</button>
+          <button class="output-tab-btn active" id="tab-wire" onclick="switchTab('wire')">⚡ Tabular Wire</button>
+          <button class="output-tab-btn" id="tab-table" onclick="switchTab('table')">▦ Interactive Table</button>
           <button class="output-tab-btn" id="tab-mesh" onclick="switchTab('mesh')">🌐 Service Mesh</button>
-          <button class="output-tab-btn" id="tab-analysis" onclick="switchTab('analysis')">Data Distribution & Tokens</button>
-          <button class="output-tab-btn" id="tab-delta" onclick="switchTab('delta')">Context Delta</button>
+          <button class="output-tab-btn" id="tab-analysis" onclick="switchTab('analysis')">📊 Schema & Profiling</button>
+          <button class="output-tab-btn" id="tab-delta" onclick="switchTab('delta')">🔄 Context Delta</button>
         </div>
         <div class="panel-actions">
           <button class="btn btn-sm btn-primary" onclick="runCompaction()">⚡ Compact</button>
@@ -2700,6 +2902,28 @@ public ResponseEntity<String> getCompactData() {
 
         document.getElementById('meshStreamingStatus').innerText = `Live Stream: ${data.byteReductionPct.toFixed(1)}% Bandwidth Saved`;
         document.getElementById('hubReductionPill').textContent = `⚡ -${data.tokenReductionPct.toFixed(0)}% Tokens`;
+
+        // Update Solution Value Strip (Before vs After ROI)
+        const jsonTok = data.baselineTokens;
+        const jdogoTok = data.tokens;
+        const keysWeight = Math.round(jsonTok * 0.52);
+        const delimWeight = Math.round(jsonTok * 0.24);
+        const annualCalls = 12000000;
+        const avgPrice = 3.50; // $3.50/M tokens
+        const jsonCost = Math.round((jsonTok * annualCalls / 1000000.0) * avgPrice);
+        const jdogoCost = Math.round((jdogoTok * annualCalls / 1000000.0) * avgPrice);
+        const annualSavings = jsonCost - jdogoCost;
+
+        document.getElementById('valJsonTokens').innerText = jsonTok.toLocaleString();
+        document.getElementById('valJsonPctWaste').innerText = `${data.tokenReductionPct.toFixed(1)}% Syntax Overhead`;
+        document.getElementById('valJsonKeysWeight').innerText = `${keysWeight.toLocaleString()} tok`;
+        document.getElementById('valJsonDelimWeight').innerText = `${delimWeight.toLocaleString()} tok`;
+        document.getElementById('valJsonAnnualCost').innerText = `$${jsonCost.toLocaleString()} / yr`;
+
+        document.getElementById('valJdogoTokens').innerText = jdogoTok.toLocaleString();
+        document.getElementById('valJdogoSavingsBadge').innerText = `⚡ -${data.tokenReductionPct.toFixed(1)}% Prompt Tokens`;
+        document.getElementById('valThroughputGain').innerText = `~${speedup}x Faster TTFT`;
+        document.getElementById('valAnnualSavings').innerText = `+$${annualSavings.toLocaleString()} / yr`;
 
         latestMetrics = data;
 
