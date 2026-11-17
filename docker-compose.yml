@@ -1,0 +1,53 @@
+# =========================================================================
+# JDogo 2.0 Local Orchestration Stack
+# Services:
+#   1. jdogo-playground: Web Studio & Context API (Port 8090)
+#   2. redis: Distributed Multi-Tenant Context Store (Port 6379)
+# =========================================================================
+
+version: '3.8'
+
+services:
+  playground:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jdogo-playground
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    environment:
+      - PORT=8090
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JVM_OPTS=-Xms64m -Xmx512m -XX:+UseG1GC
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - jdogo-network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: jdogo-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --save 60 1
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - jdogo-network
+
+volumes:
+  redis_data:
+    driver: local
+
+networks:
+  jdogo-network:
+    driver: bridge
