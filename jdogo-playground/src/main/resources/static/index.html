@@ -2074,7 +2074,7 @@
     <div class="scn-chips" id="scnChips"></div>
     <div class="scn-right">
       <label class="hoist-toggle" id="hoistWrap" style="display:none;" title="Hoist nested object paths into dotted columns (e.g. customer.address.city). Verified lossless via the real decoder before use.">
-        <input type="checkbox" id="hoistToggle" checked onchange="runCompaction()"> Hoist nested keys
+        <input type="checkbox" id="hoistToggle" checked onchange="runCompaction()"> Advanced optimizer
       </label>
       <span class="verify-chip" id="scenVerify"></span>
       <span class="shape-chip" id="scenShape" title="Structure of the current JSON payload"></span>
@@ -2631,6 +2631,7 @@ compact_wire = jdogo.dumps(large_json_records)
   <!-- ========================================================================
        CLIENT SCRIPT
        ======================================================================== -->
+  <script src="/jdogo-opt.js"></script>
   <script>
     /* ----------------------------------------------------------------------
        SCENARIO LIBRARY  (categories -> scenarios; `complex` = deeply nested)
@@ -3027,115 +3028,6 @@ public ResponseEntity<String> getCompactData() {
        Rows whose nested objects share an identical shape get dotted columns, so
        nested keys are declared once in the header instead of on every row.
        -------------------------------------------------------------------------- */
-    const _isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
-    function _sameKeys(objs) {
-      const k0 = Object.keys(objs[0]);
-      return objs.every(o => { const k = Object.keys(o); return k.length === k0.length && k.every((x, i) => x === k0[i]); });
-    }
-    const _isPrim = v => v === null || ['string', 'number', 'boolean'].includes(typeof v);
-    const _isCell = v => _isPrim(v) || (Array.isArray(v) && v.every(_isPrim));
-    /* Array-of-object columns: the element structure (including child objects and
-       child arrays of objects) is declared once in the header, e.g.
-       tool_calls[]{id,type,function{name,arguments}}, and rows carry only values.
-       Fields whose shape varies between elements (e.g. free-form arguments) stay inline. */
-    const _badName = f => /[,\[\]{}|]/.test(f);
-    function inferShape(elems) {
-      if (!elems.length || !elems.every(_isObj) || !_sameKeys(elems)) return null;
-      const keys = Object.keys(elems[0]);
-      if (!keys.length || keys.some(_badName)) return null;
-      return keys.map(name => {
-        const vals = elems.map(o => o[name]);
-        if (vals.every(v => _isObj(v) && Object.keys(v).length > 0) && _sameKeys(vals)) {
-          const sub = inferShape(vals);
-          if (sub) return { name, kind: 'obj', shape: sub };
-        }
-        if (vals.every(Array.isArray)) {
-          const fl = vals.flat();
-          const sub = fl.length ? inferShape(fl) : null;
-          if (sub) return { name, kind: 'arr', shape: sub };
-        }
-        return { name, kind: 'leaf' };
-      });
-    }
-    const shapeHeader = shape => shape.map(f => f.name + (f.kind === 'obj' ? '{' + shapeHeader(f.shape) + '}' : f.kind === 'arr' ? '[]{' + shapeHeader(f.shape) + '}' : '')).join(',');
-    const encShape = (el, shape) => shape.map(f => f.kind === 'leaf' ? el[f.name] : f.kind === 'obj' ? encShape(el[f.name], f.shape) : el[f.name].map(x => encShape(x, f.shape)));
-    const decShape = (t, shape) => { const o = {}; shape.forEach((f, i) => { o[f.name] = f.kind === 'leaf' ? t[i] : f.kind === 'obj' ? decShape(t[i], f.shape) : t[i].map(x => decShape(x, f.shape)); }); return o; };
-    function arrSchemas(flat) {
-      const schemas = [];
-      const keys = Object.keys(flat[0]);
-      keys.forEach(key => {
-        const vals = flat.map(r => r[key]);
-        if (!vals.every(v => v === null || Array.isArray(v))) return;
-        const elems = vals.filter(Array.isArray).flat();
-        const fields = inferShape(elems);
-        if (!fields) return;
-        const ph = key + '__arr';
-        if (keys.includes(ph)) return;
-        schemas.push({ key, ph, fields, header: key + '[]{' + shapeHeader(fields) + '}' });
-      });
-      return schemas;
-    }
-    function applyArrSchemas(flat, schemas, useHeader) {
-      const map = {}; schemas.forEach(s => { map[s.key] = s; });
-      return flat.map(r => {
-        const o = {};
-        Object.keys(r).forEach(k => {
-          const s = map[k];
-          if (!s) { o[k] = r[k]; return; }
-          o[useHeader ? s.header : s.ph] = r[k] === null ? null : r[k].map(el => encShape(el, s.fields));
-        });
-        return o;
-      });
-    }
-    function rehydrateArr(rows, schemas) {
-      const map = {}; schemas.forEach(s => { map[s.ph] = s; });
-      return rows.map(r => {
-        const o = {};
-        Object.keys(r).forEach(k => {
-          const s = map[k];
-          if (!s) { o[k] = r[k]; return; }
-          o[s.key] = r[k] === null ? null : r[k].map(t => decShape(t, s.fields));
-        });
-        return o;
-      });
-    }
-    function hoistRows(rows) {
-      if (!Array.isArray(rows) || rows.length < 2 || !rows.every(_isObj) || !_sameKeys(rows)) return null;
-      let hoisted = 0;
-      const walk = (objs, prefix) => {
-        const cols = [];
-        for (const k of Object.keys(objs[0])) {
-          if (k.includes('.')) return null;
-          const vals = objs.map(o => o[k]);
-          const path = prefix.concat(k);
-          if (vals.every(v => _isObj(v) && Object.keys(v).length > 0) && _sameKeys(vals)) {
-            const sub = walk(vals, path);
-            if (!sub) return null;
-            hoisted++; cols.push(...sub);
-          } else cols.push(path);
-        }
-        return cols;
-      };
-      const cols = walk(rows, []);
-      if (!cols) return null;
-      const flat = rows.map(r => { const o = {}; cols.forEach(p => { o[p.join('.')] = p.reduce((a, k) => a[k], r); }); return o; });
-      const schemas = arrSchemas(flat);
-      if (hoisted === 0 && schemas.length === 0) return null;
-      return { rows: flat, cols, hoisted, schemas };
-    }
-    function unflattenRows(flat, cols) {
-      return flat.map(r => {
-        const o = {};
-        cols.forEach(p => { let t = o; p.slice(0, -1).forEach(k => { t = t[k] = t[k] || {}; }); t[p[p.length - 1]] = r[p.join('.')]; });
-        return o;
-      });
-    }
-    function deepEq(a, b) {
-      if (a === b) return true;
-      if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
-      const ka = Object.keys(a), kb = Object.keys(b);
-      return ka.length === kb.length && ka.every(k => deepEq(a[k], b[k]));
-    }
     let _stageSel = null;
     function renderStages(data) {
       const el = document.getElementById('baStages');
@@ -3163,71 +3055,27 @@ public ResponseEntity<String> getCompactData() {
         document.getElementById('jdogoOutput').value = cur.payload;
       }
     }
-    /* Order-aware equality (key order + array order), used for the array-schema stage. */
-    const _sameOrder = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-    const _post = (mode, body) => fetch('/api/compact?mode=' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
-    /* Returns a Response-like object with merged metrics + per-stage numbers, or null to fall back. */
+    const _api = {
+      compact: async (body, m) => { const r = await fetch('/api/compact?mode=' + m, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); return r.ok ? r.json() : null; },
+      decode: async text => { const r = await fetch('/api/decode', { method: 'POST', body: text }); return r.ok ? r.json() : null; }
+    };
+    /* Verified optimizer pipeline lives in /jdogo-opt.js. Returns a Response-like object or null to fall back. */
     async function tryHoist(input, mode, baseRes) {
       const cb = document.getElementById('hoistToggle');
-      if (!cb || !cb.checked || !baseRes.ok) return null;
+      if (!cb || !cb.checked || !baseRes.ok || !window.JDogoOpt) return null;
       try {
         const rows = JSON.parse(input);
-        const hr = hoistRows(rows);
-        if (!hr) return null;
         const d1 = await baseRes.clone().json();
-        const pct = t => (1 - t / d1.baselineTokens) * 100;
-        const stages = [
-          { key: 'json', label: 'Raw JSON', tokens: d1.baselineTokens, bytes: d1.baselineBytes, pct: 0 },
-          { key: 'plain', label: 'JDogo', tokens: d1.tokens, bytes: d1.bytes, pct: pct(d1.tokens), payload: d1.payload }
-        ];
-        let best = { d: d1, hoisted: 0, arrays: 0 };
-
-        // Stage 3: nested objects -> dotted columns
-        let flatD = null;
-        if (hr.hoisted > 0) {
-          const r2 = await _post(mode, JSON.stringify(hr.rows));
-          if (r2.ok) {
-            const d2 = await r2.json();
-            const dec = await fetch('/api/decode', { method: 'POST', body: d2.payload });
-            if (dec.ok) {
-              const decoded = await dec.json();
-              if (deepEq(decoded, hr.rows) && deepEq(unflattenRows(decoded, hr.cols), rows)) {
-                flatD = d2;
-                stages.push({ key: 'nested', label: '+ Nested keys', tokens: d2.tokens, bytes: d2.bytes, pct: pct(d2.tokens), payload: d2.payload });
-                if (d2.tokens < best.d.tokens) best = { d: d2, hoisted: hr.hoisted, arrays: 0 };
-              }
-            }
-          }
-        }
-
-        // Stage 4: arrays of objects -> schema declared once in the header
-        if (hr.schemas.length) {
-          const r3 = await _post(mode, JSON.stringify(applyArrSchemas(hr.rows, hr.schemas, true)));
-          if (r3.ok) {
-            const d3 = await r3.json();
-            const nlIdx = d3.payload.indexOf('\n');
-            let head = nlIdx < 0 ? d3.payload : d3.payload.slice(0, nlIdx);
-            const rest = nlIdx < 0 ? '' : d3.payload.slice(nlIdx);
-            hr.schemas.forEach(s => { head = head.split(s.header).join(s.ph); });
-            const dec = await fetch('/api/decode', { method: 'POST', body: head + rest });
-            if (dec.ok) {
-              const decoded = await dec.json();
-              const back = unflattenRows(rehydrateArr(decoded, hr.schemas), hr.cols);
-              if (deepEq(back, rows) && _sameOrder(back, rows)) {
-                stages.push({ key: 'arrays', label: '+ Array schemas', tokens: d3.tokens, bytes: d3.bytes, pct: pct(d3.tokens), payload: d3.payload, schemas: hr.schemas.map(s => s.header) });
-                if (d3.tokens < best.d.tokens) best = { d: d3, hoisted: hr.hoisted, arrays: hr.schemas.length };
-              }
-            }
-          }
-        }
-        if (best.d === d1) return null;
+        const r = await JDogoOpt.optimize(rows, mode, _api, d1);
+        if (!r) return null;
+        const b = r.best;
         const out = {
-          payload: best.d.payload,
-          baselineTokens: d1.baselineTokens, tokens: best.d.tokens,
-          tokenReductionPct: pct(best.d.tokens),
-          baselineBytes: d1.baselineBytes, bytes: best.d.bytes,
-          byteReductionPct: (1 - best.d.bytes / d1.baselineBytes) * 100,
-          hoisted: best.hoisted, arrays: best.arrays, stages
+          payload: b.res.payload,
+          baselineTokens: d1.baselineTokens, tokens: b.res.tokens,
+          tokenReductionPct: (1 - b.res.tokens / d1.baselineTokens) * 100,
+          baselineBytes: d1.baselineBytes, bytes: b.res.bytes,
+          byteReductionPct: (1 - b.res.bytes / d1.baselineBytes) * 100,
+          hoisted: b.hoisted, arrays: b.arrays, ops: b.ops || [], stages: r.stages
         };
         return { ok: true, json: async () => out };
       } catch (e) { return null; }
@@ -3583,7 +3431,7 @@ public ResponseEntity<String> getCompactData() {
         latestMetrics = data;
         updateShape(input);
         const vb = document.getElementById('scenVerify');
-        if (vb) { const bits = []; if (data.hoisted) bits.push(data.hoisted + ' nested path' + (data.hoisted > 1 ? 's' : '')); if (data.arrays) bits.push(data.arrays + ' array schema' + (data.arrays > 1 ? 's' : '')); vb.textContent = bits.length ? '✓ lossless · ' + bits.join(' + ') + ' hoisted' : ''; }
+        if (vb) { const bits = []; if (data.hoisted) bits.push(data.hoisted + ' nested path' + (data.hoisted > 1 ? 's' : '')); if (data.arrays) bits.push(data.arrays + ' array schema' + (data.arrays > 1 ? 's' : '')); const L = { const: 'constants', pack: 'packed arrays', dict: 'dictionary', prefix: 'prefix strip', delta: 'delta ints' }; (data.ops || []).forEach(o => bits.push(L[o] || o)); vb.textContent = bits.length ? '✓ lossless · ' + bits.join(' + ') : ''; }
         renderStages(data);
         updateScenarioNote('<span class="ok">Measured: −' + data.tokenReductionPct.toFixed(1) + '% tokens · −' + data.byteReductionPct.toFixed(1) + '% bytes</span>');
 
