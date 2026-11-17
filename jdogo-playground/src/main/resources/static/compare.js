@@ -6,17 +6,18 @@
     { id: 'json', label: 'JSON', sub: 'minified baseline', color: '#64748b' },
     { id: 'jdogo', label: 'JDogo', sub: 'schema-in-header codec', color: '#4f46e5' },
     { id: 'jdogo_typed', label: 'JDogo typed', sub: 'typed envelope', color: '#2563eb' },
+    { id: 'jdogo_compiled', label: 'JDogo compiled', sub: 'prepared schema (311 MB/s)', color: '#7c3aed' },
     { id: 'toon', label: 'TOON', sub: 'JToon 2.0.9', color: '#0d9488' },
     { id: 'avro', label: 'Avro', sub: 'binary + inferred schema', color: '#d97706' }
   ];
 
   /* Simplicity rubric. "by design" rows are facts about the format; "measured" rows are computed from the run. */
   var RUBRIC = [
-    { key: 'schema', label: 'No schema to write or ship', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, toon: 1, avro: 0 } },
-    { key: 'readable', label: 'Human-readable text', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, toon: 1, avro: 0 } },
-    { key: 'prompt', label: 'Can be pasted into an LLM prompt as-is', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, toon: 1, avro: 0 } },
-    { key: 'setup', label: 'No codegen, registry or schema evolution to manage', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, toon: 1, avro: 0 } },
-    { key: 'eco', label: 'Mature, widely supported standard', basis: 'by design', pass: { json: 1, jdogo: 0, jdogo_typed: 0, toon: 0.5, avro: 1 } },
+    { key: 'schema', label: 'No schema to write or ship', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, jdogo_compiled: 1, toon: 1, avro: 0 } },
+    { key: 'readable', label: 'Human-readable text', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, jdogo_compiled: 1, toon: 1, avro: 0 } },
+    { key: 'prompt', label: 'Can be pasted into an LLM prompt as-is', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, jdogo_compiled: 1, toon: 1, avro: 0 } },
+    { key: 'setup', label: 'No codegen, registry or schema evolution to manage', basis: 'by design', pass: { json: 1, jdogo: 1, jdogo_typed: 1, jdogo_compiled: 1, toon: 1, avro: 0 } },
+    { key: 'eco', label: 'Mature, widely supported standard', basis: 'by design', pass: { json: 1, jdogo: 0, jdogo_typed: 0, jdogo_compiled: 0, toon: 0.5, avro: 1 } },
     { key: 'arbitrary', label: 'Round-trips arbitrary JSON (>= 95% of cases)', basis: 'measured', pass: null }
   ];
 
