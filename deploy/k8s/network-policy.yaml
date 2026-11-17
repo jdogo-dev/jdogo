@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: jdogo-redis-isolation
+spec:
+  podSelector:
+    matchLabels:
+      app: jdogo-redis
+  policyTypes:
+    - Ingress
+  ingress:
+    # Only allow inbound TCP connections on port 6379 from pods labeled app: jdogo-studio or agents
+    - from:
+        - podSelector:
+            matchLabels:
+              app: jdogo-studio
+      ports:
+        - protocol: TCP
+          port: 6379

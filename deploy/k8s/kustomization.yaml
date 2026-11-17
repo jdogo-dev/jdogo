@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+metadata:
+  name: jdogo-cluster-deployment
+
+namespace: jdogo-system
+
+resources:
+  - jdogo-studio-deployment.yaml
+  - jdogo-studio-service.yaml
+  - redis-statefulset.yaml
+  - network-policy.yaml
+
+commonLabels:
+  app.kubernetes.io/part-of: jdogo-ecosystem
+  app.kubernetes.io/version: "2.0.0"

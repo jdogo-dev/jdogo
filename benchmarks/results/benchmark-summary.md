@@ -6,6 +6,8 @@
 
 ## 1. Token Efficiency Comparison
 
+![Token Savings Chart](token_savings_chart.svg)
+
 | Dataset | Format | Tokens | vs JSON | vs TOON |
 |---|---|---|---|---|
 | Flat_Customers_100 | JDogo_Compact | 2203 | -35.1% | -4.5% |
@@ -22,6 +24,9 @@
 | Uniform_Table_500 | Minified_JSON | 27119 | +0.0% | +68.0% |
 
 ## 2. Serialization Performance (Throughput & Latency)
+
+![Serialization Throughput Chart](throughput_chart.svg)
+
 
 | Dataset | Format | Ops/sec | Avg Latency (µs) | Payload Bytes |
 |---|---|---|---|---|
