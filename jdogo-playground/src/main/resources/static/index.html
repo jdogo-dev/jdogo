@@ -442,102 +442,116 @@
     }
 
     /* ==========================================================================
-       SCENARIO CONTEXT & ENTERPRISE ARCHITECTURE STRIP
+       CATEGORY TABS + SCENARIO BAR
        ========================================================================== */
-    .scenario-context-strip {
-      background-color: var(--surface-subtle);
-      border-bottom: 1px solid var(--border);
-      padding: 6px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      font-size: 12px;
-      min-height: 40px;
-      flex-shrink: 0;
-    }
+    .brand-logo { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; }
 
-    .scenario-context-left {
+    .cat-tabs {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .scenario-context-icon {
-      font-size: 18px;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-
-    .scenario-context-meta {
-      display: flex;
-      flex-direction: column;
+      align-items: stretch;
       gap: 2px;
-      min-width: 0;
-      overflow: hidden;
+      height: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+
+    .cat-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 0 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.12s ease, border-color 0.12s ease;
+    }
+    .cat-tab:hover { color: var(--text-primary); }
+    .cat-tab.active {
+      color: var(--brand);
+      font-weight: 700;
+      border-bottom-color: var(--brand);
     }
 
-    .scenario-context-headline {
+    .scenario-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-primary);
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 20px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
-    .scenario-domain-tag {
+    .scn-chips { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
+
+    .scn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background-color: var(--surface);
       border: 1px solid var(--border-strong);
-      color: var(--brand);
-      font-size: 10px;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .scn-chip:hover { border-color: var(--brand); color: var(--brand); }
+    .scn-chip.active {
+      background-color: var(--brand-surface);
+      border-color: var(--brand);
+      color: var(--brand-text);
       font-weight: 600;
-      padding: 1px 6px;
+    }
+    .nest-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 0 5px;
       border-radius: 3px;
-      text-transform: uppercase;
+      border: 1px solid currentColor;
+      opacity: 0.85;
       letter-spacing: 0.3px;
     }
 
-    .scenario-context-desc {
-      font-size: 11.5px;
+    .shape-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
       color: var(--text-secondary);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .scen-prob {
-      color: var(--text-secondary);
-    }
-
-    .scen-arrow {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .scen-sol {
-      color: var(--success-text);
-      font-weight: 600;
-    }
-
-    .scenario-context-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
       flex-shrink: 0;
     }
+
+    .scn-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .hoist-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 500; color: var(--text-primary);
+      cursor: pointer; user-select: none;
+    }
+    .hoist-toggle input { accent-color: var(--brand); cursor: pointer; }
+    .verify-chip { font-size: 11.5px; font-weight: 600; color: var(--success-text); white-space: nowrap; }
+
+    .scen-note {
+      padding: 7px 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background-color: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      line-height: 1.45;
+      flex-shrink: 0;
+    }
+    .scen-note b { color: var(--text-primary); font-weight: 600; }
+    .scen-note .ok { color: var(--success-text); font-weight: 600; }
+
+    .cat-tabs { flex: 1; justify-content: center; }
 
     /* ==========================================================================
        MAIN STUDIO WORKSPACE (FLEXIBLE SPATIAL DISTRIBUTION)
@@ -2000,102 +2014,22 @@
 <body>
 
   <!-- ========================================================================
-       TOP NAVBAR
-       ======================================================================== -->
-  <!-- ========================================================================
-       TOP NAVBAR (52px COMPACT DEVELOPER TOOLBAR)
+       NAVBAR: brand | category tabs | format + actions
        ======================================================================== -->
   <nav class="navbar">
     <div class="nav-left">
-      <!-- Interactive Logo Picker Dropdown -->
-      <div class="logo-picker-dropdown-wrap">
-        <div class="nav-logo-box" id="logoPickerTrigger" onclick="toggleLogoPicker(event)" title="Click to customize Brand Logo Motif">
-          <img id="navLogoImg" src="/assets/sheet4/opt09_schema_brackets_transparent.png" alt="JDogo Logo" onerror="this.src='/assets/logo.jpg'">
-          <span class="logo-dropdown-caret">▾</span>
-        </div>
-
-        <div class="logo-picker-menu" id="logoPickerMenu" style="display:none;">
-          <div class="logo-picker-header">Brand Identity Motif (Sheet 4 Selection):</div>
-          <button class="logo-option-item active" id="logo-opt-opt09_schema_brackets" onclick="selectLogoVariant('opt09_schema_brackets')">
-            <img src="/assets/sheet4/opt09_schema_brackets_transparent.png" class="logo-opt-thumb">
-            <div class="logo-opt-info">
-              <strong>Schema Brackets { ▤ } (Recommended)</strong>
-              <span>Card 09 · Schema-Aware Serialization & Context</span>
-            </div>
-          </button>
-          <button class="logo-option-item" id="logo-opt-opt02_serialize_strata" onclick="selectLogoVariant('opt02_serialize_strata')">
-            <img src="/assets/sheet4/opt02_serialize_strata_transparent.png" class="logo-opt-thumb">
-            <div class="logo-opt-info">
-              <strong>Serialize Strata Stack ▦</strong>
-              <span>Card 02 · Serialize. Version. Sync.</span>
-            </div>
-          </button>
-          <button class="logo-option-item" id="logo-opt-opt03_hex_context_engine" onclick="selectLogoVariant('opt03_hex_context_engine')">
-            <img src="/assets/sheet4/opt03_hex_context_engine_transparent.png" class="logo-opt-thumb">
-            <div class="logo-opt-info">
-              <strong>Hex Core Engine ⬡</strong>
-              <span>Card 03 · Compact Data. Connected Context.</span>
-            </div>
-          </button>
-          <button class="logo-option-item" id="logo-opt-opt05_streaming_intelligence" onclick="selectLogoVariant('opt05_streaming_intelligence')">
-            <img src="/assets/sheet4/opt05_streaming_intelligence_transparent.png" class="logo-opt-thumb">
-            <div class="logo-opt-info">
-              <strong>Streaming Intelligence J</strong>
-              <span>Card 05 · From Data to Intelligence (Streaming Bits)</span>
-            </div>
-          </button>
-          <button class="logo-option-item" id="logo-opt-opt08_structured_cube" onclick="selectLogoVariant('opt08_structured_cube')">
-            <img src="/assets/sheet4/opt08_structured_cube_transparent.png" class="logo-opt-thumb">
-            <div class="logo-opt-info">
-              <strong>Structured 3D Cube</strong>
-              <span>Card 08 · Structured Data That Works Anywhere</span>
-            </div>
-          </button>
-          <button class="logo-option-item" id="logo-opt-opt10_dual_speed_blades" onclick="selectLogoVariant('opt10_dual_speed_blades')">
-            <img src="/assets/sheet4/opt10_dual_speed_blades_transparent.png" class="logo-opt-thumb">
-            <div class="logo-opt-info">
-              <strong>Dual Speed Blades</strong>
-              <span>Card 10 · Lightweight. Powerful. Developer Friendly.</span>
-            </div>
-          </button>
-        </div>
-      </div>
-
-      <a href="#" class="nav-brand" style="gap:6px;">
+      <a href="#" class="nav-brand">
+        <img class="brand-logo" src="/assets/sheet4/opt09_schema_brackets_transparent.png" alt="JDogo" onerror="this.src='/assets/logo.jpg'">
         <div class="nav-brand-text">
           <span class="nav-title">JDogo 2.0</span>
           <span class="nav-badge">Interactive Playground</span>
         </div>
       </a>
-
-      <div class="nav-separator"></div>
-
-      <!-- Clean Scenario Dropdown -->
-      <div class="scenario-selector-wrap">
-        <label for="presetSelect" class="scenario-label">Scenario:</label>
-        <select class="scenario-select" id="presetSelect" onchange="handlePresetSelect(this.value)">
-          <optgroup label="🤖 Autonomous AI & Agentic Systems">
-            <option value="portfolio_swarm" selected>📊 FinTech Multi-Agent Swarm (20 Holdings)</option>
-            <option value="rag_citations">🔍 Legal RAG Vectors & Dense Excerpts (6 Documents)</option>
-            <option value="agent_tool_pipeline">🤖 Autonomous Agent Reflection & Tool Trace (5 Steps)</option>
-            <option value="llm_guardrails_eval">🛡️ LLM Guardrails & Hallucination Benchmark (6 Tests)</option>
-          </optgroup>
-          <optgroup label="⚡ High-Throughput & Cloud Infrastructure">
-            <option value="orderbook_depth_l2">📈 High-Frequency L2 Order Book Depth (12 Levels)</option>
-            <option value="k8s_telemetry">☸️ Kubernetes & OpenTelemetry Distributed Mesh (15 Spans)</option>
-            <option value="ecommerce_catalog">📦 Multi-Region Edge Catalog & Inventory (6 SKUs)</option>
-          </optgroup>
-          <optgroup label="🔄 Atomic Context Delta Synchronization">
-            <option value="diff_portfolio">📈 Diff: Swarm Portfolio Rebalance (v1 → v2)</option>
-            <option value="diff_k8s">☸️ Diff: Node Autoscaling & Failover</option>
-            <option value="diff_agent">🧠 Diff: Autonomous Memory State</option>
-          </optgroup>
-        </select>
-      </div>
     </div>
 
-    <!-- Center: Segmented Format Switch & Primary Action -->
-    <div class="nav-center">
+    <div class="cat-tabs" id="catTabs" role="tablist"></div>
+
+    <div class="nav-right">
       <div class="format-segmented-control">
         <button class="format-seg-btn active" id="fmt-compact" onclick="setFormatMode('COMPACT')">Compact</button>
         <button class="format-seg-btn" id="fmt-typed" onclick="setFormatMode('TYPED')">Typed</button>
@@ -2104,55 +2038,21 @@
           <option value="TYPED">TYPED</option>
         </select>
       </div>
-
-      <button class="btn btn-primary compact-trigger-btn" onclick="runCompaction()" title="Compact JSON (Cmd/Ctrl + Enter)">
-        <span>⚡ Compact</span>
-        <kbd class="shortcut-kbd">⌘↵</kbd>
-      </button>
-    </div>
-
-    <!-- Right: Telemetry, Layout & Utilities -->
-    <div class="nav-right">
-      <div class="token-savings-badge" id="topSavingsBadge" title="Prompt Token Savings vs Baseline JSON">
-        <span>⚡ -68.8% Tokens</span>
-      </div>
-
-      <div class="layout-toggle-group" title="Workspace Layout Distribution">
-        <button class="layout-btn active" id="layout-split" onclick="setLayoutMode('split')" title="Split 50/50">◫ 50/50</button>
-        <button class="layout-btn" id="layout-focus-output" onclick="setLayoutMode('focus-output')" title="Focus Output">◧ Output 65%</button>
-      </div>
-
-      <div class="nav-util-buttons">
-        <button class="btn btn-sm btn-ghost" onclick="openRoiModal()" title="Calculate Fleet Savings">💰 ROI</button>
-        <button class="btn btn-sm btn-ghost" onclick="switchTab('mesh')" title="View Live Service Mesh Flow">Mesh</button>
-        <button class="btn btn-sm btn-ghost" onclick="openExportModal()" title="View SDK Code Snippets">Export</button>
-        <button class="btn btn-sm btn-ghost" onclick="openSchemaModal()" title="Inspect Inferred Schema">Schema</button>
-        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Dark/Light Theme">☀️</button>
-        <a href="https://github.com/khaledmos3ad/jdogo" target="_blank" class="btn btn-sm btn-ghost" style="text-decoration:none;">GitHub</a>
-      </div>
+      <button class="btn btn-sm btn-ghost" onclick="openExportModal()" title="SDK code snippets">Export</button>
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+      <a href="https://github.com/khaledmos3ad/jdogo" target="_blank" class="btn btn-sm btn-ghost" style="text-decoration:none;">GitHub</a>
     </div>
   </nav>
 
-  <!-- Scenario Context & Enterprise Architecture Strip (Meaningful & Strong) -->
-  <div class="scenario-context-strip" id="scenarioContextStrip">
-    <div class="scenario-context-left">
-      <span class="scenario-context-icon" id="scenIcon">🤖</span>
-      <div class="scenario-context-meta">
-        <div class="scenario-context-headline">
-          <strong id="scenTitle">Hedge Fund Multi-Agent Swarm</strong>
-          <span class="scenario-domain-tag" id="scenDomain">FinTech & Multi-Agent</span>
-        </div>
-        <div class="scenario-context-desc" id="scenDesc">
-          <span class="scen-prob" id="scenProb">⚠️ Problem: 20 cross-asset positions repeat 10 JSON keys on every row, wasting 1,600+ prompt tokens per agent handoff.</span>
-          <span class="scen-arrow">→</span>
-          <span class="scen-sol" id="scenSol">⚡ JDogo: Hoists schema once. Swarm handoff latency drops from 480ms to 125ms (-68.8% tokens, +$24k/yr saved).</span>
-        </div>
-      </div>
-    </div>
-    <div class="scenario-context-actions">
-      <button class="btn btn-xs btn-primary" onclick="runCompaction()" title="Run Compaction (Cmd+Enter)">⚡ Run</button>
-      <button class="btn btn-xs btn-ghost" onclick="switchTab('table')" title="View in Interactive Grid">▦ Grid</button>
-      <button class="btn btn-xs btn-ghost" onclick="openRoiModal()" title="Open LLM Fleet Calculator">💰 ROI</button>
+  <!-- Scenario bar: chips for the active category + live structure summary -->
+  <div class="scenario-bar">
+    <div class="scn-chips" id="scnChips"></div>
+    <div class="scn-right">
+      <label class="hoist-toggle" id="hoistWrap" style="display:none;" title="Hoist nested object paths into dotted columns (e.g. customer.address.city). Verified lossless via the real decoder before use.">
+        <input type="checkbox" id="hoistToggle" checked onchange="runCompaction()"> Hoist nested keys
+      </label>
+      <span class="verify-chip" id="scenVerify"></span>
+      <span class="shape-chip" id="scenShape" title="Structure of the current JSON payload"></span>
     </div>
   </div>
 
@@ -2176,6 +2076,8 @@
           <button class="btn btn-xs btn-ghost" onclick="clearInput()">Clear</button>
         </div>
       </header>
+
+      <div class="scen-note" id="scenNote"></div>
 
       <!-- Syntax Waste Callout Banner (collapsible) -->
       <div class="syntax-waste-banner" id="syntaxWasteBanner" style="display:none;">
@@ -2204,11 +2106,11 @@
     <section class="studio-panel">
       <header class="panel-header">
         <div class="output-tabs">
-          <button class="output-tab-btn active" id="tab-wire" onclick="switchTab('wire')">⚡ Wire Output</button>
-          <button class="output-tab-btn" id="tab-table" onclick="switchTab('table')">▦ Interactive Table</button>
-          <button class="output-tab-btn" id="tab-mesh" onclick="switchTab('mesh')">🌐 Service Mesh</button>
-          <button class="output-tab-btn" id="tab-analysis" onclick="switchTab('analysis')">📊 Schema & Profiling</button>
-          <button class="output-tab-btn" id="tab-delta" onclick="switchTab('delta')">🔄 Context Delta</button>
+          <button class="output-tab-btn active" id="tab-wire" onclick="switchTab('wire')">Wire</button>
+          <button class="output-tab-btn" id="tab-table" onclick="switchTab('table')">Table</button>
+          <button class="output-tab-btn" id="tab-mesh" onclick="switchTab('mesh')">Mesh</button>
+          <button class="output-tab-btn" id="tab-analysis" onclick="switchTab('analysis')">Schema</button>
+          <button class="output-tab-btn" id="tab-delta" onclick="switchTab('delta')">Delta</button>
         </div>
         <div class="panel-actions">
           <button class="btn btn-xs btn-ghost" onclick="copyWireOutput()">Copy</button>
@@ -2224,13 +2126,13 @@
             <strong id="kpiTokReduction">⚡ -68.8%</strong>
             <span class="kpi-sub" id="kpiTokRatio">(2,420 → 755)</span>
           </span>
-          <span class="kpi-chip kpi-speed" title="Inference generation Time-To-First-Token speedup">
-            <span class="kpi-label">Speedup:</span>
-            <strong id="kpiSpeedup">3.2x Faster TTFT</strong>
+          <span class="kpi-chip kpi-speed" title="Prompt size vs raw JSON (token ratio)">
+            <span class="kpi-label">Prompt:</span>
+            <strong id="kpiSpeedup">3.2× smaller</strong>
           </span>
           <span class="kpi-chip kpi-cost" title="Annual estimated savings for 1M requests/mo on GPT-4o">
-            <span class="kpi-label">Est. Savings:</span>
-            <strong id="kpiAnnualSavings">+$24,975 / yr</strong>
+            <span class="kpi-label">Est.:</span>
+            <strong id="kpiAnnualSavings">≈ $24.9k / yr</strong>
           </span>
         </div>
         <button class="kpi-calc-btn" onclick="openRoiModal()" title="Open Interactive LLM Fleet Cost Calculator">
@@ -2671,7 +2573,7 @@ compact_wire = jdogo.dumps(large_json_records)
           <div class="eff-item">
             <span class="eff-icon">⏱️</span>
             <div>
-              <strong>Streaming Generation Time Eliminated:</strong>
+              <strong>Est. generation time saved (if the model emits JDogo):</strong>
               <span id="roiTimeSaved">~380 hours / month</span> of agent GPU idle wait time.
             </div>
           </div>
@@ -2696,89 +2598,42 @@ compact_wire = jdogo.dumps(large_json_records)
        CLIENT SCRIPT
        ======================================================================== -->
   <script>
-    /* Showcase Metadata & Stories */
+    /* ----------------------------------------------------------------------
+       SCENARIO LIBRARY  (categories -> scenarios; `complex` = deeply nested)
+       Problem/solution text is qualitative; real savings are measured live.
+       ---------------------------------------------------------------------- */
+    const CATEGORIES = [
+      { id: 'agents',  label: 'AI Agents',            items: ['portfolio_swarm', 'agent_tool_pipeline', 'chat_tool_calls', 'agent_memory', 'llm_guardrails_eval'] },
+      { id: 'rag',     label: 'RAG & Search',         items: ['rag_citations', 'rag_chunks_nested'] },
+      { id: 'finance', label: 'Finance',              items: ['orderbook_depth_l2', 'trade_blotter'] },
+      { id: 'cloud',   label: 'Cloud & Observability', items: ['k8s_telemetry', 'otel_spans'] },
+      { id: 'commerce',label: 'Commerce',             items: ['ecommerce_catalog', 'orders_nested'] },
+      { id: 'health',  label: 'Health & IoT',         items: ['fhir_patients', 'iot_telemetry'] },
+      { id: 'delta',   label: 'Context Delta',        items: ['diff_portfolio', 'diff_k8s', 'diff_agent'] }
+    ];
+
     const SHOWCASE_METADATA = {
-      portfolio_swarm: {
-        icon: "📊",
-        title: "FinTech Multi-Agent Swarm",
-        domain: "FinTech & Multi-Agent Swarms",
-        problem: "20 cross-asset positions repeat 10 JSON keys on every row, wasting 1,600+ prompt tokens per agent handoff.",
-        solution: "Hoists schema once. Swarm handoff latency drops from 480ms to 125ms (-68.8% tokens, +$24k/yr saved).",
-        desc: "20 cross-asset portfolio holdings streaming between Risk Auditor and Execution Broker agents. Repeated JSON keys waste 1,600+ prompt tokens; JDogo hoists schema keys once, reducing swarm latency by 69%."
-      },
-      rag_citations: {
-        icon: "🔍",
-        title: "Legal RAG & Regulatory Citations",
-        domain: "Enterprise RAG & Vector Search",
-        problem: "Vector DB citations inject bulky JSON metadata into every retrieved chunk, exhausting the LLM's effective context window.",
-        solution: "Flattens citations into tabular stream rows, recovering 65% of context window for reasoning tokens.",
-        desc: "6 dense legal excerpts retrieved from Vector DB (Pinecone/Qdrant). JDogo compacts citation metadata into clean tabular rows, preventing LLM context window saturation."
-      },
-      agent_tool_pipeline: {
-        icon: "🤖",
-        title: "Autonomous Agent Tool Execution Trace",
-        domain: "Agentic Reflection & Tool Use",
-        problem: "In LangGraph / CrewAI reflection loops, passing full tool histories in JSON triggers rapid token burn and LLM rate limits.",
-        solution: "Compacts multi-step execution logs into an ultra-lean format readable by LLMs with zero parsing ambiguity.",
-        desc: "5 multi-step tool execution history (Scanner → Monte Carlo VaR → Mandate Verifier → Order Router). Ingested by agent reflection cycles with zero token waste."
-      },
-      llm_guardrails_eval: {
-        icon: "🛡️",
-        title: "AI Safety & Hallucination Guardrails Benchmark",
-        domain: "LLM Evaluation & Guardrails",
-        problem: "Batch evaluating thousands of test prompts across models creates massive JSON evaluation logs that are slow to stream and visualize.",
-        solution: "Tabular JDogo format streams directly into interactive dashboards with instantaneous client-side rendering.",
-        desc: "Automated benchmark evaluation across frontier LLMs measuring faithfulness, hallucination risk, and schema conformity."
-      },
-      orderbook_depth_l2: {
-        icon: "📈",
-        title: "High-Frequency L2 Order Book Depth",
-        domain: "High-Frequency Trading & Market Feeds",
-        problem: "Standard JSON serialization introduces high GC pressure and 3x wire bandwidth bloat on streaming WebSocket market feeds.",
-        solution: "Achieves microsecond tabular encoding with 62% wire reduction and zero JSON parser allocation overhead.",
-        desc: "12 depth levels of microsecond bid/ask updates streaming across algorithmic execution brokers."
-      },
-      k8s_telemetry: {
-        icon: "☸️",
-        title: "Kubernetes & OpenTelemetry Distributed Mesh",
-        domain: "Cloud Native & Distributed Tracing",
-        problem: "Distributed tracing sidecars (Envoy/OTel) generate gigabytes of repetitive JSON span keys across microservice meshes.",
-        solution: "Zero-copy tabular streaming reduces ingress payload volume by 58% and lowers cluster network egress bills.",
-        desc: "15 OpenTelemetry distributed trace spans passed across microservices. Zero-copy tabular compaction eliminates JSON parsing bottlenecks in high-throughput ingress controllers."
-      },
-      ecommerce_catalog: {
-        icon: "📦",
-        title: "Multi-Region Cloud Retail Inventory",
-        domain: "High-Throughput E-Commerce API",
-        problem: "Mobile apps and edge POS terminals suffer latency penalties on bulky JSON product catalogs over cellular networks.",
-        solution: "48% wire size reduction speeds up time-to-interactive for global mobile clients.",
-        desc: "6 catalog SKUs with multi-regional warehouse counts. JDogo reduces edge payload sizes by 48%, minimizing mobile bandwidth consumption."
-      },
-      diff_portfolio: {
-        icon: "📈",
-        title: "Swarm Portfolio Rebalance (v1 → v2)",
-        domain: "Context Delta Engine",
-        problem: "Sending full portfolio snapshots on minor position changes saturates agent context windows.",
-        solution: "Computes atomic delta patches over the wire, reducing sync payload size by 92%.",
-        desc: "Demonstrates atomic state mutation across versions. JDogo computes exact delta patch operations with cryptographic state verification."
-      },
-      diff_k8s: {
-        icon: "☸️",
-        title: "K8s Node Autoscaling & Failover",
-        domain: "Infrastructure State Sync",
-        problem: "Broadcasting entire cluster state across 50 nodes strains control plane etcd storage.",
-        solution: "Transmits only changed nodes and health status mutations with cryptographic state hashes.",
-        desc: "Cluster state evolution from 12 to 24 nodes during canary ramp. Only modified keys are transmitted over the wire."
-      },
-      diff_agent: {
-        icon: "🧠",
-        title: "Autonomous Agent Memory Progression",
-        domain: "Agent Memory Sync",
-        problem: "Multi-agent handoffs duplicate conversational memory histories, exceeding context windows.",
-        solution: "Streams incremental memory diffs, synchronizing agent scratchpads with minimal tokens.",
-        desc: "Tracks step-by-step goal execution and scratchpad memory evolution across multi-agent handoffs."
-      }
+      portfolio_swarm:     { short: 'Portfolio swarm',     title: 'Multi-agent portfolio handoff', problem: 'Agents pass the same 10 keys on every one of 20 positions.', solution: 'Keys are declared once; each position becomes one pipe-delimited row.' },
+      agent_tool_pipeline: { short: 'Tool trace',          title: 'Agent tool-execution trace',    problem: 'Reflection loops re-send full tool history as verbose JSON.', solution: 'Trace compacts to one row per step the model can read directly.' },
+      chat_tool_calls:     { short: 'Chat + tool calls',   title: 'LLM conversation with tool calls', complex: true, problem: 'Chat transcripts nest tool_calls → function → arguments three levels deep.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      agent_memory:        { short: 'Agent memory',        title: 'Multi-agent memory & tools',     complex: true, problem: 'Each agent carries tool lists and short/long-term memory objects.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      llm_guardrails_eval: { short: 'Guardrail evals',     title: 'LLM guardrail benchmark',        problem: 'Batch eval logs repeat every metric name per test.', solution: 'One header, one row per test.' },
+      rag_citations:       { short: 'Legal citations',     title: 'Legal RAG citations',            problem: 'Citation metadata is repeated for every retrieved chunk.', solution: 'Flat tabular rows free context-window space for reasoning.' },
+      rag_chunks_nested:   { short: 'Chunks + metadata',   title: 'RAG chunks with rich metadata',  complex: true, problem: 'Vector stores return nested source, score and ACL objects per chunk.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      orderbook_depth_l2:  { short: 'L2 order book',       title: 'L2 order-book depth',            problem: 'Market-data JSON repeats symbol/side/level keys on every level.', solution: 'Fixed schema, one row per price level.' },
+      trade_blotter:       { short: 'Trade blotter',       title: 'Trade blotter with legs & fills', complex: true, problem: 'Orders contain legs[] and fills[] arrays plus nested risk limits.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      k8s_telemetry:       { short: 'Trace spans',         title: 'Kubernetes service-mesh spans',  problem: 'Trace exports repeat span keys for every hop.', solution: 'One header for all spans.' },
+      otel_spans:          { short: 'OTel spans (nested)', title: 'OpenTelemetry spans with attributes', complex: true, problem: 'OTel spans nest resource, attributes and events objects.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      ecommerce_catalog:   { short: 'Catalog',             title: 'Multi-region catalog & stock',   problem: 'Product feeds repeat field names for every SKU.', solution: 'Header once, one row per SKU.' },
+      orders_nested:       { short: 'Orders (nested)',     title: 'Orders with customer, items, shipping', complex: true, problem: 'Orders nest customer → address → geo plus an items[] array.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      fhir_patients:       { short: 'FHIR patients',       title: 'FHIR-style patient records',     complex: true, problem: 'Clinical records nest name, conditions[], vitals and medications.', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      iot_telemetry:       { short: 'IoT fleet',           title: 'IoT device telemetry',           complex: true, problem: 'Device batches nest site, readings.vib{x,y,z} and alerts[].', solution: 'Nested paths are hoisted into dotted columns declared once; verified lossless by round-trip.' },
+      diff_portfolio:      { short: 'Portfolio v1 → v2',   title: 'Portfolio rebalance delta',      problem: 'Re-sending full snapshots for small changes wastes context.', solution: 'Send only the changed fields as an atomic delta.' },
+      diff_k8s:            { short: 'Cluster failover',    title: 'Cluster state delta',            problem: 'Broadcasting whole cluster state for one node change.', solution: 'Only modified keys travel over the wire.' },
+      diff_agent:          { short: 'Agent memory',        title: 'Agent memory delta',             problem: 'Hand-offs duplicate the entire scratchpad.', solution: 'Stream incremental memory diffs.' }
     };
+
+    const _cycle = (arr, i) => arr[i % arr.length];
 
     const PRESETS = {
       portfolio_swarm: JSON.stringify([
@@ -2804,21 +2659,32 @@ compact_wire = jdogo.dumps(large_json_records)
         { ticker: "EUR_CASH", asset_class: "FX_EQUIV", shares: 50000, avg_cost: 1.08, market_price: 1.09, unrealized_pnl: 500.00, weight_pct: 3.5, target_pct: 3.0, beta: 0.00, signal: "HOLD" }
       ], null, 2),
 
-      rag_citations: JSON.stringify([
-        { chunk_id: "chk-8901", doc_title: "Securities Exchange Act Rule 10b-5", excerpt: "It shall be unlawful for any person, directly or indirectly, by the use of any means or instrumentality of interstate commerce, to employ any device, scheme, or artifice to defraud.", similarity_score: 0.942, source_url: "https://sec.gov/rules/10b-5.htm", author: "SEC Enforcement", published_year: 2024 },
-        { chunk_id: "chk-8902", doc_title: "Basel III Capital Accords Guidelines", excerpt: "Banks must maintain a minimum Total Capital Ratio of 8.0% of risk-weighted assets (RWA), supplemented by a capital conservation buffer of 2.5% common equity tier 1.", similarity_score: 0.918, source_url: "https://bis.org/bcbs/basel3.htm", author: "Basel Committee", published_year: 2023 },
-        { chunk_id: "chk-8903", doc_title: "Federal Reserve Stress Testing Framework", excerpt: "The Dodd-Frank Act stress testing regulations require banking organizations with $100B or more in total consolidated assets to undergo comprehensive annual capital supervisory tests.", similarity_score: 0.884, source_url: "https://federalreserve.gov/supervisionreg/dfa-stress-tests.htm", author: "Federal Reserve Board", published_year: 2024 },
-        { chunk_id: "chk-8904", doc_title: "MiFID II Algorithmic Trading Safeguards", excerpt: "An investment firm that engages in algorithmic trading shall store accurate and complete records for at least 5 years of all orders placed, cancelled, or executed across EU venues.", similarity_score: 0.865, source_url: "https://esma.europa.eu/mifid-ii.htm", author: "ESMA", published_year: 2023 },
-        { chunk_id: "chk-8905", doc_title: "FINRA Rule 2090 Know Your Customer", excerpt: "Every member shall use reasonable diligence, in regard to the opening and maintenance of every account, to know the essential facts concerning every customer and agent authority.", similarity_score: 0.851, source_url: "https://finra.org/rules-guidance/rulebooks/finra-rules/2090", author: "FINRA", published_year: 2024 },
-        { chunk_id: "chk-8906", doc_title: "CFTC Cross-Border Swap Regulations", excerpt: "A non-U.S. person that enters into swaps with U.S. persons is subject to transaction-level requirements unless qualifying for substituted compliance exemptions under Section 4s.", similarity_score: 0.839, source_url: "https://cftc.gov/lawregulation/doddfrankorder.htm", author: "CFTC", published_year: 2023 }
-      ], null, 2),
-
       agent_tool_pipeline: JSON.stringify([
         { step: 1, agent: "MarketScannerAgent", tool: "fin_query_screener", duration_ms: 125, cache_hit: true, input_tokens: 310, output_tokens: 180, status: "SUCCESS" },
         { step: 2, agent: "RiskAuditorAgent", tool: "calculate_monte_carlo_var", duration_ms: 450, cache_hit: false, input_tokens: 580, output_tokens: 220, status: "SUCCESS" },
         { step: 3, agent: "AuthetoPolicyAgent", tool: "autheto_verify_mandate", duration_ms: 32, cache_hit: true, input_tokens: 210, output_tokens: 45, status: "AUTHORIZED" },
         { step: 4, agent: "ExecutionBrokerAgent", tool: "smart_order_router", duration_ms: 210, cache_hit: false, input_tokens: 420, output_tokens: 160, status: "EXECUTED" },
         { step: 5, agent: "TelemetryRecorderAgent", tool: "otel_publish_span_event", duration_ms: 18, cache_hit: false, input_tokens: 190, output_tokens: 30, status: "EMITTED" }
+      ], null, 2),
+
+      chat_tool_calls: JSON.stringify([
+        { id: "msg_01", role: "system", content: "You are a travel-booking agent. Use tools; never invent prices.", tool_calls: null, usage: { prompt_tokens: 42, completion_tokens: 0 } },
+        { id: "msg_02", role: "user", content: "Find me a flight from Berlin to Lisbon next Friday under 200 EUR.", tool_calls: null, usage: { prompt_tokens: 58, completion_tokens: 0 } },
+        { id: "msg_03", role: "assistant", content: null, tool_calls: [{ id: "call_a1", type: "function", function: { name: "search_flights", arguments: { origin: "BER", destination: "LIS", date: "2026-11-20", max_price: 200, currency: "EUR" } } }], usage: { prompt_tokens: 96, completion_tokens: 41 } },
+        { id: "msg_04", role: "tool", content: "3 results: TP1233 148 EUR, FR5521 119 EUR, LH1166 187 EUR", tool_calls: null, usage: { prompt_tokens: 160, completion_tokens: 0 } },
+        { id: "msg_05", role: "assistant", content: null, tool_calls: [{ id: "call_b2", type: "function", function: { name: "check_baggage_policy", arguments: { carrier: "FR", fare: "basic", bags: 1 } } }, { id: "call_b3", type: "function", function: { name: "get_airport_transfer", arguments: { airport: "LIS", mode: "metro" } } }], usage: { prompt_tokens: 232, completion_tokens: 63 } },
+        { id: "msg_06", role: "tool", content: "FR basic: 1 cabin bag only; checked bag 35 EUR", tool_calls: null, usage: { prompt_tokens: 270, completion_tokens: 0 } },
+        { id: "msg_07", role: "tool", content: "Metro red line, 20 min, 1.85 EUR", tool_calls: null, usage: { prompt_tokens: 292, completion_tokens: 0 } },
+        { id: "msg_08", role: "assistant", content: "Best option: FR5521 at 119 EUR (cabin bag only). Metro to center is 1.85 EUR.", tool_calls: null, usage: { prompt_tokens: 318, completion_tokens: 38 } }
+      ], null, 2),
+
+      agent_memory: JSON.stringify([
+        { agent_id: "planner-01", role: "Planner", goal: "Decompose the quarterly report task", tools: ["task_split", "web_search"], memory: { short_term: ["user wants Q3 summary", "audience: board"], long_term: { facts: 128, last_sync: "2026-11-17T09:12:00Z" } }, state: { status: "ACTIVE", step: 3, retries: 0 } },
+        { agent_id: "research-02", role: "Researcher", goal: "Collect revenue and churn figures", tools: ["sql_query", "vector_search", "web_search"], memory: { short_term: ["revenue table located", "churn needs cohort split"], long_term: { facts: 412, last_sync: "2026-11-17T09:10:41Z" } }, state: { status: "ACTIVE", step: 5, retries: 1 } },
+        { agent_id: "analyst-03", role: "Analyst", goal: "Explain variance vs forecast", tools: ["python_exec", "chart_render"], memory: { short_term: ["variance driven by EMEA"], long_term: { facts: 87, last_sync: "2026-11-17T09:09:02Z" } }, state: { status: "WAITING", step: 2, retries: 0 } },
+        { agent_id: "writer-04", role: "Writer", goal: "Draft board-ready narrative", tools: ["doc_write"], memory: { short_term: [], long_term: { facts: 54, last_sync: "2026-11-17T09:05:30Z" } }, state: { status: "IDLE", step: 0, retries: 0 } },
+        { agent_id: "critic-05", role: "Critic", goal: "Fact-check every figure against sources", tools: ["vector_search", "citation_check"], memory: { short_term: ["2 figures unverified"], long_term: { facts: 203, last_sync: "2026-11-17T09:11:18Z" } }, state: { status: "ACTIVE", step: 4, retries: 2 } },
+        { agent_id: "exec-06", role: "Executor", goal: "Publish approved report", tools: ["email_send", "drive_upload"], memory: { short_term: [], long_term: { facts: 31, last_sync: "2026-11-17T08:58:00Z" } }, state: { status: "BLOCKED", step: 1, retries: 0 } }
       ], null, 2),
 
       llm_guardrails_eval: JSON.stringify([
@@ -2829,6 +2695,24 @@ compact_wire = jdogo.dumps(large_json_records)
         { test_id: "eval-rag-105", model: "gpt-4o-mini", prompt_category: "JSON_SCHEMA_CONFORMANCE", faithfulness: 0.88, hallucination_score: 0.12, latency_ttft_ms: 95, tokens_per_sec: 120.4, verdict: "WARN" },
         { test_id: "eval-rag-106", model: "mistral-large-2", prompt_category: "CROSS_TENANT_LEAKAGE", faithfulness: 0.99, hallucination_score: 0.01, latency_ttft_ms: 195, tokens_per_sec: 82.0, verdict: "PASS" }
       ], null, 2),
+
+      rag_citations: JSON.stringify([
+        { chunk_id: "chk-8901", doc_title: "Securities Exchange Act Rule 10b-5", excerpt: "It shall be unlawful for any person, directly or indirectly, by the use of any means or instrumentality of interstate commerce, to employ any device, scheme, or artifice to defraud.", similarity_score: 0.942, source_url: "https://sec.gov/rules/10b-5.htm", author: "SEC Enforcement", published_year: 2024 },
+        { chunk_id: "chk-8902", doc_title: "Basel III Capital Accords Guidelines", excerpt: "Banks must maintain a minimum Total Capital Ratio of 8.0% of risk-weighted assets (RWA), supplemented by a capital conservation buffer of 2.5% common equity tier 1.", similarity_score: 0.918, source_url: "https://bis.org/bcbs/basel3.htm", author: "Basel Committee", published_year: 2023 },
+        { chunk_id: "chk-8903", doc_title: "Federal Reserve Stress Testing Framework", excerpt: "The Dodd-Frank Act stress testing regulations require banking organizations with $100B or more in total consolidated assets to undergo comprehensive annual capital supervisory tests.", similarity_score: 0.884, source_url: "https://federalreserve.gov/supervisionreg/dfa-stress-tests.htm", author: "Federal Reserve Board", published_year: 2024 },
+        { chunk_id: "chk-8904", doc_title: "MiFID II Algorithmic Trading Safeguards", excerpt: "An investment firm that engages in algorithmic trading shall store accurate and complete records for at least 5 years of all orders placed, cancelled, or executed across EU venues.", similarity_score: 0.865, source_url: "https://esma.europa.eu/mifid-ii.htm", author: "ESMA", published_year: 2023 },
+        { chunk_id: "chk-8905", doc_title: "FINRA Rule 2090 Know Your Customer", excerpt: "Every member shall use reasonable diligence, in regard to the opening and maintenance of every account, to know the essential facts concerning every customer and agent authority.", similarity_score: 0.851, source_url: "https://finra.org/rules-guidance/rulebooks/finra-rules/2090", author: "FINRA", published_year: 2024 },
+        { chunk_id: "chk-8906", doc_title: "CFTC Cross-Border Swap Regulations", excerpt: "A non-U.S. person that enters into swaps with U.S. persons is subject to transaction-level requirements unless qualifying for substituted compliance exemptions under Section 4s.", similarity_score: 0.839, source_url: "https://cftc.gov/lawregulation/doddfrankorder.htm", author: "CFTC", published_year: 2023 }
+      ], null, 2),
+
+      rag_chunks_nested: JSON.stringify(Array.from({ length: 8 }, (_, i) => ({
+        chunk_id: "ck-" + (4100 + i),
+        text: _cycle(["Refunds are issued within 14 days of receiving the returned item.", "SSO is available on the Enterprise plan via SAML 2.0 and OIDC.", "Rate limits are 600 requests per minute per API key.", "Data is encrypted at rest with AES-256 and in transit with TLS 1.3.", "Webhooks retry with exponential backoff for up to 24 hours.", "Audit logs are retained for 400 days on the Enterprise plan.", "The EU region stores all customer data in Frankfurt.", "Seats can be reassigned at any time without a fee."], i),
+        source: { type: _cycle(["help_center", "api_docs", "policy_pdf", "changelog"], i), uri: "https://docs.acme.io/" + _cycle(["billing", "security", "api", "privacy"], i) + "/" + (10 + i), page: i % 3 === 0 ? null : 2 + i },
+        scores: { dense: +(0.93 - i * 0.03).toFixed(2), sparse: +(0.81 - i * 0.025).toFixed(2), rerank: +(0.97 - i * 0.04).toFixed(2) },
+        entities: [{ type: "PRODUCT", text: _cycle(["Enterprise", "Pro", "Team"], i) }, { type: "TOPIC", text: _cycle(["refund", "sso", "rate-limit", "encryption"], i) }],
+        acl: { tenant: "acme", roles: i % 2 ? ["support", "admin"] : ["support"] }
+      })), null, 2),
 
       orderbook_depth_l2: JSON.stringify([
         { seq: 1048201, symbol: "NVDA", side: "BID", level: 1, price: 138.25, size: 4500, orders: 12, implied_vol: 0.485 },
@@ -2845,6 +2729,18 @@ compact_wire = jdogo.dumps(large_json_records)
         { seq: 1048212, symbol: "NVDA", side: "ASK", level: 6, price: 138.55, size: 31500, orders: 95, implied_vol: 0.494 }
       ], null, 2),
 
+      trade_blotter: JSON.stringify(Array.from({ length: 8 }, (_, i) => {
+        const sym = _cycle(["AAPL", "MSFT", "NVDA", "AMZN"], i), px = +(150 + i * 17.35).toFixed(2), qty = 100 * (i + 2);
+        return {
+          order_id: "ORD-" + (730100 + i),
+          account: { id: "ACC-" + (200 + (i % 3)), desk: _cycle(["EQ-US", "EQ-EU", "DELTA1"], i) },
+          instrument: { symbol: sym, asset_class: "EQUITY", venue: _cycle(["XNAS", "XNYS", "ARCX"], i) },
+          legs: [{ side: i % 2 ? "SELL" : "BUY", qty: qty, px: px }, { side: i % 2 ? "BUY" : "SELL", qty: Math.round(qty / 2), px: +(px + 0.25).toFixed(2) }],
+          fills: [{ ts: "09:3" + i + ":11.204", qty: Math.round(qty * 0.6), px: px, liquidity: "ADD" }, { ts: "09:3" + i + ":12.870", qty: Math.round(qty * 0.4), px: +(px + 0.01).toFixed(2), liquidity: "REMOVE" }],
+          risk: { var95: +(qty * px * 0.012).toFixed(2), limits: { notional_ok: true, concentration_ok: i !== 5 } }
+        };
+      }), null, 2),
+
       k8s_telemetry: JSON.stringify([
         { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "00f067aa0ba902b7", service: "api-gateway", method: "POST", path: "/v2/portfolio/rebalance", status: 200, latency_ms: 14.2, pod: "gw-ingress-64fbc-7x9j2" },
         { trace_id: "4bf92f3577b34da6a3ce929d0e0e4736", span_id: "5fb3acbe4aa17651", service: "auth-engine", method: "POST", path: "/v1/mandate/verify", status: 200, latency_ms: 4.8, pod: "autheto-auth-827cb-kl82m" },
@@ -2854,6 +2750,17 @@ compact_wire = jdogo.dumps(large_json_records)
         { trace_id: "e4d3a2b1098765432109876543210987", span_id: "9f8e7d6c5b4a3928", service: "cache-layer", method: "GET", path: "/v1/cache/positions", status: 200, latency_ms: 0.6, pod: "redis-cache-882ab-221lk" }
       ], null, 2),
 
+      otel_spans: JSON.stringify(Array.from({ length: 10 }, (_, i) => ({
+        trace_id: "4bf92f3577b34da6a3ce929d0e0e47" + (10 + (i < 6 ? 0 : 1)),
+        span_id: "00f067aa0ba9" + (1000 + i * 37).toString(16).padStart(4, "0"),
+        parent_id: i === 0 || i === 6 ? null : "00f067aa0ba9" + (1000 + (i - 1) * 37).toString(16).padStart(4, "0"),
+        name: _cycle(["POST /checkout", "auth.verify", "SELECT orders", "cache.get", "payment.charge", "inventory.reserve"], i),
+        resource: { service: _cycle(["web", "auth", "orders-db", "cache", "payments", "inventory"], i), version: "2." + (i % 4) + ".1", host: { az: _cycle(["eu-central-1a", "eu-central-1b"], i), pod: "pod-" + (3300 + i * 11) } },
+        attributes: { http: { method: i % 3 ? "POST" : "GET", status: i === 4 ? 502 : 200, route: _cycle(["/checkout", "/verify", "/orders", "/cache", "/charge", "/reserve"], i) }, db: { system: i === 2 ? "postgresql" : null, statement: i === 2 ? "SELECT * FROM orders WHERE id=$1" : null } },
+        events: i === 4 ? [{ name: "retry", ts: 1731836400123 + i }, { name: "exception", ts: 1731836400456 + i }] : [],
+        duration_ms: +(2.5 + i * 3.1).toFixed(1)
+      })), null, 2),
+
       ecommerce_catalog: JSON.stringify([
         { sku: "HW-KBD-PRO-RGB", title: "Apex Wireless Mechanical Keyboard", category: "Peripherals", price: 149.99, discount_pct: 10, stock_us: 1450, stock_eu: 820, stock_ap: 410, rating: 4.85 },
         { sku: "HW-MSE-ULTRA-8K", title: "Viper Ultralight 8000Hz Optical Mouse", category: "Peripherals", price: 89.50, discount_pct: 15, stock_us: 2100, stock_eu: 1200, stock_ap: 950, rating: 4.90 },
@@ -2861,7 +2768,38 @@ compact_wire = jdogo.dumps(large_json_records)
         { sku: "HW-HUB-TB4-PRO", title: "Thunderbolt 4 Quad 4K Display Dock", category: "Accessories", price: 229.00, discount_pct: 0, stock_us: 680, stock_eu: 430, stock_ap: 290, rating: 4.70 },
         { sku: "HW-MIC-USB-STUDIO", title: "Broadcast XLR/USB Dynamic Microphone", category: "Audio", price: 179.99, discount_pct: 20, stock_us: 910, stock_eu: 540, stock_ap: 310, rating: 4.80 },
         { sku: "HW-CAM-4K-AI", title: "AI Tracking 4K HDR UltraCam", category: "Video", price: 199.50, discount_pct: 10, stock_us: 520, stock_eu: 380, stock_ap: 210, rating: 4.65 }
-      ], null, 2)
+      ], null, 2),
+
+      orders_nested: JSON.stringify(Array.from({ length: 8 }, (_, i) => {
+        const city = _cycle([["London", "GB", 51.51, -0.13], ["Paris", "FR", 48.86, 2.35], ["Berlin", "DE", 52.52, 13.4], ["Madrid", "ES", 40.42, -3.7]], i);
+        return {
+          order_id: "ord-" + (9100 + i),
+          customer: { name: _cycle(["Ada Lovelace", "Bob Chen", "Carla Ruiz", "Dev Patel"], i), tier: i % 3 === 0 ? "GOLD" : "STD", address: { city: city[0], country: city[1], geo: { lat: city[2], lng: city[3] } } },
+          items: [{ sku: "SKU-" + (100 + i), qty: 1 + (i % 3), price: +(19.9 + i * 4.5).toFixed(2), tags: i % 2 ? ["gift"] : [] }, { sku: "SKU-" + (200 + i), qty: 2, price: +(5.5 + i).toFixed(2), tags: ["bundle", "promo"] }],
+          payment: { method: _cycle(["card", "paypal", "apple_pay"], i), status: i === 6 ? "PENDING" : "CAPTURED" },
+          shipping: { carrier: _cycle(["DHL", "UPS", "DPD"], i), eta_days: 2 + (i % 4) },
+          notes: i % 4 === 0 ? { gift_message: "Happy birthday!" } : null
+        };
+      }), null, 2),
+
+      fhir_patients: JSON.stringify(Array.from({ length: 6 }, (_, i) => ({
+        patient_id: "pt-" + (5001 + i),
+        name: { given: _cycle(["Maria", "John", "Aisha", "Liam", "Sofia", "Omar"], i), family: _cycle(["Garcia", "Smith", "Khan", "O'Brien", "Rossi", "Haddad"], i) },
+        gender: i % 2 ? "male" : "female",
+        birth_year: 1950 + i * 7,
+        conditions: [{ code: _cycle(["E11.9", "I10", "J45.909", "N18.3"], i), display: _cycle(["Type 2 diabetes", "Hypertension", "Asthma", "CKD stage 3"], i), onset: 2010 + i }, { code: "E78.5", display: "Hyperlipidemia", onset: 2015 + (i % 3) }],
+        vitals: { bp: { sys: 118 + i * 4, dia: 76 + i * 2 }, hr: 64 + i * 3, spo2: 98 - (i % 3) },
+        meds: [{ name: _cycle(["Metformin", "Lisinopril", "Albuterol", "Losartan"], i), dose_mg: _cycle([500, 10, 90, 50], i) }]
+      })), null, 2),
+
+      iot_telemetry: JSON.stringify(Array.from({ length: 12 }, (_, i) => ({
+        device_id: "dev-" + (7000 + i),
+        site: { region: _cycle(["eu-west", "us-east", "ap-south"], i), rack: "R" + (10 + (i % 5)) },
+        readings: { temp_c: +(21.4 + i * 0.7).toFixed(1), humidity: 41 + (i % 6), vib: { x: +(0.02 + i * 0.003).toFixed(3), y: +(0.01 + i * 0.002).toFixed(3), z: +(0.03 + i * 0.001).toFixed(3) } },
+        battery_pct: 100 - i * 6,
+        firmware: "3.2." + (i % 3),
+        alerts: i === 9 ? ["LOW_BATTERY"] : i === 11 ? ["LOW_BATTERY", "VIBRATION_HIGH"] : []
+      })), null, 2)
     };
 
     const DIFF_PRESETS = {
@@ -3051,39 +2989,152 @@ public ResponseEntity<String> getCompactData() {
     });
 
     /* --------------------------------------------------------------------------
+       NESTED-KEY HOISTING (client-side, verified lossless before use)
+       Rows whose nested objects share an identical shape get dotted columns, so
+       nested keys are declared once in the header instead of on every row.
+       -------------------------------------------------------------------------- */
+    const _isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+    function _sameKeys(objs) {
+      const k0 = Object.keys(objs[0]);
+      return objs.every(o => { const k = Object.keys(o); return k.length === k0.length && k.every((x, i) => x === k0[i]); });
+    }
+    function hoistRows(rows) {
+      if (!Array.isArray(rows) || rows.length < 2 || !rows.every(_isObj) || !_sameKeys(rows)) return null;
+      let hoisted = 0;
+      const walk = (objs, prefix) => {
+        const cols = [];
+        for (const k of Object.keys(objs[0])) {
+          if (k.includes('.')) return null;
+          const vals = objs.map(o => o[k]);
+          const path = prefix.concat(k);
+          if (vals.every(v => _isObj(v) && Object.keys(v).length > 0) && _sameKeys(vals)) {
+            const sub = walk(vals, path);
+            if (!sub) return null;
+            hoisted++; cols.push(...sub);
+          } else cols.push(path);
+        }
+        return cols;
+      };
+      const cols = walk(rows, []);
+      if (!cols || hoisted === 0) return null;
+      const flat = rows.map(r => { const o = {}; cols.forEach(p => { o[p.join('.')] = p.reduce((a, k) => a[k], r); }); return o; });
+      return { rows: flat, cols, hoisted };
+    }
+    function unflattenRows(flat, cols) {
+      return flat.map(r => {
+        const o = {};
+        cols.forEach(p => { let t = o; p.slice(0, -1).forEach(k => { t = t[k] = t[k] || {}; }); t[p[p.length - 1]] = r[p.join('.')]; });
+        return o;
+      });
+    }
+    function deepEq(a, b) {
+      if (a === b) return true;
+      if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+      const ka = Object.keys(a), kb = Object.keys(b);
+      return ka.length === kb.length && ka.every(k => deepEq(a[k], b[k]));
+    }
+    /* Returns a Response-like object with merged metrics, or null to fall back. */
+    async function tryHoist(input, mode, baseRes) {
+      const cb = document.getElementById('hoistToggle');
+      if (!cb || !cb.checked || !baseRes.ok) return null;
+      try {
+        const rows = JSON.parse(input);
+        const hr = hoistRows(rows);
+        if (!hr) return null;
+        const r2 = await fetch('/api/compact?mode=' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(hr.rows) });
+        if (!r2.ok) return null;
+        const d1 = await baseRes.clone().json();
+        const d2 = await r2.json();
+        if (d2.tokens >= d1.tokens) return null;                       // no gain -> keep plain output
+        const dec = await fetch('/api/decode', { method: 'POST', body: d2.payload });
+        if (!dec.ok) return null;
+        const decoded = await dec.json();
+        if (!deepEq(decoded, hr.rows) || !deepEq(unflattenRows(decoded, hr.cols), rows)) return null; // must be lossless
+        const out = {
+          payload: d2.payload,
+          baselineTokens: d1.baselineTokens, tokens: d2.tokens,
+          tokenReductionPct: (1 - d2.tokens / d1.baselineTokens) * 100,
+          baselineBytes: d1.baselineBytes, bytes: d2.bytes,
+          byteReductionPct: (1 - d2.bytes / d1.baselineBytes) * 100,
+          hoisted: hr.hoisted
+        };
+        return { ok: true, json: async () => out };
+      } catch (e) { return null; }
+    }
+
+    /* --------------------------------------------------------------------------
        SHOWCASE PRESET MANAGEMENT
        -------------------------------------------------------------------------- */
+    let activeScenario = null;
+
+    function categoryOf(val) {
+      return CATEGORIES.find(c => c.items.includes(val)) || CATEGORIES[0];
+    }
+
+    function renderCategoryTabs(activeCatId) {
+      const el = document.getElementById('catTabs');
+      if (!el) return;
+      el.innerHTML = '';
+      CATEGORIES.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'cat-tab' + (c.id === activeCatId ? ' active' : '');
+        b.textContent = c.label;
+        b.onclick = () => handlePresetSelect(c.items[0]);
+        el.appendChild(b);
+      });
+    }
+
+    function renderScenarioChips(cat, activeVal) {
+      const el = document.getElementById('scnChips');
+      if (!el) return;
+      el.innerHTML = '';
+      cat.items.forEach(id => {
+        const m = SHOWCASE_METADATA[id];
+        const b = document.createElement('button');
+        b.className = 'scn-chip' + (id === activeVal ? ' active' : '');
+        b.title = m.title;
+        b.innerHTML = m.short + (m.complex ? ' <span class="nest-badge">{ }</span>' : '');
+        b.onclick = () => handlePresetSelect(id);
+        el.appendChild(b);
+      });
+    }
+
+    function updateScenarioNote(extra) {
+      const meta = SHOWCASE_METADATA[activeScenario];
+      const el = document.getElementById('scenNote');
+      if (!meta || !el) return;
+      el.innerHTML = (extra ? extra + ' &nbsp;·&nbsp; ' : '') + '<b>Problem:</b> ' + meta.problem + ' &nbsp;→&nbsp; <span class="ok">JDogo:</span> ' + meta.solution;
+      el.title = meta.problem + ' → ' + meta.solution;
+    }
+
+    /* Structure summary of the JSON payload: rows x cols, nested columns, depth */
+    function updateShape(rawInput) {
+      const el = document.getElementById('scenShape');
+      if (!el) return;
+      try {
+        const parsed = JSON.parse(rawInput);
+        const rows = Array.isArray(parsed) ? parsed : [parsed];
+        const depthOf = v => (v && typeof v === 'object')
+          ? 1 + Math.max(0, ...Object.values(v).map(depthOf)) : 0;
+        const first = rows[0] && typeof rows[0] === 'object' ? rows[0] : {};
+        const cols = Object.keys(first);
+        const nested = cols.filter(k => rows.some(r => r && r[k] && typeof r[k] === 'object'));
+        const depth = Math.max(0, ...rows.map(depthOf)) - 1;
+        const hw = document.getElementById('hoistWrap');
+        if (hw) hw.style.display = nested.length ? 'inline-flex' : 'none';
+        el.textContent = rows.length + ' rows × ' + cols.length + ' cols · ' +
+          (nested.length ? nested.length + ' nested · depth ' + depth : 'flat');
+      } catch (e) { el.textContent = ''; }
+    }
+
     function handlePresetSelect(val) {
       const meta = SHOWCASE_METADATA[val];
-      if (meta) {
-        const scIcon = document.getElementById('scenIcon');
-        if (scIcon) scIcon.innerText = meta.icon;
-        const scTitle = document.getElementById('scenTitle');
-        if (scTitle) scTitle.innerText = meta.title;
-        const scDomain = document.getElementById('scenDomain');
-        if (scDomain) scDomain.innerText = meta.domain;
-        const scProb = document.getElementById('scenProb');
-        if (scProb) scProb.innerText = "⚠️ Problem: " + (meta.problem || meta.desc);
-        const scSol = document.getElementById('scenSol');
-        if (scSol) scSol.innerText = "⚡ JDogo: " + (meta.solution || "Lossless tabular serialization saves up to 75% tokens.");
-
-        const heroTitle = document.getElementById('heroTitle');
-        if (heroTitle) heroTitle.innerHTML = `${meta.icon} ${meta.title}`;
-        const heroDomain = document.getElementById('heroDomain');
-        if (heroDomain) heroDomain.innerText = meta.domain;
-        const heroDesc = document.getElementById('heroDesc');
-        if (heroDesc) heroDesc.innerText = meta.desc;
-      }
-
-      // Sync dropdown and HUD pills
-      const sel = document.getElementById('presetSelect');
-      if (sel) sel.value = val;
-
-      const pillKeys = ['portfolio_swarm', 'rag_citations', 'k8s_telemetry', 'ecommerce_catalog', 'agent_tool_pipeline', 'diff_portfolio'];
-      pillKeys.forEach(k => {
-        const pBtn = document.getElementById('pill-' + k);
-        if (pBtn) pBtn.classList.toggle('active', k === val);
-      });
+      if (!meta) return;
+      activeScenario = val;
+      const cat = categoryOf(val);
+      renderCategoryTabs(cat.id);
+      renderScenarioChips(cat, val);
+      updateScenarioNote();
 
       if (val.startsWith('diff_')) {
         switchTab('delta');
@@ -3283,11 +3334,13 @@ public ResponseEntity<String> getCompactData() {
 
       const t0 = performance.now();
       try {
-        const res = await fetch('/api/compact?mode=' + mode, {
+        let res = await fetch('/api/compact?mode=' + mode, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: input
         });
+        const hoistedRes = await tryHoist(input, mode, res);
+        if (hoistedRes) res = hoistedRes;
 
         const duration = Math.max(1, Math.round(performance.now() - t0));
         document.getElementById('outputMetricsText').innerText = `Latency: ${duration}ms · Streaming Tabular Codec`;
@@ -3320,9 +3373,9 @@ public ResponseEntity<String> getCompactData() {
         const kpiTokRatio = document.getElementById('kpiTokRatio');
         if (kpiTokRatio) kpiTokRatio.innerText = `(${jsonTok.toLocaleString()} → ${jdogoTok.toLocaleString()})`;
         const kpiSpeedup = document.getElementById('kpiSpeedup');
-        if (kpiSpeedup) kpiSpeedup.innerText = `${speedup}x Faster TTFT`;
+        if (kpiSpeedup) kpiSpeedup.innerText = `${speedup}× smaller`;
         const kpiAnnualSavings = document.getElementById('kpiAnnualSavings');
-        if (kpiAnnualSavings) kpiAnnualSavings.innerText = `+$${Math.round(annualSavings).toLocaleString()} / yr`;
+        if (kpiAnnualSavings) kpiAnnualSavings.innerText = `≈ $${(annualSavings/1000).toFixed(1)}k / yr`;
 
         const heroJsonStat = document.getElementById('heroJsonStat');
         if (heroJsonStat) heroJsonStat.innerText = `JSON: ${jsonTok.toLocaleString()} tok ($${Math.round(jsonCost/1000)}k/yr)`;
@@ -3344,6 +3397,10 @@ public ResponseEntity<String> getCompactData() {
         if (hrp) hrp.textContent = `⚡ -${data.tokenReductionPct.toFixed(0)}% Tokens`;
 
         latestMetrics = data;
+        updateShape(input);
+        const vb = document.getElementById('scenVerify');
+        if (vb) vb.textContent = data.hoisted ? '✓ lossless · ' + data.hoisted + ' nested path' + (data.hoisted > 1 ? 's' : '') + ' hoisted' : '';
+        updateScenarioNote('<span class="ok">Measured: −' + data.tokenReductionPct.toFixed(1) + '% tokens · −' + data.byteReductionPct.toFixed(1) + '% bytes</span>');
 
         // Dynamic Syntax Waste Inspector & Fleet ROI updates
         updateSyntaxWaste(input, data.payload);
@@ -4189,89 +4246,6 @@ public ResponseEntity<String> getCompactData() {
     }
 
     /* --------------------------------------------------------------------------
-       BRAND IDENTITY & LOGO SWITCHER
-       -------------------------------------------------------------------------- */
-    const LOGO_VARIANTS = {
-      'opt09_schema_brackets': {
-        name: 'Schema Brackets { ▤ }',
-        sub: 'Card 09 · Schema-Aware Serialization & Context',
-        src: '/assets/sheet4/opt09_schema_brackets_transparent.png',
-        fallback: '/assets/sheet4/opt09_schema_brackets_clean.png'
-      },
-      'opt02_serialize_strata': {
-        name: 'Serialize Strata Stack ▦',
-        sub: 'Card 02 · Serialize. Version. Sync.',
-        src: '/assets/sheet4/opt02_serialize_strata_transparent.png',
-        fallback: '/assets/sheet4/opt02_serialize_strata_clean.png'
-      },
-      'opt03_hex_context_engine': {
-        name: 'Hex Core Engine ⬡',
-        sub: 'Card 03 · Compact Data. Connected Context.',
-        src: '/assets/sheet4/opt03_hex_context_engine_transparent.png',
-        fallback: '/assets/sheet4/opt03_hex_context_engine_clean.png'
-      },
-      'opt05_streaming_intelligence': {
-        name: 'Streaming Intelligence J',
-        sub: 'Card 05 · From Data to Intelligence (Streaming Bits)',
-        src: '/assets/sheet4/opt05_streaming_intelligence_transparent.png',
-        fallback: '/assets/sheet4/opt05_streaming_intelligence_clean.png'
-      },
-      'opt08_structured_cube': {
-        name: 'Structured 3D Cube',
-        sub: 'Card 08 · Structured Data That Works Anywhere',
-        src: '/assets/sheet4/opt08_structured_cube_transparent.png',
-        fallback: '/assets/sheet4/opt08_structured_cube_clean.png'
-      },
-      'opt10_dual_speed_blades': {
-        name: 'Dual Speed Blades',
-        sub: 'Card 10 · Lightweight. Powerful. Developer Friendly.',
-        src: '/assets/sheet4/opt10_dual_speed_blades_transparent.png',
-        fallback: '/assets/sheet4/opt10_dual_speed_blades_clean.png'
-      }
-    };
-
-    function toggleLogoPicker(e) {
-      if (e) e.stopPropagation();
-      const menu = document.getElementById('logoPickerMenu');
-      if (!menu) return;
-      menu.style.display = (menu.style.display === 'none' || !menu.style.display) ? 'block' : 'none';
-    }
-
-    function selectLogoVariant(key) {
-      const variant = LOGO_VARIANTS[key];
-      if (!variant) return;
-
-      const img = document.getElementById('navLogoImg');
-      if (img) {
-        img.src = variant.src;
-        img.onerror = () => { img.src = variant.fallback; };
-      }
-
-      Object.keys(LOGO_VARIANTS).forEach(k => {
-        const item = document.getElementById('logo-opt-' + k);
-        if (item) {
-          if (k === key) item.classList.add('active');
-          else item.classList.remove('active');
-        }
-      });
-
-      localStorage.setItem('jdogo_logo_pref', key);
-      const menu = document.getElementById('logoPickerMenu');
-      if (menu) menu.style.display = 'none';
-      showToast(`Applied brand motif: ${variant.name}`);
-    }
-
-    document.addEventListener('click', (e) => {
-      const menu = document.getElementById('logoPickerMenu');
-      const trigger = document.getElementById('logoPickerTrigger');
-      if (menu && menu.style.display === 'block') {
-        if (!menu.contains(e.target) && !trigger.contains(e.target)) {
-          menu.style.display = 'none';
-        }
-      }
-    });
-
-    /* --------------------------------------------------------------------------
        LLM FLEET COST & LATENCY ROI CALCULATOR
        -------------------------------------------------------------------------- */
     function openRoiModal() {
@@ -4369,13 +4343,13 @@ public ResponseEntity<String> getCompactData() {
        INITIALIZATION
        -------------------------------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem('jdogo_theme') || 'light';
-      setTheme(savedTheme);
+      const qs = new URLSearchParams(location.search);
+      setTheme(qs.get('theme') || localStorage.getItem('jdogo_theme') || 'light');
       setupEditor();
-      handlePresetSelect('portfolio_swarm');
+      const wanted = qs.get('s');
+      handlePresetSelect(wanted && SHOWCASE_METADATA[wanted] ? wanted : 'portfolio_swarm');
+      if (qs.get('tab')) switchTab(qs.get('tab'));
 
-      const savedLogo = localStorage.getItem('jdogo_logo_pref') || 'opt09_schema_brackets';
-      selectLogoVariant(savedLogo);
     });
   </script>
 </body>
