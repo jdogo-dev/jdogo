@@ -33,6 +33,33 @@ export class JDogo {
     return val;
   }
 
+  private static splitCells(line: string): string[] {
+    const cells: string[] = [];
+    const curr: string[] = [];
+    let inQuote = false;
+    let escape = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (escape) {
+        curr.push(ch);
+        escape = false;
+      } else if (ch === "\\") {
+        curr.push(ch);
+        escape = true;
+      } else if (ch === '"') {
+        inQuote = !inQuote;
+        curr.push(ch);
+      } else if (ch === "," && !inQuote) {
+        cells.push(curr.join(""));
+        curr.length = 0;
+      } else {
+        curr.push(ch);
+      }
+    }
+    cells.push(curr.join(""));
+    return cells;
+  }
+
   public static decode(text: string): any {
     if (!text) return null;
     const trimmed = text.trim();
@@ -50,7 +77,7 @@ export class JDogo {
     if (headerLine.startsWith("@[]")) {
       return dataLines
         .filter((l) => l.trim().length > 0)
-        .map((l) => l.split(",").map((c) => this.parseValue(c)));
+        .map((l) => this.splitCells(l).map((c) => this.parseValue(c)));
     }
 
     let mode = 0; // 0 list, 1 object, 2 keyed
@@ -63,7 +90,7 @@ export class JDogo {
       specStr = specStr.slice(2);
     }
 
-    const cols: JDogoColumn[] = specStr.split(",").map((raw) => {
+    const cols: JDogoColumn[] = this.splitCells(specStr).map((raw) => {
       let name = raw;
       let kind: JDogoColumn["kind"] = "ANY";
       let prefix = "";
@@ -100,7 +127,7 @@ export class JDogo {
     });
 
     const parseRow = (line: string): Record<string, any> => {
-      const cells = line.split(",");
+      const cells = this.splitCells(line);
       const row: Record<string, any> = {};
       let cellIdx = 0;
 
@@ -167,9 +194,8 @@ export class JDogo {
     }
     const cols = Object.keys(rows[0]);
     const res: Record<string, any[]> = {};
-    for (const c of cols) res[c] = [];
-    for (const r of rows) {
-      for (const c of cols) res[c].push(r[c]);
+    for (const c of cols) {
+      res[c] = rows.map((r) => r[c]);
     }
     return res;
   }
@@ -178,21 +204,28 @@ export class JDogo {
     if (data === null || data === undefined) return "~";
     if (Array.isArray(data) && data.length > 0 && typeof data[0] === "object" && !Array.isArray(data[0])) {
       const keys = Object.keys(data[0]);
-      const lines = ["@" + keys.join(",")];
-      for (const r of data) {
-        const cells = keys.map((k) => {
-          const v = r[k];
-          if (v === null || v === undefined) return "~";
-          if (typeof v === "boolean") return v ? "true" : "false";
-          if (typeof v === "number") return String(v);
-          if (typeof v === "string") {
+      const header = "@" + keys.join(",");
+      const lines = [header];
+      for (const row of data) {
+        const cells: string[] = [];
+        for (const k of keys) {
+          const v = row[k];
+          if (v === null || v === undefined) {
+            cells.push(k in row ? "~" : "");
+          } else if (typeof v === "boolean") {
+            cells.push(v ? "true" : "false");
+          } else if (typeof v === "number") {
+            cells.push(String(v));
+          } else if (typeof v === "string") {
             if (/^[a-zA-Z0-9_\-\.]+$/.test(v) && !["true", "false", "null", "~"].includes(v)) {
-              return v;
+              cells.push(v);
+            } else {
+              cells.push(JSON.stringify(v));
             }
-            return JSON.stringify(v);
+          } else {
+            cells.push(JSON.stringify(v));
           }
-          return JSON.stringify(v);
-        });
+        }
         lines.push(cells.join(","));
       }
       return lines.join("\n");
@@ -201,4 +234,7 @@ export class JDogo {
   }
 }
 
-export default JDogo;
+// CommonJS export fallback
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { JDogo };
+}

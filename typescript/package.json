@@ -1,0 +1,30 @@
+{
+  "name": "jdogo",
+  "version": "2.0.0",
+  "description": "Ultra-high-performance, token-efficient tabular serialization and AI context exchange protocol",
+  "main": "jdogo.js",
+  "types": "jdogo.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node test/jdogo.test.js",
+    "demo": "node examples/demo.js"
+  },
+  "keywords": [
+    "serialization",
+    "llm",
+    "tokens",
+    "ai-agents",
+    "context-economy",
+    "tabular",
+    "vector",
+    "columnar"
+  ],
+  "author": "Khaled Mosad <info@jdogo.com>",
+  "license": "MIT",
+  "files": [
+    "jdogo.js",
+    "jdogo.d.ts",
+    "jdogo.ts",
+    "README.md"
+  ]
+}
