@@ -46,6 +46,8 @@ public class PlaygroundServer {
         server.createContext("/api/compare/cases", new CompareCasesHandler());
         server.createContext("/api/compare", new CompareHandler());
         server.createContext("/api/gbnf", new GbnfHandler());
+        server.createContext("/api/profile", new ProfileHandler());
+        server.createContext("/api/columnar", new ColumnarHandler());
 
         server.start();
     }
@@ -309,29 +311,69 @@ public class PlaygroundServer {
         }
     }
 
+    private class ProfileHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                String body = readBody(exchange);
+                Object parsed = service.getObjectMapper().readValue(body, Object.class);
+                com.jdogo.ai.optimizer.JDogoContextProfiler profiler = new com.jdogo.ai.optimizer.JDogoContextProfiler();
+                com.jdogo.ai.optimizer.JDogoContextProfiler.ContextEconomyReport result = profiler.profile(parsed);
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(result));
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    private class ColumnarHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                String body = readBody(exchange);
+                String text = body.trim();
+                if (text.startsWith("{") || text.startsWith("[")) {
+                    Object parsed = service.getObjectMapper().readValue(body, Object.class);
+                    text = com.jdogo.core.doc.DocCodec.encode(parsed);
+                }
+                com.jdogo.core.doc.JDogoColumnarBatch batch = com.jdogo.core.doc.JDogoColumnarReader.read(text);
+                java.util.Map<String, Object> resp = new java.util.LinkedHashMap<>();
+                resp.put("rowCount", batch.rowCount());
+                resp.put("columnCount", batch.columnCount());
+                resp.put("columns", batch.toColumnarMap());
+                java.util.Map<String, String> types = new java.util.LinkedHashMap<>();
+                for (String colName : batch.columnNames()) {
+                    types.put(colName, batch.columnType(colName).getSimpleName());
+                }
+                resp.put("types", types);
+                resp.put("jdogo", text);
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
     private static String generateGbnf(String jdogoText) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("# Generated JDogo 2.0 GBNF grammar for constrained LLM decoding\n");
-        sb.append("root ::= table | scalar\n\n");
         if (jdogoText != null && jdogoText.startsWith("@")) {
             int lineEnd = jdogoText.indexOf('\n');
             String header = lineEnd > 0 ? jdogoText.substring(0, lineEnd) : jdogoText;
-            sb.append("table ::= \"").append(header.replace("\"", "\\\"")).append("\\n\" rows\n");
-            sb.append("rows ::= row (\"\\n\" row)*\n");
             String[] cols = header.substring(1).split(",");
-            sb.append("row ::= ");
-            for (int i = 0; i < cols.length; i++) {
-                if (i > 0) sb.append(" \",\" ");
-                sb.append("col_").append(i);
-            }
-            sb.append("\n\n");
-            for (int i = 0; i < cols.length; i++) {
-                sb.append("col_").append(i).append(" ::= [^,\\n]+\n");
-            }
-        } else {
-            sb.append("scalar ::= [^\\n]+\n");
+            return com.jdogo.ai.optimizer.JDogoGbnfGenerator.generateTableGrammar(java.util.Arrays.asList(cols));
         }
-        return sb.toString();
+        return com.jdogo.ai.optimizer.JDogoGbnfGenerator.generateGenericGrammar();
     }
 
     private static String sanitizeError(String msg) {
