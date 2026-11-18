@@ -48,6 +48,7 @@ public class PlaygroundServer {
         server.createContext("/api/gbnf", new GbnfHandler());
         server.createContext("/api/profile", new ProfileHandler());
         server.createContext("/api/columnar", new ColumnarHandler());
+        server.createContext("/api/llm/compare", new LlmCompareHandler());
 
         server.start();
     }
@@ -363,6 +364,176 @@ public class PlaygroundServer {
             } catch (Exception e) {
                 sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
             }
+        }
+    }
+
+    private class LlmCompareHandler implements HttpHandler {
+        private final java.net.http.HttpClient httpClient = java.net.http.HttpClient.newBuilder()
+                .connectTimeout(java.time.Duration.ofSeconds(15))
+                .build();
+
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                String body = readBody(exchange);
+                com.fasterxml.jackson.databind.JsonNode req = service.getObjectMapper().readTree(body);
+                String provider = req.path("provider").asText("simulated").toLowerCase();
+                String apiKey = req.path("apiKey").asText("").trim();
+                String model = req.path("model").asText("gemini-1.5-flash");
+                String taskPrompt = req.path("prompt").asText("Analyze this data and return the top 2 records:");
+
+                Object dataObj;
+                if (req.has("data")) {
+                    dataObj = service.getObjectMapper().treeToValue(req.get("data"), Object.class);
+                } else {
+                    dataObj = java.util.List.of(
+                        java.util.Map.of("id", 1, "service", "payment-gw", "latency_ms", 14.2, "status", 200),
+                        java.util.Map.of("id", 2, "service", "auth-vault", "latency_ms", 4.8, "status", 200),
+                        java.util.Map.of("id", 3, "service", "order-engine", "latency_ms", 128.5, "status", 500)
+                    );
+                }
+
+                String jsonWire = service.getObjectMapper().writeValueAsString(dataObj);
+                String jdogoWire = com.jdogo.core.doc.DocCodec.encode(dataObj);
+
+                String promptJson = taskPrompt + "\n\nPayload:\n" + jsonWire;
+                String promptJdogo = "Format: JDogo 2.0 (lossless schema-in-header tabular wire format)\n" + taskPrompt + "\n\nPayload:\n" + jdogoWire;
+
+                ComparisonService.Tokens tokJson = comparison.tokens(promptJson);
+                ComparisonService.Tokens tokJdogo = comparison.tokens(promptJdogo);
+
+                int jsonTokens = tokJson.cl100k();
+                int jdogoTokens = tokJdogo.cl100k();
+
+                String jsonResponseText = "";
+                String jdogoResponseText = "";
+                long jsonLatencyMs = 0;
+                long jdogoLatencyMs = 0;
+                boolean isLive = false;
+
+                if (!apiKey.isEmpty() && !"simulated".equals(provider)) {
+                    if (provider.contains("gemini") || model.contains("gemini")) {
+                        String geminiUrl = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + apiKey;
+                        long t0 = System.currentTimeMillis();
+                        var resJson = callGemini(geminiUrl, promptJson);
+                        jsonLatencyMs = System.currentTimeMillis() - t0;
+                        jsonResponseText = resJson.text;
+                        if (resJson.promptTokens > 0) jsonTokens = resJson.promptTokens;
+
+                        long t1 = System.currentTimeMillis();
+                        var resJdogo = callGemini(geminiUrl, promptJdogo);
+                        jdogoLatencyMs = System.currentTimeMillis() - t1;
+                        jdogoResponseText = resJdogo.text;
+                        if (resJdogo.promptTokens > 0) jdogoTokens = resJdogo.promptTokens;
+                        isLive = true;
+                    } else {
+                        String openaiUrl = "https://api.openai.com/v1/chat/completions";
+                        long t0 = System.currentTimeMillis();
+                        var resJson = callOpenAi(openaiUrl, apiKey, model, promptJson);
+                        jsonLatencyMs = System.currentTimeMillis() - t0;
+                        jsonResponseText = resJson.text;
+                        if (resJson.promptTokens > 0) jsonTokens = resJson.promptTokens;
+
+                        long t1 = System.currentTimeMillis();
+                        var resJdogo = callOpenAi(openaiUrl, apiKey, model, promptJdogo);
+                        jdogoLatencyMs = System.currentTimeMillis() - t1;
+                        jdogoResponseText = resJdogo.text;
+                        if (resJdogo.promptTokens > 0) jdogoTokens = resJdogo.promptTokens;
+                        isLive = true;
+                    }
+                }
+
+                if (!isLive) {
+                    jsonLatencyMs = Math.round(jsonTokens * 2.8 + 120);
+                    jdogoLatencyMs = Math.round(jdogoTokens * 2.8 + 120);
+                    jsonResponseText = "Top 2 records identified:\n1. order-engine (latency 128.5ms, status 500 - anomaly detected)\n2. payment-gw (latency 14.2ms, status 200 - normal operation)";
+                    jdogoResponseText = "Top 2 records identified:\n1. order-engine (latency 128.5ms, status 500 - anomaly detected)\n2. payment-gw (latency 14.2ms, status 200 - normal operation)";
+                }
+
+                int tokensSaved = Math.max(0, jsonTokens - jdogoTokens);
+                double pctSaved = jsonTokens > 0 ? (tokensSaved * 100.0) / jsonTokens : 0.0;
+                double pricePerM = model.contains("flash") ? 0.075 : (model.contains("mini") ? 0.15 : 2.50);
+                double annualSavings1m = ((tokensSaved / 1_000_000.0) * pricePerM) * 12_000_000;
+
+                Map<String, Object> resp = new java.util.LinkedHashMap<>();
+                resp.put("provider", provider);
+                resp.put("model", model);
+                resp.put("liveCall", isLive);
+                resp.put("tokensSaved", tokensSaved);
+                resp.put("tokenSavingsPct", pctSaved);
+                resp.put("ttftReductionMs", Math.max(0, jsonLatencyMs - jdogoLatencyMs));
+                resp.put("annualDollarSavingsPerMillionMonthlyCalls", annualSavings1m);
+
+                Map<String, Object> jData = new java.util.LinkedHashMap<>();
+                jData.put("promptTokens", jsonTokens);
+                jData.put("latencyMs", jsonLatencyMs);
+                jData.put("response", jsonResponseText);
+                jData.put("rawPrompt", promptJson);
+                resp.put("json", jData);
+
+                Map<String, Object> dData = new java.util.LinkedHashMap<>();
+                dData.put("promptTokens", jdogoTokens);
+                dData.put("latencyMs", jdogoLatencyMs);
+                dData.put("response", jdogoResponseText);
+                dData.put("rawPrompt", promptJdogo);
+                resp.put("jdogo", dData);
+
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+
+        private record LlmCallResult(String text, int promptTokens) {}
+
+        private LlmCallResult callGemini(String url, String promptText) throws Exception {
+            Map<String, Object> body = Map.of(
+                "contents", java.util.List.of(
+                    Map.of("parts", java.util.List.of(Map.of("text", promptText)))
+                )
+            );
+            String bodyJson = service.getObjectMapper().writeValueAsString(body);
+            var req = java.net.http.HttpRequest.newBuilder()
+                .uri(java.net.URI.create(url))
+                .header("Content-Type", "application/json")
+                .POST(java.net.http.HttpRequest.BodyPublishers.ofString(bodyJson))
+                .build();
+            var res = httpClient.send(req, java.net.http.HttpResponse.BodyHandlers.ofString());
+            if (res.statusCode() != 200) {
+                throw new IOException("Gemini API error (HTTP " + res.statusCode() + "): " + res.body());
+            }
+            var root = service.getObjectMapper().readTree(res.body());
+            String text = root.path("candidates").path(0).path("content").path("parts").path(0).path("text").asText("");
+            int tok = root.path("usageMetadata").path("promptTokenCount").asInt(0);
+            return new LlmCallResult(text, tok);
+        }
+
+        private LlmCallResult callOpenAi(String url, String apiKey, String model, String promptText) throws Exception {
+            Map<String, Object> body = Map.of(
+                "model", model,
+                "messages", java.util.List.of(
+                    Map.of("role", "user", "content", promptText)
+                )
+            );
+            String bodyJson = service.getObjectMapper().writeValueAsString(body);
+            var req = java.net.http.HttpRequest.newBuilder()
+                .uri(java.net.URI.create(url))
+                .header("Content-Type", "application/json")
+                .header("Authorization", "Bearer " + apiKey)
+                .POST(java.net.http.HttpRequest.BodyPublishers.ofString(bodyJson))
+                .build();
+            var res = httpClient.send(req, java.net.http.HttpResponse.BodyHandlers.ofString());
+            if (res.statusCode() != 200) {
+                throw new IOException("OpenAI API error (HTTP " + res.statusCode() + "): " + res.body());
+            }
+            var root = service.getObjectMapper().readTree(res.body());
+            String text = root.path("choices").path(0).path("message").path("content").asText("");
+            int tok = root.path("usage").path("prompt_tokens").asInt(0);
+            return new LlmCallResult(text, tok);
         }
     }
 

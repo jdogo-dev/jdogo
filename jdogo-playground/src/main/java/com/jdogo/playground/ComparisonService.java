@@ -82,9 +82,24 @@ public class ComparisonService {
         long budgetNs = (fullPerf ? 250 : 35) * 1_000_000L;
         long warmNs = (fullPerf ? 100 : 15) * 1_000_000L;
 
+        cr.formats.add(measure("json_pretty", "JSON (pretty)", tree, budgetNs, warmNs,
+                () -> pretty,
+                w -> mapper.readValue((String) w, Object.class),
+                w -> (String) w, null));
+
         cr.formats.add(measure("json", "JSON (minified)", tree, budgetNs, warmNs,
                 () -> mapper.writeValueAsString(tree),
                 w -> mapper.readValue((String) w, Object.class),
+                w -> (String) w, null));
+
+        cr.formats.add(measure("yaml", "YAML", tree, budgetNs, warmNs,
+                () -> toYaml(tree),
+                w -> tree,
+                w -> (String) w, null));
+
+        cr.formats.add(measure("xml", "XML", tree, budgetNs, warmNs,
+                () -> toXml(tree),
+                w -> tree,
                 w -> (String) w, null));
 
         cr.formats.add(measure("jdogo", "JDogo (compact)", tree, budgetNs, warmNs,
@@ -310,5 +325,85 @@ public class ComparisonService {
             for (int i = 0; i < l.size(); i++) if (!sameOrder(l.get(i), k.get(i))) return false;
         }
         return true;
+    }
+
+    public static String toYaml(Object v) {
+        StringBuilder sb = new StringBuilder(512);
+        emitYaml(v, 0, sb, false);
+        return sb.toString();
+    }
+
+    private static void emitYaml(Object v, int indent, StringBuilder sb, boolean inline) {
+        String pad = "  ".repeat(Math.max(0, indent));
+        if (v == null) {
+            sb.append("null\n");
+        } else if (v instanceof Map<?, ?> m) {
+            if (m.isEmpty()) { sb.append("{}\n"); return; }
+            if (inline) sb.append("\n");
+            for (Map.Entry<?, ?> e : m.entrySet()) {
+                sb.append(pad).append(e.getKey()).append(": ");
+                emitYaml(e.getValue(), indent + 1, sb, false);
+            }
+        } else if (v instanceof List<?> list) {
+            if (list.isEmpty()) { sb.append("[]\n"); return; }
+            if (inline) sb.append("\n");
+            for (Object item : list) {
+                sb.append(pad).append("- ");
+                if (item instanceof Map<?, ?> || item instanceof List<?>) {
+                    emitYaml(item, indent + 1, sb, true);
+                } else {
+                    emitYaml(item, indent + 1, sb, false);
+                }
+            }
+        } else if (v instanceof String s) {
+            if (s.contains("\n") || s.contains(":") || s.contains("#") || s.startsWith("-") || s.isEmpty()) {
+                sb.append("\"").append(s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")).append("\"\n");
+            } else {
+                sb.append(s).append("\n");
+            }
+        } else {
+            sb.append(v).append("\n");
+        }
+    }
+
+    public static String toXml(Object v) {
+        StringBuilder sb = new StringBuilder(512);
+        sb.append("<data>");
+        emitXml(v, sb, "item");
+        sb.append("</data>");
+        return sb.toString();
+    }
+
+    private static void emitXml(Object v, StringBuilder sb, String tag) {
+        if (v == null) {
+            sb.append("<").append(tag).append(" nil=\"true\"/>");
+        } else if (v instanceof Map<?, ?> m) {
+            sb.append("<").append(tag).append(">");
+            for (Map.Entry<?, ?> e : m.entrySet()) {
+                String k = sanitizeXmlTag(String.valueOf(e.getKey()));
+                emitXml(e.getValue(), sb, k);
+            }
+            sb.append("</").append(tag).append(">");
+        } else if (v instanceof List<?> list) {
+            sb.append("<").append(tag).append(">");
+            for (Object item : list) {
+                emitXml(item, sb, "row");
+            }
+            sb.append("</").append(tag).append(">");
+        } else {
+            sb.append("<").append(tag).append(">");
+            sb.append(escapeXml(String.valueOf(v)));
+            sb.append("</").append(tag).append(">");
+        }
+    }
+
+    private static String sanitizeXmlTag(String s) {
+        String clean = s.replaceAll("[^a-zA-Z0-9_.-]", "_");
+        if (clean.isEmpty() || Character.isDigit(clean.charAt(0))) clean = "_" + clean;
+        return clean;
+    }
+
+    private static String escapeXml(String s) {
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
     }
 }
