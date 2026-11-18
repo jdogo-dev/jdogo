@@ -136,8 +136,7 @@ jdogo/
 
 ## Documentation Suite
 
-Detailed technical documentation is available in [`docs/`](docs/):
-
+- [JDogo 2.0 Benchmark Whitepaper](docs/benchmarks/whitepaper-2.0.md)
 - [Getting Started Guide](docs/getting-started.md)
 - [System Architecture](docs/architecture/JDOGO_2_ARCHITECTURE.md)
 - [Legacy System Audit (v1.0.0)](docs/architecture/EXISTING_SYSTEM_AUDIT.md)

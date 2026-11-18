@@ -2141,6 +2141,7 @@
           <button class="output-tab-btn" id="tab-mesh" onclick="switchTab('mesh')">Mesh</button>
           <button class="output-tab-btn" id="tab-analysis" onclick="switchTab('analysis')">Schema</button>
           <button class="output-tab-btn" id="tab-delta" onclick="switchTab('delta')">Delta</button>
+          <button class="output-tab-btn" id="tab-vectors" onclick="switchTab('vectors')">Vectors</button>
         </div>
         <div class="panel-actions">
           <button class="btn btn-xs btn-ghost" onclick="copyWireOutput()">Copy</button>
@@ -2490,6 +2491,20 @@ compact_wire = jdogo.dumps(large_json_records)
           <div class="editor-container">
             <textarea id="diffDeltaOutput" class="editor-textarea" readonly spellcheck="false"></textarea>
           </div>
+        </div>
+      </div>
+
+      <!-- View 6: Columnar Vectors Zero-Copy Inspector -->
+      <div class="table-view-wrapper" id="view-vectors" style="display:none; padding:16px;">
+        <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong style="color:var(--brand); font-size:14px;">⚡ Zero-Copy Columnar Vectors (Arrow / Polars / ML Tensor Ready)</strong>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Direct primitive memory buffers parsed in a single linear pass via JDogoColumnarReader.</div>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="loadColumnarVectors()">Refresh Vectors</button>
+        </div>
+        <div id="columnarVectorsContainer" style="overflow-x:auto;">
+          <div style="color:var(--text-muted); font-size:12px;">Click "Refresh Vectors" to inspect zero-copy columnar buffers.</div>
         </div>
       </div>
 
@@ -3260,7 +3275,7 @@ public ResponseEntity<String> getCompactData() {
        TAB SWITCHING
        -------------------------------------------------------------------------- */
     function switchTab(tab) {
-      ['wire', 'table', 'mesh', 'analysis', 'delta'].forEach(t => {
+      ['wire', 'table', 'mesh', 'analysis', 'delta', 'vectors'].forEach(t => {
         const btn = document.getElementById('tab-' + t);
         const view = document.getElementById('view-' + t);
         if (btn && view) {
@@ -3268,17 +3283,60 @@ public ResponseEntity<String> getCompactData() {
           view.classList.toggle('active', t === tab);
           if (t === 'wire') {
             view.style.display = (t === tab) ? 'flex' : 'none';
+          } else if (t === 'vectors') {
+            view.style.display = (t === tab) ? 'block' : 'none';
           }
         }
       });
 
       if (tab === 'table') {
         renderDataTable();
+      } else if (tab === 'vectors') {
+        loadColumnarVectors();
       } else if (tab === 'analysis') {
         renderDistributionStudio();
         renderTokenizerHeatmap();
         renderModelMatrix();
         renderColumnWeights();
+      }
+    }
+
+    async function loadColumnarVectors() {
+      const container = document.getElementById('columnarVectorsContainer');
+      if (!container) return;
+      const text = (document.getElementById('jdogoOutput') && document.getElementById('jdogoOutput').value || '').trim();
+      if (!text) {
+        container.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">No JDogo data available to inspect columnar vectors.</div>';
+        return;
+      }
+      container.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">Extracting zero-copy columnar vectors...</div>';
+      try {
+        const res = await fetch('/api/columnar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain' },
+          body: text
+        });
+        if (!res.ok) throw new Error('Failed to load columnar vectors');
+        const data = await res.json();
+        let html = `<div style="display:flex; gap:16px; margin-bottom:12px; font-size:12px;">
+          <span><strong>Rows:</strong> ${data.rowCount}</span>
+          <span><strong>Columns:</strong> ${data.columnCount}</span>
+        </div>`;
+        html += '<table class="clean-table" style="width:100%; border-collapse:collapse;">';
+        html += '<thead><tr><th style="text-align:left; padding:8px; border-bottom:1px solid var(--border);">Column Name</th><th style="text-align:left; padding:8px; border-bottom:1px solid var(--border);">Inferred Primitive Type</th><th style="text-align:left; padding:8px; border-bottom:1px solid var(--border);">Memory Vector Slice (0..N)</th></tr></thead><tbody>';
+        for (const [colName, vector] of Object.entries(data.columns || {})) {
+          const type = (data.types && data.types[colName]) || 'Object';
+          const sliceStr = Array.isArray(vector) ? JSON.stringify(vector.slice(0, 10)) + (vector.length > 10 ? ` ... (+${vector.length - 10} more)` : '') : String(vector);
+          html += `<tr>
+            <td style="padding:8px; border-bottom:1px solid var(--border); font-family:var(--font-mono); font-weight:600; color:var(--brand);">${colName}</td>
+            <td style="padding:8px; border-bottom:1px solid var(--border);"><span class="col-type-tag">${type}</span></td>
+            <td style="padding:8px; border-bottom:1px solid var(--border); font-family:var(--font-mono); font-size:11px; color:var(--text);">${sliceStr}</td>
+          </tr>`;
+        }
+        html += '</tbody></table>';
+        container.innerHTML = html;
+      } catch (err) {
+        container.innerHTML = `<div style="color:var(--danger); font-size:12px;">Error extracting columnar vectors: ${err.message}</div>`;
       }
     }
 
