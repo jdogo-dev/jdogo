@@ -30,6 +30,29 @@ def _parse_value(val):
         return json.loads(val)
     return val
 
+def _split_cells(line):
+    cells = []
+    curr = []
+    in_quote = False
+    escape = False
+    for ch in line:
+        if escape:
+            curr.append(ch)
+            escape = False
+        elif ch == '\\':
+            curr.append(ch)
+            escape = True
+        elif ch == '"':
+            in_quote = not in_quote
+            curr.append(ch)
+        elif ch == ',' and not in_quote:
+            cells.append("".join(curr))
+            curr = []
+        else:
+            curr.append(ch)
+    cells.append("".join(curr))
+    return cells
+
 def loads(text):
     """Parses a JDogo document string into Python objects (list[dict], dict, or list[list])."""
     if not text:
@@ -52,7 +75,7 @@ def loads(text):
             line = line.strip()
             if not line:
                 continue
-            cells = [_parse_value(c) for c in line.split(",")]
+            cells = [_parse_value(c) for c in _split_cells(line)]
             rows.append(cells)
         return rows
 
@@ -68,7 +91,7 @@ def loads(text):
     # Parse column specs
     # Format: col1,col2^pfx+,col3@optA;optB,col4+
     cols = []
-    for raw_spec in spec_str.split(","):
+    for raw_spec in _split_cells(spec_str):
         name = raw_spec
         kind = "ANY"
         prefix = ""
@@ -112,7 +135,7 @@ def loads(text):
         })
 
     def parse_row(line):
-        cells = line.split(",")
+        cells = _split_cells(line)
         row = {}
         cell_idx = 0
         for col in cols:
