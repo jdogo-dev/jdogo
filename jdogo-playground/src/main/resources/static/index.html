@@ -2103,6 +2103,8 @@
       <button class="btn btn-sm btn-ghost" onclick="setView('llm')" title="Connect live Gemini or Codex API">⚡ Live LLM Arena</button>
       <button class="btn btn-sm btn-ghost" onclick="setView('compare')" title="Competitor benchmark matrix">📊 Competitors</button>
       <button class="btn btn-sm btn-ghost" onclick="setView('history')" title="Benchmark run history">📈 Run History</button>
+      <button class="btn btn-sm btn-ghost" onclick="openRoiModal()" title="Calculate Dollar & Token Savings">💰 ROI Calculator</button>
+      <button class="btn btn-sm btn-ghost" onclick="openExportModal()" title="Export ready-to-use SDK Code">📦 Export SDK Code</button>
       <button class="btn btn-sm btn-primary" onclick="copyExecutivePitchDeck()">📋 Copy Pitch Deck</button>
     </div>
   </section>
@@ -4647,15 +4649,80 @@ public ResponseEntity<String> getCompactData() {
         if (btn) btn.className = (l === lang) ? "btn btn-sm btn-primary" : "btn btn-sm";
       });
 
+      const rawJson = document.getElementById('jsonInput').value.trim();
+      const previewJson = rawJson.length > 120 ? rawJson.substring(0, 120).replace(/\n/g, ' ') + '...' : rawJson;
+
       const block = document.getElementById('exportCodeDisplay');
       if (lang === 'python') {
-        block.innerText = `# 1. Install official SDK:\npip install jdogo\n\nimport jdogo\nfrom jdogo.adapters import JDogoDocumentCompressor, JDogoOutputParser\n\n# Compress complex collections with 50-70% token savings:\nrecords = ${document.getElementById('jsonInput').value.substring(0, 140)}...\n\ncompact_wire = jdogo.dumps(records)\nprint("JDogo Wire Payload:")\nprint(compact_wire)\n\n# Parse LLM tabular stream back into typed dictionaries:\nparser = JDogoOutputParser()\nresults = parser.parse(compact_wire)`;
+        block.innerText = `# 1. Install official SDK & Universal CLI:
+# pip install jdogo
+# Terminal CLI: echo '${previewJson.replace(/'/g, "\\'")}' | jdogo stats -
+
+import jdogo
+from jdogo.ai import get_system_prompt_header, wrap_tool_output
+from jdogo.middleware import JDogoFastAPIMiddleware
+
+# Tabular encoding (60-75% token reduction vs JSON)
+records = ${rawJson.substring(0, 140)}...
+wire_payload = jdogo.dumps(records)
+decoded_rows = jdogo.loads(wire_payload)
+
+# AI Agent Tool Call Output Compression:
+compressed_tool_result = wrap_tool_output(records, max_tokens=1500)
+
+# FastAPI Drop-in Middleware (auto-handles Accept: application/jdogo):
+# app.add_middleware(JDogoFastAPIMiddleware)`;
       } else if (lang === 'typescript') {
-        block.innerText = `// 1. Install official SDK:\nnpm install jdogo\n\nimport { stringify, parse, createJDogoStreamTransformer } from "jdogo";\n\nconst compactWire = stringify(records);\nconst decoded = parse(compactWire);\n\n// Vercel AI SDK Web Streams Integration:\nconst response = await fetch('/api/chat');\nconst stream = response.body\n  .pipeThrough(new TextDecoderStream())\n  .pipeThrough(createJDogoStreamTransformer());\n\nfor await (const row of stream) {\n  console.log("Streamed row:", row);\n}`;
+        block.innerText = `// 1. Install official SDK & Universal CLI:
+// npm install jdogo
+// Terminal CLI: npx jdogo stats data.json
+
+import { stringify, parse, wrapToolOutput, jdogoResponse, jdogoExpressMiddleware } from "jdogo";
+
+// Tabular encoding (60-75% token reduction vs JSON)
+const records = ${rawJson.substring(0, 140)}...;
+const wirePayload = stringify(records);
+const decodedRows = parse(wirePayload);
+
+// AI Agent Tool Output Compression:
+const toolResult = wrapToolOutput(records, 1500);
+
+// Next.js App Router (app/api/data/route.ts):
+// export async function GET() { return jdogoResponse(records); }
+
+// Express.js Middleware:
+// app.use(jdogoExpressMiddleware());`;
       } else if (lang === 'java') {
-        block.innerText = `// Maven Dependency: com.jdogo:jdogo-core:2.0.0\nJDogoMapper mapper = JDogoCoreMapper.create();\n\n// 1. Tabular context encoding\nString compactWire = mapper.encode(records);\n\n// 2. Multi-Agent Swarm Context Sync\nContextEngine engine = new ContextEngine();\nContextSnapshot base = ContextSnapshot.of("ctx-portfolio", "tenant-alpha", 1L, baseState);\nContextDelta delta = engine.diff(base, targetState);\n\n// 3. Apply atomic delta over wire\nContextSnapshot updated = engine.apply(base, delta);`;
+        block.innerText = `// 1. Maven Dependency:
+// <dependency>
+//   <groupId>com.jdogo</groupId>
+//   <artifactId>jdogo-spring-boot-starter</artifactId>
+//   <version>2.0.0</version>
+// </dependency>
+// Terminal CLI: java -jar jdogo-cli-2.0.0.jar stats data.json
+
+import com.jdogo.api.JDogoMapper;
+import com.jdogo.core.mapper.JDogoCoreMapper;
+import com.jdogo.spring.boot.JDogoHttpMessageConverter;
+
+JDogoMapper mapper = JDogoCoreMapper.create();
+
+// Fast Tabular Serialization:
+String wirePayload = mapper.encode(records);
+List<Record> decoded = mapper.readList(wirePayload, Record.class);
+
+// Spring Boot auto-configures JDogoHttpMessageConverter
+// for application/jdogo content negotiation!`;
       } else if (lang === 'curl') {
-        block.innerText = `curl -X POST http://localhost:8090/api/compact?mode=COMPACT \\\n  -H "Content-Type: application/json" \\\n  -d '${document.getElementById('jsonInput').value.replace(/'/g, "'\\''")}'`;
+        block.innerText = `# 1. Live Playground API Request:
+curl -X POST http://localhost:8090/api/compact?mode=COMPACT \\
+  -H "Accept: application/jdogo" \\
+  -H "Content-Type: application/json" \\
+  -d '${rawJson.replace(/'/g, "'\\''")}'
+
+# 2. Universal CLI (Piping):
+# echo '${previewJson.replace(/'/g, "\\'")}' | jdogo stats -
+# echo '${previewJson.replace(/'/g, "\\'")}' | jdogo compact -`;
       }
     }
 
