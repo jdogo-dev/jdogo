@@ -1,23 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" fill="none">
-  <!-- JDogo Brand Mark: Pure Columnar Strata Stack -->
-  <rect width="120" height="120" rx="26" fill="#090d16"/>
-  <rect width="118" height="118" x="1" y="1" rx="25" stroke="#1e293b" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" width="100%" height="100%" fill="none">
+  <!-- JDogo Brand Mark: The Precision Cyber Dogo -->
+  <!-- Solid colors, zero gradients, transparent background -->
   
-  <!-- Top Plate: Hoisted Schema (@) -->
-  <path d="M 60 22 L 96 40 L 60 58 L 24 40 Z" fill="#38bdf8"/>
-  <path d="M 24 40 L 60 58 L 60 64 L 24 46 Z" fill="#0284c7"/>
-  <path d="M 96 40 L 60 58 L 60 64 L 96 46 Z" fill="#0369a1"/>
-
-  <!-- Mid Plate: Delimiter Pipe Streaming (|) -->
-  <path d="M 60 50 L 96 68 L 60 86 L 24 68 Z" fill="#2563eb"/>
-  <path d="M 24 68 L 60 86 L 60 92 L 24 74 Z" fill="#1d4ed8"/>
-  <path d="M 96 68 L 60 86 L 60 92 L 96 74 Z" fill="#1e40af"/>
-
-  <!-- Precision Columnar Engravings -->
-  <line x1="48" y1="34" x2="48" y2="46" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-  <line x1="60" y1="40" x2="60" y2="52" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-  <line x1="72" y1="34" x2="72" y2="46" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-
-  <!-- Bottom Terminal Accent (The J Hook) -->
-  <circle cx="60" cy="100" r="4" fill="#10b981"/>
+  <!-- Ear Back/Base (Deep Cobalt) -->
+  <polygon points="15,4 26,18 13,20" fill="#1e40af"/>
+  <!-- Ear Outer Fin (Electric Sky) -->
+  <polygon points="15,4 26,18 20,18" fill="#38bdf8"/>
+  
+  <!-- Skull Crown (Electric Azure) -->
+  <polygon points="13,20 26,18 38,21 26,26" fill="#2563eb"/>
+  
+  <!-- Forehead to Snout Bridge (Light Azure) -->
+  <polygon points="26,26 38,21 53,27 40,31" fill="#60a5fa"/>
+  
+  <!-- Arctic White Muzzle & Snout -->
+  <polygon points="40,31 53,27 54,31 43,35" fill="#ffffff"/>
+  
+  <!-- Jet Black Precision Nose -->
+  <polygon points="50,28 54,31 51,32" fill="#08090d"/>
+  
+  <!-- Under Jaw & Lower Lip -->
+  <polygon points="43,35 40,31 31,35 33,39" fill="#93c5fd"/>
+  
+  <!-- Cheek & Throat Muscle Plate (Deep Cobalt) -->
+  <polygon points="26,26 40,31 31,35 22,43 14,33" fill="#1d4ed8"/>
+  
+  <!-- Sleek Arched Neck Base -->
+  <polygon points="13,20 14,33 22,43 16,52 6,52 8,30" fill="#1e3a8a"/>
+  
+  <!-- Emerald Data Eye (Diamond) -->
+  <polygon points="32,23 35,22 34,26 30,27" fill="#10b981"/>
+  
+  <!-- Columnar Streaming Delimiters (3 High-Density Pipes: Schema, Delimiter, Row) -->
+  <rect x="33" y="44" width="3.5" height="9" rx="1.75" fill="#38bdf8"/>
+  <rect x="40" y="41" width="3.5" height="12" rx="1.75" fill="#38bdf8"/>
+  <rect x="47" y="45" width="3.5" height="8" rx="1.75" fill="#38bdf8"/>
 </svg>
