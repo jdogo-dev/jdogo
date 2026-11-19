@@ -2096,7 +2096,7 @@
       </div>
       <div class="exec-metric">
         <span>Fidelity Guarantee</span>
-        <b class="emerald">100 / 100 Lossless</b>
+        <b class="emerald">200 / 200 Lossless</b>
       </div>
     </div>
     <div class="exec-actions">
@@ -2583,6 +2583,24 @@ compact_wire = jdogo.dumps(large_json_records)
 
       <div>
         <div class="cmp-section-title"><h2>Edge-case matrix</h2><span>Click a row to see the exact wire output</span></div>
+        <!-- Smart Categorization and Live Filter -->
+        <div class="cmp-filter-panel">
+          <div class="cmp-category-bar" id="cmpCategoryBar">
+            <button class="cmp-cat-btn active" data-cat="all">All (200)</button>
+            <button class="cmp-cat-btn" data-cat="Global & Multi-Lingual">Global & Multi-Lingual (35)</button>
+            <button class="cmp-cat-btn" data-cat="AI Agents & Reasoning">AI Agents & Reasoning (25)</button>
+            <button class="cmp-cat-btn" data-cat="Tabular">Tabular (25)</button>
+            <button class="cmp-cat-btn" data-cat="Nested">Nested (25)</button>
+            <button class="cmp-cat-btn" data-cat="Irregular">Irregular (25)</button>
+            <button class="cmp-cat-btn" data-cat="Enterprise & Scale">Enterprise & Scale (25)</button>
+            <button class="cmp-cat-btn" data-cat="Edge values">Edge Values (25)</button>
+            <button class="cmp-cat-btn" data-cat="Extreme Delimiters">Extreme Delimiters (15)</button>
+          </div>
+          <div class="cmp-search-box">
+            <input type="text" id="cmpSearchInput" placeholder="🔍 Instant search across 200 cases (e.g. arabic, cjk, reasoning, orderbook, delimiter)...">
+            <span id="cmpSearchCount">Showing 200 of 200 cases</span>
+          </div>
+        </div>
         <div class="cmp-matrix-wrap" id="cmpMatrix"></div>
         <div class="cmp-legend">
           <span><i style="background:rgba(16,185,129,.35)"></i>Smallest lossless result in the row</span>
@@ -2600,6 +2618,36 @@ compact_wire = jdogo.dumps(large_json_records)
       <div>
         <div class="cmp-section-title"><h2>Throughput at scale</h2><span>2,000-row table</span></div>
         <div class="cmp-panel" id="cmpPerf"></div>
+      </div>
+
+      <!-- 1,000,000 Record Industrial Stress Test Lab -->
+      <div id="cmpStressLab" class="cmp-stress-section">
+        <div class="cmp-section-title">
+          <h2>⚡ 1,000,000 Record Industrial Stress Test Lab</h2>
+          <span>Direct-to-wire streaming vs buffered in-memory serialization at industrial scale</span>
+        </div>
+        <div class="cmp-stress-controls">
+          <label>Record Volume
+            <select id="stressRecordCount">
+              <option value="1000000" selected>1,000,000 Records (Full Industrial Scale)</option>
+              <option value="500000">500,000 Records</option>
+              <option value="100000">100,000 Records (Quick Verification)</option>
+            </select>
+          </label>
+          <label>Mode
+            <select id="stressExecutionMode">
+              <option value="all" selected>Streaming & Buffered (Side-by-Side)</option>
+              <option value="streaming">Streaming Only (Direct to Wire)</option>
+              <option value="buffered">Buffered Only (In-Memory)</option>
+            </select>
+          </label>
+          <button class="cmp-btn primary" id="stressRunBtn">⚡ Run 1M Stress Benchmark</button>
+        </div>
+        <div id="stressResultsContainer" class="cmp-stress-results">
+          <div class="cmp-stress-placeholder">
+            Click <b>"Run 1M Stress Benchmark"</b> to benchmark real 1,000,000 record streaming & in-memory serialization live.
+          </div>
+        </div>
       </div>
 
       <div>
