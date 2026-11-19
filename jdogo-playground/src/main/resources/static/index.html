@@ -473,9 +473,8 @@
 
     .cat-tabs {
       display: flex;
-      align-items: stretch;
-      gap: 2px;
-      height: 100%;
+      align-items: center;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -487,29 +486,72 @@
       border-bottom: 2px solid transparent;
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
       cursor: pointer;
       white-space: nowrap;
-      transition: color 0.12s ease, border-color 0.12s ease;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .cat-tab:hover { color: var(--text-primary); }
     .cat-tab.active {
       color: var(--brand);
       font-weight: 700;
       border-bottom-color: var(--brand);
+      background: rgba(37, 99, 235, 0.08);
     }
 
     .scenario-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 7px 20px;
+      flex-direction: column;
       background-color: var(--surface);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
+    }
+
+    .scenario-cats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 16px;
+      min-height: 38px;
+    }
+
+    .scenario-search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 8px;
+      flex-shrink: 0;
+    }
+    .scenario-search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-family: var(--font-sans);
+      width: 170px;
+    }
+    .scenario-search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .scenario-chips-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 20px;
+      gap: 12px;
     }
 
     .scn-chips { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
@@ -522,10 +564,10 @@
       border: 1px solid var(--border-strong);
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 14px;
+      padding: 3px 9px;
+      border-radius: 12px;
       cursor: pointer;
       transition: all 0.12s ease;
     }
@@ -2089,8 +2131,6 @@
       </div>
     </div>
 
-    <div class="cat-tabs" id="catTabs" role="tablist"></div>
-
     <div class="nav-right">
       <div class="format-segmented-control">
         <button class="format-seg-btn active" id="fmt-compact" onclick="setFormatMode('COMPACT')">Compact</button>
@@ -2164,15 +2204,24 @@
     </div>
   </section>
 
-  <!-- Scenario bar: chips for the active category + live structure summary -->
+  <!-- Complete Enterprise Scenario Explorer -->
   <div class="scenario-bar">
-    <div class="scn-chips" id="scnChips"></div>
-    <div class="scn-right">
-      <label class="hoist-toggle" id="hoistWrap" style="display:none;" title="Hoist nested object paths into dotted columns (e.g. customer.address.city). Verified lossless via the real decoder before use.">
-        <input type="checkbox" id="hoistToggle" checked onchange="runCompaction()"> Advanced optimizer
-      </label>
-      <span class="verify-chip" id="scenVerify"></span>
-      <span class="shape-chip" id="scenShape" title="Structure of the current JSON payload"></span>
+    <div class="scenario-cats-row">
+      <div class="cat-tabs" id="catTabs" role="tablist"></div>
+      <div class="scenario-search-box">
+        <i data-lucide="search" style="width:13px; height:13px; color:var(--text-muted);"></i>
+        <input type="text" id="scenarioFilterInput" placeholder="Filter 18 enterprise scenarios..." oninput="filterScenarioChips(this.value)">
+      </div>
+    </div>
+    <div class="scenario-chips-row">
+      <div class="scn-chips" id="scnChips"></div>
+      <div class="scn-right">
+        <label class="hoist-toggle" id="hoistWrap" style="display:none;" title="Hoist nested object paths into dotted columns (e.g. customer.address.city). Verified lossless via the real decoder before use.">
+          <input type="checkbox" id="hoistToggle" checked onchange="runCompaction()"> Advanced optimizer
+        </label>
+        <span class="verify-chip" id="scenVerify"></span>
+        <span class="shape-chip" id="scenShape" title="Structure of the current JSON payload"></span>
+      </div>
     </div>
   </div>
 
@@ -3615,15 +3664,50 @@ public ResponseEntity<String> getCompactData() {
       return CATEGORIES.find(c => c.items.includes(val)) || CATEGORIES[0];
     }
 
+    let currentCategoryFilter = 'agents';
+
     function renderCategoryTabs(activeCatId) {
       const el = document.getElementById('catTabs');
       if (!el) return;
       el.innerHTML = '';
+      currentCategoryFilter = activeCatId;
+
+      // 1. All Verticals Tab (18)
+      const allBtn = document.createElement('button');
+      allBtn.className = 'cat-tab' + (activeCatId === 'all' ? ' active' : '');
+      allBtn.innerHTML = 'All Verticals <span style="font-size:10px; opacity:0.75; padding:1px 5px; background:rgba(255,255,255,0.08); border-radius:10px;">18</span>';
+      allBtn.onclick = () => {
+        renderCategoryTabs('all');
+        renderAllScenarioChips(activeScenario);
+      };
+      el.appendChild(allBtn);
+
+      // 2. Individual Category Tabs
       CATEGORIES.forEach(c => {
         const b = document.createElement('button');
         b.className = 'cat-tab' + (c.id === activeCatId ? ' active' : '');
-        b.textContent = c.label;
-        b.onclick = () => handlePresetSelect(c.items[0]);
+        b.innerHTML = c.label + ' <span style="font-size:10px; opacity:0.75; padding:1px 5px; background:rgba(255,255,255,0.08); border-radius:10px;">' + c.items.length + '</span>';
+        b.onclick = () => {
+          renderCategoryTabs(c.id);
+          renderScenarioChips(c, c.items[0]);
+          handlePresetSelect(c.items[0]);
+        };
+        el.appendChild(b);
+      });
+    }
+
+    function renderAllScenarioChips(activeVal) {
+      const el = document.getElementById('scnChips');
+      if (!el) return;
+      el.innerHTML = '';
+      const allIds = Object.keys(SHOWCASE_METADATA);
+      allIds.forEach(id => {
+        const m = SHOWCASE_METADATA[id];
+        const b = document.createElement('button');
+        b.className = 'scn-chip' + (id === activeVal ? ' active' : '');
+        b.title = m.title;
+        b.innerHTML = m.short + (m.complex ? ' <span class="nest-badge">{ }</span>' : '');
+        b.onclick = () => handlePresetSelect(id);
         el.appendChild(b);
       });
     }
@@ -3636,6 +3720,27 @@ public ResponseEntity<String> getCompactData() {
         const m = SHOWCASE_METADATA[id];
         const b = document.createElement('button');
         b.className = 'scn-chip' + (id === activeVal ? ' active' : '');
+        b.title = m.title;
+        b.innerHTML = m.short + (m.complex ? ' <span class="nest-badge">{ }</span>' : '');
+        b.onclick = () => handlePresetSelect(id);
+        el.appendChild(b);
+      });
+    }
+
+    function filterScenarioChips(query) {
+      const q = (query || '').toLowerCase().trim();
+      const el = document.getElementById('scnChips');
+      if (!el) return;
+      el.innerHTML = '';
+      const allIds = Object.keys(SHOWCASE_METADATA);
+      const matches = allIds.filter(id => {
+        const m = SHOWCASE_METADATA[id];
+        return !q || id.toLowerCase().includes(q) || m.short.toLowerCase().includes(q) || m.title.toLowerCase().includes(q) || m.problem.toLowerCase().includes(q);
+      });
+      matches.forEach(id => {
+        const m = SHOWCASE_METADATA[id];
+        const b = document.createElement('button');
+        b.className = 'scn-chip' + (id === activeScenario ? ' active' : '');
         b.title = m.title;
         b.innerHTML = m.short + (m.complex ? ' <span class="nest-badge">{ }</span>' : '');
         b.onclick = () => handlePresetSelect(id);
@@ -3675,10 +3780,14 @@ public ResponseEntity<String> getCompactData() {
       _stageSel = null;
       const meta = SHOWCASE_METADATA[val];
       if (!meta) return;
-      activeScenario = val;
-      const cat = categoryOf(val);
-      renderCategoryTabs(cat.id);
-      renderScenarioChips(cat, val);
+      if (currentCategoryFilter === 'all') {
+        renderCategoryTabs('all');
+        renderAllScenarioChips(val);
+      } else {
+        const cat = categoryOf(val);
+        renderCategoryTabs(cat.id);
+        renderScenarioChips(cat, val);
+      }
       updateScenarioNote();
 
       if (val.startsWith('diff_')) {
