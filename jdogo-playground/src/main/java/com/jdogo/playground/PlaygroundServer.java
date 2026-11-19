@@ -17,6 +17,7 @@ public class PlaygroundServer {
 
     private final PlaygroundService service = new PlaygroundService();
     private final ComparisonService comparison = new ComparisonService();
+    private final MillionRecordStressService stressService = new MillionRecordStressService();
     private final Object comparisonLock = new Object();   // timings are only meaningful when runs do not overlap
     private HttpServer server;
 
@@ -49,6 +50,7 @@ public class PlaygroundServer {
         server.createContext("/api/profile", new ProfileHandler());
         server.createContext("/api/columnar", new ColumnarHandler());
         server.createContext("/api/llm/compare", new LlmCompareHandler());
+        server.createContext("/api/stress/million", new MillionStressHandler());
 
         server.start();
     }
@@ -534,6 +536,51 @@ public class PlaygroundServer {
             String text = root.path("choices").path(0).path("message").path("content").asText("");
             int tok = root.path("usage").path("prompt_tokens").asInt(0);
             return new LlmCallResult(text, tok);
+        }
+    }
+
+    private class MillionStressHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod()) && !"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                int count = 1_000_000;
+                String mode = "all";
+                String query = exchange.getRequestURI().getQuery();
+                if (query != null) {
+                    for (String param : query.split("&")) {
+                        String[] pair = param.split("=");
+                        if (pair.length == 2) {
+                            if ("count".equalsIgnoreCase(pair[0])) {
+                                try {
+                                    count = Math.max(10_000, Math.min(2_000_000, Integer.parseInt(pair[1])));
+                                } catch (NumberFormatException ignored) {}
+                            } else if ("mode".equalsIgnoreCase(pair[0])) {
+                                mode = pair[1].toLowerCase();
+                            }
+                        }
+                    }
+                }
+
+                Map<String, Object> resp = new java.util.LinkedHashMap<>();
+                resp.put("requestedCount", count);
+
+                if ("streaming".equals(mode)) {
+                    resp.put("streaming", stressService.runStreamingBenchmark(count));
+                } else if ("buffered".equals(mode)) {
+                    resp.put("buffered", stressService.runBufferedBenchmark(Math.min(count, 200_000)));
+                } else {
+                    resp.put("streaming", stressService.runStreamingBenchmark(count));
+                    resp.put("buffered", stressService.runBufferedBenchmark(Math.min(count, 200_000)));
+                }
+
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
+            } catch (Exception e) {
+                sendResponse(exchange, 500, "{\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
+            }
         }
     }
 

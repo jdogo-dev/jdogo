@@ -436,3 +436,50 @@ body.view-compare .navbar .nav-right, body.view-llm .navbar .nav-right, body.vie
   color: var(--brand);
 }
 
+/* Smart Categorization & Live Search */
+.cmp-filter-panel { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.cmp-category-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+.cmp-cat-btn { font: inherit; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); cursor: pointer; transition: all 0.15s; }
+.cmp-cat-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.cmp-cat-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.cmp-search-box { display: flex; align-items: center; gap: 12px; }
+.cmp-search-box input { flex: 1; font: inherit; font-size: 12px; padding: 7px 12px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text); outline: none; }
+.cmp-search-box input:focus { border-color: var(--brand); }
+#cmpSearchCount { font-size: 11px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+
+.cmp-cat-badge { display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 2px 5px; border-radius: 4px; margin-right: 6px; letter-spacing: 0.04em; background: var(--surface-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+.cmp-cat-badge[data-cat="Global & Multi-Lingual"] { background: rgba(59, 130, 246, 0.1); color: #2563eb; border-color: rgba(59, 130, 246, 0.25); }
+.cmp-cat-badge[data-cat="AI Agents & Reasoning"] { background: rgba(124, 58, 237, 0.1); color: #7c3aed; border-color: rgba(124, 58, 237, 0.25); }
+.cmp-cat-badge[data-cat="Enterprise & Scale"] { background: rgba(16, 185, 129, 0.1); color: #059669; border-color: rgba(16, 185, 129, 0.25); }
+.cmp-cat-badge[data-cat="Extreme Delimiters"] { background: rgba(239, 68, 68, 0.1); color: #dc2626; border-color: rgba(239, 68, 68, 0.25); }
+
+/* 1,000,000 Record Industrial Stress Test Lab */
+.cmp-stress-section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+.cmp-stress-controls { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: var(--surface-subtle); padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border); }
+.cmp-stress-controls label { font-size: 11px; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.cmp-stress-controls select { font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-weight: 600; }
+.cmp-stress-results { display: flex; flex-direction: column; gap: 16px; }
+.cmp-stress-placeholder { padding: 30px; text-align: center; color: var(--text-muted); font-size: 13px; border: 1px dashed var(--border); border-radius: 8px; }
+.cmp-stress-loading { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 36px; font-size: 13px; font-weight: 600; color: var(--brand); }
+.cmp-spinner { width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--brand); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.cmp-stress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+.cmp-stress-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.cmp-stress-card-head { display: flex; justify-content: space-between; align-items: baseline; }
+.cmp-stress-card-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.cmp-stress-card-sub { font-size: 11px; color: var(--text-muted); }
+.cmp-stress-metric-row { display: flex; flex-direction: column; gap: 4px; }
+.cmp-stress-metric-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+.cmp-stress-metric-head b { color: var(--text); font-weight: 600; font-family: var(--font-mono); }
+.cmp-stress-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.cmp-stress-bar-item { display: flex; align-items: center; gap: 10px; font-size: 11px; }
+.cmp-stress-bar-label { width: 110px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+.cmp-stress-bar-track { flex: 1; height: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; position: relative; }
+.cmp-stress-bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+.cmp-stress-bar-val { width: 90px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--text); }
+.cmp-stress-summary-box { background: rgba(79, 70, 229, 0.08); border: 1px solid rgba(79, 70, 229, 0.25); border-radius: 8px; padding: 12px 16px; font-size: 12px; line-height: 1.5; color: var(--text); }
+.cmp-stress-summary-box b { color: var(--brand); }
+
+
