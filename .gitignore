@@ -14,3 +14,4 @@ dependency-reduced-pom.xml
 sdk/python/dist/
 sdk/python/build/
 *.tgz
+jdogo-playground.backup-pre-ui/
