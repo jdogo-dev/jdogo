@@ -25,8 +25,8 @@ jobs:
           cache: maven
       - name: Build & Test Reactor
         run: mvn clean verify -B
-      - name: Run 100-Case Fidelity Audit
-        run: mvn test -pl jdogo-playground -Dtest=Comparison100CasesTest
+      - name: Run 200-Case Fidelity Audit
+        run: mvn test -pl jdogo-playground -Dtest=Comparison200CasesTest
 
   python-sdk-test:
     name: Python SDK (${{ matrix.python-version }})
@@ -46,6 +46,10 @@ jobs:
           pip install -e sdk/python
       - name: Run Python SDK Tests
         run: python -m unittest discover -s sdk/python/tests
+      - name: Test Python CLI
+        run: |
+          jdogo --version
+          jdogo --help
       - name: Run Python Examples
         run: |
           python sdk/python/examples/demo.py
@@ -70,6 +74,10 @@ jobs:
           npm run build --prefix sdk/typescript
       - name: Run Tests
         run: npm test --prefix sdk/typescript
+      - name: Test TypeScript CLI
+        run: |
+          node sdk/typescript/bin/jdogo.js --version
+          node sdk/typescript/bin/jdogo.js --help
       - name: Run Examples
         run: |
           node sdk/typescript/examples/demo.js
