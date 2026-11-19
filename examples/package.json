@@ -1,5 +1,0 @@
-{
-  "dependencies": {
-    "jdogo": "file:../sdk/typescript/jdogo-2.0.0.tgz"
-  }
-}

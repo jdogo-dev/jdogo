@@ -1,0 +1,56 @@
+name: Release & Publish
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  publish-artifacts:
+    name: Build & Publish Release Packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Package Java Reactor
+        run: mvn clean package -DskipTests
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Build Python Distribution
+        run: |
+          python -m pip install --upgrade build twine
+          cd sdk/python && python -m build
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Build TypeScript Package
+        run: |
+          npm ci --prefix sdk/typescript || npm install --prefix sdk/typescript
+          npm run build --prefix sdk/typescript
+          cd sdk/typescript && npm pack
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            jdogo-playground/target/jdogo-playground-*-shaded.jar
+            sdk/python/dist/*
+            sdk/typescript/*.tgz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
