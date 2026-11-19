@@ -2071,6 +2071,8 @@
         </select>
       </div>
       <button class="btn btn-sm btn-ghost" onclick="openExportModal()" title="SDK code snippets">Export</button>
+      <a href="http://localhost:3000/docs.html" target="_blank" class="btn btn-sm btn-ghost" title="Documentation Hub">📚 Docs</a>
+      <a href="http://localhost:3000" target="_blank" class="btn btn-sm btn-ghost" title="Flagship Website">🌐 Website</a>
       <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
       <a href="https://github.com/khaledmos3ad/jdogo" target="_blank" class="btn btn-sm btn-ghost" style="text-decoration:none;">GitHub</a>
     </div>
@@ -2103,6 +2105,7 @@
       <button class="btn btn-sm btn-ghost" onclick="setView('llm')" title="Connect live Gemini or Codex API">⚡ Live LLM Arena</button>
       <button class="btn btn-sm btn-ghost" onclick="setView('compare')" title="Competitor benchmark matrix">📊 Competitors</button>
       <button class="btn btn-sm btn-ghost" onclick="setView('history')" title="Benchmark run history">📈 Run History</button>
+      <button class="btn btn-sm btn-ghost" onclick="openPromptBuilderModal()" title="Generate LLM System Prompt from active schema">🤖 AI Prompt Builder</button>
       <button class="btn btn-sm btn-ghost" onclick="openRoiModal()" title="Calculate Dollar & Token Savings">💰 ROI Calculator</button>
       <button class="btn btn-sm btn-ghost" onclick="openExportModal()" title="Export ready-to-use SDK Code">📦 Export SDK Code</button>
       <button class="btn btn-sm btn-primary" onclick="copyExecutivePitchDeck()">📋 Copy Pitch Deck</button>
@@ -2951,6 +2954,34 @@ compact_wire = jdogo.dumps(large_json_records)
       </div>
       <div class="modal-foot">
         <button class="btn btn-sm" onclick="closeSchemaModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: AI PROMPT BUILDER
+       ======================================================================== -->
+  <div class="modal-backdrop" id="promptBuilderModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:18px;">🤖</span>
+          <div>
+            <h3>AI System Instruction & Prompt Generator</h3>
+            <span style="font-size:11.5px; color:var(--text-secondary);">Production zero-shot prompt tailored to active dataset schema</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="closePromptBuilderModal()">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">
+          Paste this prompt into your LLM agent system instruction (OpenAI, Anthropic, Gemini, or local llama.cpp) to force ultra-dense JDogo output:
+        </p>
+        <div class="code-display" id="promptBuilderDisplay" style="max-height:300px; overflow-y:auto; font-size:12px;"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary btn-sm" onclick="copyPromptBuilderSnippet()">📋 Copy Prompt</button>
+        <button class="btn btn-sm" onclick="closePromptBuilderModal()">Close</button>
       </div>
     </div>
   </div>
@@ -4758,6 +4789,47 @@ curl -X POST http://localhost:8090/api/compact?mode=COMPACT \\
     }
 
     /* --------------------------------------------------------------------------
+       AI PROMPT BUILDER MODAL
+       -------------------------------------------------------------------------- */
+    function openPromptBuilderModal() {
+      try {
+        const input = document.getElementById('jsonInput').value;
+        const parsed = JSON.parse(input);
+        const item = Array.isArray(parsed) && parsed.length > 0 ? parsed[0] : parsed;
+        const keys = Object.keys(item);
+        const headerStr = "@" + keys.join(",");
+        
+        let prompt = `# FORMAT SPECIFICATION: JDOGO
+To maximize bandwidth and token efficiency, you MUST serialize all structured tabular responses using the JDogo serialization format.
+- Output MUST begin with the schema header on line 1:
+${headerStr}
+- Subsequent rows contain values separated by pipe delimiters:
+val1|val2|val3...
+- Null values are represented by '~' or 'null'.
+- Nested objects are encoded with bracketed pairs [k:v,k2:v2].
+- Escapes: literal pipes '\\|' and newlines '\\n'.
+- Do NOT wrap your response in markdown code fences (\`\`\`) or add explanatory prose unless explicitly requested.
+
+[SCHEMA COLUMNS]:
+${keys.map(k => "• " + k).join("\n")}
+`;
+        document.getElementById('promptBuilderDisplay').innerText = prompt;
+        document.getElementById('promptBuilderModal').classList.add('open');
+      } catch (e) {
+        showToast("Please provide valid JSON in the editor first");
+      }
+    }
+
+    function closePromptBuilderModal() {
+      document.getElementById('promptBuilderModal').classList.remove('open');
+    }
+
+    function copyPromptBuilderSnippet() {
+      navigator.clipboard.writeText(document.getElementById('promptBuilderDisplay').innerText);
+      showToast("AI System Prompt copied to clipboard");
+    }
+
+    /* --------------------------------------------------------------------------
        SYNTAX WASTE BREAKDOWN ANALYZER
        -------------------------------------------------------------------------- */
     function toggleWasteBanner() {
@@ -4945,8 +5017,32 @@ curl -X POST http://localhost:8090/api/compact?mode=COMPACT \\
       const qs = new URLSearchParams(location.search);
       setTheme(qs.get('theme') || localStorage.getItem('jdogo_theme') || 'light');
       setupEditor();
-      const wanted = qs.get('s');
-      handlePresetSelect(wanted && SHOWCASE_METADATA[wanted] ? wanted : 'portfolio_swarm');
+
+      const caseParam = qs.get('case');
+      const dataParam = qs.get('data');
+      const modeParam = qs.get('mode');
+
+      if (modeParam && typeof setFormatMode === 'function') {
+        setFormatMode(modeParam.toUpperCase());
+      }
+
+      if (caseParam) {
+        // Deep-link to competitor / case comparison
+        setView('compare');
+        if (window.JDogoCompare && typeof window.JDogoCompare.selectCase === 'function') {
+          window.JDogoCompare.selectCase(caseParam);
+        }
+      } else if (dataParam) {
+        try {
+          const decoded = decodeURIComponent(dataParam);
+          document.getElementById('jsonInput').value = decoded;
+          if (typeof runCompaction === 'function') runCompaction();
+        } catch (e) {}
+      } else {
+        const wanted = qs.get('s');
+        handlePresetSelect(wanted && SHOWCASE_METADATA[wanted] ? wanted : 'portfolio_swarm');
+      }
+
       if (qs.get('tab')) switchTab(qs.get('tab'));
       if (qs.get('view')) setView(qs.get('view'));
     });
