@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -5106,7 +5106,7 @@ ${keys.map(k => "• " + k).join("\n")}
 
     window.addEventListener('DOMContentLoaded', () => {
       const qs = new URLSearchParams(location.search);
-      setTheme(qs.get('theme') || localStorage.getItem('jdogo_theme') || 'light');
+      setTheme(qs.get('theme') || localStorage.getItem('jdogo_theme') || 'dark');
       setupEditor();
 
       const caseParam = qs.get('case');
