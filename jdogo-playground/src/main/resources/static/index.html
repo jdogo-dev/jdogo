@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/vendor/tippy.css">
+  <link rel="stylesheet" href="/assets/css/ui-ux-enhancer.css">
   <style>
     /* ==========================================================================
        JDOGO 2.0 — CLEAN CANVAS DESIGN SYSTEM
@@ -2132,6 +2134,11 @@
     </div>
 
     <div class="nav-right">
+      <button type="button" class="nav-search-trigger" onclick="openCommandPalette()" title="Search or Jump to (Cmd+K)">
+        <i data-lucide="search" style="width:12px; height:12px;"></i>
+        <span>Search</span>
+        <kbd>⌘K</kbd>
+      </button>
       <div class="format-segmented-control">
         <button class="format-seg-btn active" id="fmt-compact" onclick="setFormatMode('COMPACT')">Compact</button>
         <button class="format-seg-btn" id="fmt-typed" onclick="setFormatMode('TYPED')">Typed</button>
@@ -3205,6 +3212,7 @@ compact_wire = jdogo.dumps(large_json_records)
   <script src="https://unpkg.com/tippy.js@6"></script>
   <script src="/jdogo-opt.js"></script>
   <script src="/compare.js" defer></script>
+  <script src="/assets/js/ui-ux-enhancer.js" defer></script>
   <script>
     /* ----------------------------------------------------------------------
        SCENARIO LIBRARY  (categories -> scenarios; `complex` = deeply nested)
