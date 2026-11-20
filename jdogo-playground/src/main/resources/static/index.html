@@ -2336,12 +2336,12 @@
       <div class="savings-decomposition-card" id="savingsDecompositionCard" style="display:flex; align-items:center; justify-content:space-between; background:var(--surface-subtle); border-bottom:1px solid var(--border); padding:7px 14px; font-size:11px; font-family:var(--font-mono);">
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
           <span style="color:var(--text-muted); font-weight:600;"><i data-lucide="layers" style="width:12px; height:12px; vertical-align:-1px;"></i> Savings Decomposition:</span>
-          <span id="decompKeys" style="color:var(--brand-text);">Schema Keys: <b>-51.2%</b></span>
-          <span id="decompDelim" style="color:var(--info-text);">Delimiters: <b>-16.8%</b></span>
-          <span id="decompNet" style="color:var(--success-text); font-weight:700;">Net Wire: <b>-68.0%</b></span>
+          <span id="decompKeys" style="color:var(--brand-text); cursor:help;" data-tippy-content="Savings from declaring keys once in the @header instead of repeating on every row">Schema Keys: <b>-51.2%</b></span>
+          <span id="decompDelim" style="color:var(--info-text); cursor:help;" data-tippy-content="Savings from single-byte pipe '|' delimiters instead of JSON quotes, colons, commas, and curly braces">Delimiters: <b>-16.8%</b></span>
+          <span id="decompNet" style="color:var(--success-text); font-weight:700; cursor:help;" data-tippy-content="Total combined compression across the entire payload on the wire">Net Wire: <b>-68.0%</b></span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
-          <span class="badge" style="background:var(--success-surface); color:var(--success-text); border:1px solid var(--success-border); font-size:10px; padding:1px 6px; border-radius:3px;">
+          <span class="badge" style="background:var(--success-surface); color:var(--success-text); border:1px solid var(--success-border); font-size:10px; padding:1px 6px; border-radius:3px; cursor:help;" data-tippy-content="Verified lossless: byte-for-byte roundtrip equality across all 200 test cases">
             <i data-lucide="shield-check" style="width:11px; height:11px; vertical-align:-1px;"></i> 100% Lossless
           </span>
         </div>
@@ -5247,7 +5247,26 @@ ${keys.map(k => "• " + k).join("\n")}
           if (typeof runCompaction === 'function') runCompaction();
         } catch (e) {}
       } else {
-        const wanted = qs.get('s');
+        let wanted = qs.get('s') || qs.get('scenario');
+        if (!wanted && window.location.hash) {
+          const m = window.location.hash.match(/scenario=([a-zA-Z0-9_-]+)/);
+          if (m) wanted = m[1];
+        }
+        const aliasMap = {
+          'catalog': 'ecommerce_catalog',
+          'ecommerce': 'ecommerce_catalog',
+          'swarm': 'portfolio_swarm',
+          'agent_swarm': 'portfolio_swarm',
+          'fhir': 'fhir_patients',
+          'healthcare': 'fhir_patients',
+          'orderbook': 'orderbook_depth_l2',
+          'tracing': 'k8s_telemetry',
+          'telecom': 'iot_telemetry',
+          'iot': 'iot_telemetry',
+          'delta': 'diff_portfolio',
+          'diff_orders': 'diff_portfolio'
+        };
+        if (aliasMap[wanted]) wanted = aliasMap[wanted];
         handlePresetSelect(wanted && SHOWCASE_METADATA[wanted] ? wanted : 'portfolio_swarm');
       }
 

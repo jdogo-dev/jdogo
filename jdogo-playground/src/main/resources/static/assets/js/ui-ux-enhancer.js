@@ -38,28 +38,59 @@
     });
   }
 
-  // 2. Command Palette Commands
-  var COMMANDS = [
-    { group: 'Quick Actions', title: 'Launch Playground Studio', icon: 'play-circle', action: function() { window.open('http://localhost:8090/', '_blank'); }, hint: 'Port 8090' },
-    { group: 'Quick Actions', title: 'Open Documentation Hub', icon: 'book-open', action: function() { window.location.href = 'docs.html'; }, hint: 'docs.html' },
-    { group: 'Quick Actions', title: 'View TOON Head-to-Head Duel', icon: 'swords', action: function() { scrollToId('duel'); }, hint: '#duel' },
-    { group: 'Quick Actions', title: 'Copy pip install jdogo', icon: 'terminal', action: function() { copyText('pip install jdogo', 'Copied: pip install jdogo'); }, hint: 'Python SDK' },
-    { group: 'Quick Actions', title: 'Copy npm install jdogo', icon: 'terminal', action: function() { copyText('npm install jdogo', 'Copied: npm install jdogo'); }, hint: 'Node.js' },
+  // 2. Command Palette Commands (Adapts to Website or Playground)
+  function getCommands() {
+    var isPlayground = (typeof window.handlePresetSelect === 'function');
+    if (isPlayground) {
+      return [
+        { group: 'Format Mode', title: 'Switch to COMPACT Mode', icon: 'zap', action: function() { if(window.setFormatMode) window.setFormatMode('COMPACT'); }, hint: 'Default' },
+        { group: 'Format Mode', title: 'Switch to TYPED Mode', icon: 'check-circle', action: function() { if(window.setFormatMode) window.setFormatMode('TYPED'); }, hint: 'Typed Columns' },
+        { group: 'Actions', title: 'Run Compaction Test', icon: 'play', action: function() { if(window.runCompaction) window.runCompaction(); }, hint: 'Ctrl+Enter' },
+        { group: 'Actions', title: 'Export SDK Code Snippets', icon: 'code', action: function() { if(window.openExportModal) window.openExportModal(); }, hint: 'Python / Java / TS' },
+        { group: 'Actions', title: 'Copy Wire Output', icon: 'copy', action: function() { if(window.copyWireOutput) window.copyWireOutput(); }, hint: 'Clipboard' },
+        { group: 'Actions', title: 'Toggle Theme', icon: 'sun', action: function() { if(window.toggleTheme) window.toggleTheme(); }, hint: 'Light / Dark' },
 
-    { group: 'Simulator Presets', title: 'Load E-Commerce Preset', icon: 'shopping-cart', action: function() { if(window.loadPreset) window.loadPreset('ecommerce'); scrollToId('simulator'); }, hint: 'Preset 1' },
-    { group: 'Simulator Presets', title: 'Load AI Swarm Preset', icon: 'bot', action: function() { if(window.loadPreset) window.loadPreset('agents'); scrollToId('simulator'); }, hint: 'Preset 2' },
-    { group: 'Simulator Presets', title: 'Load Healthcare FHIR Preset', icon: 'activity', action: function() { if(window.loadPreset) window.loadPreset('healthcare'); scrollToId('simulator'); }, hint: 'Preset 3' },
-    { group: 'Simulator Presets', title: 'Load FinTech Orderbook Preset', icon: 'trending-up', action: function() { if(window.loadPreset) window.loadPreset('orderbook'); scrollToId('simulator'); }, hint: 'Preset 4' },
-    { group: 'Simulator Presets', title: 'Load K8s Tracing Preset', icon: 'cloud', action: function() { if(window.loadPreset) window.loadPreset('tracing'); scrollToId('simulator'); }, hint: 'Preset 5' },
-    { group: 'Simulator Presets', title: 'Load Telecom 5G Preset', icon: 'radio', action: function() { if(window.loadPreset) window.loadPreset('telecom'); scrollToId('simulator'); }, hint: 'Preset 6' },
-    { group: 'Simulator Presets', title: 'Load Multilingual Preset', icon: 'globe', action: function() { if(window.loadPreset) window.loadPreset('multilingual'); scrollToId('simulator'); }, hint: 'Preset 7' },
-    { group: 'Simulator Presets', title: 'Load Context Delta Preset', icon: 'git-commit', action: function() { if(window.loadPreset) window.loadPreset('delta'); scrollToId('simulator'); }, hint: 'Preset 8' },
+        { group: 'AI Scenarios', title: 'Portfolio Swarm (20 rows)', icon: 'bot', action: function() { window.handlePresetSelect('portfolio_swarm'); }, hint: 'AI Agents' },
+        { group: 'AI Scenarios', title: 'Tool Execution Trace', icon: 'terminal', action: function() { window.handlePresetSelect('agent_tool_pipeline'); }, hint: 'AI Agents' },
+        { group: 'AI Scenarios', title: 'Chat + Nested Tool Calls', icon: 'message-square', action: function() { window.handlePresetSelect('chat_tool_calls'); }, hint: 'AI Agents' },
+        { group: 'AI Scenarios', title: 'Agent Memory & Tools', icon: 'cpu', action: function() { window.handlePresetSelect('agent_memory'); }, hint: 'AI Agents' },
+        { group: 'AI Scenarios', title: 'Guardrail Benchmark Evals', icon: 'shield', action: function() { window.handlePresetSelect('llm_guardrails_eval'); }, hint: 'AI Agents' },
 
-    { group: 'Brand Candidates', title: 'Select Logo 1: The Precision Cyber Dogo', icon: 'shield', action: function() { if(window.selectLogoCandidate) window.selectLogoCandidate(1); }, hint: 'Option 1' },
-    { group: 'Brand Candidates', title: 'Select Logo 2: The Hex-Dogo Crest', icon: 'hexagon', action: function() { if(window.selectLogoCandidate) window.selectLogoCandidate(2); }, hint: 'Option 2' },
-    { group: 'Brand Candidates', title: 'Select Logo 3: Columnar Data Brackets', icon: 'code', action: function() { if(window.selectLogoCandidate) window.selectLogoCandidate(3); }, hint: 'Option 3' },
-    { group: 'Brand Candidates', title: 'Select Logo 4: The Modern Guardian', icon: 'user-check', action: function() { if(window.selectLogoCandidate) window.selectLogoCandidate(4); }, hint: 'Option 4' }
-  ];
+        { group: 'Domain Scenarios', title: 'FHIR Patient Clinical Records', icon: 'activity', action: function() { window.handlePresetSelect('fhir_patients'); }, hint: 'Healthcare' },
+        { group: 'Domain Scenarios', title: 'L2 Order Book Depth', icon: 'trending-up', action: function() { window.handlePresetSelect('orderbook_depth_l2'); }, hint: 'FinTech' },
+        { group: 'Domain Scenarios', title: 'Trade Blotter with Legs & Fills', icon: 'dollar-sign', action: function() { window.handlePresetSelect('trade_blotter'); }, hint: 'FinTech' },
+        { group: 'Domain Scenarios', title: 'OpenTelemetry Spans (Nested)', icon: 'cloud', action: function() { window.handlePresetSelect('otel_spans'); }, hint: 'Cloud' },
+        { group: 'Domain Scenarios', title: 'K8s Service-Mesh Spans', icon: 'server', action: function() { window.handlePresetSelect('k8s_telemetry'); }, hint: 'Cloud' },
+        { group: 'Domain Scenarios', title: 'E-Commerce Catalog & Stock', icon: 'shopping-cart', action: function() { window.handlePresetSelect('ecommerce_catalog'); }, hint: 'Commerce' },
+        { group: 'Domain Scenarios', title: 'IoT Fleet Telemetry', icon: 'radio', action: function() { window.handlePresetSelect('iot_telemetry'); }, hint: 'IoT' },
+
+        { group: 'Context Deltas', title: 'Portfolio Rebalance Delta', icon: 'git-commit', action: function() { window.handlePresetSelect('diff_portfolio'); }, hint: 'Delta v1→v2' },
+        { group: 'Context Deltas', title: 'K8s Cluster State Delta', icon: 'git-pull-request', action: function() { window.handlePresetSelect('diff_k8s'); }, hint: 'Delta State' }
+      ];
+    }
+
+    return [
+      { group: 'Quick Actions', title: 'Launch Playground Studio', icon: 'play-circle', action: function() { window.open('http://localhost:8090/', '_blank'); }, hint: 'Port 8090' },
+      { group: 'Quick Actions', title: 'Open Documentation Hub', icon: 'book-open', action: function() { window.location.href = 'docs.html'; }, hint: 'docs.html' },
+      { group: 'Quick Actions', title: 'View TOON Head-to-Head Duel', icon: 'swords', action: function() { scrollToId('duel'); }, hint: '#duel' },
+      { group: 'Quick Actions', title: 'Copy pip install jdogo', icon: 'terminal', action: function() { copyText('pip install jdogo', 'Copied: pip install jdogo'); }, hint: 'Python SDK' },
+      { group: 'Quick Actions', title: 'Copy npm install jdogo', icon: 'terminal', action: function() { copyText('npm install jdogo', 'Copied: npm install jdogo'); }, hint: 'Node.js' },
+
+      { group: 'Simulator Presets', title: 'Load E-Commerce Preset', icon: 'shopping-cart', action: function() { if(window.loadPreset) window.loadPreset('ecommerce'); scrollToId('simulator'); }, hint: 'Preset 1' },
+      { group: 'Simulator Presets', title: 'Load AI Swarm Preset', icon: 'bot', action: function() { if(window.loadPreset) window.loadPreset('agents'); scrollToId('simulator'); }, hint: 'Preset 2' },
+      { group: 'Simulator Presets', title: 'Load Healthcare FHIR Preset', icon: 'activity', action: function() { if(window.loadPreset) window.loadPreset('healthcare'); scrollToId('simulator'); }, hint: 'Preset 3' },
+      { group: 'Simulator Presets', title: 'Load FinTech Orderbook Preset', icon: 'trending-up', action: function() { if(window.loadPreset) window.loadPreset('orderbook'); scrollToId('simulator'); }, hint: 'Preset 4' },
+      { group: 'Simulator Presets', title: 'Load K8s Tracing Preset', icon: 'cloud', action: function() { if(window.loadPreset) window.loadPreset('tracing'); scrollToId('simulator'); }, hint: 'Preset 5' },
+      { group: 'Simulator Presets', title: 'Load Telecom 5G Preset', icon: 'radio', action: function() { if(window.loadPreset) window.loadPreset('telecom'); scrollToId('simulator'); }, hint: 'Preset 6' },
+      { group: 'Simulator Presets', title: 'Load Multilingual Preset', icon: 'globe', action: function() { if(window.loadPreset) window.loadPreset('multilingual'); scrollToId('simulator'); }, hint: 'Preset 7' },
+      { group: 'Simulator Presets', title: 'Load Context Delta Preset', icon: 'git-commit', action: function() { if(window.loadPreset) window.loadPreset('delta'); scrollToId('simulator'); }, hint: 'Preset 8' },
+
+      { group: 'Brand Candidates', title: 'Select Logo 1: The Precision Cyber Dogo', icon: 'shield', action: function() { if(window.selectLogoCandidate) window.selectLogoCandidate(1); }, hint: 'Option 1' },
+      { group: 'Brand Candidates', title: 'Select Logo 2: The Hex-Dogo Crest', icon: 'hexagon', action: function() { if(window.selectLogoCandidate) window.selectLogoCandidate(2); }, hint: 'Option 2' },
+      { group: 'Brand Candidates', title: 'Select Logo 3: Columnar Data Brackets', icon: 'code', action: function() { if(window.selectLogoCandidate) window.selectLogoCandidate(3); }, hint: 'Option 3' },
+      { group: 'Brand Candidates', title: 'Select Logo 4: The Modern Guardian', icon: 'user-check', action: function() { if(window.selectLogoCandidate) window.selectLogoCandidate(4); }, hint: 'Option 4' }
+    ];
+  }
 
   function scrollToId(id) {
     var el = document.getElementById(id);
@@ -133,7 +164,8 @@
 
   function renderList(query) {
     paletteList.innerHTML = '';
-    filteredCommands = COMMANDS.filter(function (cmd) {
+    var commandsList = getCommands();
+    filteredCommands = commandsList.filter(function (cmd) {
       if (!query) return true;
       return cmd.title.toLowerCase().indexOf(query) !== -1 ||
              cmd.group.toLowerCase().indexOf(query) !== -1 ||
