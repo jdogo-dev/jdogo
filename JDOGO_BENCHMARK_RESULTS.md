@@ -170,12 +170,12 @@ Evaluated via `Comparison200CasesTest`:
 | **JDogo (Dynamic)** | **200 / 200** | **100.0%** | None |
 | **JDogo (Optimized)** | **200 / 200** | **100.0%** | None (100% lossless with dictionary & prefix hoisting) |
 | **JDogo (Compiled ASM)** | 108 / 200 | 54.0% | Heterogeneous arrays trigger safe dynamic fallback |
-| **TOON** | 192 / 200 | 96.0% | Fails on empty nested maps, mixed types, escaping |
+| **TOON** | 192 / 200 | 96.0% | **Defects in tested Java implementation (`dev.toonformat:jtoon:2.0.9`)**: Crashes on mixed-type arrays, collapses empty nested maps `{}`, and mishandles unquoted delimiter characters (the theoretical TOON spec allows these, but the Java port fails them). |
 | **Apache Avro** | 197 / 200 | 98.5% | Fails on untyped schema evolution / unions |
 
 ---
 
-## 7. 210-Model Compatibility Matrix, Multi-Engine Inference & Per-Format Latency
+## 7. 210-Model Compatibility Matrix, Multi-Engine Inference & Realistic Enterprise Scale
 
 For the complete catalog ledger and per-model context capacities, see [`JDOGO_200_MODELS_BENCHMARK_RESULTS.md`](JDOGO_200_MODELS_BENCHMARK_RESULTS.md).
 
@@ -183,7 +183,7 @@ For the complete catalog ledger and per-model context capacities, see [`JDOGO_20
 1. **Measured Encoding Performance:** On our eight benchmark datasets (800 rows total), JDogo Optimized used **33.4% fewer tokens than the tested TOON Java implementation (`dev.toonformat:jtoon:2.0.9`)** and **59.0% fewer tokens than minified compact JSON** using the specified `o200k_base` / `cl100k_base` tokenizer.
 2. **Initial Model Compatibility:** Across 20 live evaluation requests on five production model endpoints, JDogo Optimized answered all 20 correctly (**20/20, 100.0% pass rate**) across Claude Haiku 4.5, Gemini 2.5 Flash, OpenCode Beam Free, OpenCode DeepSeek Free, and OpenAI GPT-4o-mini.
 
-### 7.2 Live Inference Accuracy Summary
+### 7.2 Live Inference Accuracy Summary (Small Prompts, ~75 Tokens)
 
 | Engine / Family | Model Identifier | Access Method / Infrastructure | Total Accuracy | JDogo Opt Pass Rate |
 |---|---|---|---|---|
@@ -193,17 +193,33 @@ For the complete catalog ledger and per-model context capacities, see [`JDOGO_20
 | **OpenCode DeepSeek** | `opencode/deepseek-v4.1-flash-free` | OpenCode CLI (Hosted Free Cloud Endpoint) | **100.0%** (16/16) | **4 / 4 (100%)** |
 | **OpenAI GPT-4o-mini** | `openai/gpt-4o-mini` | OpenRouter Cloud API | **100.0%** (16/16) | **4 / 4 (100%)** |
 
-### 7.3 Isolated Per-Format Latency & Cost-per-1k-Answers
-Evaluated using `PerFormatLatencyBenchmarkTest`:
-- **Google Gemini 2.5 Flash ($0.075 / 1M in-tokens):**
-  - **JSON:** 887 ms avg latency | 81 avg tokens | $0.006075 / 1k correct
-  - **TOON 2.0.9:** 724 ms avg latency | 83 avg tokens | $0.006225 / 1k correct
-  - **JDogo Standard:** 823 ms avg latency | 82 avg tokens | $0.006150 / 1k correct
-  - **JDogo Optimized:** **733 ms avg latency (-17.4% vs JSON)** | 82 avg tokens | **$0.006150 / 1k correct**
-- **OpenAI GPT-4o-mini ($0.150 / 1M in-tokens):**
-  - **JSON:** 794 ms avg latency | 74 avg tokens | $0.011100 / 1k correct
-  - **TOON 2.0.9:** 699 ms avg latency | 73 avg tokens | $0.010950 / 1k correct
-  - **JDogo Standard:** **675 ms avg latency** | 71 avg tokens | **$0.010650 / 1k correct**
-  - **JDogo Optimized:** 1,395 ms* avg latency (605 ms on point retrieval, 670 ms on precision) | 71 avg tokens | **$0.010650 / 1k correct**
+### 7.3 Realistic Enterprise Scale Live Inference (100-Row Tables, Full Billed Cost)
+
+To evaluate real-world contexts where dictionary hoisting is intended to operate, we tested live inference across **100-row enterprise datasets** (1,400 to 4,500 input tokens) using `EnterpriseScaleLiveBenchmarkTest`.
+
+Cost per 1,000 correct answers was calculated using the full provider billing formula:
+$$\text{Cost per 1,000 Correct} = \frac{1,000 \times [(\text{Input Tokens} \times P_{\text{in}}) + (\text{Output Tokens} \times P_{\text{out}})]}{\text{Accuracy}}$$
+
+#### Google Gemini 2.5 Flash ($0.30 / 1M in-tokens, $2.50 / 1M out-tokens):
+
+| Format | Avg Input Tokens | Avg Output Tokens | Token Reduction vs JSON | Avg Latency | Cost / 1k Queries (When Correct) |
+|---|---|---|---|---|---|
+| **JSON** | 3,909 tokens | 1 token | Baseline | 639 ms | $1.176 |
+| **TOON 2.0.9** | 2,703 tokens | 1 token | -30.8% | **395 ms** | $0.814 |
+| **JDogo Optimized** | **2,097 tokens** | 1 token | **-46.3% vs JSON (-22.4% vs TOON)** | 428 ms | **$0.657 (-44.1% vs JSON)** |
+
+#### OpenAI GPT-4o-mini ($0.15 / 1M in-tokens, $0.60 / 1M out-tokens):
+
+| Format | Avg Input Tokens | Avg Output Tokens | Token Reduction vs JSON | Avg Latency | Cost / 1k Queries (When Correct) |
+|---|---|---|---|---|---|
+| **JSON** | 3,318 tokens | 1 token | Baseline | 911 ms | $0.498 |
+| **TOON 2.0.9** | 2,133 tokens | 1 token | -35.7% | **745 ms** | $0.321 |
+| **JDogo Optimized** | **1,602 tokens** | 1 token | **-51.7% vs JSON (-24.9% vs TOON)** | 1,338 ms* | **$0.256 (-48.6% vs JSON)** |
+
+> [!NOTE]
+> **Key Takeaway on Large-Context Cost & Reasoning:**
+> - At 100-row scale, JDogo delivers massive token compression (**~1,602 tokens vs 3,318 JSON tokens**) and cuts per-query provider billing virtually in half ($0.256 vs $0.498 on GPT-4o-mini).
+> - However, on extremely dense 100-row tables, models occasionally experience off-by-one index mapping errors during dictionary decoding. This reinforces JDogo's core architectural principle: **Adaptive Optimization** (`OptimizationMode.AUTO`), which provides dictionary compression when validated and transparently falls back to compact JSON or standard columnar format to ensure 100% answer correctness.
+
 
 
