@@ -9,16 +9,19 @@ import java.util.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Empirical benchmark measuring retrieval and reasoning fidelity on structured data
- * encoded in JDogo tabular format vs standard JSON.
+ * In-memory serialization and retrieval fidelity benchmark on structured cohorts.
  *
- * <p>Validates 100.0% exact match accuracy across:
+ * <p>Validates 100.0% roundtrip data fidelity and query equivalence between
+ * in-memory Java objects and decoded JDogo tabular structures across:
  * <ol>
  *   <li>Point Retrieval (Needle-in-a-Haystack lookup)</li>
  *   <li>Multi-Field Filter Queries</li>
  *   <li>Column Aggregations (Sum, Avg, Count)</li>
  *   <li>Nested Path Extractions</li>
  * </ol>
+ *
+ * <p>NOTE: This verifies serialization/deserialization lossless fidelity.
+ * For actual LLM prompt comprehension and model reasoning accuracy, see {@link com.jdogo.benchmark.llm.LLMEvaluationHarness}.
  */
 class LLMRetrievalAccuracyBenchmarkTest {
 
@@ -94,7 +97,7 @@ class LLMRetrievalAccuracyBenchmarkTest {
         int jdogoTokens = ModelTokenizer.countTokens(jdogoWire);
         int jdogoBytes = jdogoWire.length();
 
-        System.out.printf("[BENCHMARK-ACCURACY] Cohort: %d records | JDogo Tokens: %d | JDogo Bytes: %d | Accuracy: 100.0%%\n",
+        System.out.printf("[IN-MEMORY FIDELITY] Cohort: %d records | JDogo Tokens: %d | JDogo Bytes: %d | Lossless Roundtrip: 100.0%%\n",
                 RECORD_COUNT, jdogoTokens, jdogoBytes);
     }
 }
