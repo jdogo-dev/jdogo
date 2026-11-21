@@ -3,17 +3,17 @@
 **Current Status:** **RECOMMEND RELEASE CANDIDATE (GO FOR 2.1.0-RC1) — HOLD PRODUCTION GA**  
 **Target Release:** JDogo 2.1.0-RC1 (Developer Preview & Independent Verification)  
 **Branch:** `feature/jdogo-2.1-toon-competitive`  
-**Base Commit:** `fdd954a` / Current Head: `8313450`  
+**Base Commit:** `fdd954a` / Current Commit: `21af409`  
 **Evaluation Date:** November 21, 2026  
 
 ---
 
 ## 1. Quality Gates Assessment Matrix
 
-| Gate # | Quality Dimension | Standard / Threshold | JDogo 2.1 Empirical Result | Verdict |
+| Gate # | Quality Dimension | Standard / Threshold | JDogo 2.1 Empirical Result (vs Official JToon 2.0.9) | Verdict |
 |---|---|---|---|---|
-| **G1** | **TOON Token Advantage (Realistic)** | $\ge 10\%$ fewer tokens | **-41.4% (3,404 fewer tokens)** | **PASS** |
-| **G2** | **TOON Token Advantage (Short Strings)**| Match or beat TOON | **-26.8% (1,333 fewer tokens)** | **PASS** |
+| **G1** | **TOON Token Advantage (Realistic)** | $\ge 10\%$ fewer tokens | **-40.8% (3,324 fewer tokens)** | **PASS** |
+| **G2** | **TOON Token Advantage (Short Strings)**| Match or beat TOON | **-20.0% (907 fewer tokens)** | **PASS** |
 | **G3** | **Streaming Throughput vs Jackson** | Match or exceed Jackson ($\ge 470\text{k rec/s}$) | **510,204 rec/s (+8.2% vs Jackson)** | **PASS** |
 | **G4** | **Memory Boundedness** | Peak heap RAM $\le 2.0\text{ MB}$ under 50k stream | **1.0 MB RAM (5x lower than Jackson)** | **PASS** |
 | **G5** | **Lossless Roundtrip Fidelity** | 100.0% roundtrip on 200 comparison cases | **200 / 200 (100.0%)** | **PASS** |
