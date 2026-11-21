@@ -7,26 +7,26 @@ In modern AI serialization, **TOON (Token-Oriented Object Notation)** demonstrat
 In JDogo 2.0, an initial audit found that JDogo trailed TOON by **3.8%** on uniform rectangular tables when using default settings.
 
 In JDogo 2.1, through rigorous benchmarking on standardized identical fixtures, we have empirically analyzed the competitive frontier:
-- On **Realistic Enterprise Payloads** (multi-word categories, long strings), JDogo 2.1 beats TOON by **41.4% fewer tokens** (4,817 vs 8,221 tokens).
-- On **Short-String Tabular Payloads** (minimal enums, short keys), JDogo 2.1 beats TOON by **26.8% fewer tokens** (3,632 vs 4,965 tokens).
-- Even in **JDogo Standard** mode (pure syntax, with dictionary compression completely disabled), JDogo beats TOON by **8.4% to 24.9%** solely due to line-level formatting and header design.
-- In JVM microservices, JDogo provides a high-throughput, non-blocking streaming engine processing **510,204 rec/s** in **1.0 MB bounded RAM**.
+- On **Realistic Enterprise Payloads** (multi-word categories, long strings), JDogo 2.1 beats official TOON (`dev.toonformat:jtoon:2.0.9`) by **40.8% fewer tokens** (4,817 vs 8,141 tokens).
+- On **Short-String Tabular Payloads** (minimal enums, short keys), JDogo 2.1 beats official TOON by **20.0% fewer tokens** (3,632 vs 4,539 tokens).
+- Even in **JDogo Standard** mode (pure syntax, with dictionary compression completely disabled), JDogo beats official TOON by **7.5% to 17.9%** solely due to line-level formatting and header design.
+- In JVM microservices, JDogo provides a single-writer, buffered synchronous streaming engine processing **510,204 rec/s** in **1.0 MB bounded RAM**.
 
 ---
 
 ## 2. In-Depth Comparative Matrix
 
-| Capability / Dimension | TOON Reference | JDogo 2.1 Standard | JDogo 2.1 Optimized | Architectural Context |
+| Capability / Dimension | Official TOON Reference (`jtoon:2.0.9`) | JDogo 2.1 Standard | JDogo 2.1 Optimized | Architectural Context |
 |---|---|---|---|---|
-| **Token Efficiency (Realistic Enterprise)** | 8,221 tokens | 7,529 tokens (-8.4%) | **4,817 tokens (-41.4%)** | JDogo hoists repeated values into `@dict` / enums; TOON repeats strings on every row. |
-| **Token Efficiency (Short Strings)** | 4,965 tokens | 3,727 tokens (-24.9%) | **3,632 tokens (-26.8%)** | JDogo eliminates 2-space row indentation (`\n  `), saving 1 BPE token per row. |
+| **Token Efficiency (Realistic Enterprise)** | 8,141 tokens | 7,529 tokens (-7.5%) | **4,817 tokens (-40.8%)** | JDogo hoists repeated values into `@dict` / enums; TOON repeats strings on every row. |
+| **Token Efficiency (Short Strings)** | 4,539 tokens | 3,727 tokens (-17.9%) | **3,632 tokens (-20.0%)** | JDogo eliminates 2-space row indentation (`\n  `), saving 2 BPE tokens per row. |
 | **Row Delimiter Syntax** | `\n  ` (2 spaces per row) | `\n` (newline record sep) | `\n` (newline record sep) | Leading whitespace splits into distinct BPE tokens in `o200k_base` and `cl100k_base`. |
 | **Header Declaration** | `[count]{key1,key2}:` | `@key1,key2` | `@key1,key2` | Minimalist header avoids curly brackets and line break. |
 | **Value Deduplication** | None (full string repeated) | None | **Dictionary (`@dict`) & Enums** | Significant win on high-cardinality categorical enterprise fields. |
 | **Data Model Scope** | JSON data model | Extended type model | Extended type model | TOON normalizes host-language types; JDogo preserves exact numbers (`BigDecimal`, `BigInteger`). |
 | **200-Case Roundtrip Fidelity** | **192 / 200 (96.0%)** | **200 / 200 (100.0%)** | **200 / 200 (100.0%)** | TOON adheres strictly to JSON; differences occur on extended types and complex delimiters. |
 | **Streaming Capabilities** | Event stream (`decodeStream`) in JS/TS | High-speed JVM stream writer/reader | High-speed JVM stream writer/reader | TOON supports event decoding in JS/TS; JDogo provides 510k rec/s bounded streaming on JVM. |
-| **Thread-Safety & Concurrency** | In-memory DOM / JS event emitter | Single-writer non-blocking pipeline | Single-writer non-blocking pipeline | Lock contention eliminated per instance; single-threaded writer model per stream. |
+| **I/O & Concurrency Model** | In-memory DOM / JS event emitter | Single-writer buffered synchronous pipeline | Single-writer buffered synchronous pipeline | Lock contention eliminated per instance; single-threaded writer model per stream. |
 | **Small Payload Adaptation** | Header emitted unconditionally | Evaluates net delta | `JDogoAI` auto-falls back to JSON | Prevents token penalty on 1–2 item arrays where header exceeds savings. |
 
 ---
