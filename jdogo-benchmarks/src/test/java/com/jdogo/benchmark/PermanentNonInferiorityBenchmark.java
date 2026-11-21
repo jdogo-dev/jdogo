@@ -56,6 +56,24 @@ public class PermanentNonInferiorityBenchmark {
             long latencyMs
     ) {}
 
+    // =========================================================================
+    // Statistical Decision Rules & Power Thresholds
+    // =========================================================================
+    public static final double MARGIN_STANDARD = 0.05; // Delta = 0.05 (5.0 percentage points)
+    public static final double MARGIN_STRICT = 0.02;   // Delta = 0.02 (2.0 percentage points)
+
+    // Minimum sample sizes required to declare non-inferiority under zero observed regressions
+    // against JSON (all concordant pairs n11 = N, n10 = 0, n01 = 0, n00 = 0):
+    // 1. Two-sided 95% CI Paired Newcombe Method 10 (z ~= 1.959964, lower bound -z^2 / (N + z^2) > -Delta):
+    public static final int NEWCOMBE_METHOD10_ZERO_REGRESSION_MIN_N_DELTA_05 = 73;   // At N=72: -5.065%; At N=73: -4.999%
+    public static final int NEWCOMBE_METHOD10_ZERO_REGRESSION_MIN_N_DELTA_02 = 189;  // At N=183: -2.056%; At N=189: -1.992%
+
+    // 2. Exact-Binomial zero-regression thresholds (Rule of Three / Clopper-Pearson):
+    public static final int EXACT_BINOMIAL_1SIDED_MIN_N_DELTA_05 = 59;
+    public static final int EXACT_BINOMIAL_1SIDED_MIN_N_DELTA_02 = 149;
+    public static final int EXACT_BINOMIAL_2SIDED_MIN_N_DELTA_05 = 72;
+    public static final int EXACT_BINOMIAL_2SIDED_MIN_N_DELTA_02 = 183;
+
     public record FormatSummary(
             String format,
             int attempts,
@@ -69,7 +87,8 @@ public class PermanentNonInferiorityBenchmark {
             long avgInTokens,
             long p50LatencyMs,
             long p95LatencyMs,
-            double trueCostPer1kCorrectUsd
+            double trueCostPer1kCorrectUsd,
+            double totalCostUsd
     ) {}
 
     // =========================================================================
@@ -276,12 +295,12 @@ public class PermanentNonInferiorityBenchmark {
             double pairedDiff = contingency.diff();
             double[] pairedCi = newcombePairedMethod10(contingency, 1.96);
 
-            boolean nonInferiorStandard = pairedCi[0] > -0.05;
-            boolean nonInferiorStrict = pairedCi[0] > -0.02;
+            boolean nonInferiorStandard = pairedCi[0] > -MARGIN_STANDARD;
+            boolean nonInferiorStrict = pairedCi[0] > -MARGIN_STRICT;
 
             summaries.put(fmt, new FormatSummary(
                     fmt, totalTrials, passes, acc, wilson, pairedDiff, pairedCi,
-                    nonInferiorStandard, nonInferiorStrict, avgIn, p50, p95, costPer1kCorrect
+                    nonInferiorStandard, nonInferiorStrict, avgIn, p50, p95, costPer1kCorrect, totalCostUsd
             ));
         }
 
@@ -355,7 +374,7 @@ public class PermanentNonInferiorityBenchmark {
                 }
                 yield JDogoAI.TOON_INSTRUCTION + "\n\n" + task.question() + "\n\nData:\n" + toonData;
             }
-            case "JDOGO_STANDARD" -> JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + "\n\nData:\n" + DocCodec.encode(task.dataset());
+            case "JDOGO_STANDARD" -> JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + "\n\nData:\n" + DocCodec.encodeStandard(task.dataset());
             case "JDOGO_OPTIMIZED" -> {
                 String optPayload = DocCodec.encodeOptimized(task.dataset());
                 String optInstr = (optPayload.contains("@") && optPayload.contains(";")) ? JDogoAI.JDOGO_INSTRUCTION_DICT : JDogoAI.JDOGO_INSTRUCTION_CONCISE;
@@ -374,14 +393,18 @@ public class PermanentNonInferiorityBenchmark {
 
     private static void printReport(Map<String, FormatSummary> summaries) {
         System.out.println("\n------------------------------------------------------------------------------------------------------------------");
-        System.out.printf("%-16s | %-7s | %-16s | %-10s | %-8s | %-8s | %-16s%n",
+        System.out.printf("%-16s | %-7s | %-16s | %-10s | %-8s | %-8s | %-24s%n",
                 "Format", "Passes", "Wilson 95% CI", "Avg In-Tok", "P50 Lat", "P95 Lat", "Cost / 1k Correct");
         System.out.println("------------------------------------------------------------------------------------------------------------------");
 
         for (FormatSummary s : summaries.values()) {
-            System.out.printf("%-16s | %2d / %-2d | [%5.1f%% - %5.1f%%] | %8d tk | %5d ms | %5d ms | $%-14.6f%n",
+            String costFormatted = s.passes() > 0
+                    ? String.format(Locale.US, "$%-14.6f", s.trueCostPer1kCorrectUsd())
+                    : String.format(Locale.US, "N/A (0 correct, spend $%.6f)", s.totalCostUsd());
+
+            System.out.printf("%-16s | %2d / %-2d | [%5.1f%% - %5.1f%%] | %8d tk | %5d ms | %5d ms | %-24s%n",
                     s.format(), s.passes(), s.attempts(), s.wilsonInterval()[0] * 100.0, s.wilsonInterval()[1] * 100.0,
-                    s.avgInTokens(), s.p50LatencyMs(), s.p95LatencyMs(), s.trueCostPer1kCorrectUsd());
+                    s.avgInTokens(), s.p50LatencyMs(), s.p95LatencyMs(), costFormatted);
         }
         System.out.println("==================================================================================================================");
 

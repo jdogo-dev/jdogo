@@ -153,7 +153,7 @@ public class StatisticalNonInferiorityBenchmarkTest {
                         }
                         prompt = JDogoAI.TOON_INSTRUCTION + "\n\n" + c.question() + "\n\nData:\n" + toonData;
                     }
-                    case "JDOGO_STANDARD" -> prompt = JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + c.question() + "\n\nData:\n" + DocCodec.encode(c.dataset());
+                    case "JDOGO_STANDARD" -> prompt = JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + c.question() + "\n\nData:\n" + DocCodec.encodeStandard(c.dataset());
                     case "JDOGO_OPTIMIZED" -> {
                         String optPayload = DocCodec.encodeOptimized(c.dataset());
                         String optInstr = (optPayload.contains("@") && optPayload.contains(";")) ? JDogoAI.JDOGO_INSTRUCTION_DICT : JDogoAI.JDOGO_INSTRUCTION_CONCISE;
@@ -192,7 +192,7 @@ public class StatisticalNonInferiorityBenchmarkTest {
         }
 
         System.out.println("\n------------------------------------------------------------------------------------------------------------------");
-        System.out.printf("%-16s | %-7s | %-17s | %-10s | %-8s | %-12s | %-16s%n",
+        System.out.printf("%-16s | %-7s | %-17s | %-10s | %-8s | %-12s | %-24s%n",
                 "Format", "Passes", "Wilson 95% CI", "Avg In-Tok", "P50 Lat", "Max Lat (N=4)", "Cost / 1k Correct");
         System.out.println("------------------------------------------------------------------------------------------------------------------");
 
@@ -215,10 +215,12 @@ public class StatisticalNonInferiorityBenchmarkTest {
             long totalIn = ins.stream().mapToLong(v -> v).sum();
             long totalOut = outs.stream().mapToLong(v -> v).sum();
             double totalBilledUsd = (totalIn * inputRate + totalOut * outputRate) / 1_000_000.0;
-            double costPer1kCorrect = (pas > 0) ? (totalBilledUsd / pas) * 1000.0 : Double.POSITIVE_INFINITY;
+            String costFormatted = (pas > 0)
+                    ? String.format(Locale.US, "$%-14.6f", (totalBilledUsd / pas) * 1000.0)
+                    : String.format(Locale.US, "N/A (0 correct, spend $%.6f)", totalBilledUsd);
 
-            System.out.printf("%-16s | %2d / %-2d | [%5.1f%% - %5.1f%%]  | %8d tk | %5d ms | %8d ms  | $%-14.6f%n",
-                    fmt, pas, att, ci[0] * 100.0, ci[1] * 100.0, avgIn, p50, maxLat, costPer1kCorrect);
+            System.out.printf("%-16s | %2d / %-2d | [%5.1f%% - %5.1f%%]  | %8d tk | %5d ms | %8d ms  | %-24s%n",
+                    fmt, pas, att, ci[0] * 100.0, ci[1] * 100.0, avgIn, p50, maxLat, costFormatted);
         }
         System.out.println("==================================================================================================================");
 
@@ -332,6 +334,65 @@ public class StatisticalNonInferiorityBenchmarkTest {
         double[] ci3 = newcombePairedMethod10(discordant, 1.96);
         assertThat(ci3[0]).isCloseTo(-0.0672, org.assertj.core.data.Offset.offset(0.001));
         assertThat(ci3[1]).isCloseTo(0.2194, org.assertj.core.data.Offset.offset(0.001));
+    }
+
+    @Test
+    public void testPairedNewcombeSampleSizeBoundaries() {
+        // Critical normal quantile for 95% two-sided confidence interval
+        // Under zero observed regressions (all-concordant pairs n11 = N, n10 = 0, n01 = 0, n00 = 0):
+        // Lower bound L = -z^2 / (N + z^2)
+        double zExact = 1.95996398454;
+        double z196 = 1.96;
+
+        // ---------------------------------------------------------------------
+        // Standard Margin: Delta = 0.05 (5.0 percentage points)
+        // ---------------------------------------------------------------------
+        // At N=72 concordant pairs:
+        // L = -3.84146 / 75.84146 = -0.05065 (-5.065%), which is <= -0.05 and fails margin!
+        PairedContingency n72 = new PairedContingency(72, 0, 0, 0);
+        double[] ci72 = newcombePairedMethod10(n72, zExact);
+        assertThat(ci72[0]).isLessThan(-0.05);
+        assertThat(ci72[0]).isCloseTo(-0.05065, org.assertj.core.data.Offset.offset(0.0001));
+
+        // At N=73 concordant pairs:
+        // L = -3.84146 / 76.84146 = -0.04999 (-4.999%), which is > -0.05 and strictly passes margin!
+        PairedContingency n73 = new PairedContingency(73, 0, 0, 0);
+        double[] ci73 = newcombePairedMethod10(n73, zExact);
+        assertThat(ci73[0]).isGreaterThan(-0.05);
+        assertThat(ci73[0]).isCloseTo(-0.04999, org.assertj.core.data.Offset.offset(0.0001));
+
+        // Cross-verify with z = 1.96:
+        assertThat(newcombePairedMethod10(n72, z196)[0]).isLessThan(-0.05);
+        assertThat(newcombePairedMethod10(n73, z196)[0]).isGreaterThan(-0.05);
+
+        // ---------------------------------------------------------------------
+        // Strict Margin: Delta = 0.02 (2.0 percentage points)
+        // ---------------------------------------------------------------------
+        // At N=183 concordant pairs:
+        // L = -3.84146 / 186.84146 = -0.02056 (-2.056%), which is <= -0.02 and fails margin!
+        PairedContingency n183 = new PairedContingency(183, 0, 0, 0);
+        double[] ci183 = newcombePairedMethod10(n183, zExact);
+        assertThat(ci183[0]).isLessThan(-0.02);
+        assertThat(ci183[0]).isCloseTo(-0.02056, org.assertj.core.data.Offset.offset(0.0001));
+
+        // At N=188 concordant pairs:
+        // L = -3.84146 / 191.84146 = -0.02002 (-2.002%), which is still <= -0.02!
+        PairedContingency n188 = new PairedContingency(188, 0, 0, 0);
+        double[] ci188 = newcombePairedMethod10(n188, zExact);
+        assertThat(ci188[0]).isLessThan(-0.02);
+        assertThat(ci188[0]).isCloseTo(-0.02002, org.assertj.core.data.Offset.offset(0.0001));
+
+        // At N=189 concordant pairs:
+        // L = -3.84146 / 192.84146 = -0.01992 (-1.992%), which is > -0.02 and strictly passes margin!
+        PairedContingency n189 = new PairedContingency(189, 0, 0, 0);
+        double[] ci189 = newcombePairedMethod10(n189, zExact);
+        assertThat(ci189[0]).isGreaterThan(-0.02);
+        assertThat(ci189[0]).isCloseTo(-0.01992, org.assertj.core.data.Offset.offset(0.0001));
+
+        // Cross-verify with z = 1.96:
+        assertThat(newcombePairedMethod10(n183, z196)[0]).isLessThan(-0.02);
+        assertThat(newcombePairedMethod10(n188, z196)[0]).isLessThan(-0.02);
+        assertThat(newcombePairedMethod10(n189, z196)[0]).isGreaterThan(-0.02);
     }
 
     /**

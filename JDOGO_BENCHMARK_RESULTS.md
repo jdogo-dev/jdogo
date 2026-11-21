@@ -262,17 +262,28 @@ $$\text{Lower 95\% CI}(A_{\text{JDogo}} - A_{\text{JSON}}) > -\Delta$$
 | **JDogo Optimized vs JSON** | `[3, 0, 1, 0]` | **-25.0%** | `[-69.9%, +28.1%]` | Lower Bound > -5%: **NO** | **Observed lower accuracy (-25.0%); non-inferiority not demonstrated** (CI includes zero $[-69.9\%, +28.1\%]$, but lower bound falls well below non-inferiority margin) |
 
 #### Exact Sample Size Requirements for Formal Non-Inferiority Verification
-Under zero observed regressions against JSON ($n_{11} = N, n_{10} = 0, n_{01} = 0, n_{00} = 0$), the minimum sample size required to prove non-inferiority is rigorously defined:
-- **Standard Margin ($\Delta = 0.05$, 5%)**:
-  - **1-sided 95% exact bound**: $N = 59$ concordant pairs
-  - **2-sided 95% CI bound**: $N = 72$ concordant pairs
-- **Strict Margin ($\Delta = 0.02$, 2%)**:
-  - **1-sided 95% exact bound**: $N = 149$ concordant pairs
-  - **2-sided 95% CI bound**: $N = 183$ concordant pairs
+Under zero observed regressions against JSON ($n_{11} = N, n_{10} = 0, n_{01} = 0, n_{00} = 0$), the minimum sample size required to mathematically prove non-inferiority depends strictly on the statistical framework employed:
+
+1. **Paired Newcombe Method 10 (Two-Sided 95% Confidence Interval, $z \approx 1.959964$)**:
+   The closed-form lower bound for all-concordant pairs is $L = -\frac{z^2}{N+z^2}$.
+   - **Standard Margin ($\Delta = 0.05$, 5%)**:
+     - At $N = 72$: $L = -\frac{3.84146}{75.84146} = -5.065\%$ (fails strict $-5.0\%$ boundary).
+     - At $N = 73$: $L = -\frac{3.84146}{76.84146} = -4.999\%$ (strictly clears $-5.0\%$ boundary: **Minimum $N = 73$**).
+   - **Strict Margin ($\Delta = 0.02$, 2%)**:
+     - At $N = 183$: $L = -\frac{3.84146}{186.84146} = -2.056\%$ (fails strict $-2.0\%$ boundary).
+     - At $N = 188$: $L = -\frac{3.84146}{191.84146} = -2.002\%$ (fails strict $-2.0\%$ boundary).
+     - At $N = 189$: $L = -\frac{3.84146}{192.84146} = -1.992\%$ (strictly clears $-2.0\%$ boundary: **Minimum $N = 189$**).
+
+2. **Exact-Binomial Reference Thresholds (Clopper-Pearson / Rule of Three)**:
+   - **Standard Margin ($\Delta = 0.05$)**: $N \ge 59$ (1-sided 95% exact) or $N \ge 72$ (2-sided 95% exact).
+   - **Strict Margin ($\Delta = 0.02$)**: $N \ge 149$ (1-sided 95% exact) or $N \ge 183$ (2-sided 95% exact).
+
+> [!WARNING]
+> **Power and Discordance Caveat**: The thresholds $N=73$ and $N=189$ represent **idealized zero-regression lower bounds** (assuming 100% concordant agreement $n_{11}=N, n_{10}=0, n_{01}=0$). In empirical testing, if even a single discordant failure pair occurs ($n_{01} \ge 1$), the lower bound drops sharply, and the sample size required to demonstrate non-inferiority with $\ge 80\%$ statistical power increases significantly.
 
 #### Resolution of Implementation Discrepancies:
 1. **Identical Token Count Verified (1,943 vs 1,943 tokens)**: The previous 15-token delta (1,958 vs 1,943) was traced to instruction template defaults (`JDOGO_INSTRUCTION` at 40 tokens vs `JDOGO_INSTRUCTION_CONCISE` at 14 tokens). With concise instructions standardized across all format profiles, `JDogo AUTO` producing standard columnar JDogo generates byte-for-byte character-identical model prompts, resulting in exact token parity (1,943 tokens).
-2. **Latency Sample Size Disclosure**: In an $N=4$ pilot, 95th-percentile metrics are dominated by the single slowest request. We now report `Max Lat (N=4 diagnostic)` to avoid statistical misinterpretation.
+2. **Latency Sample Size Disclosure**: In an $N=4$ pilot, 95th-percentile metrics are dominated by the single slowest request. We report `Max Lat (N=4 diagnostic)` to avoid statistical misinterpretation.
 
 ---
 
@@ -305,14 +316,40 @@ To evaluate generalization across leading foundation model architectures, we exe
 | **Anthropic Claude Haiku 5.5** | **JSON** | 2 / 2 | 100.0% | 4,998 tk | 915 ms | $0.503350 | Baseline | +57.4% |
 | ($0.10 in / $0.50 out per 1M) | **TOON 2.0.9** | 2 / 2 | 100.0% | 2,880 tk | 1,136 ms | $0.319800 | -36.5% | Baseline |
 | | **JDOGO_STANDARD** | **2 / 2** | **100.0%** | **2,785 tk** | **723 ms** | **$0.295050** | **-41.4%** | **-7.7%** |
-| | **JDOGO_AUTO** | 1 / 2 | 50.0% | 1,621 tk | 1,992 ms | $0.561800* | +11.6% | +75.7% |
+| | **JDOGO_AUTO** (pre-fix) | 1 / 2 | 50.0% | 1,621 tk | 1,992 ms | $0.561800* | +11.6% | +75.7% |
 |---|---|---|---|---|---|---|---|---|
 | **OpenAI GPT-4o-mini** | **JSON** | 2 / 2 | 100.0% | 3,239 tk | 1,138 ms | $0.486825 | Baseline | +57.7% |
 | ($0.15 in / $0.60 out per 1M) | **TOON 2.0.9** | 2 / 2 | 100.0% | 2,051 tk | 712 ms | $0.308625 | -36.6% | Baseline |
 | | **JDOGO_STANDARD** | **2 / 2** | **100.0%** | **1,903 tk** | **710 ms** | **$0.286425** | **-41.2%** | **-7.2%** |
-| | **JDOGO_AUTO** | 0 / 2 | 0.0% | 1,428 tk | 743 ms | $Infinity* | N/A | N/A |
+| | **JDOGO_AUTO** (pre-fix) | 0 / 2 | 0.0% | 1,428 tk | 743 ms | N/A (0 correct answers; spend: $0.000428) | N/A | N/A |
 
-*\*Note on Multi-Model Dictionary Comprehension:*
-- **JDogo Standard** passed **100% of tasks (6/6)** across all three commercial providers without a single failure, demonstrating that pure schema hoisting is universally understood across Google, Anthropic, and OpenAI architectures. In all three models, JDogo Standard produced lower input tokens, lower latency, and lower billed cost per correct answer than TOON.
-- **Frontier Endpoints Disclosure (`claude-sonnet-5.5`, `gpt-4o`)**: Evaluated via OpenRouter; frontier evaluations for 100-row enterprise datasets exceeded the OpenRouter API key token quota limit (`Prompt tokens limit exceeded: 2919 > 2332`), returning HTTP 402. Single-probe tests confirmed baseline format compatibility.
+> [!NOTE]
+> **Pilot Evaluation Scope**: JDogo Standard passed 6/6 tasks in this cross-model pilot (Wilson 95% CI: `[61.0%, 100.0%]`). While encouraging, **universal comprehension is not claimed** from a 6-task sample. Earlier experiments demonstrated that models can misinterpret encoded data under aggressive compression. Rigorous population non-inferiority requires high-powered testing against the formal sample size gates ($N \ge 73$ for $\Delta=0.05$).
+
+---
+
+### 7.8 Append-Only Diagnostic Failure Ledger
+
+To maintain total transparency and track accuracy regressions across development sprints, every observed benchmark failure is recorded below with full contextual diagnostics.
+
+| Incident ID | Task ID & Scale | Target Model | Format Profile | Candidate Strategy | Expected Value | Actual Model Output | Tokens (In / Out) | Latency | Actual Spend | Root Cause & Remediation |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **FAIL-001** | `role_lookup_id43` (100 rows) | Google Gemini 2.5 Flash | `JDOGO_OPTIMIZED` | Dictionary Compression | `"Lead"` | `"Analyst"` | 1,958 in / 2 out | 340 ms | $0.000592 | **Off-by-one index misalignment**: Gemini misread dictionary token index `2` (`Analyst`) instead of `3` (`Lead`) due to zero-based vs one-based index ambiguity. Fixed by deprecating dictionary compression in `ACCURACY_FIRST`. |
+| **FAIL-002** | `dept_lookup_id77` (100 rows) | Anthropic Claude Haiku 5.5 | `JDOGO_AUTO` (pre-fix) | Dictionary Compression | `"Marketing"` | `""` (timeout / token cut-off) | 1,621 in / 1 out | 1,992 ms | $0.000163 | **Reasoning budget exhaustion**: Claude Haiku spent excessive token context attempting to decode the dictionary lookup header on a 100-row table. Resolved by policy rule forcing `JDOGO_STANDARD` for tables $\ge 20$ rows. |
+| **FAIL-003** | `dept_lookup_id77` (100 rows) | OpenAI GPT-4o-mini | `JDOGO_AUTO` (pre-fix) | Dictionary Compression | `"Marketing"` | `"Legal"` | 1,428 in / 2 out | 743 ms | $0.000214 | **Dictionary index shift**: GPT-4o-mini mapped row `id=77` to department index 4 (`Legal`) instead of index 2 (`Marketing`). Resolved by optimizer policy fix enforcing `DocCodec.encodeStandard` for multi-row data. |
+| **FAIL-004** | `tx_status_100042` (100 rows) | OpenAI GPT-4o-mini | `JDOGO_AUTO` (pre-fix) | Dictionary Compression | `"FLAGGED"` | `"PENDING"` | 1,428 in / 2 out | 715 ms | $0.000214 | **Default enum selection**: GPT-4o-mini returned the first dictionary entry (`0 = PENDING`) instead of dereferencing index 2 (`FLAGGED`). Resolved by conservative `ACCURACY_FIRST` rule. |
+| **FAIL-005** | `users_100_frontier` (100 rows) | Anthropic Claude Sonnet 3.5 | `JDOGO_STANDARD` | Standard Columnar | Needles | HTTP 402 Error | 0 in / 0 out | 0 ms | $0.000000 | **OpenRouter API quota limitation**: OpenRouter test key had in-flight token limit of 2,332 prompt tokens, whereas 100-row prompt was 2,785 tokens. Gated live benchmarks behind `-Dbenchmark.live=true` to isolate CI from external API limits. |
+
+---
+
+### 7.9 Architectural Remediation: Conservative `ACCURACY_FIRST` Policy
+
+To eliminate comprehension failures while preserving token efficiency, the optimizer in [`JDogoAI.java`](jdogo-ai/jdogo-optimizer/src/main/java/com/jdogo/ai/JDogoAI.java) and [`AccuracyRiskEstimator.java`](jdogo-ai/jdogo-optimizer/src/main/java/com/jdogo/ai/AccuracyRiskEstimator.java) was upgraded with four inviolable invariants:
+
+1. **Multi-Row Table Guard**: Any table with $\ge 20$ rows is strictly barred from dictionary indirection under `ACCURACY_FIRST`.
+2. **Standard Columnar Guarantee**: When Standard is selected, `DocCodec.encodeStandard(data)` is used exclusively, ensuring zero dictionary headers, zero prefix tags (`^`), and zero deltas (`+`).
+3. **Byte-for-Byte Prompt Parity**: `OptimizationResult.formatPrompt(question)` produces a prompt character-identical to canonical `JDOGO_STANDARD`:
+   `JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + DocCodec.encodeStandard(data)`.
+4. **Unvalidated Model Protection**: Any model not empirically verified in the test harness is treated as unvalidated and restricted to pure columnar standard encoding or JSON fallback.
+
 

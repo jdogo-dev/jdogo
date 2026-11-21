@@ -100,7 +100,7 @@ public class PerFormatLatencyBenchmarkTest {
                             }
                             prompt = JDogoAI.TOON_INSTRUCTION + "\n\n" + task.question() + " Answer with only the answer value.\n\nData:\n" + toonData;
                         }
-                        case "JDOGO_STANDARD" -> prompt = JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + " Answer with only the answer value.\n\nData:\n" + DocCodec.encode(task.dataset());
+                        case "JDOGO_STANDARD" -> prompt = JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + " Answer with only the answer value.\n\nData:\n" + DocCodec.encodeStandard(task.dataset());
                         case "JDOGO_OPTIMIZED" -> {
                             String optPayload = DocCodec.encodeOptimized(task.dataset());
                             String optInstr = (optPayload.contains("@") && optPayload.contains(";")) ? JDogoAI.JDOGO_INSTRUCTION_DICT : JDogoAI.JDOGO_INSTRUCTION_CONCISE;
