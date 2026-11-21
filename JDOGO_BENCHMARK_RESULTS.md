@@ -172,3 +172,22 @@ Evaluated via `Comparison200CasesTest`:
 | **JDogo (Compiled ASM)** | 108 / 200 | 54.0% | Heterogeneous arrays trigger safe dynamic fallback |
 | **TOON** | 192 / 200 | 96.0% | Fails on empty nested maps, mixed types, escaping |
 | **Apache Avro** | 197 / 200 | 98.5% | Fails on untyped schema evolution / unions |
+
+---
+
+## 7. 200+ Models Comprehensive Benchmark & Multi-Engine Live Inference
+
+For full details across 210 production models and live on-device / cloud engines, see [`JDOGO_200_MODELS_BENCHMARK_RESULTS.md`](JDOGO_200_MODELS_BENCHMARK_RESULTS.md).
+
+### Highlights:
+- **210 Production Models Evaluated**: Covers Anthropic Claude, Google Gemini, OpenAI (cl100k & o200k), Meta Llama 3, DeepSeek, Alibaba Qwen, and Mistral Tekken.
+- **Average Token Reduction**: **59.0% vs Compact JSON**, **33.4% vs TOON 2.0.9**.
+- **Context Capacity Expansion**: **2.44x** more structured records fit into any model's context window.
+- **Live Multi-Engine Comprehension**:
+  - Anthropic Claude (`claude-haiku-4.5`): **100% accuracy** (16/16), 1,119 ms avg latency
+  - Google Gemini (`gemini-2.5-flash`): **100% accuracy** (16/16), 780 ms avg latency
+  - OpenCode Beam (`opencode/beam-free`, Local On-Device CLI): **93.8% accuracy** (15/16), 1,796 ms avg latency
+  - OpenCode DeepSeek (`opencode/deepseek-v4.1-flash-free`, Local On-Device CLI): **100% accuracy** (16/16), 1,880 ms avg latency
+  - OpenAI GPT-4o-mini (`gpt-4o-mini`): **100% accuracy** (16/16), 747 ms avg latency
+- **JDogo Optimized Pass Rate Across All Engines**: **100.0% (20/20)**.
+
