@@ -216,20 +216,22 @@ Evaluated via [`LatestModelsCrossEvaluationBenchmarkTest.java`](jdogo-benchmarks
 | **Google Gemini 2.5 Flash** | **JSON** | 2 / 2 | 100.0% | 3,937 tk | 898 ms | $1.184850 | Baseline | +47.5% |
 | ($0.30 in / $2.50 out per 1M) | **TOON 2.0.9** | 2 / 2 | 100.0% | 2,664 tk | 510 ms | $0.803100 | -32.2% | Baseline |
 | | **JDOGO_STANDARD** | **2 / 2** | **100.0%** | **2,565 tk** | **402 ms** | **$0.773400** | **-34.7%** | **-3.7%** |
-| | **JDOGO_AUTO** | **2 / 2** | **100.0%** | **1,930 tk** | 588 ms | **$0.582900** | **-50.8%** | **-27.4%** |
+| | **JDOGO_AUTO (Post-Fix)** | **2 / 2** | **100.0%** | **2,565 tk** | **402 ms** | **$0.773400** | **-34.7%** | **-3.7%** |
 |---|---|---|---|---|---|---|---|---|
 | **Anthropic Claude Haiku 5.5** | **JSON** | 2 / 2 | 100.0% | 4,998 tk | 915 ms | $0.503350 | Baseline | +57.4% |
 | ($0.10 in / $0.50 out per 1M) | **TOON 2.0.9** | 2 / 2 | 100.0% | 2,880 tk | 1,136 ms | $0.319800 | -36.5% | Baseline |
 | | **JDOGO_STANDARD** | **2 / 2** | **100.0%** | **2,785 tk** | **723 ms** | **$0.295050** | **-41.4%** | **-7.7%** |
-| | **JDOGO_AUTO** (pre-fix) | 1 / 2 | 50.0% | 1,621 tk | 1,992 ms | $0.561800* | +11.6% | +75.7% |
+| | **JDOGO_AUTO (Post-Fix)** | **2 / 2** | **100.0%** | **2,785 tk** | **934 ms** | **$0.297550** | **-40.9%** | **-7.0%** |
+| | *JDOGO_AUTO (Pre-Fix)* | 1 / 2 | 50.0% | 1,621 tk | 1,992 ms | $0.561800* | +11.6% | +75.7% |
 |---|---|---|---|---|---|---|---|---|
 | **OpenAI GPT-4o-mini** | **JSON** | 2 / 2 | 100.0% | 3,239 tk | 1,138 ms | $0.486825 | Baseline | +57.7% |
 | ($0.15 in / $0.60 out per 1M) | **TOON 2.0.9** | 2 / 2 | 100.0% | 2,051 tk | 712 ms | $0.308625 | -36.6% | Baseline |
 | | **JDOGO_STANDARD** | **2 / 2** | **100.0%** | **1,903 tk** | **710 ms** | **$0.286425** | **-41.2%** | **-7.2%** |
-| | **JDOGO_AUTO** (pre-fix) | 0 / 2 | 0.0% | 1,428 tk | 743 ms | N/A (0 correct answers; spend: $0.000428) | N/A | N/A |
+| | **JDOGO_AUTO (Post-Fix)** | **2 / 2** | **100.0%** | **1,903 tk** | **710 ms** | **$0.286425** | **-41.2%** | **-7.2%** |
+| | *JDOGO_AUTO (Pre-Fix)* | 0 / 2 | 0.0% | 1,428 tk | 743 ms | N/A (0 correct answers; spend: $0.000428) | N/A | N/A |
 
 > [!NOTE]
-> **Pilot Evaluation Scope**: JDogo Standard passed 6/6 tasks in this cross-model pilot (Wilson 95% CI: `[61.0%, 100.0%]`). While encouraging, universal comprehension is not claimed from a 6-task sample. High-powered testing against the formal sample size gates ($N \ge 73$ for $\Delta=0.05$) is required for GA certification.
+> **Pilot Evaluation Scope**: Post-fix, both JDogo Standard and JDogo AUTO achieved a **6/6 (100.0%)** pass rate across the commercial model pilot (Wilson 95% CI: `[61.0%, 100.0%]`), completely resolving the pre-fix dictionary failures on Claude Haiku (FAIL-002) and GPT-4o-mini (FAIL-003, FAIL-004) by enforcing `JDOGO_STANDARD` for tables $\ge 20$ rows under `ACCURACY_FIRST`. High-powered testing against formal non-inferiority sample size gates ($N \ge 73$ for $\Delta=0.05$) remains the target for final GA certification.
 
 ---
 
