@@ -51,14 +51,19 @@
 - 200/200 lossless roundtrip conformance confirmed.
 - Verified 33.4% token reduction vs TOON 2.0.9 on the 800-row benchmark suite.
 - Initial model comprehension verified (20/20 on small prompts across 5 engines).
-- Accuracy-Aware Selection Policy implemented (`OptimizationPolicy.ACCURACY_FIRST`) as default to safeguard against dictionary index shifts on large tables.
+- Accuracy-Aware Selection Policy implemented (`OptimizationPolicy.ACCURACY_FIRST`) as default: strictly enforces pure tabular `JDogo Standard` (or `JSON`) for any dataset with $\ge 20$ rows and for all unvalidated models, completely eliminating dictionary off-by-one comprehension risks while preserving 35–45% token savings over JSON and beating TOON.
 - Aggressive `OptimizationPolicy.COMPRESSION_FIRST` remains available for specialized token minimization, with explicit documentation of comprehension risk on dense multi-row contexts.
-- Permanent GA validation framework deployed: `PermanentNonInferiorityBenchmark.java`.
+- Permanent GA validation framework deployed: `PermanentNonInferiorityBenchmark.java` with randomized presentation ordering and paired contingency accounting.
 
 ### Mandatory Gates for Production GA (HOLD):
-1. **Formal Paired Non-Inferiority at Scale**: Prove statistical non-inferiority to JSON ($\text{Lower 95\% CI}(A_{\text{JDogo}} - A_{\text{JSON}}) > -\Delta$) using Newcombe Method 10 for paired contingency tables. Under zero observed regressions against JSON, power-based minimum sample size thresholds are:
-   - **Standard Margin ($\Delta = 0.05$)**: $N \ge 59$ concordant pairs (1-sided 95% exact) or $N \ge 72$ (2-sided 95% CI).
-   - **Strict Margin ($\Delta = 0.02$)**: $N \ge 149$ concordant pairs (1-sided 95% exact) or $N \ge 183$ (2-sided 95% CI).
+1. **Formal Paired Non-Inferiority at Scale**: Prove statistical non-inferiority to JSON ($\text{Lower 95\% CI}(A_{\text{JDogo}} - A_{\text{JSON}}) > -\Delta$) using Newcombe Method 10 for paired contingency tables. Under zero observed regressions against JSON, the sample size thresholds are:
+   - **Paired Newcombe Method 10 (Two-Sided 95% CI, $z \approx 1.959964$)**:
+     - **Standard Margin ($\Delta = 0.05$)**: $N \ge 73$ concordant pairs (at $N=72$, lower bound is $-5.065\%$; at $N=73$, lower bound is $-4.999\%$).
+     - **Strict Margin ($\Delta = 0.02$)**: $N \ge 189$ concordant pairs (at $N=183$, lower bound is $-2.056\%$; at $N=189$, lower bound is $-1.992\%$).
+   - **Exact-Binomial Reference Thresholds (Clopper-Pearson)**:
+     - Standard Margin ($\Delta = 0.05$): $N \ge 59$ (1-sided) / $N \ge 72$ (2-sided).
+     - Strict Margin ($\Delta = 0.02$): $N \ge 149$ (1-sided) / $N \ge 183$ (2-sided).
+   - *Statistical Power Caveat*: These thresholds represent minimum bounds assuming zero discordant outcomes ($n_{01} = 0$). Any observed regressions in practice will strictly increase the sample size required to achieve $\ge 80\%$ statistical power.
 2. **True Billed Cost Advantage Across Multiple Commercial Models**: Empirically demonstrate lower provider-billed cost per correct answer across Google Gemini, Anthropic Claude, and OpenAI GPT-4o tiers on 100, 500, and 1,000 row datasets.
 3. **Cross-Language Interoperability Verification**: Validate decode throughput and dictionary payload parsing parity across Java, Python, and TypeScript.
 4. **Community & Independent Adoption**: Incorporate feedback from developers running JDogo on their own domain datasets during the RC1 developer preview.

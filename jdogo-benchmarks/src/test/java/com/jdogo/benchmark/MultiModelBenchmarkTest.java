@@ -108,7 +108,7 @@ public class MultiModelBenchmarkTest {
                 try {
                     formatPrompts.put("TOON", JDogoAI.TOON_INSTRUCTION + "\n\n" + task.question() + " Answer with only the answer value.\n\nData:\n" + TOON_MAPPER.encode(task.dataset()));
                 } catch (Exception ignored) {}
-                formatPrompts.put("JDOGO_STANDARD", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + " Answer with only the answer value.\n\nData:\n" + DocCodec.encode(task.dataset()));
+                formatPrompts.put("JDOGO_STANDARD", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + " Answer with only the answer value.\n\nData:\n" + DocCodec.encodeStandard(task.dataset()));
                 
                 String optPayload = DocCodec.encodeOptimized(task.dataset());
                 String optInstr = (optPayload.contains("@") && optPayload.contains(";")) ? JDogoAI.JDOGO_INSTRUCTION_DICT : JDogoAI.JDOGO_INSTRUCTION_CONCISE;

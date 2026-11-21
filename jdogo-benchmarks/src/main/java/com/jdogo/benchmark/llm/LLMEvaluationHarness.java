@@ -324,7 +324,7 @@ public class LLMEvaluationHarness {
             } catch (Exception ignored) {}
 
             // 3. JDogo Standard Envelope
-            String standardPayload = DocCodec.encode(task.dataset());
+            String standardPayload = DocCodec.encodeStandard(task.dataset());
             String standardPrompt = JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + "\n\nData:\n" + standardPayload;
             int standardTokens = ModelTokenizer.countTokensForModel(standardPrompt, model).tokenCount();
             int standardInstrTokens = ModelTokenizer.countTokensForModel(JDogoAI.JDOGO_INSTRUCTION_CONCISE, model).tokenCount();
