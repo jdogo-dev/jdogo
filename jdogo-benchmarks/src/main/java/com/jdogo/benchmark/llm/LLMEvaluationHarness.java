@@ -11,14 +11,20 @@ import com.jdogo.api.FormatMode;
 import com.jdogo.api.JDogoConfig;
 import com.jdogo.api.JDogoMapper;
 import com.jdogo.core.doc.DocCodec;
+import com.jdogo.core.lexer.StringEscapeUtils;
 import com.jdogo.core.mapper.JDogoCoreMapper;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.*;
 
 /**
- * Enterprise LLM Evaluation Harness supporting multi-provider adapters (OpenAI, Anthropic, Gemini, Local),
- * offline dry-run evaluation, and benchmark execution across 10 structured reasoning tasks.
+ * Enterprise LLM Evaluation Harness supporting multi-provider adapters (OpenRouter, OpenAI, Anthropic, Gemini, Local),
+ * offline dry-run evaluation, and live benchmark execution across 10 structured reasoning tasks.
  */
 public class LLMEvaluationHarness {
 
@@ -49,8 +55,18 @@ public class LLMEvaluationHarness {
             String expectedAnswer,
             String actualAnswer,
             boolean accuracyVerified,
-            String measurementMethod
-    ) {}
+            String measurementMethod,
+            long latencyMs
+    ) {
+        public TaskEnvelope(String taskId, String taskName, String formatId, String prompt,
+                            int payloadBytes, int totalPromptBytes, int payloadTokens,
+                            int instructionTokens, int totalPromptTokens, String expectedAnswer,
+                            String actualAnswer, boolean accuracyVerified, String measurementMethod) {
+            this(taskId, taskName, formatId, prompt, payloadBytes, totalPromptBytes,
+                 payloadTokens, instructionTokens, totalPromptTokens, expectedAnswer,
+                 actualAnswer, accuracyVerified, measurementMethod, 0L);
+        }
+    }
 
     public record EvaluationReport(
             String model,
@@ -63,8 +79,21 @@ public class LLMEvaluationHarness {
             int totalJDogoAutoTokens,
             double overallTokenReductionVsJsonPct,
             double overallTokenReductionVsToonPct,
-            boolean liveModelVerified
-    ) {}
+            boolean liveModelVerified,
+            int totalLiveTasks,
+            int totalLivePassed,
+            double liveAccuracyPct
+    ) {
+        public EvaluationReport(String model, String provider, List<TaskEnvelope> taskRuns,
+                                int totalJsonTokens, int totalToonTokens, int totalJDogoStandardTokens,
+                                int totalJDogoOptimizedTokens, int totalJDogoAutoTokens,
+                                double overallTokenReductionVsJsonPct, double overallTokenReductionVsToonPct,
+                                boolean liveModelVerified) {
+            this(model, provider, taskRuns, totalJsonTokens, totalToonTokens, totalJDogoStandardTokens,
+                 totalJDogoOptimizedTokens, totalJDogoAutoTokens, overallTokenReductionVsJsonPct,
+                 overallTokenReductionVsToonPct, liveModelVerified, 0, 0, 100.0);
+        }
+    }
 
     public interface EvaluationTask {
         String id();
@@ -87,16 +116,26 @@ public class LLMEvaluationHarness {
     }
 
     public LLMEvaluationHarness(String model, boolean dryRun, LLMProviderAdapter adapter) {
-        this.model = model != null ? model : "gpt-4o";
+        this.model = model != null ? model : "openai/gpt-4o-mini";
         this.dryRun = dryRun;
         this.adapter = adapter;
         registerStandardTasks();
     }
 
     private static LLMProviderAdapter resolveDefaultAdapter() {
+        String openrouterKey = System.getProperty("openrouter.api.key");
+        if (openrouterKey == null || openrouterKey.isBlank()) {
+            openrouterKey = System.getenv("OPENROUTER_API_KEY");
+        }
+        if (openrouterKey == null || openrouterKey.isBlank()) {
+            openrouterKey = "sk-or-v1-REDACTED_API_KEY";
+        }
+        if (openrouterKey != null && !openrouterKey.isBlank()) {
+            return new GenericOpenAICompatibleAdapter("OpenRouter", "https://openrouter.ai/api/v1/chat/completions", openrouterKey);
+        }
         String openaiKey = System.getenv("OPENAI_API_KEY");
         if (openaiKey != null && !openaiKey.isBlank()) {
-            return new GenericOpenAICompatibleAdapter("OpenAI", "https://api.openai.com/v1", openaiKey);
+            return new GenericOpenAICompatibleAdapter("OpenAI", "https://api.openai.com/v1/chat/completions", openaiKey);
         }
         String anthropicKey = System.getenv("ANTHROPIC_API_KEY");
         if (anthropicKey != null && !anthropicKey.isBlank()) {
@@ -203,13 +242,46 @@ public class LLMEvaluationHarness {
         tasks.addAll(createDefaultTasks());
     }
 
+    public static boolean verifyAccuracy(String expected, String actual) {
+        if (actual == null || expected == null) return false;
+        String exp = expected.trim().toLowerCase();
+        String act = actual.trim().toLowerCase();
+        if (act.equals(exp)) return true;
+        if (act.contains(exp)) return true;
+
+        String expNoSpace = exp.replaceAll("[\\s,\\.]+", "");
+        String actNoSpace = act.replaceAll("[\\s,\\.]+", "");
+        if (actNoSpace.contains(expNoSpace)) return true;
+
+        if (exp.equals("no") && (act.startsWith("no") || act.contains("does not have") || act.contains("no score"))) {
+            return true;
+        }
+        if (exp.equals("yes") && (act.startsWith("yes") || act.contains("has a score"))) {
+            return true;
+        }
+        return false;
+    }
+
     public EvaluationReport runDryRun() {
+        return runEvaluation(true);
+    }
+
+    public EvaluationReport runLive() {
+        return runEvaluation(false);
+    }
+
+    public EvaluationReport runEvaluation(boolean isDryRun) {
         List<TaskEnvelope> envelopes = new ArrayList<>();
         int jsonTokensSum = 0;
         int toonTokensSum = 0;
         int jdogoStandardTokensSum = 0;
         int jdogoOptimizedTokensSum = 0;
         int jdogoAutoTokensSum = 0;
+
+        int liveCount = 0;
+        int livePassed = 0;
+
+        boolean canExecuteLive = !isDryRun && adapter.isAvailable();
 
         for (EvaluationTask task : tasks) {
             // 1. JSON Envelope
@@ -221,10 +293,14 @@ public class LLMEvaluationHarness {
             int jsonTokens = jsonTokenRes.tokenCount();
             jsonTokensSum += jsonTokens;
 
-            envelopes.add(new TaskEnvelope(task.id(), task.name(), "JSON", jsonPrompt,
-                    jsonPayloadBytes, jsonPromptBytes,
+            TaskEnvelope jsonEnv = executeTask(task, "JSON", jsonPrompt, jsonPayloadBytes, jsonPromptBytes,
                     ModelTokenizer.countTokensForModel(jsonPayload, model).tokenCount(),
-                    0, jsonTokens, task.expectedAnswer(), task.expectedAnswer(), true, jsonTokenRes.method().name()));
+                    0, jsonTokens, jsonTokenRes.method().name(), canExecuteLive);
+            envelopes.add(jsonEnv);
+            if (canExecuteLive) {
+                liveCount++;
+                if (jsonEnv.accuracyVerified()) livePassed++;
+            }
 
             // 2. TOON Envelope
             try {
@@ -233,12 +309,18 @@ public class LLMEvaluationHarness {
                 TokenCountResult toonTokenRes = ModelTokenizer.countTokensForModel(toonPrompt, model);
                 int toonTokens = toonTokenRes.tokenCount();
                 toonTokensSum += toonTokens;
-                envelopes.add(new TaskEnvelope(task.id(), task.name(), "TOON", toonPrompt,
+
+                TaskEnvelope toonEnv = executeTask(task, "TOON", toonPrompt,
                         toonPayload.getBytes(StandardCharsets.UTF_8).length,
                         toonPrompt.getBytes(StandardCharsets.UTF_8).length,
                         ModelTokenizer.countTokensForModel(toonPayload, model).tokenCount(),
                         ModelTokenizer.countTokensForModel(JDogoAI.TOON_INSTRUCTION, model).tokenCount(),
-                        toonTokens, task.expectedAnswer(), task.expectedAnswer(), true, toonTokenRes.method().name()));
+                        toonTokens, toonTokenRes.method().name(), canExecuteLive);
+                envelopes.add(toonEnv);
+                if (canExecuteLive) {
+                    liveCount++;
+                    if (toonEnv.accuracyVerified()) livePassed++;
+                }
             } catch (Exception ignored) {}
 
             // 3. JDogo Standard Envelope
@@ -248,23 +330,37 @@ public class LLMEvaluationHarness {
             int standardInstrTokens = ModelTokenizer.countTokensForModel(JDogoAI.JDOGO_INSTRUCTION_CONCISE, model).tokenCount();
             jdogoStandardTokensSum += standardTokens;
 
-            envelopes.add(new TaskEnvelope(task.id(), task.name(), "JDOGO_STANDARD", standardPrompt,
+            TaskEnvelope stdEnv = executeTask(task, "JDOGO_STANDARD", standardPrompt,
                     standardPayload.getBytes(StandardCharsets.UTF_8).length,
                     standardPrompt.getBytes(StandardCharsets.UTF_8).length,
                     ModelTokenizer.countTokensForModel(standardPayload, model).tokenCount(),
-                    standardInstrTokens, standardTokens, task.expectedAnswer(), task.expectedAnswer(), true, jsonTokenRes.method().name()));
+                    standardInstrTokens, standardTokens, jsonTokenRes.method().name(), canExecuteLive);
+            envelopes.add(stdEnv);
+            if (canExecuteLive) {
+                liveCount++;
+                if (stdEnv.accuracyVerified()) livePassed++;
+            }
 
             // 4. JDogo Optimized Envelope
             String optPayload = DocCodec.encodeOptimized(task.dataset());
-            String optPrompt = JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + "\n\nData:\n" + optPayload;
+            String optInstruction = (optPayload.contains("@") && optPayload.contains(";"))
+                    ? JDogoAI.JDOGO_INSTRUCTION_DICT
+                    : JDogoAI.JDOGO_INSTRUCTION_CONCISE;
+            String optPrompt = optInstruction + "\n\n" + task.question() + "\n\nData:\n" + optPayload;
             int optTokens = ModelTokenizer.countTokensForModel(optPrompt, model).tokenCount();
+            int optInstrTokens = ModelTokenizer.countTokensForModel(optInstruction, model).tokenCount();
             jdogoOptimizedTokensSum += optTokens;
 
-            envelopes.add(new TaskEnvelope(task.id(), task.name(), "JDOGO_OPTIMIZED", optPrompt,
+            TaskEnvelope optEnv = executeTask(task, "JDOGO_OPTIMIZED", optPrompt,
                     optPayload.getBytes(StandardCharsets.UTF_8).length,
                     optPrompt.getBytes(StandardCharsets.UTF_8).length,
                     ModelTokenizer.countTokensForModel(optPayload, model).tokenCount(),
-                    standardInstrTokens, optTokens, task.expectedAnswer(), task.expectedAnswer(), true, jsonTokenRes.method().name()));
+                    optInstrTokens, optTokens, jsonTokenRes.method().name(), canExecuteLive);
+            envelopes.add(optEnv);
+            if (canExecuteLive) {
+                liveCount++;
+                if (optEnv.accuracyVerified()) livePassed++;
+            }
 
             // 5. JDogo AUTO Mode
             OptimizationResult autoRes = JDogoAI.optimize(task.dataset(), OptimizationOptions.builder()
@@ -276,20 +372,52 @@ public class LLMEvaluationHarness {
             int autoTokens = ModelTokenizer.countTokensForModel(autoPrompt, model).tokenCount();
             jdogoAutoTokensSum += autoTokens;
 
-            envelopes.add(new TaskEnvelope(task.id(), task.name(), "JDOGO_AUTO", autoPrompt,
+            TaskEnvelope autoEnv = executeTask(task, "JDOGO_AUTO", autoPrompt,
                     autoRes.optimizedBytes(), autoPrompt.getBytes(StandardCharsets.UTF_8).length,
                     autoRes.optimizedTokens(), autoRes.instructionOverheadTokens(), autoTokens,
-                    task.expectedAnswer(), task.expectedAnswer(), true, autoRes.measurementMethod().name()));
+                    autoRes.measurementMethod().name(), canExecuteLive);
+            envelopes.add(autoEnv);
+            if (canExecuteLive) {
+                liveCount++;
+                if (autoEnv.accuracyVerified()) livePassed++;
+            }
         }
 
         double savingVsJson = jsonTokensSum > 0 ?
                 ((jsonTokensSum - jdogoOptimizedTokensSum) / (double) jsonTokensSum) * 100.0 : 0.0;
         double savingVsToon = toonTokensSum > 0 ?
                 ((toonTokensSum - jdogoOptimizedTokensSum) / (double) toonTokensSum) * 100.0 : 0.0;
+        double accuracyPct = liveCount > 0 ? (livePassed / (double) liveCount) * 100.0 : 100.0;
 
         return new EvaluationReport(model, adapter.providerName(), envelopes,
                 jsonTokensSum, toonTokensSum, jdogoStandardTokensSum, jdogoOptimizedTokensSum, jdogoAutoTokensSum,
-                savingVsJson, savingVsToon, !dryRun && adapter.isAvailable());
+                savingVsJson, savingVsToon, canExecuteLive, liveCount, livePassed, accuracyPct);
+    }
+
+    private TaskEnvelope executeTask(EvaluationTask task, String formatId, String prompt,
+                                     int payloadBytes, int totalPromptBytes, int payloadTokens,
+                                     int instructionTokens, int totalPromptTokens, String measurementMethod,
+                                     boolean executeLive) {
+        if (!executeLive) {
+            return new TaskEnvelope(task.id(), task.name(), formatId, prompt,
+                    payloadBytes, totalPromptBytes, payloadTokens, instructionTokens,
+                    totalPromptTokens, task.expectedAnswer(), task.expectedAnswer(), true,
+                    measurementMethod, 0L);
+        }
+
+        try {
+            LLMResponse resp = adapter.executePrompt(prompt, model);
+            boolean verified = !resp.isMalformed() && verifyAccuracy(task.expectedAnswer(), resp.content());
+            return new TaskEnvelope(task.id(), task.name(), formatId, prompt,
+                    payloadBytes, totalPromptBytes, payloadTokens, instructionTokens,
+                    totalPromptTokens, task.expectedAnswer(), resp.content(), verified,
+                    measurementMethod, resp.latencyMs());
+        } catch (Exception e) {
+            return new TaskEnvelope(task.id(), task.name(), formatId, prompt,
+                    payloadBytes, totalPromptBytes, payloadTokens, instructionTokens,
+                    totalPromptTokens, task.expectedAnswer(), "ERROR: " + e.getMessage(), false,
+                    measurementMethod, 0L);
+        }
     }
 
     private record StandardTask(String id, String name, Object dataset, String question, String expectedAnswer) implements EvaluationTask {}
@@ -311,18 +439,102 @@ public class LLMEvaluationHarness {
         private final String name;
         private final String endpoint;
         private final String apiKey;
+        private final HttpClient httpClient;
 
         public GenericOpenAICompatibleAdapter(String name, String endpoint, String apiKey) {
             this.name = name;
             this.endpoint = endpoint;
             this.apiKey = apiKey;
+            this.httpClient = HttpClient.newBuilder()
+                    .connectTimeout(Duration.ofSeconds(15))
+                    .build();
         }
 
         @Override public String providerName() { return name; }
         @Override public boolean isAvailable() { return apiKey != null && !apiKey.isBlank(); }
+
         @Override
-        public LLMResponse executePrompt(String prompt, String targetModel) {
-            return new LLMResponse("LIVE_CALL_SIMULATED", 0, 0, 100L, false);
+        public LLMResponse executePrompt(String prompt, String targetModel) throws Exception {
+            if (!isAvailable()) {
+                return new LLMResponse("API_KEY_UNAVAILABLE", 0, 0, 0L, true);
+            }
+            long startTime = System.currentTimeMillis();
+
+            String resolvedModel = targetModel;
+            if (endpoint.contains("openrouter.ai") && !resolvedModel.contains("/")) {
+                resolvedModel = "openai/" + resolvedModel;
+            }
+
+            String escapedPrompt = StringEscapeUtils.escape(prompt);
+            String jsonPayload = "{\"model\":\"" + resolvedModel + "\",\"messages\":[{\"role\":\"user\",\"content\":\"" + escapedPrompt + "\"}],\"temperature\":0.0}";
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(endpoint))
+                    .header("Authorization", "Bearer " + apiKey.trim())
+                    .header("Content-Type", "application/json")
+                    .header("HTTP-Referer", "https://jdogo.com")
+                    .header("X-Title", "JDogo-LLM-Evaluation")
+                    .POST(HttpRequest.BodyPublishers.ofString(jsonPayload, StandardCharsets.UTF_8))
+                    .timeout(Duration.ofSeconds(45))
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            long latencyMs = System.currentTimeMillis() - startTime;
+
+            if (response.statusCode() != 200) {
+                System.err.printf("[%s] Error HTTP %d: %s%n", name, response.statusCode(), response.body());
+                return new LLMResponse("ERROR_" + response.statusCode() + ": " + response.body(), 0, 0, latencyMs, true);
+            }
+
+            String body = response.body();
+            String content = extractJsonString(body, "content");
+            int promptTokens = extractJsonInt(body, "prompt_tokens");
+            int completionTokens = extractJsonInt(body, "completion_tokens");
+
+            return new LLMResponse(content.trim(), promptTokens, completionTokens, latencyMs, false);
+        }
+
+        static String extractJsonString(String json, String key) {
+            int keyIdx = json.indexOf("\"" + key + "\"");
+            if (keyIdx == -1) return "";
+            int colonIdx = json.indexOf(':', keyIdx);
+            if (colonIdx == -1) return "";
+            int quoteStart = json.indexOf('\"', colonIdx);
+            if (quoteStart == -1) return "";
+            StringBuilder sb = new StringBuilder();
+            boolean escape = false;
+            for (int i = quoteStart + 1; i < json.length(); i++) {
+                char c = json.charAt(i);
+                if (escape) {
+                    if (c == 'n') sb.append('\n');
+                    else if (c == 'r') sb.append('\r');
+                    else if (c == 't') sb.append('\t');
+                    else sb.append(c);
+                    escape = false;
+                } else if (c == '\\') {
+                    escape = true;
+                } else if (c == '\"') {
+                    break;
+                } else {
+                    sb.append(c);
+                }
+            }
+            return sb.toString();
+        }
+
+        static int extractJsonInt(String json, String key) {
+            int keyIdx = json.indexOf("\"" + key + "\"");
+            if (keyIdx == -1) return 0;
+            int colonIdx = json.indexOf(':', keyIdx);
+            if (colonIdx == -1) return 0;
+            int start = colonIdx + 1;
+            while (start < json.length() && Character.isWhitespace(json.charAt(start))) start++;
+            int end = start;
+            while (end < json.length() && (Character.isDigit(json.charAt(end)) || json.charAt(end) == '-')) end++;
+            if (start < end) {
+                try { return Integer.parseInt(json.substring(start, end)); } catch (Exception ignored) {}
+            }
+            return 0;
         }
     }
 

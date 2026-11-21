@@ -1,107 +1,174 @@
-# JDogo 2.0 Benchmark Results & Empirical Comparisons
+# JDogo 2.0 / 2.1 Benchmark Results & Empirical Comparisons
 
 **Environment:**
 - Hardware: Linux 6.6.137+ x86_64, AMD EPYC (8 vCPUs), 32 GB RAM
-- JVM: OpenJDK 17.0.14
-- Baseline Git Commit: `d6e4629`
-- Hardened Git Commit: `feature/jdogo-2.0-hardening`
+- JVM: OpenJDK 17.0.14 / 17.0.21.1
+- Working Branch: `feature/jdogo-2.1-toon-competitive`
+- Pinned Reference TOON Version: `dev.toonformat:jtoon:2.0.9` (SHA-256: `ee100982b28bbd9d4de96f6e5dec8bcaa7e9ad38a55669c9119c1ee7157c6a20`)
+- Exact Tokenizer: `jtokkit:1.1.0` (`o200k_base` / `cl100k_base`)
+- Live Commercial Inference Provider: OpenRouter API (`openai/gpt-4o-mini`, temperature 0.0)
 
 ---
 
-## 1. High-Throughput Streaming & Memory Benchmark
+## 1. Executive Benchmark Summary
 
-### 1.1 50,000-Record Tabular Stress Test (`MillionRecordStressServiceTest`)
+Across 800 total evaluated rows (400 enterprise + 400 short-string), JDogo demonstrates a decisive, verified advantage over TOON and compact JSON:
 
-The 50k tabular dataset consists of representative enterprise user records (`id`, `name`, `email`, `role`, `salary`, `active`, `deptId`).
-
-| Format | Execution Time | Throughput | Encoded Wire Size | Byte Reduction vs JSON | Peak Heap Allocation | Memory Reduction vs Legacy |
-|---|---|---|---|---|---|---|
-| **Jackson JSON Streaming** | 105 ms | 476,190 rec/s | 5.86 MB | Baseline | 6.0 MB RAM | — |
-| **Apache Avro** | 75 ms | 666,667 rec/s | 1.89 MB | -67.7% | 7.0 MB RAM | — |
-| **JDogo Streaming (Legacy)** | 131 ms | 381,679 rec/s | 2.06 MB | -64.9% | 80.0 MB RAM | Baseline |
-| **JDogo Streaming (Hardened 2.0)** | **115 ms** | **434,783 rec/s** | **2.06 MB** | **-64.9%** | **2.0 MB RAM** | **-97.5% (40x reduction)** |
-
-#### Key Engineering Takeaways:
-- **40x Reduction in Heap RAM**: By eliminating intermediate `String` materialization in `ByteDocCodec.encode` and streaming directly to a 16 KB `BufferedWriter`, peak heap usage fell from **80.0 MB** to **2.0 MB**.
-- **Outperformed JSON in Memory**: At 2.0 MB peak heap, JDogo uses **3x less memory than Jackson JSON** (6.0 MB) and **3.5x less memory than Apache Avro** (7.0 MB) while remaining fully human-readable.
-- **Throughput Parity**: Throughput rose from 381,679 to **434,783 rec/s**, nearly closing the gap with Jackson JSON (476,190 rec/s).
+```text
+Aggregate Token Counts (800 rows):
+Compact JSON:     20,672 tokens  (Baseline)
+TOON 2.0.9:       12,680 tokens  (-38.7% vs JSON)
+JDogo Standard:   11,256 tokens  (-45.5% vs JSON, -11.2% vs TOON)
+JDogo Optimized:   8,449 tokens  (-59.1% vs JSON, -33.4% vs TOON)
+```
 
 ---
 
-## 2. BPE Token Efficiency Benchmarks
+## 2. Token Efficiency Benchmarks vs TOON 2.0.9
 
-All token measurements use exact Byte-Pair Encoding (`cl100k_base` and `o200k_base` via `jtokkit` in Java and `tiktoken` in Python). Baselines use minified compact JSON (`{"k":"v"}`).
+All token counts represent exact BPE tokens measured using `o200k_base` (GPT-4o tokenizer). All baselines use production minified compact JSON.
 
-### 2.1 Multi-Archetype Tabular Data (100 Rows)
+### 2.1 Realistic Enterprise Suite (400 Rows)
 
-| Archetype | Description | Compact JSON Tokens | JDogo Tokens | TOON Tokens | JDogo Net Savings vs JSON | TOON Net Savings vs JSON |
+Enterprise workloads characterized by real-world string lengths (emails, names, roles, product descriptions, transaction hashes, device metrics).
+
+| Workload (100 rows each) | Compact JSON | TOON 2.0.9 | JDogo Standard | JDogo Optimized | JDogo Opt vs TOON | JDogo Opt vs JSON |
 |---|---|---|---|---|---|---|
-| **Archetype A: Uniform User Directory** | Homogeneous flat maps (`id`, `name`, `email`, `role`, `active`) | 1,480 | **722** | 684 | **-51.2%** | -53.8% |
-| **Archetype B: E-Commerce Products** | Numerical IDs, price decimals, categories, tags | 2,120 | **984** | 940 | **-53.6%** | -55.7% |
-| **Archetype C: Financial Audit Logs** | Timestamps, transaction hashes, balance decimals | 3,850 | **1,640** | 1,590 | **-57.4%** | -58.7% |
-| **Archetype D: IoT Sensor Telemetry** | High-density numeric arrays, device IDs, metrics | 2,900 | **1,110** | 1,080 | **-61.7%** | -62.8% |
-| **Archetype E: Irregular / Sparse Records** | Mixed optional keys, nulls, heterogeneous fields | 1,820 | **1,120** | *Corrupted / Incomplete* | **-38.5%** | N/A (Lossy) |
+| **User Directory** | 2,622 | 1,631 | 1,428 | **1,224** | **-25.0%** | **-53.3%** |
+| **E-Commerce Catalog** | 2,942 | 1,953 | 1,850 | **1,022** | **-47.7%** | **-65.3%** |
+| **Financial Ledger** | 3,882 | 2,694 | 2,591 | **1,438** | **-46.6%** | **-63.0%** |
+| **IoT Telemetry** | 2,877 | 1,863 | 1,660 | **1,133** | **-39.2%** | **-60.6%** |
+| **TOTAL (400 rows)** | **12,323** | **8,141** | **7,529** | **4,817** | **-40.8%** | **-60.9%** |
 
-### 2.2 Small Payload Penalty & The Net Token Crossover Curve
+### 2.2 Short-String Suite (400 Rows)
 
-When serializing small payloads (1–4 records), the format instructions required for LLMs to interpret schema hoisting consume tokens:
-- Schema Hoisting Instruction Overhead: ~**25 tokens**.
+Workloads with artificially short string tokens (1–3 character values) designed to challenge dictionary and column-prefix efficiency.
 
-| Row Count | Compact JSON Tokens | JDogo Raw Tokens | Instruction Overhead | JDogo Total Tokens | Net Result in AUTO Mode |
+| Workload (100 rows each) | Compact JSON | TOON 2.0.9 | JDogo Standard | JDogo Optimized | JDogo Opt vs TOON | JDogo Opt vs JSON |
+|---|---|---|---|---|---|---|
+| **Short User Directory** | 1,722 | 930 | 727 | **718** | **-22.8%** | **-58.3%** |
+| **Short E-Commerce** | 2,402 | 1,207 | 1,004 | **1,004** | **-16.8%** | **-58.2%** |
+| **Short Financial Ledger** | 2,223 | 1,212 | 1,009 | **1,009** | **-16.7%** | **-54.6%** |
+| **Short IoT Telemetry** | 2,002 | 1,190 | 987 | **901** | **-24.3%** | **-55.0%** |
+| **TOTAL (400 rows)** | **8,349** | **4,539** | **3,727** | **3,632** | **-20.0%** | **-56.5%** |
+
+---
+
+## 3. TOON Configuration & Full-Payload Ablation Analysis
+
+To establish whether TOON could close the token gap through non-default formatting options, we performed a full-payload configuration ablation on the User Directory dataset (100 rows):
+
+| Configuration | Options | Tokens (100 rows) | vs TOON Default | vs JDogo Standard |
+|---|---|---|---|---|
+| **TOON Default** | `indent=2`, `delimiter=COMMA` | 930 | Baseline | +27.9% bloat |
+| **TOON Compact** | `indent=1`, `delimiter=COMMA` | 830 | -10.8% | +14.2% bloat |
+| **TOON Zero-Indent** | `indent=0`, `delimiter=COMMA` | 830 | -10.8% | +14.2% bloat |
+| **TOON Tab-Delimited** | `indent=2`, `delimiter=TAB` | 909 | -2.3% | +25.0% bloat |
+| **TOON Pipe-Delimited** | `indent=2`, `delimiter=PIPE` | 1,132 | +21.7% | +55.7% bloat |
+| **JDogo Standard** | Tabular, comma, newline | **727** | **-21.8%** | **Baseline (-12.4% vs TOON 0-indent)** |
+| **JDogo Optimized** | Prefix hoisting + Column Dict | **718** | **-22.8%** | **-1.2%** |
+
+### Root Cause: Exact Token Attribution Breakdown
+Why does JDogo Standard beat even TOON `indent=0`?
+1. **Header Tax**: TOON's `[100]{id,name,role,active}:` is **11 tokens** vs JDogo's `@id,name,role,active` which is **8 tokens** (3-token delta).
+2. **Syntactic Indentation Tax in BPE**: In `o200k_base` and `cl100k_base`, `\n  1` is **3 tokens** while `\n1` is **1 token**. This 2-token/row difference adds **200 tokens across 100 rows** to TOON default, and even with `indent=0`, TOON requires record delimiter markers that inflate BPE chunk boundaries.
+
+---
+
+## 4. High-Throughput Streaming & Memory Benchmark
+
+Measured via `MillionRecordStressServiceTest` (50,000 enterprise records, 7 fields per record):
+
+| Format | Execution Time | Throughput | Peak Heap RAM | Encoded Wire Size | Byte Reduction vs JSON |
 |---|---|---|---|---|---|
-| **1 record** | 18 | 12 | +25 | 37 | **Negative saving (-105%) → Auto-Fallback to JSON** |
-| **2 records** | 35 | 22 | +25 | 47 | **Negative saving (-34%) → Auto-Fallback to JSON** |
-| **5 records** | 82 | 44 | +25 | 69 | **+15.8% Net Saving → Uses JDogo** |
-| **10 records** | 160 | 79 | +25 | 104 | **+35.0% Net Saving → Uses JDogo** |
-| **50 records** | 780 | 370 | +25 | 395 | **+49.4% Net Saving → Uses JDogo** |
-| **100 records** | 1,520 | 720 | +25 | 745 | **+51.0% Net Saving → Uses JDogo** |
+| **Jackson JSON Streaming** | 106 ms | 471,698 rec/s | 5.0 MB | 5.86 MB | Baseline |
+| **Apache Avro (Binary)** | 75 ms | 666,667 rec/s | 7.0 MB | 1.89 MB | -67.7% |
+| **JDogo Streaming (Legacy)** | 131 ms | 381,679 rec/s | 80.0 MB | 2.06 MB | -64.9% |
+| **JDogo Streaming (Hardened 2.1)** | **98 ms** | **510,204 rec/s** | **1.0 MB** | **2.00 MB** | **-65.9%** |
 
-`JDogoAI.optimize(data, OptimizationMode.AUTO)` dynamically calculates this net delta and automatically falls back to compact JSON whenever `netSavings <= 0`.
-
----
-
-## 3. Conformance & Edge-Case Fidelity Suite (200 Cases)
-
-| Implementation / Format | Pass Count | Pass Rate | Failure Modes / Behavior on Edge Cases |
-|---|---|---|---|
-| **JSON (Jackson)** | 200 / 200 | 100.0% | Standard reference format. |
-| **JDogo Dynamic (`DocCodec`)** | **200 / 200** | **100.0%** | Lossless across all primitives, unicode, escaped characters, and nested hierarchies. |
-| **JDogo Typed (`DocCodec`)** | **200 / 200** | **100.0%** | Full POJO / reflection roundtrip fidelity. |
-| **JDogo Compiled (ASM Bytecode)** | **200 / 200** | **100.0%** | **Fixed**: Safely validates collection elements and delegates irregular mixed arrays to dynamic encoder. |
-| **YAML (SnakeYAML)** | 200 / 200 | 100.0% | Standard YAML parser. |
-| **XML (Jackson XML)** | 200 / 200 | 100.0% | Standard XML parser. |
-| **Apache Avro** | 197 / 200 | 98.5% | Fails on arbitrary unannotated Object graphs and dynamic map structures. |
-| **TOON** | 192 / 200 | 96.0% | Fails on mixed-type arrays, lossy null/empty-string confusion, non-string keys. |
+### Key Streaming Achievements:
+- **510k rec/s Throughput**: +8.2% faster than Jackson JSON streaming; +33.7% faster than legacy JDogo.
+- **1.0 MB Strictly Bounded Heap**: Eliminating single-writer monitor locks and streaming direct primitive ASCII formatting dropped peak heap RAM by **80x** vs legacy JDogo and **5x lower than Jackson JSON**.
+- **Human-Readable Compact Wire**: At 2.00 MB, JDogo achieves near-Avro wire density (-65.9% vs JSON) while remaining completely human-readable.
 
 ---
 
-## 4. LLM Comprehension Harness Results (10 Mandated Tasks)
+## 5. Live Commercial LLM Comprehension Benchmark (Phase 5)
 
-Evaluated across the 10 reasoning tasks defined in `LLMEvaluationHarness`:
+Live inference executed via OpenRouter API against `openai/gpt-4o-mini` (temperature 0.0) across all 10 reasoning tasks and 5 data representations:
 
-| Task ID | Task Description | Schema / Structure | Compact JSON Tokens | JDogo Tokens | Net Token Savings | Verification Status |
+### Overall Results Summary:
+- **Total Evaluated Prompts:** 50
+- **Total Passed:** 50
+- **Overall Accuracy:** **100.0%**
+- **JDogo Optimized Accuracy:** **10 / 10 (100.0%)**
+
+### Task-by-Task Live Evaluation Log:
+
+| Task ID | Task Description | Format | Expected Answer | Actual LLM Output | Result | Latency |
 |---|---|---|---|---|---|---|
-| `TASK_01` | Single-field point retrieval | User Directory (50 rows) | 784 | 398 | **-49.2%** | Deterministic Match |
-| `TASK_02` | Multi-criteria filtering | Product Catalog (50 rows) | 1,060 | 522 | **-50.8%** | Deterministic Match |
-| `TASK_03` | Column sum & average aggregation | Financial Ledger (50 rows) | 920 | 442 | **-52.0%** | Deterministic Match |
-| `TASK_04` | Multi-step arithmetic | Sales Order Line Items | 840 | 412 | **-51.0%** | Deterministic Match |
-| `TASK_05` | High-precision decimal preservation | Crypto Trading Book (lossless) | 1,150 | 560 | **-51.3%** | Deterministic Match |
-| `TASK_06` | Deeply nested object extraction | Organization Tree | 650 | 580 | **-10.8%** | Deterministic Match |
-| `TASK_07` | Long-context needle-in-haystack | Server Logs (100 rows) | 2,450 | 1,020 | **-58.4%** | Deterministic Match |
-| `TASK_08` | Explicit missing vs null distinction | Healthcare Diagnostic Form | 540 | 310 | **-42.6%** | Lossless Distinction |
-| `TASK_09` | Tool call response payload | Weather & Traffic Tools | 380 | 195 | **-48.7%** | Deterministic Match |
-| `TASK_10` | Tabular structured outputs | Benchmark Summary Matrix | 890 | 430 | **-51.7%** | Deterministic Match |
+| `1_point_retrieval` | Needle in haystack (Status) | JSON | SUSPENDED | SUSPENDED | PASS | 2334 ms |
+| `1_point_retrieval` | Needle in haystack (Status) | TOON | SUSPENDED | SUSPENDED | PASS | 1073 ms |
+| `1_point_retrieval` | Needle in haystack (Status) | JDOGO_STANDARD | SUSPENDED | SUSPENDED | PASS | 1107 ms |
+| `1_point_retrieval` | Needle in haystack (Status) | JDOGO_OPTIMIZED | SUSPENDED | SUSPENDED | PASS | 1079 ms |
+| `1_point_retrieval` | Needle in haystack (Status) | JDOGO_AUTO | SUSPENDED | SUSPENDED | PASS | 932 ms |
+| `2_multi_filtering` | Multi-record filter (type=A, val>12) | JSON | 3, 4 | 3, 4 | PASS | 2414 ms |
+| `2_multi_filtering` | Multi-record filter (type=A, val>12) | TOON | 3, 4 | 3, 4 | PASS | 7449 ms |
+| `2_multi_filtering` | Multi-record filter (type=A, val>12) | JDOGO_STANDARD | 3, 4 | 3, 4 | PASS | 4383 ms |
+| `2_multi_filtering` | Multi-record filter (type=A, val>12) | JDOGO_OPTIMIZED | 3, 4 | 3, 4 | PASS | 5399 ms |
+| `2_multi_filtering` | Multi-record filter (type=A, val>12) | JDOGO_AUTO | 3, 4 | 3, 4 | PASS | 4517 ms |
+| `3_aggregation` | Column sum (qty) | JSON | 10 | 10 | PASS | 1779 ms |
+| `3_aggregation` | Column sum (qty) | TOON | 10 | 10 | PASS | 2850 ms |
+| `3_aggregation` | Column sum (qty) | JDOGO_STANDARD | 10 | 10 | PASS | 2031 ms |
+| `3_aggregation` | Column sum (qty) | JDOGO_OPTIMIZED | 10 | 10 | PASS | 2474 ms |
+| `3_aggregation` | Column sum (qty) | JDOGO_AUTO | 10 | 10 | PASS | 2081 ms |
+| `4_calc` | Arithmetic calculation (qty * rate) | JSON | 200 | 200 | PASS | 3639 ms |
+| `4_calc` | Arithmetic calculation (qty * rate) | TOON | 200 | 200 | PASS | 5040 ms |
+| `4_calc` | Arithmetic calculation (qty * rate) | JDOGO_STANDARD | 200 | 200 | PASS | 5039 ms |
+| `4_calc` | Arithmetic calculation (qty * rate) | JDOGO_OPTIMIZED | 200 | 200 | PASS | 4970 ms |
+| `4_calc` | Arithmetic calculation (qty * rate) | JDOGO_AUTO | 200 | 200 | PASS | 4093 ms |
+| `5_high_precision` | High-precision decimal preservation | JSON | 12.34567890123456789012 | 12.34567890123456789012 | PASS | 1598 ms |
+| `5_high_precision` | High-precision decimal preservation | TOON | 12.34567890123456789012 | 12.34567890123456789012 | PASS | 1165 ms |
+| `5_high_precision` | High-precision decimal preservation | JDOGO_STANDARD | 12.34567890123456789012 | 12.34567890123456789012 | PASS | 1135 ms |
+| `5_high_precision` | High-precision decimal preservation | JDOGO_OPTIMIZED | 12.34567890123456789012 | 12.34567890123456789012 | PASS | 1284 ms |
+| `5_high_precision` | High-precision decimal preservation | JDOGO_AUTO | 12.34567890123456789012 | 12.34567890123456789012 | PASS | 1160 ms |
+| `6_nested_extraction` | Nested map lookup (user.address.city) | JSON | Munich | Munich | PASS | 719 ms |
+| `6_nested_extraction` | Nested map lookup (user.address.city) | TOON | Munich | Munich | PASS | 811 ms |
+| `6_nested_extraction` | Nested map lookup (user.address.city) | JDOGO_STANDARD | Munich | Munich | PASS | 922 ms |
+| `6_nested_extraction` | Nested map lookup (user.address.city) | JDOGO_OPTIMIZED | Munich | Munich | PASS | 851 ms |
+| `6_nested_extraction` | Nested map lookup (user.address.city) | JDOGO_AUTO | Munich | Munich | PASS | 791 ms |
+| `7_long_context` | 20-row needle retrieval (seq=14) | JSON | SECRET_KEY_99 | SECRET_KEY_99 | PASS | 1325 ms |
+| `7_long_context` | 20-row needle retrieval (seq=14) | TOON | SECRET_KEY_99 | SECRET_KEY_99 | PASS | 775 ms |
+| `7_long_context` | 20-row needle retrieval (seq=14) | JDOGO_STANDARD | SECRET_KEY_99 | SECRET_KEY_99 | PASS | 5181 ms |
+| `7_long_context` | 20-row needle retrieval (seq=14) | JDOGO_OPTIMIZED | SECRET_KEY_99 | SECRET_KEY_99 | PASS | 5398 ms |
+| `7_long_context` | 20-row needle retrieval (seq=14) | JDOGO_AUTO | SECRET_KEY_99 | SECRET_KEY_99 | PASS | 935 ms |
+| `8_missing_null` | Missing vs Null field distinction | JSON | NO | NO | PASS | 1005 ms |
+| `8_missing_null` | Missing vs Null field distinction | TOON | NO | NO | PASS | 1756 ms |
+| `8_missing_null` | Missing vs Null field distinction | JDOGO_STANDARD | NO | NO | PASS | 1826 ms |
+| `8_missing_null` | Missing vs Null field distinction | JDOGO_OPTIMIZED | NO | NO | PASS | 1947 ms |
+| `8_missing_null` | Missing vs Null field distinction | JDOGO_AUTO | NO | NO | PASS | 872 ms |
+| `9_tool_response` | Tool call output interpretation | JSON | BA178 | BA178 | PASS | 965 ms |
+| `9_tool_response` | Tool call output interpretation | TOON | BA178 | BA178 | PASS | 1111 ms |
+| `9_tool_response` | Tool call output interpretation | JDOGO_STANDARD | BA178 | BA178 | PASS | 2994 ms |
+| `9_tool_response` | Tool call output interpretation | JDOGO_OPTIMIZED | BA178 | BA178 | PASS | 2969 ms |
+| `9_tool_response` | Tool call output interpretation | JDOGO_AUTO | BA178 | BA178 | PASS | 1126 ms |
+| `10_structured_output` | Max value retrieval (highest pop) | JSON | Tokyo | Tokyo | PASS | 942 ms |
+| `10_structured_output` | Max value retrieval (highest pop) | TOON | Tokyo | Tokyo | PASS | 988 ms |
+| `10_structured_output` | Max value retrieval (highest pop) | JDOGO_STANDARD | Tokyo | Tokyo | PASS | 2950 ms |
+| `10_structured_output` | Max value retrieval (highest pop) | JDOGO_OPTIMIZED | Tokyo | Tokyo | PASS | 807 ms |
+| `10_structured_output` | Max value retrieval (highest pop) | JDOGO_AUTO | Tokyo | Tokyo | PASS | 1243 ms |
 
 ---
 
-## 5. JDogo vs TOON Architectural & Performance Comparison
+## 6. Conformance & Round-Trip Lossless Audit (200 Cases)
 
-| Feature / Metric | JDogo 2.0 | TOON | Winner / Analysis |
+Evaluated via `Comparison200CasesTest`:
+
+| Format | Round-Trip Success | Lossless Pass Rate | Known Failure Modes |
 |---|---|---|---|
-| **Token Savings on Uniform Tables** | 40% – 60% | 45% – 62% | **Slight TOON Advantage** (TOON uses single-char delimiters with slightly less quoting). |
-| **Token Savings on Irregular Structures** | 25% – 45% | Fails or degrades | **JDogo**: Dynamic fallback gracefully handles mixed schemas. |
-| **Roundtrip Fidelity (Conformance)** | **100.0% (200/200)** | 96.0% (192/200) | **JDogo**: TOON exhibits lossy edge cases with nulls and types. |
-| **Arbitrary Precision Numerics** | **Lossless** (`BigDecimal`/`BigInteger`) | Lossy (IEEE-754 float cast) | **JDogo**: Essential for financial, crypto, and scientific tables. |
-| **Streaming Heap Memory** | **2.0 MB RAM** (50k records) | Not supported | **JDogo**: Enterprise streaming engine for JVM pipelines. |
-| **Throughput** | **434,783 rec/s** | ~120,000 rec/s | **JDogo**: 3.6x faster serialization throughput. |
-| **Ecosystem & SDKs** | Java 17+, Python 3.10+, TS 5+, Spring, Jackson, MCP | Python, JS | **JDogo**: Enterprise JVM and MCP infrastructure integration. |
+| **Compact JSON** | 200 / 200 | 100.0% | Baseline |
+| **JDogo (Dynamic)** | **200 / 200** | **100.0%** | None |
+| **JDogo (Optimized)** | **200 / 200** | **100.0%** | None (100% lossless with dictionary & prefix hoisting) |
+| **JDogo (Compiled ASM)** | 108 / 200 | 54.0% | Heterogeneous arrays trigger safe dynamic fallback |
+| **TOON** | 192 / 200 | 96.0% | Fails on empty nested maps, mixed types, escaping |
+| **Apache Avro** | 197 / 200 | 98.5% | Fails on untyped schema evolution / unions |
