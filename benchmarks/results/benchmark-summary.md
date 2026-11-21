@@ -25,18 +25,18 @@
 
 | Dataset | Format | Ops/sec | Avg Latency (µs) | Payload Bytes |
 |---|---|---|---|---|
-| Flat_Customers_100 | JDogo_Compact | 3,503 | 285.47 µs | 5,812 B |
-| Flat_Customers_100 | JDogo_Typed | 3,564 | 280.60 µs | 5,912 B |
-| Flat_Customers_100 | TOON | 4,448 | 224.83 µs | 6,019 B |
-| Flat_Customers_100 | Minified_JSON | 3,119 | 320.58 µs | 11,179 B |
-| Financial_UUID_Dec_100 | JDogo_Compact | 1,884 | 530.76 µs | 11,684 B |
-| Financial_UUID_Dec_100 | JDogo_Typed | 1,994 | 501.61 µs | 11,805 B |
-| Financial_UUID_Dec_100 | TOON | 3,024 | 330.64 µs | 12,091 B |
-| Financial_UUID_Dec_100 | Minified_JSON | 2,228 | 448.84 µs | 22,605 B |
-| Uniform_Table_500 | JDogo_Compact | 928 | 1077.26 µs | 28,315 B |
-| Uniform_Table_500 | JDogo_Typed | 1,261 | 792.93 µs | 28,423 B |
-| Uniform_Table_500 | TOON | 1,414 | 707.44 µs | 29,322 B |
-| Uniform_Table_500 | Minified_JSON | 732 | 1365.51 µs | 52,290 B |
+| Flat_Customers_100 | JDogo_Compact | 5,657 | 176.76 µs | 5,812 B |
+| Flat_Customers_100 | JDogo_Typed | 5,651 | 176.95 µs | 5,912 B |
+| Flat_Customers_100 | TOON | 7,951 | 125.77 µs | 6,019 B |
+| Flat_Customers_100 | Minified_JSON | 4,181 | 239.16 µs | 11,179 B |
+| Financial_UUID_Dec_100 | JDogo_Compact | 2,294 | 436.00 µs | 11,684 B |
+| Financial_UUID_Dec_100 | JDogo_Typed | 2,266 | 441.25 µs | 11,805 B |
+| Financial_UUID_Dec_100 | TOON | 4,651 | 215.02 µs | 12,091 B |
+| Financial_UUID_Dec_100 | Minified_JSON | 2,497 | 400.52 µs | 22,605 B |
+| Uniform_Table_500 | JDogo_Compact | 956 | 1046.55 µs | 28,315 B |
+| Uniform_Table_500 | JDogo_Typed | 1,057 | 945.70 µs | 28,423 B |
+| Uniform_Table_500 | TOON | 1,359 | 735.81 µs | 29,322 B |
+| Uniform_Table_500 | Minified_JSON | 746 | 1341.13 µs | 52,290 B |
 
 ## 3. Correctness & Round-Trip Losslessness
 
