@@ -51,11 +51,13 @@
 - 200/200 lossless roundtrip conformance confirmed.
 - Verified 33.4% token reduction vs TOON 2.0.9 on the 800-row benchmark suite.
 - Initial model comprehension verified (20/20 on small prompts across 5 engines).
-- Accuracy-Aware Selection Policy implemented (`OptimizationPolicy.ACCURACY_FIRST`) to safeguard against dictionary index shifts on large tables.
+- Accuracy-Aware Selection Policy implemented (`OptimizationPolicy.ACCURACY_FIRST`) as default to safeguard against dictionary index shifts on large tables.
+- Aggressive `OptimizationPolicy.COMPRESSION_FIRST` remains available for specialized token minimization, with explicit documentation of comprehension risk on dense multi-row contexts.
+- Permanent GA validation framework deployed: `PermanentNonInferiorityBenchmark.java`.
 
 ### Mandatory Gates for Production GA (HOLD):
-1. **Statistical Non-Inferiority at Scale**: Prove statistical accuracy non-inferiority to JSON (via Wilson 95% score confidence intervals) across complex 100+, 500+, and 1,000+ row datasets.
+1. **Formal Paired Non-Inferiority at Scale**: Prove statistical non-inferiority to JSON ($\text{Lower 95\% CI}(A_{\text{JDogo}} - A_{\text{JSON}}) > -0.05$) across multi-scale 100, 500, and 1,000 row datasets with $N \ge 30-100$ independent trials per model family.
 2. **True Billed Cost Advantage**: Empirically demonstrate lower provider-billed cost per correct answer across all target model tiers (Frontier, Mid-Tier, Lightweight) without accuracy degradation.
 3. **Cross-Language Interoperability Verification**: Validate decode throughput and dictionary payload parsing parity across Java, Python, and TypeScript.
-4. **Community & Independent Adoption**: Incorporate feedback from developers running JDogo on their own domain datasets during the RC1 preview.
+4. **Community & Independent Adoption**: Incorporate feedback from developers running JDogo on their own domain datasets during the RC1 developer preview.
 
