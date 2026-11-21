@@ -21,11 +21,14 @@ public class BenchmarkSuiteTest {
         assertTrue(Files.exists(resultsDir.resolve("context-results.csv")));
         assertTrue(Files.exists(resultsDir.resolve("benchmark-summary.md")));
 
-        // Also write to repository benchmarks/results/
-        Path repoResultsDir = Paths.get("../../benchmarks/results");
-        if (!Files.exists(repoResultsDir)) {
-            repoResultsDir = Paths.get("benchmarks/results");
+        // Also write to repository root benchmarks/results/
+        Path rootResultsDir = Paths.get("../benchmarks/results");
+        if (Files.exists(rootResultsDir)) {
+            BenchmarkSuiteRunner.runAndGenerateReports(rootResultsDir);
         }
-        BenchmarkSuiteRunner.runAndGenerateReports(repoResultsDir);
+        Path localResultsDir = Paths.get("benchmarks/results");
+        if (Files.exists(localResultsDir)) {
+            BenchmarkSuiteRunner.runAndGenerateReports(localResultsDir);
+        }
     }
 }
