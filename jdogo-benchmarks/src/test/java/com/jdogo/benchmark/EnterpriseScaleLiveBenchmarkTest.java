@@ -75,6 +75,12 @@ public class EnterpriseScaleLiveBenchmarkTest {
 
     @Test
     public void test100RowRealisticEnterpriseInference() {
+        boolean liveEval = Boolean.getBoolean("benchmark.live");
+        if (!liveEval) {
+            System.out.println("Skipping live 100-row enterprise benchmark in standard offline build (enable with -Dbenchmark.live=true)");
+            return;
+        }
+
         String apiKey = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
         if (apiKey == null || apiKey.isBlank()) {
             apiKey = OPENROUTER_KEY;

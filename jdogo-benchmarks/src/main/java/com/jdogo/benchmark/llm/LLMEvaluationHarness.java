@@ -466,7 +466,7 @@ public class LLMEvaluationHarness {
             }
 
             String escapedPrompt = StringEscapeUtils.escape(prompt);
-            String jsonPayload = "{\"model\":\"" + resolvedModel + "\",\"messages\":[{\"role\":\"user\",\"content\":\"" + escapedPrompt + "\"}],\"temperature\":0.0,\"max_tokens\":100}";
+            String jsonPayload = "{\"model\":\"" + resolvedModel + "\",\"messages\":[{\"role\":\"user\",\"content\":\"" + escapedPrompt + "\"}],\"temperature\":0.0,\"max_tokens\":300}";
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(endpoint))

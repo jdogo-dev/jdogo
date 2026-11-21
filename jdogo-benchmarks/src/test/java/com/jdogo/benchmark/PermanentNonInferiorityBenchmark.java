@@ -262,10 +262,19 @@ public class PermanentNonInferiorityBenchmark {
             double totalCostUsd = (sumIn * inputRateUsdPer1M + sumOut * outputRateUsdPer1M) / 1_000_000.0;
             double costPer1kCorrect = passes > 0 ? (totalCostUsd / passes) * 1000.0 : Double.POSITIVE_INFINITY;
 
-            // Paired analysis vs JSON
-            int jsonPasses = (int) jsonResults.stream().filter(EvaluationTrialResult::passed).count();
-            double pairedDiff = (passes - jsonPasses) / (double) totalTrials;
-            double[] pairedCi = pairedDifferenceConfidenceInterval(passes, jsonPasses, totalTrials, 1.96);
+            // Paired analysis vs JSON based on matched task outcomes
+            int n11 = 0, n10 = 0, n01 = 0, n00 = 0;
+            for (BenchmarkTask task : tasks) {
+                boolean candPassed = results.stream().filter(r -> r.taskId().equals(task.id())).findFirst().map(EvaluationTrialResult::passed).orElse(false);
+                boolean jsonPassed = jsonResults.stream().filter(r -> r.taskId().equals(task.id())).findFirst().map(EvaluationTrialResult::passed).orElse(false);
+                if (candPassed && jsonPassed) n11++;
+                else if (candPassed && !jsonPassed) n10++;
+                else if (!candPassed && jsonPassed) n01++;
+                else n00++;
+            }
+            PairedContingency contingency = new PairedContingency(n11, n10, n01, n00);
+            double pairedDiff = contingency.diff();
+            double[] pairedCi = newcombePairedMethod10(contingency, 1.96);
 
             boolean nonInferiorStandard = pairedCi[0] > -0.05;
             boolean nonInferiorStrict = pairedCi[0] > -0.02;
@@ -282,6 +291,56 @@ public class PermanentNonInferiorityBenchmark {
         assertThat(summaries.keySet()).containsExactlyInAnyOrderElementsOf(formats);
         assertThat(summaries.get("JDOGO_STANDARD").avgInTokens()).isLessThan(summaries.get("JSON").avgInTokens());
         assertThat(summaries.get("JDOGO_AUTO").avgInTokens()).isLessThan(summaries.get("JSON").avgInTokens());
+    }
+
+    public record PairedContingency(int n11, int n10, int n01, int n00) {
+        public int total() { return n11 + n10 + n01 + n00; }
+        public double p1() { return total() > 0 ? (double) (n11 + n10) / total() : 0.0; }
+        public double p2() { return total() > 0 ? (double) (n11 + n01) / total() : 0.0; }
+        public double diff() { return p1() - p2(); }
+    }
+
+    /**
+     * Exact reference implementation of Newcombe's Method 10 for paired binomial proportions.
+     * Conforms to Newcombe (1998), Statistics in Medicine, and statsmodels confint_proportions_paired.
+     */
+    public static double[] newcombePairedMethod10(PairedContingency table, double z) {
+        int n = table.total();
+        if (n == 0) return new double[]{0.0, 0.0};
+
+        double p1 = table.p1();
+        double p2 = table.p2();
+        double diff = p1 - p2;
+
+        double[] ci1 = wilsonScoreInterval(table.n11() + table.n10(), n, z);
+        double[] ci2 = wilsonScoreInterval(table.n11() + table.n01(), n, z);
+        double l1 = ci1[0], u1 = ci1[1];
+        double l2 = ci2[0], u2 = ci2[1];
+
+        // Covariance and corrected correlation coefficient phi
+        double margProd = (double) (table.n11() + table.n10())
+                * (double) (table.n01() + table.n00())
+                * (double) (table.n11() + table.n01())
+                * (double) (table.n10() + table.n00());
+
+        double phi = 0.0;
+        if (margProd > 0) {
+            double cov = (double) table.n11() * table.n00() - (double) table.n10() * table.n01();
+            if (cov > 0) {
+                cov = Math.max(cov - n / 2.0, 0.0);
+            }
+            phi = cov / Math.sqrt(margProd);
+        }
+
+        double dl = p1 - l1;
+        double du = u2 - p2;
+        double low = diff - Math.sqrt(Math.max(0.0, dl * dl - 2 * phi * dl * du + du * du));
+
+        double dl2 = u1 - p1;
+        double du2 = p2 - l2;
+        double upp = diff + Math.sqrt(Math.max(0.0, dl2 * dl2 - 2 * phi * dl2 * du2 + du2 * du2));
+
+        return new double[]{Math.max(-1.0, low), Math.min(1.0, upp)};
     }
 
     private static String buildPrompt(BenchmarkTask task, String format, String modelId) {
@@ -328,6 +387,7 @@ public class PermanentNonInferiorityBenchmark {
 
         System.out.println("\n------------------------------------------------------------------------------------------------------------------");
         System.out.println("   PAIRED ACCURACY DIFFERENCE & FORMAL NON-INFERIORITY ASSESSMENT VS JSON");
+        System.out.println("   (Standard Margin Delta = -0.05, Strict Margin Delta = -0.02)");
         System.out.println("------------------------------------------------------------------------------------------------------------------");
         for (FormatSummary s : summaries.values()) {
             if ("JSON".equals(s.format())) continue;
@@ -335,7 +395,7 @@ public class PermanentNonInferiorityBenchmark {
                     ? "NON-INFERIOR (Proven at Delta=0.05)"
                     : (s.pairedDiffVsJson() >= 0.0
                         ? "Preliminary Live Accuracy Parity Observed — Formal Non-Inferiority Pending (Sample size power)"
-                        : "INFERIOR TO JSON (Confidence bound below margin)");
+                        : "Observed lower accuracy; non-inferiority not demonstrated (confidence bound below margin)");
 
             System.out.printf("  * %-15s vs JSON: Diff = %+5.1f%% | 95%% CI = [%+5.1f%%, %+5.1f%%] | Margin > -5%%: %-5s | Decision: %s%n",
                     s.format(), s.pairedDiffVsJson() * 100.0, s.pairedDiffCiVsJson()[0] * 100.0, s.pairedDiffCiVsJson()[1] * 100.0,
@@ -352,25 +412,6 @@ public class PermanentNonInferiorityBenchmark {
         double center = (p + z2 / (2.0 * trials)) / denominator;
         double margin = (z * Math.sqrt((p * (1.0 - p) + z2 / (4.0 * trials)) / trials)) / denominator;
         return new double[]{Math.max(0.0, center - margin), Math.min(1.0, center + margin)};
-    }
-
-    public static double[] pairedDifferenceConfidenceInterval(int pass1, int pass2, int n, double z) {
-        if (n == 0) return new double[]{0.0, 0.0};
-        double[] ci1 = wilsonScoreInterval(pass1, n, z);
-        double[] ci2 = wilsonScoreInterval(pass2, n, z);
-
-        double p1 = (double) pass1 / n;
-        double p2 = (double) pass2 / n;
-        double theta = p1 - p2;
-
-        double phi = (pass1 == n && pass2 == n) ? 1.0 : 0.0;
-        double l1 = ci1[0], u1 = ci1[1];
-        double l2 = ci2[0], u2 = ci2[1];
-
-        double deltaL = Math.sqrt(Math.pow(p1 - l1, 2) + Math.pow(u2 - p2, 2) - 2 * phi * (p1 - l1) * (u2 - p2));
-        double deltaU = Math.sqrt(Math.pow(u1 - p1, 2) + Math.pow(p2 - l2, 2) - 2 * phi * (u1 - p1) * (p2 - l2));
-
-        return new double[]{Math.max(-1.0, theta - deltaL), Math.min(1.0, theta + deltaU)};
     }
 
     private static String truncate(String s, int len) {

@@ -32,6 +32,12 @@ public class LLMEvaluationHarnessTest {
 
     @Test
     public void testLiveLLMComprehensionOpenRouter() {
+        boolean liveEval = Boolean.getBoolean("benchmark.live");
+        if (!liveEval) {
+            System.out.println("Skipping live OpenRouter test in standard offline build (enable with -Dbenchmark.live=true)");
+            return;
+        }
+
         String apiKey = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
         if (apiKey == null || apiKey.isBlank()) {
             apiKey = "sk-or-v1-REDACTED_API_KEY";
