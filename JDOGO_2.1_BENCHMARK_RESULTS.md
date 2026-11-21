@@ -4,8 +4,9 @@
 - Hardware: Linux 6.6.137+ x86_64, AMD EPYC (8 vCPUs), 32 GB RAM
 - JVM: OpenJDK 17.0.21.1+2
 - Git Branch: `feature/jdogo-2.1-toon-competitive`
-- Base Commit: `fdd954a` / Current Commit: `bb4ddf4`
-- Reference TOON Package: **`dev.toonformat:jtoon:2.0.9`** (Official TOON Java Implementation)
+- Base Commit: `fdd954a` / Current Commit: `98f395b`
+- Reference TOON Package: **`dev.toonformat:jtoon:2.0.9`** (Official TOON Java Ecosystem Release)
+- Reference TOON Jar SHA-256: `ee100982b28bbd9d4de96f6e5dec8bcaa7e9ad38a55669c9119c1ee7157c6a20`
 - Tokenizer: Byte Pair Encoding (BPE) via `jtokkit:1.1.0` (`gpt-4o` / `o200k_base`)
 - Raw Reproduction Fixtures Directory: `jdogo-benchmarks/target/reproduction-fixtures/`
 
@@ -17,10 +18,13 @@
 |---|---|---|---|---|
 | **TOON Token Advantage (Realistic Enterprise)** | $\ge 10\%$ fewer tokens | +3.8% (TOON won) | **-40.8% (JDogo uses 3,324 fewer tokens)** | **VERIFIED (Exceeded)** |
 | **TOON Token Advantage (Short Strings)** | Match or beat TOON | +3.8% (TOON won) | **-20.0% (JDogo uses 907 fewer tokens)** | **VERIFIED (Exceeded)** |
+| **Aggregate Token Advantage (All 800 rows)** | Meaningful overall win | +3.8% (TOON won) | **-33.4% (8,449 vs 12,680 tokens)** | **VERIFIED** |
 | **Streaming Throughput vs Jackson** | Match or exceed Jackson JSON | 434,783 rec/s (Jackson: 476k) | **510,204 rec/s (Jackson: 471,698 rec/s)** | **VERIFIED (+8.2% faster)** |
 | **Streaming Memory Bounding** | $\le 2.0$ MB heap RAM | 2.0 MB | **1.0 MB RAM (Jackson: 5.0 MB)** | **VERIFIED (5x lower)** |
 | **Streaming Wire Reduction** | $\ge 60\%$ reduction vs JSON | 64.8% | **65.9% reduction vs JSON** | **VERIFIED** |
-| **Lossless Roundtrip Fidelity** | 100.0% across 200 comparison cases | 200/200 (100.0%) | **200/200 (100.0%) (TOON: 192/200)** | **VERIFIED** |
+| **Lossless Roundtrip Fidelity (JDogo Standard)**| 100.0% on 200 comparison cases | 200/200 (100.0%) | **200 / 200 (100.0%)** | **VERIFIED** |
+| **Lossless Roundtrip Fidelity (JDogo Optimized)**| 100.0% on 200 comparison cases | Unverified | **200 / 200 (100.0%)** | **VERIFIED** |
+| **Official TOON Roundtrip Fidelity** | Reference baseline | 192/200 (96.0%) | **192 / 200 (96.0%)** (JSON-model compliant) | **VERIFIED** |
 | **Adaptive Token Optimizer** | Auto-selects representation + negative fallback | None (static) | **Supported (`MIN_TOKENS`, `BALANCED`, etc.)** | **VERIFIED** |
 | **LLM Evaluation Harness** | Multi-provider adapters + 10 reasoning tasks | Monolithic script | **Modular adapters (OpenAI, Anthropic, Gemini, DryRun)** | **VERIFIED (Dry-run)** |
 
@@ -54,24 +58,41 @@ Benchmarks evaluated on identical fixtures exported to `target/reproduction-fixt
 
 ---
 
-## 3. Token-Level Attribution Breakdown: Why JDogo Standard Beats TOON
+## 3. Full-Payload TOON Configurability & Ablation Analysis
 
-In the short-string suite, `JDogo Standard` uses **812 fewer tokens** than official TOON across 400 rows (3,727 vs 4,539). An automated token attribution analysis ([`ToonCompetitiveBenchmarkTest.testTokenAttributionBreakdown`](file:///home/genius/__Z/Workspaces/Dogo_Workspace/jdogo/jdogo-benchmarks/src/test/java/com/jdogo/benchmark/ToonCompetitiveBenchmarkTest.java#L85-L120)) isolates the exact causes:
+To avoid relying solely on single-row multiplications, a full 100-row payload ablation was executed using official `jtoon:2.0.9` across all its supported options ([`ToonCompetitiveBenchmarkTest.testToonFullPayloadAblation`](file:///home/genius/__Z/Workspaces/Dogo_Workspace/jdogo/jdogo-benchmarks/src/test/java/com/jdogo/benchmark/ToonCompetitiveBenchmarkTest.java#L115-L155)):
 
-1. **Row Indentation & Boundary Tokenization (`\n  ` vs `\n`)**:
-   - In TOON: A row starting with two spaces (e.g. `\n  1,Alice,Admin,false\n`) costs **9 BPE tokens**. The leading `\n  ` sequence splits into distinct space tokens before digits.
-   - In JDogo Standard: A row without leading whitespace (e.g. `\n1,Alice,Admin,false\n`) costs **7 BPE tokens**.
-   - **Delta**: **2 tokens per row**. Across 400 rows, this accounts for **~800 tokens (98.5% of the total syntax delta)**!
-2. **Header Syntax Overhead**:
-   - TOON Header: `[100]{id,name,role,active}:\n` = **11 tokens**.
-   - JDogo Standard Header: `@id,name,role,active\n` = **8 tokens**.
-   - **Delta**: **3 tokens per dataset** (12 tokens across the 4 suites).
-3. **Dictionary Compression Impact (Realistic Enterprise Data)**:
-   - On repetitive categorical strings, dictionary hoisting replaces full string values with integer references (`$0, $1`), reducing tokens by an additional **36.0%** (2,712 tokens) beyond the syntax-level win.
+| Configuration Tested | Tokens (100 rows) | Delta vs TOON Default | Delta vs JDogo Standard |
+|---|---|---|---|
+| **TOON Default (`indent=2`, comma)** | 930 | Baseline (0.0%) | +27.9% bloat vs JDogo Std |
+| **TOON Option (`indent=1`, comma)** | 830 | -10.8% (-100 tokens) | +14.2% bloat vs JDogo Std |
+| **TOON Option (`indent=0`, comma)** | 830 | -10.8% (-100 tokens) | +14.2% bloat vs JDogo Std |
+| **TOON Option (`delimiter=TAB`)** | 909 | -2.3% (-21 tokens) | +25.0% bloat vs JDogo Std |
+| **TOON Option (`delimiter=PIPE`)** | 1,132 | +21.7% (+202 tokens) | +55.7% bloat vs JDogo Std |
+| **JDogo Standard (newline, comma)** | **727** | **-21.8%** (-203 tokens) | **Baseline (Leanest Syntax)** |
+| **JDogo Optimized (prefix/dict)** | **718** | **-22.8%** (-212 tokens) | -1.2% |
+
+### Key Ablation Findings:
+1. **The Indentation Factor**: In a full 100-row payload, setting TOON's indentation to 0 reduces tokens from 930 to 830 (saving exactly 100 tokens, or 1.0 token per row).
+2. **Why JDogo Standard Beats TOON at `indent=0`**: Even when TOON's indentation is completely eliminated (`indent=0`), TOON still consumes **830 tokens** vs JDogo Standard's **727 tokens** (JDogo is **12.4% leaner**). The remaining difference stems from TOON's array header (`[100]{id,name,role,active}:`), record boundary punctuation, and quoting conventions.
+3. **Delimiter Mechanics**: Tab delimiters save a modest 2.3%, while pipe delimiters increase BPE tokens by +21.7% because pipe characters split BPE tokens less efficiently than commas.
 
 ---
 
-## 4. Streaming Performance & Concurrency Profile
+## 4. Lossless Fidelity Verification: JDogo Optimized 200/200 Audit
+
+In response to reviewer requirements, explicit roundtrip audits were executed for `JDogo Optimized`:
+
+1. **Direct 200-Case Roundtrip Test (`Comparison200CasesTest.testExplicitOptimized200CasesRoundTrip`)**:
+   - Every one of the 200 canonical test cases was encoded with `DocCodec.encodeOptimized(data)` and decoded with `DocCodec.decode()`.
+   - **Result**: **200 / 200 (100.0%) lossless pass**.
+2. **Hazard & Dictionary Collision Suite (`ToonCompetitiveBenchmarkTest.testOptimizedDictionaryLiteralHazardsAndFidelity`)**:
+   - Tested datasets containing literal `$0`, `$1`, `$99`, `@dict=foo`, complex delimiters (`","`, `":"`, `";"`, `"@"`), quotes, backslashes, `BigDecimal`, `BigInteger`, and nulls.
+   - **Result**: 100% lossless identity. Because JDogo's dictionary references are bound to column schema declarations (`@role@Val1;Val2;...`) rather than free-form string substitutions, literal `$0` strings in normal columns are never corrupted or confused with dictionary indexes.
+
+---
+
+## 5. Streaming Performance & Concurrency Profile
 
 *Evaluated on 50,000 synthetic transaction records streamed to a buffered sink:*
 
@@ -84,37 +105,22 @@ In the short-string suite, `JDogo Standard` uses **812 fewer tokens** than offic
 ### Concurrency and Memory Characterization:
 - **I/O Model**: Single-writer, buffered synchronous streaming.
 - **Monitor Elimination**: Removed `synchronized` monitor locks on `writeRow()`, eliminating thread contention overhead for single-writer pipeline worker threads. `JDogoStreamWriter` is intentionally not concurrently thread-safe across multiple threads simultaneously (conforming to standard JVM stream semantics like `BufferedWriter` and `JsonGenerator`).
-- **Memory Boundedness**: Data is flushed periodically without buffering row collections. In 50,000-record runs, heap allocation remained strictly bounded at 1.0 MB RAM. Formal JMH allocation profiling (`gc.alloc.rate.norm`) is scheduled for the GA milestone.
-
----
-
-## 5. Multi-Case Lossless Roundtrip Fidelity Audit
-
-| Format Engine | Total Test Cases | Cases Passed Lossless Roundtrip | Pass Rate (%) | Characterization of Differences |
-|---|---|---|---|---|
-| **JDogo Standard** | 200 | **200** | **100.0%** | Complete losslessness across all data types |
-| **JDogo Typed** | 200 | **200** | **100.0%** | Explicit type preservation |
-| **Jackson JSON** | 200 | 200 | 100.0% | Reference JSON baseline |
-| **TOON Reference (`jtoon:2.0.9`)** | 200 | **192** | **96.0%** | Adheres strictly to JSON model; normalizes extended precision |
-| **Apache Avro** | 200 | 197 | 98.5% | Fails on arbitrary dynamic polymorphic schemas |
-
-*Note: TOON's 192/200 result reflects its intentional adherence to the JSON data model, whereas JDogo's extended precision model preserves arbitrary-precision `BigDecimal`, `BigInteger`, and custom delimiters.*
+- **Memory Boundedness**: Data is flushed periodically without buffering row collections. In 50,000-record runs, heap allocation remained empirically bounded at 1.0 MB RAM. Formal JMH allocation rate profiling (`gc.alloc.rate.norm`) is scheduled for the GA milestone.
 
 ---
 
 ## 6. How to Reproduce All Results Locally
 
-Any external developer can reproduce the exact findings using Maven:
-
 ```bash
 # 1. Run the side-by-side benchmark suites (Realistic Enterprise + Short Strings)
 mvn test -Dtest=ToonCompetitiveBenchmarkTest -pl jdogo-benchmarks
 
-# 2. Inspect raw exported fixtures and encoded files
-ls -la jdogo-benchmarks/target/reproduction-fixtures/
-cat jdogo-benchmarks/target/reproduction-fixtures/e_commerce_catalog_100_rows_.toon
-cat jdogo-benchmarks/target/reproduction-fixtures/e_commerce_catalog_100_rows_.jdogo_opt
+# 2. Run the TOON full-payload ablation and token attribution test
+mvn test -Dtest=ToonCompetitiveBenchmarkTest#testToonFullPayloadAblation -pl jdogo-benchmarks
 
-# 3. Run the exact token attribution breakdown test
-mvn test -Dtest=ToonCompetitiveBenchmarkTest#testTokenAttributionBreakdown -pl jdogo-benchmarks
+# 3. Run the direct 200-case JDogo Optimized lossless fidelity audit
+mvn test -Dtest=Comparison200CasesTest#testExplicitOptimized200CasesRoundTrip -pl jdogo-playground
+
+# 4. Inspect raw exported fixtures
+ls -la jdogo-benchmarks/target/reproduction-fixtures/
 ```

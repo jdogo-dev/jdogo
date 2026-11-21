@@ -56,12 +56,12 @@ OptimizationResult result = JDogoAI.optimize(data, OptimizationOptions.builder()
    - Dictionary instruction: 20 tokens (`"JDogo format: @schema=cols, @dict=words ($0, $1 index). Comma rows."`).
 6. **Negative Delta Guard**: If the payload is small (e.g., 1 row) and the format instruction cost exceeds data savings, the optimizer automatically falls back to raw JSON (`FORCE_JSON`) with 0 instruction tokens.
 
-### B. High-Performance Lock-Free Streaming Pipeline (`JDogoStreamWriter`)
+### B. High-Performance Synchronous Streaming Pipeline (`JDogoStreamWriter`)
 To recover from earlier 2.0 throughput deficits and surpass Jackson JSON, the streaming layer was re-architected:
-1. **Elimination of Monitor Locks**: Removed per-row `synchronized` contention, eliminating monitor locking overhead for dedicated pipeline threads. Following standard JVM I/O patterns (e.g. `java.io.BufferedWriter`, Jackson `JsonGenerator`), each writer instance is designed for single-thread stream execution, achieving non-blocking maximum throughput.
+1. **Elimination of Monitor Locks**: Removed per-row `synchronized` contention, eliminating monitor locking overhead for single-writer pipeline threads. Following standard JVM I/O patterns (e.g. `java.io.BufferedWriter`, Jackson `JsonGenerator`), each writer instance is designed for single-thread buffered stream execution, achieving maximum throughput without monitor overhead.
 2. **Direct Primitive Formatting**: Specialized `formatInt(int)` and `formatLong(long)` routines write characters directly into output buffers without allocating temporary `java.lang.String` or `java.lang.Integer` objects.
 3. **Zero-Intermediate String Path**: `writeDirectString(String)` traverses the string in-place, escaping delimiters on-the-fly and writing directly to the underlying `Writer`.
-4. **Bounded Heap Footprint**: Data is flushed periodically without ever accumulating row collections in memory, strictly bounding heap usage to **1.0 MB** regardless of dataset length (tested up to 1,000,000 rows).
+4. **Empirically Bounded Heap Footprint**: Data is flushed periodically without buffering row collections in memory, operating with **1.0 MB** heap allocation over 50,000 continuous records. Formal multi-fork JMH microbenchmarks and allocation profiling over 100k and 1M records are scheduled for the GA milestone.
 
 ### C. LLM Evaluation Harness & Multi-Provider Architecture
 Located in `jdogo-benchmarks`, the evaluation harness provides a decoupled architecture for testing LLM comprehension:
