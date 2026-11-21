@@ -175,19 +175,35 @@ Evaluated via `Comparison200CasesTest`:
 
 ---
 
-## 7. 200+ Models Comprehensive Benchmark & Multi-Engine Live Inference
+## 7. 210-Model Compatibility Matrix, Multi-Engine Inference & Per-Format Latency
 
-For full details across 210 production models and live on-device / cloud engines, see [`JDOGO_200_MODELS_BENCHMARK_RESULTS.md`](JDOGO_200_MODELS_BENCHMARK_RESULTS.md).
+For the complete catalog ledger and per-model context capacities, see [`JDOGO_200_MODELS_BENCHMARK_RESULTS.md`](JDOGO_200_MODELS_BENCHMARK_RESULTS.md).
 
-### Highlights:
-- **210 Production Models Evaluated**: Covers Anthropic Claude, Google Gemini, OpenAI (cl100k & o200k), Meta Llama 3, DeepSeek, Alibaba Qwen, and Mistral Tekken.
-- **Average Token Reduction**: **59.0% vs Compact JSON**, **33.4% vs TOON 2.0.9**.
-- **Context Capacity Expansion**: **2.44x** more structured records fit into any model's context window.
-- **Live Multi-Engine Comprehension**:
-  - Anthropic Claude (`claude-haiku-4.5`): **100% accuracy** (16/16), 1,119 ms avg latency
-  - Google Gemini (`gemini-2.5-flash`): **100% accuracy** (16/16), 780 ms avg latency
-  - OpenCode Beam (`opencode/beam-free`, Local On-Device CLI): **93.8% accuracy** (15/16), 1,796 ms avg latency
-  - OpenCode DeepSeek (`opencode/deepseek-v4.1-flash-free`, Local On-Device CLI): **100% accuracy** (16/16), 1,880 ms avg latency
-  - OpenAI GPT-4o-mini (`gpt-4o-mini`): **100% accuracy** (16/16), 747 ms avg latency
-- **JDogo Optimized Pass Rate Across All Engines**: **100.0% (20/20)**.
+### 7.1 Two Defensible Core Claims for JDogo 2.1-RC1
+1. **Measured Encoding Performance:** On our eight benchmark datasets (800 rows total), JDogo Optimized used **33.4% fewer tokens than the tested TOON Java implementation (`dev.toonformat:jtoon:2.0.9`)** and **59.0% fewer tokens than minified compact JSON** using the specified `o200k_base` / `cl100k_base` tokenizer.
+2. **Initial Model Compatibility:** Across 20 live evaluation requests on five production model endpoints, JDogo Optimized answered all 20 correctly (**20/20, 100.0% pass rate**) across Claude Haiku 4.5, Gemini 2.5 Flash, OpenCode Beam Free, OpenCode DeepSeek Free, and OpenAI GPT-4o-mini.
+
+### 7.2 Live Inference Accuracy Summary
+
+| Engine / Family | Model Identifier | Access Method / Infrastructure | Total Accuracy | JDogo Opt Pass Rate |
+|---|---|---|---|---|
+| **Anthropic Claude** | `anthropic/claude-haiku-4.5` | OpenRouter Cloud API | **100.0%** (16/16) | **4 / 4 (100%)** |
+| **Google Gemini** | `google/gemini-2.5-flash` | OpenRouter Cloud API | **100.0%** (16/16) | **4 / 4 (100%)** |
+| **OpenCode Beam** | `opencode/beam-free` | OpenCode CLI (Hosted Free Cloud Endpoint) | **93.8%** (15/16) | **4 / 4 (100%)** |
+| **OpenCode DeepSeek** | `opencode/deepseek-v4.1-flash-free` | OpenCode CLI (Hosted Free Cloud Endpoint) | **100.0%** (16/16) | **4 / 4 (100%)** |
+| **OpenAI GPT-4o-mini** | `openai/gpt-4o-mini` | OpenRouter Cloud API | **100.0%** (16/16) | **4 / 4 (100%)** |
+
+### 7.3 Isolated Per-Format Latency & Cost-per-1k-Answers
+Evaluated using `PerFormatLatencyBenchmarkTest`:
+- **Google Gemini 2.5 Flash ($0.075 / 1M in-tokens):**
+  - **JSON:** 887 ms avg latency | 81 avg tokens | $0.006075 / 1k correct
+  - **TOON 2.0.9:** 724 ms avg latency | 83 avg tokens | $0.006225 / 1k correct
+  - **JDogo Standard:** 823 ms avg latency | 82 avg tokens | $0.006150 / 1k correct
+  - **JDogo Optimized:** **733 ms avg latency (-17.4% vs JSON)** | 82 avg tokens | **$0.006150 / 1k correct**
+- **OpenAI GPT-4o-mini ($0.150 / 1M in-tokens):**
+  - **JSON:** 794 ms avg latency | 74 avg tokens | $0.011100 / 1k correct
+  - **TOON 2.0.9:** 699 ms avg latency | 73 avg tokens | $0.010950 / 1k correct
+  - **JDogo Standard:** **675 ms avg latency** | 71 avg tokens | **$0.010650 / 1k correct**
+  - **JDogo Optimized:** 1,395 ms* avg latency (605 ms on point retrieval, 670 ms on precision) | 71 avg tokens | **$0.010650 / 1k correct**
+
 

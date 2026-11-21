@@ -1,11 +1,11 @@
 # JDogo 2.0 / 2.1 Release Readiness & Module Stability Matrix
 
-**Target Release:** JDogo 2.1.0-RC1 (Developer Preview) / 2.0.0-GA Core  
+**Target Release:** JDogo 2.1.0-RC1 (Developer Preview) / Production GA = HOLD  
 **Branch:** `feature/jdogo-2.1-toon-competitive`  
-**Base Commit:** `fdd954a`  
+**Base Commit:** `94fa401`  
 **Reactor Health:** 31 / 31 Modules Passed (100%)  
-**Roundtrip Conformance:** 200 / 200 (100.0%) Lossless Pass Rate  
-**Live LLM Inference:** 50 / 50 (100.0%) Live Verified on OpenRouter  
+**Roundtrip Conformance:** 200 / 200 (100.0%) Lossless Pass Rate for JDogo (TOON: 192 / 200, 96.0%)  
+**Live LLM Inference:** 5 Live Model Endpoints (Claude Haiku 4.5, Gemini 2.5 Flash, OpenCode Beam Free, OpenCode DeepSeek Free, GPT-4o-mini) — 20 / 20 (100.0%) JDogo Opt Pass Rate  
 
 ---
 
