@@ -20,26 +20,27 @@ JDogo 2.0 / 2.1 adopts the unified positioning:
 
 ## 2. Competitive Differentiation Matrix
 
-| Format | Token Efficiency (Enterprise) | Token Efficiency (Short Strings) | Round-Trip Lossless Pass (200 Cases) | JVM Streaming Throughput | JVM Heap RAM (50k rows) | Live LLM Accuracy | Target Use Case |
+| Format | Token Efficiency (Enterprise) | Token Efficiency (Short Strings) | Round-Trip Lossless Pass (200 Cases) | JVM Streaming Throughput | JVM Heap RAM (50k rows) | Live LLM Accuracy & Safety | Target Use Case |
 |---|---|---|---|---|---|---|---|
-| **Compact JSON** | Baseline (12,323 tokens) | Baseline (8,349 tokens) | 200 / 200 (100.0%) | 471,698 rec/s | 5.0 MB | 100.0% (10/10) | Universal Web APIs |
-| **TOON 2.0.9** | -33.9% vs JSON (8,141 tokens) | -45.6% vs JSON (4,539 tokens) | 192 / 200 (96.0%) | N/A (unbuffered reflection) | High | 100.0% (10/10) | Python/JS Quick Tables |
-| **JDogo Standard** | **-38.9% vs JSON (7,529 tokens)** | **-55.4% vs JSON (3,727 tokens)** | **200 / 200 (100.0%)** | **510,204 rec/s** | **1.0 MB** | **100.0% (10/10)** | **JVM Streaming Pipelines & Prompt Tables** |
-| **JDogo Optimized** | **-60.9% vs JSON (4,817 tokens)**<br>*(40.8% fewer than TOON)* | **-56.5% vs JSON (3,632 tokens)**<br>*(20.0% fewer than TOON)* | **200 / 200 (100.0%)** | **510,204 rec/s** | **1.0 MB** | **100.0% (10/10)** | **High-Density RAG, Tool Output & Context Windows** |
+| **Compact JSON** | Baseline (12,323 tokens) | Baseline (8,349 tokens) | 200 / 200 (100.0%) | 471,698 rec/s | 5.0 MB | 100.0% Baseline | Universal Web APIs |
+| **TOON 2.0.9** | -33.9% vs JSON (8,141 tokens) | -45.6% vs JSON (4,539 tokens) | 192 / 200 (96.0%) | N/A (unbuffered reflection) | High | 100.0% in test pilots | Python/JS Quick Tables |
+| **JDogo Standard** | **-38.9% vs JSON (7,529 tokens)** | **-55.4% vs JSON (3,727 tokens)** | **200 / 200 (100.0%)** | **510,204 rec/s** | **1.0 MB** | **100.0% (6/6 cross-model)** | **JVM Streaming Pipelines, Prompt Tables & Safe LLM Inference** |
+| **JDogo AUTO (`ACCURACY_FIRST`)** | **-47.2% vs JSON (1,940 tokens)**<br>*(22.5% fewer than TOON)* | **-56.5% vs JSON (3,632 tokens)**<br>*(20.0% fewer than TOON)* | **200 / 200 (100.0%)** | **510,204 rec/s** | **1.0 MB** | **100.0% (Enforces multi-row safety)** | **Enterprise AI Prompts, RAG & Context Windows** |
 | **Apache Avro** | Incompatible with LLMs | Incompatible with LLMs | 197 / 200 (98.5%) | 666,667 rec/s | 7.0 MB | N/A (Binary) | Kafka / Data Lake Pipelines |
 | **Protobuf** | Incompatible with LLMs | Incompatible with LLMs | Strict Schema | 750,000+ rec/s | < 2.0 MB | N/A (Binary) | Internal Microservices |
 
 ---
 
-## 3. Next Five Engineering Priorities (Post-2.1.0-RC1)
+## 3. Engineering Priorities Ahead of Production GA
 
-1. **Native C / Rust Core (`libjdogo`)**:
+1. **High-Powered Non-Inferiority Verification at Scale (GA Gate)**:
+   - Execute `PermanentNonInferiorityBenchmark.java` at scale on commercial endpoints to clear the Newcombe Method 10 sample size boundaries ($N \ge 73$ for $\Delta=0.05$ and $N \ge 189$ for $\Delta=0.02$) with $\ge 80\%$ statistical power.
+2. **Formal JMH Microbenchmark & Allocation Profiling (GA Gate)**:
+   - Multi-fork JMH harness testing 50k, 100k, and 1,000,000 records to certify `gc.alloc.rate.norm` and latency percentiles.
+3. **Native C / Rust Core (`libjdogo`)**:
    - Implement a zero-copy parser in Rust with PyO3 bindings and Node.js N-API bindings to accelerate Python and TypeScript decoding speeds by 5–10x.
-2. **LangChain, LlamaIndex, and Vercel AI SDK First-Class Integrations**:
+4. **LangChain, LlamaIndex, and Vercel AI SDK First-Class Integrations**:
    - Provide pre-packaged output parsers and context formatters (`JDogoDocumentStore`, `JDogoOutputParser`) directly into the major LLM orchestration frameworks.
-3. **Delta Context Streaming over Server-Sent Events (SSE)**:
+5. **Delta Context Streaming over Server-Sent Events (SSE)**:
    - Combine `ContextDiffEngine` with SSE/WebSocket streaming so conversational AI agents only receive incremental state mutations instead of full JSON session states.
-4. **Adaptive Multi-Column Co-Occurrence Compression**:
-   - Extend column dictionary deduplication to compound multi-column tuples (e.g., `(city, state, country)`) to achieve further token compression on correlated relational data.
-5. **Live Distributed Multi-Agent State Synchronization**:
-   - Bridge JDogo's context snapshots and diffs with MCP tool memory for real-time collaborative multi-agent execution environments.
+

@@ -37,7 +37,7 @@ graph TD
 ### Module Responsibilities:
 - `jdogo-core`: Core syntax parser, lossless scalar encoders, dynamic schema hoisting, and roundtrip decoders.
 - `jdogo-ai/jdogo-tokenizer`: Exact BPE token counting powered by `jtokkit` (Java) and `tiktoken` (Python) supporting `o200k_base`, `cl100k_base`, and calibrated fallbacks.
-- `jdogo-ai/jdogo-optimizer`: Unified `JDogoAI` API providing payload optimization, candidate evaluation, and instruction overhead deduction.
+- `jdogo-ai/jdogo-optimizer`: Unified `JDogoAI` API providing payload optimization, candidate evaluation, `AccuracyRiskEstimator` for table density analysis and model risk mitigation, `OptimizationPolicy` (`ACCURACY_FIRST` safe default vs `COMPRESSION_FIRST`), and prompt construction with parity guarantees.
 - `jdogo-streaming`: High-throughput non-allocating streaming I/O (`ByteDocCodec`, `JDogoStreamReader`, `JDogoStreamWriter`).
 - `jdogo-compiler`: Runtime ASM bytecode generation for compiled schema POJOs with safe fallback on heterogeneous arrays.
 - `jdogo-context/jdogo-context-core`: Recursive JSON Pointer / dot-notation state diffing (`ContextDiffEngine`) and hierarchical patch management (`ContextEngine`).

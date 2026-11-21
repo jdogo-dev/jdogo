@@ -30,15 +30,24 @@ The architecture addresses the fundamental triad of serialization performance:
 ## 2. Core Architectural Components
 
 ### A. The Adaptive Serialization Optimizer (`JDogoAI`)
-The optimizer (`com.jdogo.ai.JDogoAI`) is a multi-strategy serialization engine that dynamically analyzes payload characteristics and selects the optimal representation based on the user's objective:
+The optimizer (`com.jdogo.ai.JDogoAI`) is a multi-strategy serialization engine that dynamically analyzes payload characteristics, table density, and model comprehension risk to select the optimal representation based on the user's policy:
 
 ```java
 OptimizationResult result = JDogoAI.optimize(data, OptimizationOptions.builder()
+    .policy(OptimizationPolicy.ACCURACY_FIRST) // Safe default: guarantees zero index confusion
     .objective(OptimizationObjective.MIN_TOKENS)
+    .targetModel("google/gemini-2.5-flash")
     .includeInstruction(true)
     .allowFallbackToJson(true)
     .build());
+
+// Produce canonical, byte-for-byte verified model prompt
+String prompt = result.formatPrompt("Find the status of user 42");
 ```
+
+#### Optimization Policies:
+- `ACCURACY_FIRST` (**Default**): Prioritizes model comprehension safety. Uses `AccuracyRiskEstimator` to assess payload density. Any tabular dataset with $\ge 20$ rows is strictly prohibited from numeric dictionary indirection, falling back to pure columnar `DocCodec.encodeStandard(data)` or compact JSON.
+- `COMPRESSION_FIRST`: Aggressively seeks minimum token footprint via dictionary and prefix transforms, intended for short lists (< 20 rows) or specialized fine-tuned models.
 
 #### Optimization Objectives:
 - `MIN_TOKENS`: Prioritizes smallest total prompt tokens (data tokens + format instruction tokens).
@@ -47,14 +56,20 @@ OptimizationResult result = JDogoAI.optimize(data, OptimizationOptions.builder()
 - `BALANCED`: Balances token density, encoding speed, and fidelity.
 
 #### Candidate Generation & Evaluation Pipeline:
-1. **Candidate 1: JDOGO_STANDARD**: Schema hoisting (`@schema=k1,k2`), zero-indentation tabular rows.
-2. **Candidate 2: JDOGO_OPTIMIZED**: Evaluates string frequency tables. If categorical repetition exists, hoists repeated strings into `@dict=v1,v2` with integer references (`$0, $1`).
+1. **Candidate 1: JDOGO_STANDARD**: Schema hoisting (`@schema=k1,k2`), zero-indentation tabular rows via `DocCodec.encodeStandard(data)`. Zero dictionary headers, zero prefix tags (`^`), zero deltas (`+`).
+2. **Candidate 2: JDOGO_OPTIMIZED**: Evaluates string frequency tables. If categorical repetition exists and comprehension risk is low, hoists repeated strings into `@dict=v1,v2` with integer references (`$0, $1`).
 3. **Candidate 3: FORCE_JSON**: Generates compact JSON.
 4. **Candidate 4: FORCE_TOON**: Formats as TOON tabular format (`[count]{k1,k2}:\n  v1,v2`).
 5. **Instruction Calibration**: Format instructions are dynamically tailored:
-   - Standard concise instruction: 14 tokens (`"JDogo format: @schema=cols then comma-separated rows. Parse as table."`).
-   - Dictionary instruction: 20 tokens (`"JDogo format: @schema=cols, @dict=words ($0, $1 index). Comma rows."`).
+   - Standard concise instruction: 14 tokens (`"JDogo: '@' header, rows newline-separated, '~' null."`).
+   - Dictionary instruction: 18 tokens (`"JDogo: '@' header (dictionary '@v1;v2' indexed 0,1..), rows newline-separated, '~' null."`).
 6. **Negative Delta Guard**: If the payload is small (e.g., 1 row) and the format instruction cost exceeds data savings, the optimizer automatically falls back to raw JSON (`FORCE_JSON`) with 0 instruction tokens.
+7. **Byte-for-Byte Prompt Parity**: `OptimizationResult.formatPrompt(question)` generates prompts character-identical to canonical `JDOGO_STANDARD` for exact token parity.
+
+#### Statistical Non-Inferiority Assurance:
+To ensure the optimizer's safe defaults preserve model comprehension in production, candidates are benchmarked against matched paired contingency tables using **Newcombe Method 10** confidence intervals:
+- Standard Margin ($\Delta = 0.05$): Requires minimum $N \ge 73$ concordant evaluations.
+- Strict Margin ($\Delta = 0.02$): Requires minimum $N \ge 189$ concordant evaluations.
 
 ### B. High-Performance Synchronous Streaming Pipeline (`JDogoStreamWriter`)
 To recover from earlier 2.0 throughput deficits and surpass Jackson JSON, the streaming layer was re-architected:
