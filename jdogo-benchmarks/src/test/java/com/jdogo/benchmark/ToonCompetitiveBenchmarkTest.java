@@ -117,6 +117,49 @@ public class ToonCompetitiveBenchmarkTest {
     }
 
     @Test
+    public void testToonFullPayloadAblation() {
+        System.out.println("\n==================== TOON CONFIGURABILITY & FULL-PAYLOAD ABLATION ====================");
+        String[] roles = {"Admin", "User", "Manager", "Analyst", "Lead"};
+        List<Map<String, Object>> users = new ArrayList<>(100);
+        for (int i = 1; i <= 100; i++) {
+            Map<String, Object> u = new LinkedHashMap<>();
+            u.put("id", i);
+            u.put("name", "U" + i);
+            u.put("role", roles[i % roles.length]);
+            u.put("active", i % 2 == 0);
+            users.add(u);
+        }
+        String json = JSON_MAPPER.encode(users);
+
+        String toonDefault = dev.toonformat.jtoon.JToon.encodeJson(json);
+        String toonIndent1 = dev.toonformat.jtoon.JToon.encodeJson(json, dev.toonformat.jtoon.EncodeOptions.withIndent(1));
+        String toonIndent0 = dev.toonformat.jtoon.JToon.encodeJson(json, dev.toonformat.jtoon.EncodeOptions.withIndent(0));
+        String toonTab = dev.toonformat.jtoon.JToon.encodeJson(json, dev.toonformat.jtoon.EncodeOptions.withDelimiter(dev.toonformat.jtoon.Delimiter.TAB));
+        String toonPipe = dev.toonformat.jtoon.JToon.encodeJson(json, dev.toonformat.jtoon.EncodeOptions.withDelimiter(dev.toonformat.jtoon.Delimiter.PIPE));
+        String jdogoStandard = DocCodec.encodeStandard(users);
+        String jdogoOptimized = DocCodec.encodeOptimized(users);
+
+        int tDefault = ModelTokenizer.countTokensForModel(toonDefault, "gpt-4o").tokenCount();
+        int tIndent1 = ModelTokenizer.countTokensForModel(toonIndent1, "gpt-4o").tokenCount();
+        int tIndent0 = ModelTokenizer.countTokensForModel(toonIndent0, "gpt-4o").tokenCount();
+        int tTab = ModelTokenizer.countTokensForModel(toonTab, "gpt-4o").tokenCount();
+        int tPipe = ModelTokenizer.countTokensForModel(toonPipe, "gpt-4o").tokenCount();
+        int tJdogoStd = ModelTokenizer.countTokensForModel(jdogoStandard, "gpt-4o").tokenCount();
+        int tJdogoOpt = ModelTokenizer.countTokensForModel(jdogoOptimized, "gpt-4o").tokenCount();
+
+        System.out.printf("%-40s | %-12s | %-15s\n", "Configuration", "Tokens (100 rows)", "vs TOON Default");
+        System.out.println("-----------------------------------------------------------------------------------");
+        System.out.printf("%-40s | %-12d | %s\n", "TOON Default (indent=2, comma)", tDefault, "Baseline (0%)");
+        System.out.printf("%-40s | %-12d | %+.1f%%\n", "TOON Option (indent=1, comma)", tIndent1, ((tIndent1 - tDefault) / (double) tDefault) * 100.0);
+        System.out.printf("%-40s | %-12d | %+.1f%%\n", "TOON Option (indent=0, comma)", tIndent0, ((tIndent0 - tDefault) / (double) tDefault) * 100.0);
+        System.out.printf("%-40s | %-12d | %+.1f%%\n", "TOON Option (delimiter=TAB)", tTab, ((tTab - tDefault) / (double) tDefault) * 100.0);
+        System.out.printf("%-40s | %-12d | %+.1f%%\n", "TOON Option (delimiter=PIPE)", tPipe, ((tPipe - tDefault) / (double) tDefault) * 100.0);
+        System.out.printf("%-40s | %-12d | %+.1f%%\n", "JDogo Standard (newline, comma)", tJdogoStd, ((tJdogoStd - tDefault) / (double) tDefault) * 100.0);
+        System.out.printf("%-40s | %-12d | %+.1f%%\n", "JDogo Optimized (prefix/dict)", tJdogoOpt, ((tJdogoOpt - tDefault) / (double) tDefault) * 100.0);
+        System.out.println("===================================================================================\n");
+    }
+
+    @Test
     public void testCompetitiveToonVsJDogoAcrossArchetypes() {
         List<BenchmarkResultRow> rows = new ArrayList<>();
 
@@ -340,6 +383,56 @@ public class ToonCompetitiveBenchmarkTest {
         System.out.printf("%-30s | %-12d | %-10d | %-14d | %-16d | %+.1f%%\n",
                 "TOTAL SHORT AGGREGATE", totalJson, totalToon, totalStandard, totalOptimized, totalWinPct);
         System.out.println("=======================================================================================================\n");
+    }
+
+    @Test
+    public void testOptimizedDictionaryLiteralHazardsAndFidelity() {
+        System.out.println("\n=== TESTING OPTIMIZED DICTIONARY HAZARDS & ROUNDTRIP FIDELITY ===");
+        
+        // Hazard 1: Literal strings containing $0, $1, $99, @dict, commas, semicolons, colons
+        List<Map<String, Object>> hazardRows = new ArrayList<>();
+        String[] repetitiveStatuses = {"PENDING", "ACTIVE", "PENDING", "ACTIVE", "SUSPENDED"};
+        for (int i = 0; i < 20; i++) {
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("id", i);
+            row.put("literalRef1", "$0");
+            row.put("literalRef2", "$1");
+            row.put("literalDict", "@dict=foo,bar");
+            row.put("complexDelims", "Hello, world; col:1 @sign");
+            row.put("quotesAndSlashes", "Quote \"here\", backslash \\ and newline \n tab \t");
+            row.put("status", repetitiveStatuses[i % repetitiveStatuses.length]); // triggers dictionary enum
+            row.put("amount", new java.math.BigDecimal("123456789.987654321"));
+            row.put("bigInt", new java.math.BigInteger("98765432109876543210"));
+            row.put("nullField", i % 2 == 0 ? null : "present");
+            hazardRows.add(row);
+        }
+
+        String encoded = DocCodec.encodeOptimized(hazardRows);
+        System.out.println("Optimized Encoded Sample:\n" + encoded.lines().limit(6).toList());
+
+        Object decoded = DocCodec.decode(encoded);
+        assertNotNull(decoded);
+        assertTrue(decoded instanceof List<?>);
+        List<?> decodedList = (List<?>) decoded;
+        assertEquals(20, decodedList.size());
+
+        for (int i = 0; i < 20; i++) {
+            Map<?, ?> orig = hazardRows.get(i);
+            Map<?, ?> dec = (Map<?, ?>) decodedList.get(i);
+
+            assertEquals(orig.get("id"), ((Number) dec.get("id")).intValue());
+            assertEquals(orig.get("literalRef1"), dec.get("literalRef1"), "Literal $0 must NOT be corrupted by dictionary");
+            assertEquals(orig.get("literalRef2"), dec.get("literalRef2"), "Literal $1 must NOT be corrupted by dictionary");
+            assertEquals(orig.get("literalDict"), dec.get("literalDict"), "Literal @dict must NOT be corrupted");
+            assertEquals(orig.get("complexDelims"), dec.get("complexDelims"), "Delimiters must survive lossless");
+            assertEquals(orig.get("quotesAndSlashes"), dec.get("quotesAndSlashes"), "Quotes/slashes must survive lossless");
+            assertEquals(orig.get("status"), dec.get("status"), "Dictionary status enum must match exactly");
+            assertEquals(orig.get("amount").toString(), dec.get("amount").toString(), "BigDecimal must preserve precision");
+            assertEquals(orig.get("bigInt").toString(), dec.get("bigInt").toString(), "BigInteger must preserve precision");
+            assertEquals(orig.get("nullField"), dec.get("nullField"), "Nulls must be preserved");
+        }
+        System.out.println("PASS: All 20 hazard rows with literal $0/$1 and complex delimiters survived with 100% lossless fidelity!");
+        System.out.println("=================================================================\n");
     }
 }
 

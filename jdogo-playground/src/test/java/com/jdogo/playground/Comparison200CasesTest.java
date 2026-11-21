@@ -2,6 +2,7 @@ package com.jdogo.playground;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -73,5 +74,35 @@ public class Comparison200CasesTest {
         // JDogo must maintain 200/200 (100.0%) lossless fidelity
         assertThat(jdogoPass).isEqualTo(200);
         assertThat(jsonPass).isEqualTo(200);
+    }
+
+    @Test
+    public void testExplicitOptimized200CasesRoundTrip() throws Exception {
+        List<ComparisonCases.Case> cases = ComparisonCases.all();
+        int pass = 0;
+        List<String> failedCases = new ArrayList<>();
+        for (ComparisonCases.Case c : cases) {
+            Object original = c.data().get();
+            try {
+                String optEncoded = com.jdogo.core.doc.DocCodec.encodeOptimized(original);
+                Object decoded = com.jdogo.core.doc.DocCodec.decode(optEncoded);
+                if (ComparisonService.semanticEquals(original, decoded)) {
+                    pass++;
+                } else {
+                    failedCases.add(c.id() + " (" + c.title() + ")");
+                }
+            } catch (Exception e) {
+                failedCases.add(c.id() + " ERROR: " + e.getMessage());
+            }
+        }
+        System.out.println("=================================================");
+        System.out.println("   JDOGO OPTIMIZED DIRECT 200-CASE FIDELITY      ");
+        System.out.println("=================================================");
+        System.out.println("JDogo Optimized: " + pass + " / 200 passed lossless roundtrip");
+        if (!failedCases.isEmpty()) {
+            System.out.println("Failed Cases (" + failedCases.size() + "): " + failedCases);
+        }
+        System.out.println("=================================================");
+        assertThat(pass).isEqualTo(200);
     }
 }
