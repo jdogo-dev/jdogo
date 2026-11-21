@@ -4,7 +4,7 @@
 - Hardware: Linux 6.6.137+ x86_64, AMD EPYC (8 vCPUs), 32 GB RAM
 - JVM: OpenJDK 17.0.21.1+2
 - Git Branch: `feature/jdogo-2.1-toon-competitive`
-- Base Commit: `fdd954a` / Current Commit: `21af409`
+- Base Commit: `fdd954a` / Current Commit: `bb4ddf4`
 - Reference TOON Package: **`dev.toonformat:jtoon:2.0.9`** (Official TOON Java Implementation)
 - Tokenizer: Byte Pair Encoding (BPE) via `jtokkit:1.1.0` (`gpt-4o` / `o200k_base`)
 - Raw Reproduction Fixtures Directory: `jdogo-benchmarks/target/reproduction-fixtures/`
