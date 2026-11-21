@@ -83,6 +83,40 @@ public class ToonCompetitiveBenchmarkTest {
     }
 
     @Test
+    public void testTokenAttributionBreakdown() {
+        System.out.println("\n==================== EXACT TOKEN ATTRIBUTION BREAKDOWN ====================");
+        // 1. Header Attribution:
+        String toonHeader = "[100]{id,name,role,active}:\n";
+        String jdogoHeader = "@id,name,role,active\n";
+        int toonHdrTokens = ModelTokenizer.countTokensForModel(toonHeader, "gpt-4o").tokenCount();
+        int jdogoHdrTokens = ModelTokenizer.countTokensForModel(jdogoHeader, "gpt-4o").tokenCount();
+        System.out.printf("Header Tokens: TOON '%s' = %d tokens | JDogo '%s' = %d tokens (Delta: %d tokens)\n",
+                toonHeader.trim(), toonHdrTokens, jdogoHeader.trim(), jdogoHdrTokens, toonHdrTokens - jdogoHdrTokens);
+
+        // 2. Row Indentation Attribution (100 rows):
+        String sampleToonRow = "  1,Alice,Admin,false\n";
+        String sampleJDogoRow = "1,Alice,Admin,false\n";
+        int toonRowTokens = ModelTokenizer.countTokensForModel(sampleToonRow, "gpt-4o").tokenCount();
+        int jdogoRowTokens = ModelTokenizer.countTokensForModel(sampleJDogoRow, "gpt-4o").tokenCount();
+        System.out.printf("Single Row Tokens: TOON '%s' = %d tokens | JDogo '%s' = %d tokens (Delta: %d token/row)\n",
+                sampleToonRow.trim(), toonRowTokens, sampleJDogoRow.trim(), jdogoRowTokens, toonRowTokens - jdogoRowTokens);
+
+        // 3. Multi-Row Cumulative Effect (100 rows):
+        StringBuilder toonRows = new StringBuilder();
+        StringBuilder jdogoRows = new StringBuilder();
+        for (int i = 1; i <= 100; i++) {
+            toonRows.append("  ").append(i).append(",U").append(i).append(",User,").append(i % 2 == 0).append("\n");
+            jdogoRows.append(i).append(",U").append(i).append(",User,").append(i % 2 == 0).append("\n");
+        }
+        int totalToonRowsTokens = ModelTokenizer.countTokensForModel(toonRows.toString(), "gpt-4o").tokenCount();
+        int totalJDogoRowsTokens = ModelTokenizer.countTokensForModel(jdogoRows.toString(), "gpt-4o").tokenCount();
+        System.out.printf("100 Data Rows (No Header): TOON = %d tokens | JDogo = %d tokens | Delta: %d tokens (%.1f%% saving)\n",
+                totalToonRowsTokens, totalJDogoRowsTokens, totalToonRowsTokens - totalJDogoRowsTokens,
+                ((totalToonRowsTokens - totalJDogoRowsTokens) / (double) totalToonRowsTokens) * 100.0);
+        System.out.println("===========================================================================\n");
+    }
+
+    @Test
     public void testCompetitiveToonVsJDogoAcrossArchetypes() {
         List<BenchmarkResultRow> rows = new ArrayList<>();
 
@@ -183,11 +217,12 @@ public class ToonCompetitiveBenchmarkTest {
         String jsonPayload = JSON_MAPPER.encode(data);
         int jsonTokens = ModelTokenizer.countTokensForModel(jsonPayload, "gpt-4o").tokenCount();
 
+        // Encode using official pinned TOON reference implementation (dev.toonformat:jtoon:2.0.9)
         String toonPayload;
         try {
-            toonPayload = TOON_MAPPER.encode(data);
+            toonPayload = dev.toonformat.jtoon.JToon.encodeJson(jsonPayload);
         } catch (Exception e) {
-            toonPayload = jsonPayload;
+            toonPayload = TOON_MAPPER.encode(data);
         }
         int toonTokens = ModelTokenizer.countTokensForModel(toonPayload, "gpt-4o").tokenCount();
 
@@ -199,6 +234,7 @@ public class ToonCompetitiveBenchmarkTest {
                 .objective(OptimizationObjective.MIN_TOKENS)
                 .includeFormatInstructions(false) // compare raw payload tokens against TOON raw payload
                 .build());
+        String jdogoOptimizedPayload = optResult.encodedPayload();
         int jdogoOptimizedTokens = optResult.optimizedTokens();
 
         double winVsToon = ((toonTokens - jdogoOptimizedTokens) / (double) toonTokens) * 100.0;
@@ -206,6 +242,17 @@ public class ToonCompetitiveBenchmarkTest {
         // Verify lossless roundtrip
         Object decoded = DocCodec.decode(optResult.encodedPayload());
         assertNotNull(decoded, "Optimized payload must decode losslessly");
+
+        // Save raw reproduction fixtures for external audit
+        try {
+            java.io.File dir = new java.io.File("target/reproduction-fixtures");
+            dir.mkdirs();
+            String slug = name.toLowerCase().replaceAll("[^a-z0-9]+", "_");
+            java.nio.file.Files.writeString(new java.io.File(dir, slug + ".json").toPath(), jsonPayload);
+            java.nio.file.Files.writeString(new java.io.File(dir, slug + ".toon").toPath(), toonPayload);
+            java.nio.file.Files.writeString(new java.io.File(dir, slug + ".jdogo_std").toPath(), jdogoStandardPayload);
+            java.nio.file.Files.writeString(new java.io.File(dir, slug + ".jdogo_opt").toPath(), jdogoOptimizedPayload);
+        } catch (Exception ignored) {}
 
         return new BenchmarkResultRow(name, jsonTokens, toonTokens, jdogoStandardTokens, jdogoOptimizedTokens, winVsToon);
     }
