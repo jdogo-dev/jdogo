@@ -42,9 +42,20 @@
 
 ---
 
-## 3. Go / No-Go Decision
+## 3. Go / No-Go Decision & Mandatory GA Gates
 
-**Recommendation:** **GO FOR JDOGO 2.1.0-RC1 (DEVELOPER PREVIEW)**  
-- Core serialization, token optimization, streaming performance, and LLM comprehension are 100% verified.
-- All 31 Maven modules, Python SDK, and TypeScript SDK pass all tests.
-- Proceed to tag `v2.1.0-RC1` as a Developer Preview; keep GA on hold until community developer feedback and polyglot fuzz testing cycles complete.
+**Recommendation:** **GO FOR JDOGO 2.1.0-RC1 (DEVELOPER PREVIEW)** | **HOLD ON PRODUCTION GA**
+
+### Developer Preview Readiness (RC1 = GO):
+- Core serialization, ASM compilation, streaming performance, and exact BPE tokenization are 100% verified across 31 Maven modules.
+- 200/200 lossless roundtrip conformance confirmed.
+- Verified 33.4% token reduction vs TOON 2.0.9 on the 800-row benchmark suite.
+- Initial model comprehension verified (20/20 on small prompts across 5 engines).
+- Accuracy-Aware Selection Policy implemented (`OptimizationPolicy.ACCURACY_FIRST`) to safeguard against dictionary index shifts on large tables.
+
+### Mandatory Gates for Production GA (HOLD):
+1. **Comprehension Accuracy Parity at Scale**: Prove 100% accuracy parity with JSON and TOON across complex 100+, 500+, and 1,000+ row datasets.
+2. **True Billed Cost Advantage**: Demonstrate lower provider-billed cost per correct answer across all target models without comprehension degradation.
+3. **Cross-Language Interoperability Verification**: Validate decode throughput and dictionary payload parsing across Java, Python, and TypeScript.
+4. **Community & Independent Adoption**: Incorporate feedback from developers running JDogo on their own domain datasets.
+
