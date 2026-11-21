@@ -466,7 +466,7 @@ public class LLMEvaluationHarness {
             }
 
             String escapedPrompt = StringEscapeUtils.escape(prompt);
-            String jsonPayload = "{\"model\":\"" + resolvedModel + "\",\"messages\":[{\"role\":\"user\",\"content\":\"" + escapedPrompt + "\"}],\"temperature\":0.0}";
+            String jsonPayload = "{\"model\":\"" + resolvedModel + "\",\"messages\":[{\"role\":\"user\",\"content\":\"" + escapedPrompt + "\"}],\"temperature\":0.0,\"max_tokens\":100}";
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(endpoint))
@@ -555,6 +555,50 @@ public class LLMEvaluationHarness {
         @Override public boolean isAvailable() { return apiKey != null && !apiKey.isBlank(); }
         @Override public LLMResponse executePrompt(String prompt, String targetModel) {
             return new LLMResponse("GEMINI_CALL_SIMULATED", 0, 0, 90L, false);
+        }
+    }
+
+    public static class OpenCodeCliAdapter implements LLMProviderAdapter {
+        private final String cliPath;
+        private final String defaultModel;
+
+        public OpenCodeCliAdapter(String model) {
+            this("/home/genius/.config/ai.opencode.desktop/cli/2.3.2-x64/opencode-cli", model);
+        }
+
+        public OpenCodeCliAdapter(String cliPath, String defaultModel) {
+            this.cliPath = cliPath;
+            this.defaultModel = defaultModel != null ? defaultModel : "opencode/beam-free";
+        }
+
+        @Override public String providerName() { return "OpenCode (" + defaultModel + ")"; }
+        @Override public boolean isAvailable() { return new java.io.File(cliPath).exists(); }
+
+        @Override
+        public LLMResponse executePrompt(String prompt, String targetModel) throws Exception {
+            long startTime = System.currentTimeMillis();
+            String chosenModel = targetModel != null && !targetModel.isBlank() && !targetModel.contains("gpt-4o")
+                    ? targetModel : this.defaultModel;
+
+            ProcessBuilder pb = new ProcessBuilder(cliPath, "run", "--model", chosenModel, prompt);
+            pb.redirectErrorStream(true);
+            Process proc = pb.start();
+            proc.getOutputStream().close();
+
+            StringBuilder sb = new StringBuilder();
+            try (var reader = new java.io.BufferedReader(new java.io.InputStreamReader(proc.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    if (!line.startsWith("> build ·")) {
+                        sb.append(line).append("\n");
+                    }
+                }
+            }
+            proc.waitFor(30, java.util.concurrent.TimeUnit.SECONDS);
+            long latency = System.currentTimeMillis() - startTime;
+            String content = sb.toString().trim();
+
+            return new LLMResponse(content, 0, 0, latency, false);
         }
     }
 }
