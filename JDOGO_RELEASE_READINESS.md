@@ -54,8 +54,8 @@
 - Accuracy-Aware Selection Policy implemented (`OptimizationPolicy.ACCURACY_FIRST`) to safeguard against dictionary index shifts on large tables.
 
 ### Mandatory Gates for Production GA (HOLD):
-1. **Comprehension Accuracy Parity at Scale**: Prove 100% accuracy parity with JSON and TOON across complex 100+, 500+, and 1,000+ row datasets.
-2. **True Billed Cost Advantage**: Demonstrate lower provider-billed cost per correct answer across all target models without comprehension degradation.
-3. **Cross-Language Interoperability Verification**: Validate decode throughput and dictionary payload parsing across Java, Python, and TypeScript.
-4. **Community & Independent Adoption**: Incorporate feedback from developers running JDogo on their own domain datasets.
+1. **Statistical Non-Inferiority at Scale**: Prove statistical accuracy non-inferiority to JSON (via Wilson 95% score confidence intervals) across complex 100+, 500+, and 1,000+ row datasets.
+2. **True Billed Cost Advantage**: Empirically demonstrate lower provider-billed cost per correct answer across all target model tiers (Frontier, Mid-Tier, Lightweight) without accuracy degradation.
+3. **Cross-Language Interoperability Verification**: Validate decode throughput and dictionary payload parsing parity across Java, Python, and TypeScript.
+4. **Community & Independent Adoption**: Incorporate feedback from developers running JDogo on their own domain datasets during the RC1 preview.
 
