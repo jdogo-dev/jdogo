@@ -56,8 +56,10 @@
 - Permanent GA validation framework deployed: `PermanentNonInferiorityBenchmark.java`.
 
 ### Mandatory Gates for Production GA (HOLD):
-1. **Formal Paired Non-Inferiority at Scale**: Prove statistical non-inferiority to JSON ($\text{Lower 95\% CI}(A_{\text{JDogo}} - A_{\text{JSON}}) > -0.05$) across multi-scale 100, 500, and 1,000 row datasets with $N \ge 30-100$ independent trials per model family.
-2. **True Billed Cost Advantage**: Empirically demonstrate lower provider-billed cost per correct answer across all target model tiers (Frontier, Mid-Tier, Lightweight) without accuracy degradation.
+1. **Formal Paired Non-Inferiority at Scale**: Prove statistical non-inferiority to JSON ($\text{Lower 95\% CI}(A_{\text{JDogo}} - A_{\text{JSON}}) > -\Delta$) using Newcombe Method 10 for paired contingency tables. Under zero observed regressions against JSON, power-based minimum sample size thresholds are:
+   - **Standard Margin ($\Delta = 0.05$)**: $N \ge 59$ concordant pairs (1-sided 95% exact) or $N \ge 72$ (2-sided 95% CI).
+   - **Strict Margin ($\Delta = 0.02$)**: $N \ge 149$ concordant pairs (1-sided 95% exact) or $N \ge 183$ (2-sided 95% CI).
+2. **True Billed Cost Advantage Across Multiple Commercial Models**: Empirically demonstrate lower provider-billed cost per correct answer across Google Gemini, Anthropic Claude, and OpenAI GPT-4o tiers on 100, 500, and 1,000 row datasets.
 3. **Cross-Language Interoperability Verification**: Validate decode throughput and dictionary payload parsing parity across Java, Python, and TypeScript.
 4. **Community & Independent Adoption**: Incorporate feedback from developers running JDogo on their own domain datasets during the RC1 developer preview.
 

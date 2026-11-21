@@ -39,6 +39,12 @@ public class MultiModelBenchmarkTest {
 
     @Test
     public void testLiveMultiModelComprehension() {
+        boolean liveEval = Boolean.getBoolean("benchmark.live");
+        if (!liveEval) {
+            System.out.println("Skipping live multi-model benchmark in standard offline build (enable with -Dbenchmark.live=true)");
+            return;
+        }
+
         String apiKey = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
         if (apiKey == null || apiKey.isBlank()) {
             apiKey = OPENROUTER_KEY;
