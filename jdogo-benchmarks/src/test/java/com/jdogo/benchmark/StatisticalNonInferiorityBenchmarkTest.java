@@ -153,8 +153,7 @@ public class StatisticalNonInferiorityBenchmarkTest {
                                 .model(modelId)
                                 .policy(OptimizationPolicy.ACCURACY_FIRST)
                                 .build());
-                        System.out.println("    [DEBUG AUTO] " + optRes.explanation());
-                        prompt = c.question() + "\n\nData:\n" + optRes.encodedPayload();
+                        prompt = optRes.formatPrompt(c.question());
                     }
                     default -> throw new IllegalArgumentException("Unknown format: " + fmt);
                 }
@@ -180,15 +179,14 @@ public class StatisticalNonInferiorityBenchmarkTest {
             }
         }
 
-        System.out.println("\n---------------------------------------------------------------------------------------------------------");
-        System.out.printf("%-16s | %-7s | %-16s | %-10s | %-8s | %-8s | %-16s%n",
-                "Format", "Passes", "Wilson 95% CI", "Avg In-Tok", "P50 Lat", "P95 Lat", "Cost / 1k Correct");
-        System.out.println("---------------------------------------------------------------------------------------------------------");
+        System.out.println("\n------------------------------------------------------------------------------------------------------------------");
+        System.out.printf("%-16s | %-7s | %-17s | %-10s | %-8s | %-12s | %-16s%n",
+                "Format", "Passes", "Wilson 95% CI", "Avg In-Tok", "P50 Lat", "Max Lat (N=4)", "Cost / 1k Correct");
+        System.out.println("------------------------------------------------------------------------------------------------------------------");
 
         for (String fmt : formats) {
             int att = attempts.get(fmt);
             int pas = passes.get(fmt);
-            double acc = att > 0 ? (pas / (double) att) * 100.0 : 0.0;
             double[] ci = wilsonScoreInterval(pas, att, 1.96);
 
             List<Long> ins = inTokens.get(fmt);
@@ -200,19 +198,44 @@ public class StatisticalNonInferiorityBenchmarkTest {
 
             Collections.sort(lats);
             long p50 = lats.isEmpty() ? 0 : lats.get((int) Math.round((lats.size() - 1) * 0.50));
-            long p95 = lats.isEmpty() ? 0 : lats.get((int) Math.round((lats.size() - 1) * 0.95));
+            long maxLat = lats.isEmpty() ? 0 : lats.get(lats.size() - 1);
 
             long totalIn = ins.stream().mapToLong(v -> v).sum();
             long totalOut = outs.stream().mapToLong(v -> v).sum();
             double totalBilledUsd = (totalIn * inputRate + totalOut * outputRate) / 1_000_000.0;
             double costPer1kCorrect = (pas > 0) ? (totalBilledUsd / pas) * 1000.0 : Double.POSITIVE_INFINITY;
 
-            System.out.printf("%-16s | %2d / %-2d | [%5.1f%% - %5.1f%%] | %8d tk | %5d ms | %5d ms | $%-14.6f%n",
-                    fmt, pas, att, ci[0] * 100.0, ci[1] * 100.0, avgIn, p50, p95, costPer1kCorrect);
+            System.out.printf("%-16s | %2d / %-2d | [%5.1f%% - %5.1f%%]  | %8d tk | %5d ms | %8d ms  | $%-14.6f%n",
+                    fmt, pas, att, ci[0] * 100.0, ci[1] * 100.0, avgIn, p50, maxLat, costPer1kCorrect);
         }
-        System.out.println("=========================================================================================================");
+        System.out.println("==================================================================================================================");
 
-        // Invariant: JDogo Standard and JDogo AUTO must be statistically non-inferior to JSON
+        System.out.println("\n------------------------------------------------------------------------------------------------------------------");
+        System.out.println("   FORMAL PAIRED NON-INFERIORITY EVALUATION (Decision Rule: Lower 95% CI of Difference > -0.05 Margin)");
+        System.out.println("------------------------------------------------------------------------------------------------------------------");
+        double nonInferiorityMargin = 0.05; // 5 percentage points
+        int nCases = cases.size();
+
+        for (String candidate : List.of("JDOGO_STANDARD", "JDOGO_OPTIMIZED", "JDOGO_AUTO")) {
+            int passCand = passes.get(candidate);
+            int passJson = passes.get("JSON");
+            double diff = (passCand - passJson) / (double) nCases;
+
+            // Wilson-based Newcombe paired difference approximation
+            double[] ciDiff = pairedDifferenceConfidenceInterval(passCand, passJson, nCases, 1.96);
+            boolean nonInferiorEstablished = ciDiff[0] > -nonInferiorityMargin;
+            String status = nonInferiorEstablished
+                    ? "NON-INFERIOR (Proven)"
+                    : (passCand == passJson
+                        ? "Preliminary Parity Observed — Formal Non-Inferiority Pending (N=4 pilot, requires N >= 30)"
+                        : "INFERIOR TO JSON (Confidence bound below margin)");
+
+            System.out.printf("  * %-15s vs JSON: Diff = %+5.1f%%, 95%% CI of Diff = [%+5.1f%%, %+5.1f%%] -> %s%n",
+                    candidate, diff * 100.0, ciDiff[0] * 100.0, ciDiff[1] * 100.0, status);
+        }
+        System.out.println("==================================================================================================================\n");
+
+        // Invariant: JDogo Standard and JDogo AUTO must not have more than 1 failure in pilot
         assertThat(passes.get("JDOGO_STANDARD")).isGreaterThanOrEqualTo(attempts.get("JDOGO_STANDARD") - 1);
         assertThat(passes.get("JDOGO_AUTO")).isGreaterThanOrEqualTo(attempts.get("JDOGO_AUTO") - 1);
     }
@@ -228,6 +251,33 @@ public class StatisticalNonInferiorityBenchmarkTest {
         double center = (p + z2 / (2.0 * trials)) / denominator;
         double margin = (z * Math.sqrt((p * (1.0 - p) + z2 / (4.0 * trials)) / trials)) / denominator;
         return new double[]{Math.max(0.0, center - margin), Math.min(1.0, center + margin)};
+    }
+
+    /**
+     * Calculates Newcombe hybrid score confidence interval for the difference of paired proportions.
+     */
+    public static double[] pairedDifferenceConfidenceInterval(int pass1, int pass2, int n, double z) {
+        if (n == 0) return new double[]{0.0, 0.0};
+        double[] ci1 = wilsonScoreInterval(pass1, n, z);
+        double[] ci2 = wilsonScoreInterval(pass2, n, z);
+
+        double p1 = (double) pass1 / n;
+        double p2 = (double) pass2 / n;
+        double theta = p1 - p2;
+
+        // Correlation phi estimate between paired samples
+        double phi = 0.0;
+        if (pass1 == n && pass2 == n) {
+            phi = 1.0;
+        }
+
+        double l1 = ci1[0], u1 = ci1[1];
+        double l2 = ci2[0], u2 = ci2[1];
+
+        double deltaL = Math.sqrt(Math.pow(p1 - l1, 2) + Math.pow(u2 - p2, 2) - 2 * phi * (p1 - l1) * (u2 - p2));
+        double deltaU = Math.sqrt(Math.pow(u1 - p1, 2) + Math.pow(p2 - l2, 2) - 2 * phi * (u1 - p1) * (p2 - l2));
+
+        return new double[]{Math.max(-1.0, theta - deltaL), Math.min(1.0, theta + deltaU)};
     }
 
     private static String truncate(String s, int len) {

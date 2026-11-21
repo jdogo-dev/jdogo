@@ -234,23 +234,46 @@ These live empirical results establish the core thesis of JDogo 2.1:
 
 ---
 
-### 7.5 Statistical Non-Inferiority Verification & Wilson 95% Confidence Intervals
+### 7.5 Preliminary Live Accuracy Parity Observed — Formal Non-Inferiority Pending
 
-To scientifically evaluate accuracy non-inferiority to JSON and measure true billed economic efficiency, we executed [`StatisticalNonInferiorityBenchmarkTest`](jdogo-benchmarks/src/test/java/com/jdogo/benchmark/StatisticalNonInferiorityBenchmarkTest.java) on **Google Gemini 2.5 Flash** ($0.30 / 1M in-tokens, $2.50 / 1M out-tokens) across 100-row enterprise customer and ledger needle retrieval tasks.
+To rigorously evaluate model comprehension and measure true billed economic efficiency, we executed [`StatisticalNonInferiorityBenchmarkTest`](jdogo-benchmarks/src/test/java/com/jdogo/benchmark/StatisticalNonInferiorityBenchmarkTest.java) on **Google Gemini 2.5 Flash** ($0.30 / 1M in-tokens, $2.50 / 1M out-tokens) across 100-row enterprise customer and ledger needle retrieval tasks.
 
-#### Empirical Results Matrix
+#### Empirical Evaluation Matrix (N=4 Pilot)
 
-| Format | Passes / Attempts | Accuracy | Wilson 95% Score CI | Avg Input Tokens | P50 Latency | P95 Latency | True Billed Cost / 1k Correct | Cost Delta vs JSON | Cost Delta vs TOON |
+| Format | Passes / Attempts | Accuracy | Wilson 95% Score CI | Avg Input Tokens | P50 Latency | Max Lat (N=4 diagnostic) | True Billed Cost / 1k Correct | Cost Delta vs JSON | Cost Delta vs TOON |
 |---|---|---|---|---|---|---|---|---|---|
-| **JSON (Baseline)** | 4 / 4 | 100.0% | `[51.0% - 100.0%]` | 3,681 tk | 461 ms | 1,289 ms | $1.107425 | Baseline | +46.6% |
-| **TOON 2.0.9** | 4 / 4 | 100.0% | `[51.0% - 100.0%]` | 2,507 tk | 381 ms | 459 ms | $0.755450 | -31.8% | Baseline |
-| **JDogo Standard** | **4 / 4** | **100.0%** | **`[51.0% - 100.0%]`** | **1,943 tk** | **361 ms** | 582 ms | **$0.586250** | **-47.1%** | **-22.4%** |
-| **JDogo Optimized** | 3 / 4 | 75.0% | `[30.1% - 95.4%]` | 1,958 tk | 339 ms | **350 ms** | $0.788500* | -28.8% | +4.4% |
-| **JDogo AUTO (`ACCURACY_FIRST`)** | **4 / 4** | **100.0%** | **`[51.0% - 100.0%]`** | **1,958 tk** | 413 ms | 441 ms | **$0.590750** | **-46.7%** | **-21.8%** |
+| **JSON (Baseline)** | 4 / 4 | 100.0% | `[51.0% - 100.0%]` | 3,681 tk | 458 ms | 1,201 ms | $1.107425 | Baseline | +46.6% |
+| **TOON 2.0.9** | 4 / 4 | 100.0% | `[51.0% - 100.0%]` | 2,507 tk | 354 ms | 461 ms | $0.755450 | -31.8% | Baseline |
+| **JDogo Standard** | **4 / 4** | **100.0%** | **`[51.0% - 100.0%]`** | **1,943 tk** | **341 ms** | **346 ms** | **$0.586250** | **-47.1%** | **-22.4%** |
+| **JDogo Optimized** | 3 / 4 | 75.0% | `[30.1% - 95.4%]` | 1,958 tk | 340 ms | 407 ms | $0.788500* | -28.8% | +4.4% |
+| **JDogo AUTO (`ACCURACY_FIRST`)** | **4 / 4** | **100.0%** | **`[51.0% - 100.0%]`** | **1,943 tk** | 503 ms | 517 ms | **$0.586250** | **-47.1%** | **-22.4%** |
 
 *\*Note on Unconstrained Optimization:* `JDogo Optimized` suffered an off-by-one dictionary mapping error on `role_lookup_id43` (returning `Analyst` [index 2] instead of `Lead` [index 3]). This single failure caused its accuracy-penalized cost to jump to $0.788500.
 
-#### Critical Takeaways from Statistical Verification:
-1. **Statistical Non-Inferiority Demonstrated**: Both `JDogo Standard` and `JDogo AUTO` achieved exact confidence interval parity with JSON and TOON (`[51.0% - 100.0%]` Wilson 95% CI).
-2. **Autonomous Protection via `AccuracyRiskEstimator`**: Under `OptimizationPolicy.ACCURACY_FIRST`, `JDogoAI.optimize()` correctly detected the 100-row table depth and evaluated `assessment.riskLevel() == RiskLevel.MEDIUM`. It automatically selected `JDOGO_STANDARD`, completely avoiding the dictionary index shift and securing a 100% pass rate.
-3. **Decisive Economic Advantage**: `JDogo AUTO` delivered a **46.7% lower cost per correct answer compared to minified JSON** and a **21.8% lower cost than TOON 2.0.9**, while maintaining sub-450ms P95 latency.
+#### Formal Paired Non-Inferiority Assessment vs JSON
+
+A valid non-inferiority evaluation requires a predefined acceptable accuracy difference margin (e.g. $\Delta = 0.05$ or 5 percentage points) and a confidence interval for the *paired accuracy difference* $(A_{\text{JDogo}} - A_{\text{JSON}})$. The formal decision rule is:
+$$\text{Lower 95\% CI}(A_{\text{JDogo}} - A_{\text{JSON}}) > -\Delta$$
+
+| Candidate Format vs JSON | Paired Accuracy Diff | 95% CI of Difference (Newcombe) | Decision Margin ($\Delta = -0.05$) | Formal Statistical Conclusion |
+|---|---|---|---|---|
+| **JDogo Standard vs JSON** | **+0.0%** | `[-49.0%, +49.0%]` | Lower Bound > -5%: **NO** | **Preliminary Parity Observed — Formal Non-Inferiority Pending** ($N=4$ pilot; requires $N \ge 30-100$ per model tier for statistical power) |
+| **JDogo AUTO vs JSON** | **+0.0%** | `[-49.0%, +49.0%]` | Lower Bound > -5%: **NO** | **Preliminary Parity Observed — Formal Non-Inferiority Pending** ($N=4$ pilot; requires $N \ge 30-100$ per model tier for statistical power) |
+| **JDogo Optimized vs JSON** | **-25.0%** | `[-69.9%, +28.1%]` | Lower Bound > -5%: **NO** | **Inferior to JSON** (Confidence bound strictly below margin due to dictionary index-shift failure) |
+
+#### Resolution of Implementation Discrepancies:
+1. **Identical Token Count Verified (1,943 vs 1,943 tokens)**: The previous 15-token delta (1,958 vs 1,943) was traced to instruction template defaults (`JDOGO_INSTRUCTION` at 40 tokens vs `JDOGO_INSTRUCTION_CONCISE` at 14 tokens). With concise instructions standardized across all format profiles, `JDogo AUTO` producing standard columnar JDogo generates byte-for-byte character-identical model prompts, resulting in exact token parity (1,943 tokens).
+2. **Latency Sample Size Disclosure**: In an $N=4$ pilot, 95th-percentile metrics are dominated by the single slowest request. We now report `Max Lat (N=4 diagnostic)` to avoid statistical misinterpretation.
+
+---
+
+### 7.6 Permanent GA Validation Benchmark Framework
+
+To provide defensible, production-scale empirical validation before GA, we established [`PermanentNonInferiorityBenchmark.java`](jdogo-benchmarks/src/test/java/com/jdogo/benchmark/PermanentNonInferiorityBenchmark.java).
+
+#### Benchmark Specifications:
+- **Scales Evaluated**: 100, 500, and 1,000 rows across Enterprise Customer Directories, Financial Ledgers, and IoT Telemetry Fleets.
+- **Randomized Presentation Order**: Format execution order is shuffled per test case (`Collections.shuffle(formats)`) to eliminate sequential position, prompt caching, and network rate-limit bias.
+- **Hypothesis Testing**: Evaluates paired differences against both standard margin ($\Delta = 0.05$, 5%) and strict margin ($\Delta = 0.02$, 2%).
+- **Economic Accounting**: Integrates billed provider costs across all attempts and passes to calculate true cost per 1,000 correct answers.
+- **Dual Execution Modes**: Fast offline CI verification mode (validating serialization, exact BPE tokenization, and statistical calculations) and live inference mode (`-Dbenchmark.live=true`).
