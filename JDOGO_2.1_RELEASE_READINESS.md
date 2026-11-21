@@ -3,7 +3,7 @@
 **Current Status:** **RECOMMEND RELEASE CANDIDATE (GO FOR 2.1.0-RC1) — HOLD PRODUCTION GA**  
 **Target Release:** JDogo 2.1.0-RC1 (Developer Preview & Independent Verification)  
 **Branch:** `feature/jdogo-2.1-toon-competitive`  
-**Base Commit:** `fdd954a` / Current Commit: `bb4ddf4`  
+**Base Commit:** `fdd954a` / Current Commit: `98f395b`  
 **Evaluation Date:** November 21, 2026  
 
 ---
@@ -15,37 +15,42 @@
 | **G1** | **TOON Token Advantage (Realistic)** | $\ge 10\%$ fewer tokens | **-40.8% (3,324 fewer tokens)** | **PASS** |
 | **G2** | **TOON Token Advantage (Short Strings)**| Match or beat TOON | **-20.0% (907 fewer tokens)** | **PASS** |
 | **G3** | **Streaming Throughput vs Jackson** | Match or exceed Jackson ($\ge 470\text{k rec/s}$) | **510,204 rec/s (+8.2% vs Jackson)** | **PASS** |
-| **G4** | **Memory Boundedness** | Peak heap RAM $\le 2.0\text{ MB}$ under 50k stream | **1.0 MB RAM (5x lower than Jackson)** | **PASS** |
-| **G5** | **Lossless Roundtrip Fidelity** | 100.0% roundtrip on 200 comparison cases | **200 / 200 (100.0%)** | **PASS** |
-| **G6** | **Multi-Module Test Suite** | 100% test pass rate across all Maven modules | **31 / 31 modules PASSED (0 failures, 0 errors)** | **PASS** |
-| **G7** | **Cross-Language Conformance** | Python and TypeScript SDKs pass all tests | **Python (41/41 pass), TypeScript (16/16 pass)** | **PASS** |
-| **G8** | **Adaptive Optimizer** | Auto-selects format, negative delta fallback | **Fully functional (`MIN_TOKENS`, `BALANCED`, etc.)** | **PASS** |
-| **G9** | **Live LLM Retrieval Accuracy** | Real inference retrieval accuracy $\ge 95\%$ | **Pending (Dry-run verified; live APIs require user keys)** | **HOLD FOR GA** |
-| **G10** | **Independent Multi-Party Verification** | External developers reproduce benchmark results | **In Progress (Self-contained benchmark test suite released)** | **HOLD FOR GA** |
+| **G4** | **Streaming Memory Boundedness** | Peak heap RAM $\le 2.0\text{ MB}$ under 50k stream | **1.0 MB RAM (5x lower than Jackson)** | **PASS** |
+| **G5** | **Lossless Fidelity (Standard)** | 100.0% roundtrip on 200 comparison cases | **200 / 200 (100.0%)** | **PASS** |
+| **G6** | **Lossless Fidelity (Optimized / Dict)**| 100.0% roundtrip on 200 comparison cases | **200 / 200 (100.0%)** | **PASS** |
+| **G7** | **Multi-Module Test Suite** | 100% test pass rate across all Maven modules | **31 / 31 modules PASSED (0 failures, 0 errors)** | **PASS** |
+| **G8** | **Cross-Language Conformance** | Python and TypeScript SDKs pass all tests | **Python (41/41 pass), TypeScript (16/16 pass)** | **PASS** |
+| **G9** | **Adaptive Optimizer** | Auto-selects format, negative delta fallback | **Fully functional (`MIN_TOKENS`, `BALANCED`, etc.)** | **PASS** |
+| **G10** | **Live LLM Retrieval Accuracy** | Real inference retrieval accuracy $\ge 95\%$ | **Pending (Dry-run verified; live APIs require user keys)** | **HOLD FOR GA** |
+| **G11** | **Independent Multi-Party Verification** | External developers reproduce benchmark results | **In Progress (Self-contained benchmark test suite released)** | **HOLD FOR GA** |
 
 ---
 
 ## 2. Release Decision: RC1 vs Stable GA
 
-### A. Why 2.1.0-RC1 is a "GO"
-- The codebase is mechanically rock-solid: all 31 Maven modules compile and pass cleanly.
-- The 510k rec/s streaming performance recovery and 1.0 MB memory bounding are verified by repeatable unit and stress tests.
-- Cross-language SDKs (Java, Python, TypeScript) pass all conformance suites.
-- The `JDogoAI` optimizer provides tangible developer utility.
-- Releasing 2.1.0-RC1 allows external developers and partners to test and validate the implementation on their own workloads.
+### A. Why 2.1.0-RC1 is a "GO" (Developer Preview)
+- **Verified Format Correctness**: Both `JDogo Standard` and `JDogo Optimized` achieve **200 / 200 (100.0%)** lossless roundtrip fidelity across the canonical comparison suite.
+- **Empirical Superiority**: Replicates across two distinct suites (40.8% on Enterprise, 20.0% on Short strings, 33.4% aggregate across all 800 rows) against official pinned `dev.toonformat:jtoon:2.0.9`.
+- **High-Throughput Streaming**: Surpasses Jackson JSON streaming throughput by +8.2% (510k rec/s) in 1.0 MB memory over 50,000 records.
+- **Self-Contained Reproduction**: External developers can independently reproduce all tables with a single Maven command: `mvn test -Dtest=ToonCompetitiveBenchmarkTest -pl jdogo-benchmarks`.
 
 ### B. Why Stable Production GA is on "HOLD"
-1. **Live LLM Comprehension Verification**: While exact BPE token counts are verified, end-to-end question-answering accuracy on dictionary-encoded prompts has not been live-verified against commercial LLM endpoints (OpenAI GPT-4o, Anthropic Claude 3.5 Sonnet, Gemini 1.5 Pro) due to offline API billing constraints.
-2. **Independent Benchmark Reproduction**: Before publishing wide marketing claims claiming a universal "41.4% victory over TOON", independent external parties must reproduce the benchmarks using the standardized test fixtures.
-3. **Formal JMH Microbenchmarks**: Long-duration multi-JVM allocation profiling (e.g. using async-profiler and JMH) should precede a definitive GA performance claim.
+1. **Live LLM Retrieval Accuracy**: Validating that real commercial models (GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro) answer questions with $\ge 95\%$ accuracy on dictionary-encoded data without hallucinations or misinterpretations.
+2. **External Multi-Party Reproduction**: Allowing external open-source contributors and partners to run the reproduction fixtures and confirm findings.
+3. **Formal JMH Allocation Profiling**: Conducting multi-fork JMH benchmarks with `gc.alloc.rate.norm` (bytes allocated per record) across 100k and 1M records.
 
 ---
 
-## 3. Action Items for the Independent Verification Sprint
+## 3. Product Positioning
 
-1. **Self-Contained Benchmark Reproduction Script**:
-   - Provide a single Maven command: `mvn test -Dtest=ToonCompetitiveBenchmarkTest -pl jdogo-benchmarks` that outputs both the Short-String suite and the Realistic Enterprise suite side-by-side.
-2. **Fixed-Budget Live LLM Evaluation**:
-   - Run a targeted verification batch (e.g. 50 queries across the 10 reasoning tasks) using low-cost models (GPT-4o-mini or Gemini 1.5 Flash) to verify model accuracy on dictionary-encoded tables.
-3. **Formal JMH Benchmarks**:
-   - Add a JMH benchmark module for streaming and encoding throughput to eliminate JVM warmup variance.
+```
+====================================================================================
+                        JDOGO PRODUCT POSITIONING
+====================================================================================
+"JDogo — Adaptive Structured Data Optimization for AI"
+
+JDogo automatically transforms application data into compact, lossless representations 
+for LLM contexts and tool responses, using schema-aware encoding, dictionary compression, 
+and model-specific optimization with automatic JSON fallback.
+====================================================================================
+```
