@@ -58,7 +58,7 @@ OptimizationResult result = JDogoAI.optimize(data, OptimizationOptions.builder()
 
 ### B. High-Performance Lock-Free Streaming Pipeline (`JDogoStreamWriter`)
 To recover from earlier 2.0 throughput deficits and surpass Jackson JSON, the streaming layer was re-architected:
-1. **Elimination of Monitor Locks**: Removed per-row `synchronized` contention, allowing concurrent pipelines or dedicated worker threads to stream without synchronization penalties.
+1. **Elimination of Monitor Locks**: Removed per-row `synchronized` contention, eliminating monitor locking overhead for dedicated pipeline threads. Following standard JVM I/O patterns (e.g. `java.io.BufferedWriter`, Jackson `JsonGenerator`), each writer instance is designed for single-thread stream execution, achieving non-blocking maximum throughput.
 2. **Direct Primitive Formatting**: Specialized `formatInt(int)` and `formatLong(long)` routines write characters directly into output buffers without allocating temporary `java.lang.String` or `java.lang.Integer` objects.
 3. **Zero-Intermediate String Path**: `writeDirectString(String)` traverses the string in-place, escaping delimiters on-the-fly and writing directly to the underlying `Writer`.
 4. **Bounded Heap Footprint**: Data is flushed periodically without ever accumulating row collections in memory, strictly bounding heap usage to **1.0 MB** regardless of dataset length (tested up to 1,000,000 rows).

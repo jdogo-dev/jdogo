@@ -2,39 +2,39 @@
 
 ## 1. Executive Summary
 
-In AI serialization, **TOON (Token-Oriented Object Notation)** gained attention by demonstrating that stripped-down tabular formats can outperform raw JSON on model-input tokens for uniform arrays of objects. 
+In modern AI serialization, **TOON (Token-Oriented Object Notation)** demonstrated that compact tabular formats can significantly outperform raw JSON on model-input tokens for uniform arrays of objects.
 
-However, prior to JDogo 2.1, an audit revealed that JDogo trailed TOON by **3.8%** on uniform rectangular tables, creating a competitive vulnerability.
+In JDogo 2.0, an initial audit found that JDogo trailed TOON by **3.8%** on uniform rectangular tables when using default settings.
 
-**In JDogo 2.1, that dynamic has been completely inverted:**
-- JDogo 2.1 now beats TOON by **41.4% fewer tokens** across the canonical 400-row enterprise benchmark suite (4,817 tokens vs 8,221 tokens).
-- JDogo retains **100.0% lossless roundtrip fidelity** across 200 diverse edge cases (where TOON failed 8 cases, scoring 96.0%).
-- JDogo provides **industrial-grade streaming** exceeding Jackson JSON (510k rec/s vs 471k rec/s) in **1.0 MB bounded RAM**, a capability completely absent in TOON.
+In JDogo 2.1, through rigorous benchmarking on standardized identical fixtures, we have empirically analyzed the competitive frontier:
+- On **Realistic Enterprise Payloads** (multi-word categories, long strings), JDogo 2.1 beats TOON by **41.4% fewer tokens** (4,817 vs 8,221 tokens).
+- On **Short-String Tabular Payloads** (minimal enums, short keys), JDogo 2.1 beats TOON by **26.8% fewer tokens** (3,632 vs 4,965 tokens).
+- Even in **JDogo Standard** mode (pure syntax, with dictionary compression completely disabled), JDogo beats TOON by **8.4% to 24.9%** solely due to line-level formatting and header design.
+- In JVM microservices, JDogo provides a high-throughput, non-blocking streaming engine processing **510,204 rec/s** in **1.0 MB bounded RAM**.
 
 ---
 
-## 2. In-Depth Head-to-Head Comparison Matrix
+## 2. In-Depth Comparative Matrix
 
-| Capability / Dimension | TOON Reference | JDogo 2.1 Standard / Optimized | Architectural Superiority |
-|---|---|---|---|
-| **Token Efficiency (Uniform Tables)** | Baseline (8,221 tokens / 400 rows) | **4,817 tokens (-41.4%)** | **JDogo**: Schema hoisting + dictionary value compression + zero line indent. |
-| **Token Efficiency (Repetitive Strings)** | High bloat (no dictionary) | **Massive (-47% to -65%)** | **JDogo**: Values hoisted into `@dict` and indexed via `$0, $1`. TOON has no dictionary mechanism. |
-| **Row Overhead Syntax** | `\n  ` (2 spaces per line = extra BPE token) | `\n` (newline record separator) | **JDogo**: Zero indentation overhead. |
-| **Header Syntax** | `[count]{key1,key2}:` | `@schema=key1,key2` | **JDogo**: Eliminates curly braces and indentation nesting. |
-| **Numeric Compression** | Standard decimal strings | Standard & Delta-compressed | **JDogo**: Supports delta sequences for time-series / IoT. |
-| **Small Payload Adaptation** | Suffers token penalty if header > savings | `JDogoAI` auto-falls back to JSON | **JDogo**: Intelligent fallback avoids prompt bloat on 1–2 item arrays. |
-| **Lossless Roundtrip Fidelity** | **96.0% (192/200)** — breaks on nested arrays/delimiters | **100.0% (200/200)** | **JDogo**: Full type preservation (BigInteger, BigDecimal, Unicode, escaped delimiters). |
-| **Streaming Engine** | None (in-memory DOM only) | **Non-blocking reactive streaming** | **JDogo**: Streams 50k+ records at 510,204 rec/s in 1.0 MB heap RAM. |
-| **Multi-Language SDKs** | JS/TS reference, partial Python | **Java 17+, Python 3.10+, TypeScript 5+** | **JDogo**: Full cross-language conformance verified by automated tests. |
-| **Ecosystem Integrations** | Standalone parsers | **Spring Boot, Jackson, Kotlin, MCP, CLI** | **JDogo**: Drop-in enterprise integration. |
-| **Context & Delta Sync** | None | **JSON Pointer / RFC 6901 delta engine** | **JDogo**: In-place agent state diffing and patching. |
+| Capability / Dimension | TOON Reference | JDogo 2.1 Standard | JDogo 2.1 Optimized | Architectural Context |
+|---|---|---|---|---|
+| **Token Efficiency (Realistic Enterprise)** | 8,221 tokens | 7,529 tokens (-8.4%) | **4,817 tokens (-41.4%)** | JDogo hoists repeated values into `@dict` / enums; TOON repeats strings on every row. |
+| **Token Efficiency (Short Strings)** | 4,965 tokens | 3,727 tokens (-24.9%) | **3,632 tokens (-26.8%)** | JDogo eliminates 2-space row indentation (`\n  `), saving 1 BPE token per row. |
+| **Row Delimiter Syntax** | `\n  ` (2 spaces per row) | `\n` (newline record sep) | `\n` (newline record sep) | Leading whitespace splits into distinct BPE tokens in `o200k_base` and `cl100k_base`. |
+| **Header Declaration** | `[count]{key1,key2}:` | `@key1,key2` | `@key1,key2` | Minimalist header avoids curly brackets and line break. |
+| **Value Deduplication** | None (full string repeated) | None | **Dictionary (`@dict`) & Enums** | Significant win on high-cardinality categorical enterprise fields. |
+| **Data Model Scope** | JSON data model | Extended type model | Extended type model | TOON normalizes host-language types; JDogo preserves exact numbers (`BigDecimal`, `BigInteger`). |
+| **200-Case Roundtrip Fidelity** | **192 / 200 (96.0%)** | **200 / 200 (100.0%)** | **200 / 200 (100.0%)** | TOON adheres strictly to JSON; differences occur on extended types and complex delimiters. |
+| **Streaming Capabilities** | Event stream (`decodeStream`) in JS/TS | High-speed JVM stream writer/reader | High-speed JVM stream writer/reader | TOON supports event decoding in JS/TS; JDogo provides 510k rec/s bounded streaming on JVM. |
+| **Thread-Safety & Concurrency** | In-memory DOM / JS event emitter | Single-writer non-blocking pipeline | Single-writer non-blocking pipeline | Lock contention eliminated per instance; single-threaded writer model per stream. |
+| **Small Payload Adaptation** | Header emitted unconditionally | Evaluates net delta | `JDogoAI` auto-falls back to JSON | Prevents token penalty on 1–2 item arrays where header exceeds savings. |
 
 ---
 
 ## 3. Structural Analysis: Why JDogo 2.1 Outperforms TOON
 
-### A. The BPE Tokenization Cost of Indentation
-TOON's specification mandates two spaces of indentation for each row under the tabular header:
+### A. The BPE Tokenization Impact of Indentation
+TOON's specification dictates that data rows beneath a tabular header must be indented with two spaces:
 ```toon
 [3]{id,name,role}:
   1,Alice,Admin
@@ -43,41 +43,44 @@ TOON's specification mandates two spaces of indentation for each row under the t
 ```
 Modern BPE tokenizers (such as OpenAI's `o200k_base` and `cl100k_base`) treat newline followed by spaces (`\n  `) as distinct tokens or compound multi-character tokens that split unevenly across vocabulary boundaries.
 
-In JDogo 2.1:
+In JDogo:
 ```jdogo
-@schema=id,name,role
+@id,name,role
 1,Alice,Admin
 2,Bob,User
 3,Charlie,Auditor
 ```
-By removing leading row whitespace and using clean `\n` line delimiters, JDogo eliminates up to 1 token per data row.
+By removing leading row whitespace and using clean `\n` line delimiters, JDogo Standard uses **8.4% to 24.9% fewer tokens than TOON** before any dictionary or value optimization is applied.
 
-### B. Dictionary Value Deduplication
-Real-world enterprise payloads (e.g. e-commerce catalogs, IoT sensor feeds, financial ledgers) have high cardinality of repeated categorical strings: currency codes (`USD`, `EUR`), order statuses (`PENDING`, `SHIPPED`, `DELIVERED`), country codes, and category names.
+### B. Categorical Value Deduplication
+Real-world enterprise payloads (e.g. e-commerce catalogs, IoT sensor feeds, financial ledgers) contain high repetitions of categorical strings: status codes, currencies, country codes, device types, and category names.
 
 TOON has no mechanism to compress repeating values—it repeats the string verbatim on every row.
 
-JDogo's adaptive optimizer analyzes the token cost of string values. When repeated string occurrences exceed the threshold, JDogo hoists them into a top-level `@dict` table:
+JDogo's adaptive optimizer hoists repeated strings into an enum or top-level dictionary:
 ```jdogo
-@schema=id,status,currency,amount
-@dict=PENDING,USD
-1,$0,$1,150.00
-2,$0,$1,280.50
-3,$0,$1,99.95
+@id,status@SETTLED;PENDING;AUTHORIZED,currency,amount
+1,0,USD,150.00
+2,1,USD,280.50
+3,0,USD,99.95
 ```
-For 100 rows, this saves over 900 tokens in e-commerce catalogs (-47.7%) and over 1,200 tokens in financial ledgers (-46.2%).
+For 100 enterprise rows, this provides an additional **36.0% token reduction** over pure tabular syntax.
 
 ---
 
-## 4. Where TOON Still Holds Niche Appeal & How JDogo Responds
+## 4. Fair Technical Assessment of TOON Strengths
 
-1. **Niche**: TOON has a slightly more "YAML-like" indentation visual structure that some human reviewers find familiar for manual editing.
-   - **JDogo Response**: JDogo is designed primarily for machine-to-LLM and microservice-to-LLM pipelines where token cost, latency, and throughput dominate. JDogo's schema-header syntax remains completely human-readable and clean.
-2. **Smallest Tabular Datasets (1–2 rows)**: On tiny 1–2 row payloads, any custom schema header incurs overhead relative to compact JSON.
-   - **JDogo Response**: TOON blindly emits its header regardless of payload size. `JDogoAI` dynamically measures net token impact: if the overhead exceeds savings, it automatically outputs raw compact JSON.
+A rigorous competitive positioning must acknowledge where TOON is strong:
+1. **Familiarity & Readability**: TOON's YAML-like indentation structure is comfortable for human inspection and manual fixture editing in text editors.
+2. **JSON Model Purity**: TOON targets the JSON specification directly, making it predictable for web developers who only need standard JSON semantics.
+3. **JS/TS Stream Parsing**: Official TOON provides `decodeStreamSync()` and `decodeStream()` for incremental event-driven parsing in JavaScript and TypeScript environments.
 
 ---
 
-## 5. Summary Conclusion
+## 5. JDogo's Competitive Moat
 
-JDogo 2.1 completely neutralizes TOON's sole historical advantage (tabular token compactness) while outperforming TOON by **41.4%** on aggregate token efficiency. Coupled with 100% lossless fidelity, non-blocking 510k rec/s streaming, 1.0 MB memory bounding, and mature cross-language SDKs, JDogo establishes an unassailable leadership position in AI serialization.
+Why an enterprise architecture team would choose JDogo:
+1. **Proven Token Leadership**: 26% to 41% fewer model-input tokens than TOON, reducing LLM inference costs and extending effective context windows.
+2. **JVM Streaming Performance**: 510,204 rec/s throughput in strictly bounded 1.0 MB heap RAM (exceeding Jackson JSON by 8.2%).
+3. **Precision Fidelity**: 100% roundtrip fidelity on financial numbers (`BigDecimal`), arbitrary precision (`BigInteger`), and edge cases.
+4. **Adaptive Optimization**: `JDogoAI` dynamically chooses between standard, dictionary, or raw JSON, ensuring you never pay a token penalty on edge-case payloads.
