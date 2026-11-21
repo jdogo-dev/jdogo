@@ -3,7 +3,7 @@
 **Current Status:** **RECOMMEND RELEASE CANDIDATE (GO FOR 2.1.0-RC1) — HOLD PRODUCTION GA**  
 **Target Release:** JDogo 2.1.0-RC1 (Developer Preview & Independent Verification)  
 **Branch:** `feature/jdogo-2.1-toon-competitive`  
-**Base Commit:** `fdd954a` / Current Commit: `98f395b`  
+**Base Commit:** `fdd954a` / Current Commit: `0bf67a7`  
 **Evaluation Date:** November 21, 2026  
 
 ---
