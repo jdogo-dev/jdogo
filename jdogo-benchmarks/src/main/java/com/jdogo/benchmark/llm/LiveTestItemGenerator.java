@@ -144,13 +144,16 @@ public class LiveTestItemGenerator {
 
     public static List<TestItem> generateAllItems(long seed) {
         Random rng = new Random(seed);
-        List<TestItem> allItems = new ArrayList<>(130);
+        List<TestItem> allItems = new ArrayList<>(182);
 
         allItems.addAll(buildItemsForUsers(generateUsers(100), rng));
         allItems.addAll(buildItemsForLedger(generateLedger(100), rng));
         allItems.addAll(buildItemsForPeople(generatePeople(90, rng), rng));
         allItems.addAll(buildItemsForOrders(generateOrders(80, rng), rng));
         allItems.addAll(buildItemsForInventory(generateInventory(80, rng), rng));
+        // Non-uniform shapes (TOON falls back to its list form here); seeds fixed so items stay stable
+        allItems.addAll(buildItemsForNestedOrders(NestedSparseTokenBenchmark.nestedOrders(new Random(seed + 11), 60)));
+        allItems.addAll(buildItemsForSparseEvents(NestedSparseTokenBenchmark.sparseEvents(new Random(seed + 12), 100)));
 
         return allItems;
     }
@@ -165,14 +168,14 @@ public class LiveTestItemGenerator {
         }
         String standardPayload = DocCodec.encodeStandard(dataset);
         String legiblePayload = DocCodec.encodeLegible(dataset);
-        String legibleKeysPayload = DocCodec.encodeLegibleKeys(dataset);
+        String legibleKeysPayload = DocCodec.encodeLegibleKeys(dataset, question);
 
         Map<String, Object> prompts = new LinkedHashMap<>();
-        prompts.put("JSON", question + "\n\nData:\n" + jsonPayload);
-        prompts.put("TOON", JDogoAI.TOON_INSTRUCTION + "\n\n" + question + "\n\nData:\n" + toonPayload);
-        prompts.put("JDOGO_STANDARD", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + standardPayload);
-        prompts.put("JDOGO_LEGIBLE", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + legiblePayload);
-        prompts.put("JDOGO_LEGIBLE_KEYS", JDogoAI.instructionFor(legibleKeysPayload) + "\n\n" + question + "\n\nData:\n" + legibleKeysPayload);
+        prompts.put("JSON", OptimizationResult.layout("", jsonPayload, question));
+        prompts.put("TOON", OptimizationResult.layout(JDogoAI.TOON_INSTRUCTION, toonPayload, question));
+        prompts.put("JDOGO_STANDARD", OptimizationResult.layout(JDogoAI.JDOGO_INSTRUCTION_CONCISE, standardPayload, question));
+        prompts.put("JDOGO_LEGIBLE", OptimizationResult.layout(JDogoAI.JDOGO_INSTRUCTION_CONCISE, legiblePayload, question));
+        prompts.put("JDOGO_LEGIBLE_KEYS", OptimizationResult.layout(JDogoAI.instructionFor(legibleKeysPayload), legibleKeysPayload, question));
 
         Map<String, String> autoByModel = new LinkedHashMap<>();
         for (String modelId : CANARY_MODELS) {
@@ -180,6 +183,7 @@ public class LiveTestItemGenerator {
                     .model(modelId)
                     .policy(OptimizationPolicy.ACCURACY_FIRST)
                     .mode(OptimizationMode.AUTO)
+                    .question(question)
                     .build());
             autoByModel.put(modelId, res.formatPrompt(question));
         }
@@ -447,6 +451,108 @@ public class LiveTestItemGenerator {
         return items;
     }
 
+    @SuppressWarnings("unchecked")
+    private static List<TestItem> buildItemsForNestedOrders(List<Map<String, Object>> data) {
+        List<TestItem> items = new ArrayList<>(26);
+        java.util.function.Function<Map<String, Object>, Map<String, Object>> cust = r -> (Map<String, Object>) r.get("customer");
+        java.util.function.Function<Map<String, Object>, String> city = r -> String.valueOf(((Map<String, Object>) cust.apply(r).get("address")).get("city"));
+        java.util.function.Function<Map<String, Object>, List<Map<String, Object>>> lines = r -> (List<Map<String, Object>>) r.get("items");
+        String d = "nested_orders";
+        for (int i : new int[]{4, 17, 29, 41, 58}) {
+            Map<String, Object> r = data.get(i - 1);
+            String q = "Find the order where order_id is " + r.get("order_id") + ". In which city is its customer's address? Respond with only the city name.";
+            items.add(new TestItem("nest_pt_" + i, d, "point_lookup", q, city.apply(r), "string", encodeDatasetPrompts(data, q)));
+        }
+        // reverse lookup: customer names that occur exactly once
+        Map<String, Long> nameCount = new HashMap<>();
+        for (Map<String, Object> r : data) nameCount.merge(String.valueOf(cust.apply(r).get("name")), 1L, Long::sum);
+        int added = 0;
+        for (Map<String, Object> r : data) {
+            String name = String.valueOf(cust.apply(r).get("name"));
+            if (nameCount.get(name) != 1 || added >= 5 || (data.indexOf(r) % 7) != 3) continue;
+            String q = "Which order belongs to the customer named " + name + "? Respond with only the order_id.";
+            items.add(new TestItem("nest_rev_" + (data.indexOf(r) + 1), d, "reverse_lookup", q, String.valueOf(r.get("order_id")), "string", encodeDatasetPrompts(data, q)));
+            added++;
+        }
+        for (String st : List.of("SHIPPED", "DELIVERED", "PENDING", "CANCELLED")) {
+            long c = data.stream().filter(r -> st.equals(r.get("status"))).count();
+            String q = "How many orders have status " + st + "? Respond with only the count.";
+            items.add(new TestItem("nest_cnt_" + st.toLowerCase(Locale.ROOT), d, "filter_count", q, String.valueOf(c), "number", encodeDatasetPrompts(data, q)));
+        }
+        long multi = data.stream().filter(r -> lines.apply(r).size() >= 3).count();
+        String qMulti = "How many orders have 3 or more line items? Respond with only the count.";
+        items.add(new TestItem("nest_cnt_3plus_items", d, "filter_count", qMulti, String.valueOf(multi), "number", encodeDatasetPrompts(data, qMulti)));
+        for (String sku : List.of("SKU-1005", "SKU-1012", "SKU-1020", "SKU-1033")) {
+            long qty = 0;
+            for (Map<String, Object> r : data) for (Map<String, Object> li : lines.apply(r)) if (sku.equals(li.get("sku"))) qty += ((Number) li.get("qty")).longValue();
+            String q = "What is the total qty of line items with sku " + sku + " across all orders? Respond with only the numeric sum.";
+            items.add(new TestItem("nest_sum_" + sku.toLowerCase(Locale.ROOT).replace("-", ""), d, "sum_or_avg", q, String.valueOf(qty), "number", encodeDatasetPrompts(data, q)));
+        }
+        String[][] pairs = {{"DELIVERED", "Berlin"}, {"SHIPPED", "Tokyo"}, {"PENDING", "Paris"}, {"CANCELLED", "London"}};
+        for (String[] pr : pairs) {
+            long c = data.stream().filter(r -> pr[0].equals(r.get("status")) && pr[1].equals(city.apply(r))).count();
+            String q = "How many orders with status " + pr[0] + " have a customer address in " + pr[1] + "? Respond with only the count.";
+            items.add(new TestItem("nest_two_" + pr[0].toLowerCase(Locale.ROOT) + "_" + pr[1].toLowerCase(Locale.ROOT), d, "two_condition_filter", q, String.valueOf(c), "number", encodeDatasetPrompts(data, q)));
+        }
+        for (String[] col : new String[][]{{"customer name", "name"}, {"zip code", "zip"}, {"status", "status"}}) {
+            long c = data.stream().filter(r -> {
+                Map<String, Object> cu = cust.apply(r);
+                Object v = switch (col[1]) {
+                    case "name" -> cu.get("name");
+                    case "zip" -> ((Map<String, Object>) cu.get("address")).get("zip");
+                    default -> r.get("status");
+                };
+                return v == null;
+            }).count();
+            String q = "How many orders have no " + col[0] + " (missing or null)? Respond with only the count.";
+            items.add(new TestItem("nest_null_" + col[1], d, "null_handling", q, String.valueOf(c), "number", encodeDatasetPrompts(data, q)));
+        }
+        return items;
+    }
+
+    private static List<TestItem> buildItemsForSparseEvents(List<Map<String, Object>> data) {
+        List<TestItem> items = new ArrayList<>(26);
+        String d = "sparse_events";
+        for (int i : new int[]{6, 23, 47, 71, 94}) {
+            Map<String, Object> r = data.get(i - 1);
+            String q = "Find the event where event_id is " + r.get("event_id") + ". What is its type? Respond with only the type.";
+            items.add(new TestItem("sparse_pt_" + i, d, "point_lookup", q, String.valueOf(r.get("type")), "string", encodeDatasetPrompts(data, q)));
+        }
+        // reverse lookup by a latency_ms value that occurs exactly once
+        Map<Object, Long> latCount = new HashMap<>();
+        for (Map<String, Object> r : data) if (r.containsKey("latency_ms")) latCount.merge(r.get("latency_ms"), 1L, Long::sum);
+        int added = 0;
+        for (Map<String, Object> r : data) {
+            if (!r.containsKey("latency_ms") || latCount.get(r.get("latency_ms")) != 1 || added >= 5) continue;
+            String q = "Which event has latency_ms " + r.get("latency_ms") + "? Respond with only the event_id.";
+            items.add(new TestItem("sparse_rev_" + r.get("event_id"), d, "reverse_lookup", q, String.valueOf(r.get("event_id")), "string", encodeDatasetPrompts(data, q)));
+            added++;
+        }
+        for (String t : List.of("click", "view", "error", "purchase", "signup")) {
+            long c = data.stream().filter(r -> t.equals(r.get("type"))).count();
+            String q = "How many events have type " + t + "? Respond with only the count.";
+            items.add(new TestItem("sparse_cnt_" + t, d, "filter_count", q, String.valueOf(c), "number", encodeDatasetPrompts(data, q)));
+        }
+        for (String t : List.of("view", "click", "purchase", "error")) {
+            long sum = data.stream().filter(r -> t.equals(r.get("type")) && r.get("duration_ms") != null)
+                    .mapToLong(r -> ((Number) r.get("duration_ms")).longValue()).sum();
+            String q = "What is the total duration_ms of events with type " + t + "? Ignore events without duration_ms. Respond with only the numeric sum.";
+            items.add(new TestItem("sparse_sum_" + t, d, "sum_or_avg", q, String.valueOf(sum), "number", encodeDatasetPrompts(data, q)));
+        }
+        String[][] pairs = {{"view", "JP"}, {"click", "US"}, {"error", "DE"}, {"purchase", "BR"}};
+        for (String[] pr : pairs) {
+            long c = data.stream().filter(r -> pr[0].equals(r.get("type")) && pr[1].equals(r.get("country"))).count();
+            String q = "How many events of type " + pr[0] + " have country " + pr[1] + "? Respond with only the count.";
+            items.add(new TestItem("sparse_two_" + pr[0] + "_" + pr[1].toLowerCase(Locale.ROOT), d, "two_condition_filter", q, String.valueOf(c), "number", encodeDatasetPrompts(data, q)));
+        }
+        for (String col : List.of("user_id", "device", "country")) {
+            long c = data.stream().filter(r -> r.get(col) == null).count();
+            String q = "How many events have no " + col + " (missing or null)? Respond with only the count.";
+            items.add(new TestItem("sparse_null_" + col, d, "null_handling", q, String.valueOf(c), "number", encodeDatasetPrompts(data, q)));
+        }
+        return items;
+    }
+
     public static String generateJson(long seed) {
         List<TestItem> items = generateAllItems(seed);
         Map<String, Object> root = new LinkedHashMap<>();
@@ -478,7 +584,7 @@ public class LiveTestItemGenerator {
             outFile.getParentFile().mkdirs();
         }
         Files.writeString(Path.of(targetPath), json);
-        System.out.println("Exported " + 130 + " items to " + targetPath + " (seed=" + seed + ")");
+        System.out.println("Exported " + generateAllItems(seed).size() + " items to " + targetPath + " (seed=" + seed + ")");
     }
 
     public static void main(String[] args) throws Exception {

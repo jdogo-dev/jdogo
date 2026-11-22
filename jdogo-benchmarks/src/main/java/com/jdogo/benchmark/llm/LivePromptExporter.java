@@ -120,7 +120,7 @@ public class LivePromptExporter {
 
         // 1. JSON
         String jsonPayload = JSON_MAPPER.encode(dataset);
-        formats.put("JSON", question + "\n\nData:\n" + jsonPayload);
+        formats.put("JSON", OptimizationResult.layout("", jsonPayload, question));
 
         // 2. TOON (Official JToon encoder)
         String toonPayload;
@@ -129,25 +129,25 @@ public class LivePromptExporter {
         } catch (Exception e) {
             toonPayload = jsonPayload;
         }
-        formats.put("TOON", JDogoAI.TOON_INSTRUCTION + "\n\n" + question + "\n\nData:\n" + toonPayload);
+        formats.put("TOON", OptimizationResult.layout(JDogoAI.TOON_INSTRUCTION, toonPayload, question));
 
         // 3. JDogo Standard (Pure Columnar, DocCodec.encodeStandard, guaranteed zero ditto marks)
         String standardPayload = DocCodec.encodeStandard(dataset);
-        formats.put("JDOGO_STANDARD", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + standardPayload);
+        formats.put("JDOGO_STANDARD", OptimizationResult.layout(JDogoAI.JDOGO_INSTRUCTION_CONCISE, standardPayload, question));
 
         // 4. JDogo Legible (Constants, boundary-cut prefixes and suffixes; zero dictionary, deltas, or dittos)
         String legiblePayload = DocCodec.encodeLegible(dataset);
-        formats.put("JDOGO_LEGIBLE", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + legiblePayload);
+        formats.put("JDOGO_LEGIBLE", OptimizationResult.layout(JDogoAI.JDOGO_INSTRUCTION_CONCISE, legiblePayload, question));
 
         // 4b. JDogo Legible Keys (Never strips prefix/suffix from identifier columns)
-        String legibleKeysPayload = DocCodec.encodeLegibleKeys(dataset);
-        formats.put("JDOGO_LEGIBLE_KEYS", JDogoAI.instructionFor(legibleKeysPayload) + "\n\n" + question + "\n\nData:\n" + legibleKeysPayload);
+        String legibleKeysPayload = DocCodec.encodeLegibleKeys(dataset, question);
+        formats.put("JDOGO_LEGIBLE_KEYS", OptimizationResult.layout(JDogoAI.instructionFor(legibleKeysPayload), legibleKeysPayload, question));
 
         // 5. JDogo Optimized
         String optPayload = DocCodec.encodeOptimized(dataset);
         String optInstr = (optPayload.contains("@") && optPayload.contains(";"))
                 ? JDogoAI.JDOGO_INSTRUCTION_DICT : JDogoAI.JDOGO_INSTRUCTION_CONCISE;
-        formats.put("JDOGO_OPTIMIZED", optInstr + "\n\n" + question + "\n\nData:\n" + optPayload);
+        formats.put("JDOGO_OPTIMIZED", OptimizationResult.layout(optInstr, optPayload, question));
 
         // 5. JDogo AUTO per model
         Map<String, String> autoByModel = new LinkedHashMap<>();
@@ -156,6 +156,7 @@ public class LivePromptExporter {
                     .model(modelId)
                     .policy(OptimizationPolicy.ACCURACY_FIRST)
                     .mode(OptimizationMode.AUTO)
+                    .question(question)
                     .build());
             autoByModel.put(modelId, res.formatPrompt(question));
         }

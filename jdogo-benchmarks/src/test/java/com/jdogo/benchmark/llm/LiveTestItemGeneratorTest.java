@@ -17,7 +17,7 @@ public class LiveTestItemGeneratorTest {
     void testItemCountAndStructure() {
         List<LiveTestItemGenerator.TestItem> items = LiveTestItemGenerator.generateAllItems(LiveTestItemGenerator.DEFAULT_SEED);
         assertTrue(items.size() >= 125, "Must generate at least 125 items, generated: " + items.size());
-        assertEquals(130, items.size());
+        assertEquals(182, items.size());
 
         // Check format coverage on each item
         for (LiveTestItemGenerator.TestItem item : items) {

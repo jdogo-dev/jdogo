@@ -1,0 +1,1909 @@
+id	group	format	pass	bytes	tok_o200k	instr_tok	enc_us	dec_us	error
+t_flat_100	Tabular	json_pretty	1	18370	8128	0	0.07	440.71	
+t_flat_100	Tabular	json	1	14169	4829	0	255.49	318.30	
+t_flat_100	Tabular	yaml	1	14268	6149	0	306.40	0.06	
+t_flat_100	Tabular	xml	1	18594	6699	0	2984.80	0.07	
+t_flat_100	Tabular	jdogo	1	4652	2463	0	863.75	660.57	
+t_flat_100	Tabular	jdogo_typed	1	4666	2471	0	567.59	567.03	
+t_flat_100	Tabular	jdogo_compiled	1	4652	2463	0	126.68	322.00	
+t_flat_100	Tabular	toon	1	7516	3288	0	669.08	1823.45	
+t_flat_100	Tabular	avro	1	6593	5724	0	271.46	278.58	
+t_flat_100	Tabular	jdogo_auto	1	6122	2889	37	32389.98	125.68	
+t_flat_2000	Tabular	json_pretty	1	370691	163471	0	0.06	5162.37	
+t_flat_2000	Tabular	json	1	286690	97472	0	2923.94	2774.97	
+t_flat_2000	Tabular	yaml	1	288689	123902	0	3965.80	0.07	
+t_flat_2000	Tabular	xml	1	374715	134838	0	29093.35	0.07	
+t_flat_2000	Tabular	jdogo	1	94110	49616	0	6290.19	3046.03	
+t_flat_2000	Tabular	jdogo_typed	1	94124	49624	0	2782.17	2681.78	
+t_flat_2000	Tabular	jdogo_compiled	1	94110	49616	0	1284.84	2771.71	
+t_flat_2000	Tabular	toon	1	152706	66472	0	12609.91	54282.56	
+t_flat_2000	Tabular	avro	1	135065	116847	0	2852.59	4013.86	
+t_flat_2000	Tabular	jdogo_auto	1	124711	58472	37	252824.32	2738.20	
+t_flat_5000	Tabular	json_pretty	1	928000	410278	0	0.10	9702.92	
+t_flat_5000	Tabular	json	1	717999	245279	0	6433.64	5047.60	
+t_flat_5000	Tabular	yaml	1	722998	311326	0	6963.37	0.04	
+t_flat_5000	Tabular	xml	1	938024	338645	0	63867.21	0.05	
+t_flat_5000	Tabular	jdogo	1	236448	125454	0	13908.00	8456.10	
+t_flat_5000	Tabular	jdogo_typed	1	236462	125462	0	12545.33	5974.17	
+t_flat_5000	Tabular	jdogo_compiled	1	236448	125454	0	3080.26	5503.52	
+t_flat_5000	Tabular	toon	1	382961	167664	0	24293.87	52175.70	
+t_flat_5000	Tabular	avro	1	338966	293828	0	6850.36	7666.13	
+t_flat_5000	Tabular	jdogo_auto	1	312966	147664	37	564938.94	8297.88	
+t_wide_30	Tabular	json_pretty	1	27847	16602	0	0.07	384.80	
+t_wide_30	Tabular	json	1	20246	10502	0	217.70	328.51	
+t_wide_30	Tabular	yaml	1	20795	13100	0	383.94	0.04	
+t_wide_30	Tabular	xml	1	29721	16708	0	2356.55	0.09	
+t_wide_30	Tabular	jdogo	1	6201	3956	0	282.95	484.27	
+t_wide_30	Tabular	jdogo_typed	1	6215	3964	0	287.84	459.14	
+t_wide_30	Tabular	jdogo_compiled	1	6201	3956	0	187.90	421.36	
+t_wide_30	Tabular	toon	1	6343	4086	0	2102.30	4076.37	
+t_wide_30	Tabular	avro	1	6724	5447	0	154.42	420.57	
+t_wide_30	Tabular	jdogo_auto	1	6237	3983	23	23992.66	527.99	
+t_wide_60	Tabular	json_pretty	1	44801	26482	0	0.03	492.58	
+t_wide_60	Tabular	json	1	32720	16802	0	251.45	755.82	
+t_wide_60	Tabular	yaml	1	33559	20880	0	658.52	0.09	
+t_wide_60	Tabular	xml	1	47905	26568	0	4330.88	0.04	
+t_wide_60	Tabular	jdogo	1	10030	6382	0	359.23	708.36	
+t_wide_60	Tabular	jdogo_typed	1	10044	6390	0	339.97	708.45	
+t_wide_60	Tabular	jdogo_compiled	1	10030	6382	0	177.80	745.58	
+t_wide_60	Tabular	toon	1	10175	6504	0	1654.76	5084.44	
+t_wide_60	Tabular	avro	1	10757	8739	0	212.91	574.03	
+t_wide_60	Tabular	jdogo_auto	1	10089	6421	23	35448.28	405.68	
+t_wide_120	Tabular	json_pretty	1	56637	33052	0	0.02	784.87	
+t_wide_120	Tabular	json	1	41586	21002	0	217.88	523.58	
+t_wide_120	Tabular	yaml	1	42610	26050	0	511.57	0.03	
+t_wide_120	Tabular	xml	1	61086	33108	0	5030.50	0.03	
+t_wide_120	Tabular	jdogo	1	12878	8121	0	391.26	888.76	
+t_wide_120	Tabular	jdogo_typed	1	12892	8129	0	249.18	699.22	
+t_wide_120	Tabular	jdogo_compiled	1	12878	8121	0	302.51	609.65	
+t_wide_120	Tabular	toon	1	13003	8226	0	1793.52	5166.66	
+t_wide_120	Tabular	avro	1	13431	10904	0	204.89	732.07	
+t_wide_120	Tabular	jdogo_auto	1	12947	8173	23	52473.54	530.24	
+t_timeseries	Tabular	json_pretty	1	43495	20502	0	0.02	718.59	
+t_timeseries	Tabular	json	1	32494	11503	0	210.72	479.03	
+t_timeseries	Tabular	yaml	1	32993	15500	0	498.39	0.05	
+t_timeseries	Tabular	xml	1	46519	17508	0	2402.41	0.03	
+t_timeseries	Tabular	jdogo	1	5028	3515	0	427.79	729.30	
+t_timeseries	Tabular	jdogo_typed	1	5042	3523	0	518.36	540.02	
+t_timeseries	Tabular	jdogo_compiled	1	5028	3515	0	275.76	637.49	
+t_timeseries	Tabular	toon	1	15015	8001	0	1444.84	4663.94	
+t_timeseries	Tabular	avro	1	12043	10797	0	369.32	518.55	
+t_timeseries	Tabular	jdogo_auto	1	10016	5501	44	38533.34	613.03	
+t_timeseries_2000	Tabular	json_pretty	1	173976	82002	0	0.03	2647.87	
+t_timeseries_2000	Tabular	json	1	129975	46003	0	1745.14	2415.33	
+t_timeseries_2000	Tabular	yaml	1	131974	62000	0	2097.51	0.03	
+t_timeseries_2000	Tabular	xml	1	186000	70008	0	11204.11	0.03	
+t_timeseries_2000	Tabular	jdogo	1	19992	14027	0	1570.06	1879.07	
+t_timeseries_2000	Tabular	jdogo_typed	1	20006	14035	0	1547.45	1956.61	
+t_timeseries_2000	Tabular	jdogo_compiled	1	19992	14027	0	506.44	1923.09	
+t_timeseries_2000	Tabular	toon	1	59971	31976	0	6033.82	17973.67	
+t_timeseries_2000	Tabular	avro	1	48173	42953	0	1366.47	2094.62	
+t_timeseries_2000	Tabular	jdogo_auto	1	39971	21975	44	141844.08	1781.92	
+t_sparse	Tabular	json_pretty	1	9143	4982	0	0.03	74.27	
+t_sparse	Tabular	json	1	5942	2653	0	51.47	69.95	
+t_sparse	Tabular	yaml	1	6397	3632	0	157.80	0.03	
+t_sparse	Tabular	xml	1	8739	4155	0	494.04	0.08	
+t_sparse	Tabular	jdogo	1	2278	1168	0	63.47	65.21	
+t_sparse	Tabular	jdogo_typed	1	2292	1176	0	58.71	55.19	
+t_sparse	Tabular	jdogo_compiled	1	2278	1168	0	81.61	70.97	
+t_sparse	Tabular	toon	1	3205	1329	0	301.78	762.01	
+t_sparse	Tabular	avro	1	2108	1685	0	441.03	109.06	
+t_sparse	Tabular	jdogo_auto	1	2386	1177	28	5016.94	102.69	
+t_sparse_20	Tabular	json_pretty	1	9220	5170	0	0.02	76.91	
+t_sparse_20	Tabular	json	1	6019	2746	0	42.32	105.54	
+t_sparse_20	Tabular	yaml	1	6402	3783	0	126.28	0.04	
+t_sparse_20	Tabular	xml	1	8336	4252	0	588.75	0.03	
+t_sparse_20	Tabular	jdogo	1	2579	1306	0	111.62	70.12	
+t_sparse_20	Tabular	jdogo_typed	1	2593	1314	0	103.23	74.13	
+t_sparse_20	Tabular	jdogo_compiled	1	2579	1306	0	26.72	66.63	
+t_sparse_20	Tabular	toon	1	3214	1496	0	168.88	693.54	
+t_sparse_20	Tabular	avro	1	2605	2101	0	780.97	131.37	
+t_sparse_20	Tabular	jdogo_auto	1	2701	1319	28	9064.75	95.76	
+t_sparse_80	Tabular	json_pretty	1	8813	4675	0	0.04	123.10	
+t_sparse_80	Tabular	json	1	5612	2493	0	73.17	112.50	
+t_sparse_80	Tabular	yaml	1	6235	3428	0	98.48	0.04	
+t_sparse_80	Tabular	xml	1	9353	3998	0	603.11	0.05	
+t_sparse_80	Tabular	jdogo	1	1644	891	0	33.93	42.35	
+t_sparse_80	Tabular	jdogo_typed	1	1658	899	0	50.38	83.80	
+t_sparse_80	Tabular	jdogo_compiled	1	1644	891	0	36.37	81.29	
+t_sparse_80	Tabular	toon	1	3051	1062	0	274.15	928.48	
+t_sparse_80	Tabular	avro	1	1155	849	0	93.51	98.63	
+t_sparse_80	Tabular	jdogo_auto	1	1650	891	28	6732.03	74.41	
+t_redundant	Tabular	json_pretty	1	27712	10689	0	0.03	477.18	
+t_redundant	Tabular	json	1	21111	5589	0	128.57	286.43	
+t_redundant	Tabular	yaml	1	20810	7292	0	277.38	0.03	
+t_redundant	Tabular	xml	1	29236	8708	0	1436.13	0.04	
+t_redundant	Tabular	jdogo	1	3017	2134	0	144.34	48.42	
+t_redundant	Tabular	jdogo_typed	1	3031	2142	0	200.87	73.82	
+t_redundant	Tabular	jdogo_compiled	1	3017	2134	0	65.19	45.47	
+t_redundant	Tabular	toon	1	9741	3103	0	743.30	818.69	
+t_redundant	Tabular	avro	1	7786	6732	0	75.37	155.57	
+t_redundant	Tabular	jdogo_auto	1	9134	2895	23	13879.05	710.18	
+t_single_row	Tabular	json_pretty	1	46	27	0	0.03	1.16	
+t_single_row	Tabular	json	1	28	14	0	1.13	1.12	
+t_single_row	Tabular	yaml	1	29	18	0	0.80	0.03	
+t_single_row	Tabular	xml	1	66	29	0	3.16	0.03	
+t_single_row	Tabular	jdogo	1	17	9	0	1.94	5.02	
+t_single_row	Tabular	jdogo_typed	1	31	17	0	1.96	4.37	
+t_single_row	Tabular	jdogo_compiled	1	17	9	0	0.26	4.53	
+t_single_row	Tabular	toon	1	24	14	0	5.51	15.87	
+t_single_row	Tabular	avro	1	8	8	0	0.63	2.33	
+t_single_row	Tabular	jdogo_auto	1	28	14	0	151.60	1.87	
+t_two_rows	Tabular	json_pretty	1	62	38	0	0.02	1.55	
+t_two_rows	Tabular	json	1	37	18	0	1.76	1.99	
+t_two_rows	Tabular	yaml	1	42	28	0	1.08	0.06	
+t_two_rows	Tabular	xml	1	94	40	0	5.00	0.03	
+t_two_rows	Tabular	jdogo	1	17	11	0	4.37	4.67	
+t_two_rows	Tabular	jdogo_typed	1	31	19	0	2.78	5.06	
+t_two_rows	Tabular	jdogo_compiled	1	17	11	0	0.23	5.80	
+t_two_rows	Tabular	toon	1	26	18	0	5.29	14.87	
+t_two_rows	Tabular	avro	1	6	5	0	0.67	2.52	
+t_two_rows	Tabular	jdogo_auto	1	37	18	0	114.89	8.78	
+t_monotonic_id	Tabular	json_pretty	1	23670	12102	0	0.02	176.07	
+t_monotonic_id	Tabular	json	1	17069	6703	0	104.75	163.47	
+t_monotonic_id	Tabular	yaml	1	17968	9400	0	221.79	0.03	
+t_monotonic_id	Tabular	xml	1	23994	10308	0	1003.94	0.04	
+t_monotonic_id	Tabular	jdogo	1	3903	2513	0	164.33	124.90	
+t_monotonic_id	Tabular	jdogo_typed	1	3917	2521	0	168.94	124.89	
+t_monotonic_id	Tabular	jdogo_compiled	1	3903	2513	0	42.14	83.84	
+t_monotonic_id	Tabular	toon	1	9291	4610	0	349.27	1635.46	
+t_monotonic_id	Tabular	avro	1	5280	4699	0	62.05	184.21	
+t_monotonic_id	Tabular	jdogo_auto	1	8684	4007	23	14565.22	81.81	
+t_sensor_telemetry	Tabular	json_pretty	1	42758	18752	0	0.02	317.90	
+t_sensor_telemetry	Tabular	json	1	33507	11502	0	128.85	291.35	
+t_sensor_telemetry	Tabular	yaml	1	35006	15000	0	246.55	0.03	
+t_sensor_telemetry	Tabular	xml	1	52282	17258	0	2209.22	0.03	
+t_sensor_telemetry	Tabular	jdogo	1	6965	4630	0	251.92	325.56	
+t_sensor_telemetry	Tabular	jdogo_typed	1	6979	4638	0	235.73	327.71	
+t_sensor_telemetry	Tabular	jdogo_compiled	1	6965	4630	0	87.61	327.73	
+t_sensor_telemetry	Tabular	toon	1	12417	6358	0	653.87	2912.14	
+t_sensor_telemetry	Tabular	avro	1	10753	8739	0	110.78	260.13	
+t_sensor_telemetry	Tabular	jdogo_auto	1	11910	6105	23	22874.91	351.16	
+t_financial_blotter	Tabular	json_pretty	1	30436	13521	0	0.02	243.94	
+t_financial_blotter	Tabular	json	1	23035	7521	0	111.65	231.18	
+t_financial_blotter	Tabular	yaml	1	23034	10048	0	199.81	0.03	
+t_financial_blotter	Tabular	xml	1	33060	11231	0	1459.83	0.03	
+t_financial_blotter	Tabular	jdogo	1	5460	3468	0	237.12	234.21	
+t_financial_blotter	Tabular	jdogo_typed	1	5474	3476	0	236.09	240.91	
+t_financial_blotter	Tabular	jdogo_compiled	1	5460	3468	0	89.21	253.22	
+t_financial_blotter	Tabular	toon	1	8886	4705	0	522.42	1408.69	
+t_financial_blotter	Tabular	avro	1	8874	7865	0	78.81	173.40	
+t_financial_blotter	Tabular	jdogo_auto	1	8479	4502	23	19030.31	263.54	
+t_server_logs	Tabular	json_pretty	1	28270	12561	0	0.02	201.18	
+t_server_logs	Tabular	json	1	21869	7561	0	100.22	325.72	
+t_server_logs	Tabular	yaml	1	22068	9959	0	181.23	0.03	
+t_server_logs	Tabular	xml	1	31494	10967	0	1365.29	0.03	
+t_server_logs	Tabular	jdogo	1	4241	2927	0	227.61	135.05	
+t_server_logs	Tabular	jdogo_typed	1	4255	2935	0	223.41	136.52	
+t_server_logs	Tabular	jdogo_compiled	1	4241	2927	0	68.29	135.25	
+t_server_logs	Tabular	toon	1	9284	4938	0	528.71	1336.77	
+t_server_logs	Tabular	avro	1	8454	7336	0	69.71	159.23	
+t_server_logs	Tabular	jdogo_auto	1	8877	4535	23	16043.21	1876.18	
+t_ecommerce_skus	Tabular	json_pretty	1	20931	8701	0	0.02	143.10	
+t_ecommerce_skus	Tabular	json	1	16130	4951	0	76.62	134.09	
+t_ecommerce_skus	Tabular	yaml	1	16279	6350	0	131.66	0.04	
+t_ecommerce_skus	Tabular	xml	1	22405	7223	0	1212.55	0.04	
+t_ecommerce_skus	Tabular	jdogo	1	5046	2429	0	210.66	197.38	
+t_ecommerce_skus	Tabular	jdogo_typed	1	5060	2437	0	202.39	138.75	
+t_ecommerce_skus	Tabular	jdogo_compiled	1	5046	2429	0	51.03	131.70	
+t_ecommerce_skus	Tabular	toon	1	7772	3127	0	368.61	847.12	
+t_ecommerce_skus	Tabular	avro	1	6771	5875	0	54.88	119.61	
+t_ecommerce_skus	Tabular	jdogo_auto	1	7465	2974	23	12814.84	144.88	
+t_user_directory	Tabular	json_pretty	1	24978	9618	0	0.02	143.08	
+t_user_directory	Tabular	json	1	20177	5868	0	78.55	138.59	
+t_user_directory	Tabular	yaml	1	20026	7176	0	140.34	0.03	
+t_user_directory	Tabular	xml	1	27702	8424	0	1151.57	0.03	
+t_user_directory	Tabular	jdogo	1	3707	2193	0	148.68	220.77	
+t_user_directory	Tabular	jdogo_typed	1	3721	2201	0	203.78	88.04	
+t_user_directory	Tabular	jdogo_compiled	1	3707	2193	0	69.61	92.89	
+t_user_directory	Tabular	toon	1	9882	3680	0	412.29	1226.85	
+t_user_directory	Tabular	avro	1	8029	6878	0	106.61	116.58	
+t_user_directory	Tabular	jdogo_auto	1	6298	2932	58	14150.51	107.18	
+t_geo_tracking	Tabular	json_pretty	1	23776	11964	0	0.02	232.32	
+t_geo_tracking	Tabular	json	1	18375	7564	0	119.63	200.53	
+t_geo_tracking	Tabular	yaml	1	19174	9562	0	149.26	0.03	
+t_geo_tracking	Tabular	xml	1	27800	11370	0	1288.22	0.08	
+t_geo_tracking	Tabular	jdogo	1	5950	3906	0	87.58	411.98	
+t_geo_tracking	Tabular	jdogo_typed	1	5964	3914	0	130.55	411.19	
+t_geo_tracking	Tabular	jdogo_compiled	1	5950	3906	0	69.87	412.56	
+t_geo_tracking	Tabular	toon	1	7949	4708	0	544.73	1907.78	
+t_geo_tracking	Tabular	avro	1	8603	7172	0	55.04	151.56	
+t_geo_tracking	Tabular	jdogo_auto	1	7542	4505	23	18153.12	427.21	
+t_boolean_flags	Tabular	json_pretty	1	43382	19302	0	0.02	378.93	
+t_boolean_flags	Tabular	json	1	32681	12702	0	141.78	220.29	
+t_boolean_flags	Tabular	yaml	1	34680	15000	0	287.36	0.03	
+t_boolean_flags	Tabular	xml	1	49506	19408	0	2537.16	0.08	
+t_boolean_flags	Tabular	jdogo	1	7912	2749	0	138.52	125.40	
+t_boolean_flags	Tabular	jdogo_typed	1	7926	2757	0	97.00	123.67	
+t_boolean_flags	Tabular	jdogo_compiled	1	7912	2749	0	111.51	209.11	
+t_boolean_flags	Tabular	toon	1	12348	2586	0	749.07	1413.08	
+t_boolean_flags	Tabular	avro	1	2993	2169	0	141.48	298.10	
+t_boolean_flags	Tabular	jdogo_auto	1	12141	2483	23	14959.13	124.75	
+t_constant_columns	Tabular	json_pretty	1	57910	24602	0	0.02	349.35	
+t_constant_columns	Tabular	json	1	45309	14402	0	188.75	320.31	
+t_constant_columns	Tabular	yaml	1	44408	17700	0	344.46	0.04	
+t_constant_columns	Tabular	xml	1	61534	21308	0	2732.70	0.03	
+t_constant_columns	Tabular	jdogo	1	2819	1839	0	250.21	181.75	
+t_constant_columns	Tabular	jdogo_typed	1	2833	1847	0	245.48	179.70	
+t_constant_columns	Tabular	jdogo_compiled	1	2819	1839	0	57.27	178.41	
+t_constant_columns	Tabular	toon	1	19872	8721	0	807.80	2192.16	
+t_constant_columns	Tabular	avro	1	18163	16471	0	139.85	262.44	
+t_constant_columns	Tabular	jdogo_auto	1	5511	2737	44	19846.10	171.11	
+t_low_cardinality	Tabular	json_pretty	1	28755	11631	0	0.02	193.01	
+t_low_cardinality	Tabular	json	1	22154	6232	0	98.13	167.43	
+t_low_cardinality	Tabular	yaml	1	21853	8253	0	174.97	0.03	
+t_low_cardinality	Tabular	xml	1	32079	10137	0	1293.79	0.03	
+t_low_cardinality	Tabular	jdogo	1	2988	2433	0	157.82	62.68	
+t_low_cardinality	Tabular	jdogo_typed	1	3002	2441	0	155.43	60.69	
+t_low_cardinality	Tabular	jdogo_compiled	1	2988	2433	0	67.10	63.26	
+t_low_cardinality	Tabular	toon	1	8990	4140	0	469.89	949.63	
+t_low_cardinality	Tabular	avro	1	7802	6759	0	107.17	150.25	
+t_low_cardinality	Tabular	jdogo_auto	1	8383	3537	23	14317.27	148.96	
+t_prefixed_urls	Tabular	json_pretty	1	21182	6802	0	0.02	88.49	
+t_prefixed_urls	Tabular	json	1	18781	4803	0	51.04	86.58	
+t_prefixed_urls	Tabular	yaml	1	19380	6000	0	149.18	0.03	
+t_prefixed_urls	Tabular	xml	1	23406	6608	0	657.81	0.03	
+t_prefixed_urls	Tabular	jdogo	1	3649	1416	0	32.15	79.10	
+t_prefixed_urls	Tabular	jdogo_typed	1	3663	1424	0	53.80	81.21	
+t_prefixed_urls	Tabular	jdogo_compiled	1	3649	1416	0	39.58	94.06	
+t_prefixed_urls	Tabular	toon	1	14803	4208	0	398.90	3704.17	
+t_prefixed_urls	Tabular	avro	1	13829	12322	0	58.95	107.77	
+t_prefixed_urls	Tabular	jdogo_auto	1	3649	1416	37	15206.32	83.81	
+n_orders	Nested	json_pretty	1	19909	7732	0	0.02	169.78	
+n_orders	Nested	json	1	12468	3904	0	116.79	206.76	
+n_orders	Nested	yaml	1	14087	4839	0	230.41	0.03	
+n_orders	Nested	xml	1	17293	5741	0	831.65	0.03	
+n_orders	Nested	jdogo	1	2464	1453	0	400.32	154.87	
+n_orders	Nested	jdogo_typed	1	2478	1461	0	393.18	131.58	
+n_orders	Nested	jdogo_compiled	1	2464	1453	0	196.83	130.25	
+n_orders	Nested	toon	1	4226	2110	0	264.73	734.05	
+n_orders	Nested	avro	1	4382	3802	0	51.88	94.26	
+n_orders	Nested	jdogo_auto	1	3392	1693	65	12216.15	134.19	
+n_patients	Nested	json_pretty	1	27056	11657	0	0.04	287.92	
+n_patients	Nested	json	1	17615	6078	0	114.31	175.21	
+n_patients	Nested	yaml	1	21030	7798	0	169.98	0.03	
+n_patients	Nested	xml	1	26124	9459	0	1928.09	0.06	
+n_patients	Nested	jdogo	1	3117	1921	0	1258.55	118.84	
+n_patients	Nested	jdogo_typed	1	3131	1929	0	1181.08	208.64	
+n_patients	Nested	jdogo_compiled	1	3117	1921	0	120.45	140.42	
+n_patients	Nested	toon	1	18259	6768	0	1977.46	3639.05	
+n_patients	Nested	avro	1	4963	4334	0	122.51	292.36	
+n_patients	Nested	jdogo_auto	1	5976	2930	70	23343.67	207.86	
+n_chat	Nested	json_pretty	1	2318	825	0	0.03	13.27	
+n_chat	Nested	json	1	1688	469	0	7.07	12.03	
+n_chat	Nested	yaml	1	1871	578	0	11.65	0.03	
+n_chat	Nested	xml	1	2374	682	0	96.65	0.03	
+n_chat	Nested	jdogo	1	831	286	0	111.29	36.93	
+n_chat	Nested	jdogo_typed	1	845	294	0	125.06	26.81	
+n_chat	Nested	jdogo_compiled	1	831	286	0	7.16	20.49	
+n_chat	Nested	toon	1	1895	555	0	81.24	143.70	
+n_chat	Nested	avro	1	748	640	0	7.40	15.85	
+n_chat	Nested	jdogo_auto	1	831	286	22	1816.13	12.74	
+n_deep_8	Nested	json_pretty	1	588	193	0	0.03	4.74	
+n_deep_8	Nested	json	1	255	89	0	3.15	3.98	
+n_deep_8	Nested	yaml	1	355	113	0	2.69	0.03	
+n_deep_8	Nested	xml	1	394	131	0	26.68	0.03	
+n_deep_8	Nested	jdogo	1	186	74	0	31.26	8.20	
+n_deep_8	Nested	jdogo_typed	1	200	82	0	30.14	8.25	
+n_deep_8	Nested	toon	1	354	112	0	12.29	39.30	
+n_deep_8	Nested	avro	1	33	28	0	1.25	4.31	
+n_deep_8	Nested	jdogo_auto	1	255	89	0	414.64	2.87	
+n_deep_16	Nested	json_pretty	1	1713	393	0	0.02	8.57	
+n_deep_16	Nested	json	1	532	181	0	3.38	6.89	
+n_deep_16	Nested	yaml	1	1112	233	0	8.22	0.08	
+n_deep_16	Nested	xml	1	791	259	0	52.17	0.03	
+n_deep_16	Nested	jdogo	1	391	150	0	23.04	15.47	
+n_deep_16	Nested	jdogo_typed	1	405	158	0	16.03	12.88	
+n_deep_16	Nested	toon	1	1111	232	0	26.30	78.19	
+n_deep_16	Nested	avro	1	71	62	0	2.54	8.80	
+n_deep_16	Nested	jdogo_auto	1	391	150	22	621.98	10.39	
+n_deep_32	Nested	json_pretty	1	5505	793	0	0.05	21.09	
+n_deep_32	Nested	json	1	1092	365	0	7.36	12.08	
+n_deep_32	Nested	yaml	1	3784	473	0	13.86	0.03	
+n_deep_32	Nested	xml	1	1591	515	0	88.75	0.03	
+n_deep_32	Nested	jdogo	1	807	302	0	31.27	21.34	
+n_deep_32	Nested	jdogo_typed	1	821	310	0	31.93	22.90	
+n_deep_32	Nested	toon	1	3783	472	0	179.59	134.08	
+n_deep_32	Nested	avro	1	151	135	0	4.99	17.59	
+n_deep_32	Nested	jdogo_auto	1	807	302	22	1921.68	17.12	
+n_tree	Nested	json_pretty	1	13557	4597	0	0.02	115.42	
+n_tree	Nested	json	1	6515	2348	0	39.77	87.87	
+n_tree	Nested	yaml	1	14108	3341	0	146.03	0.03	
+n_tree	Nested	xml	1	10080	3634	0	468.51	0.03	
+n_tree	Nested	jdogo	1	2016	1089	0	240.40	108.27	
+n_tree	Nested	jdogo_typed	1	2030	1097	0	245.49	79.93	
+n_tree	Nested	toon	0	12377	3155	0	461.01	1411.77	Round trip changed the data: $.children[0].children[0].children[0].children[0].children expected [] (ArrayList) got "[]" (String)
+n_tree	Nested	avro	1	2286	1799	0	28.14	127.48	
+n_tree	Nested	jdogo_auto	1	2053	1137	22	6277.84	80.88	
+n_matrix	Nested	json_pretty	1	27288	18988	0	0.02	791.41	
+n_matrix	Nested	json	1	23887	15737	0	295.41	1281.03	
+n_matrix	Nested	yaml	1	36786	25486	0	1019.72	0.03	
+n_matrix	Nested	xml	1	56812	28894	0	898.89	0.03	
+n_matrix	Nested	jdogo	1	20488	10975	0	572.87	3616.31	
+n_matrix	Nested	jdogo_typed	1	20502	10983	0	884.36	3562.33	
+n_matrix	Nested	toon	1	24685	16286	0	4903.04	26201.94	
+n_matrix	Nested	avro	1	25803	24181	0	222.77	742.93	
+n_matrix	Nested	jdogo_auto	1	23882	15747	0	88758.93	10716.60	
+n_matrix_rag	Nested	json_pretty	1	108205	75722	0	0.03	4370.88	
+n_matrix_rag	Nested	json	1	95004	62814	0	1069.38	4470.79	
+n_matrix_rag	Nested	yaml	1	146403	101520	0	3492.85	0.04	
+n_matrix_rag	Nested	xml	1	224829	114728	0	4570.07	0.04	
+n_matrix_rag	Nested	jdogo	1	81805	43638	0	2008.51	11451.86	
+n_matrix_rag	Nested	jdogo_typed	1	81819	43646	0	1991.29	6521.79	
+n_matrix_rag	Nested	toon	1	96595	63920	0	7680.89	26585.32	
+n_matrix_rag	Nested	avro	1	103003	96728	0	562.06	2594.64	
+n_matrix_rag	Nested	jdogo_auto	1	94992	62838	0	191646.76	6294.51	
+n_github_pr	Nested	json_pretty	1	689	292	0	0.02	4.23	
+n_github_pr	Nested	json	1	506	179	0	2.41	3.87	
+n_github_pr	Nested	yaml	1	500	202	0	3.13	0.03	
+n_github_pr	Nested	xml	1	680	245	0	23.85	0.04	
+n_github_pr	Nested	jdogo	1	398	157	0	24.36	18.59	
+n_github_pr	Nested	jdogo_typed	1	412	165	0	23.82	18.91	
+n_github_pr	Nested	toon	1	432	180	0	27.58	52.09	
+n_github_pr	Nested	avro	1	249	216	0	3.38	8.03	
+n_github_pr	Nested	jdogo_auto	1	506	179	0	1363.42	8.69	
+n_k8s_manifest	Nested	json_pretty	1	767	261	0	0.03	8.16	
+n_k8s_manifest	Nested	json	1	480	138	0	4.82	6.96	
+n_k8s_manifest	Nested	yaml	1	540	165	0	4.75	0.03	
+n_k8s_manifest	Nested	xml	1	680	204	0	27.78	0.04	
+n_k8s_manifest	Nested	jdogo	1	387	129	0	11.20	10.23	
+n_k8s_manifest	Nested	jdogo_typed	1	401	137	0	11.03	9.94	
+n_k8s_manifest	Nested	toon	1	464	157	0	30.81	75.74	
+n_k8s_manifest	Nested	avro	1	170	154	0	3.44	9.19	
+n_k8s_manifest	Nested	jdogo_auto	1	480	138	0	1095.44	8.48	
+n_aws_iam	Nested	json_pretty	1	507	181	0	0.03	5.42	
+n_aws_iam	Nested	json	1	386	116	0	1.75	3.06	
+n_aws_iam	Nested	yaml	1	438	143	0	4.39	0.03	
+n_aws_iam	Nested	xml	1	553	168	0	47.06	0.04	
+n_aws_iam	Nested	jdogo	1	308	105	0	75.45	17.56	
+n_aws_iam	Nested	jdogo_typed	1	322	113	0	73.71	16.78	
+n_aws_iam	Nested	toon	1	408	136	0	55.34	41.52	
+n_aws_iam	Nested	avro	1	311	273	0	20.29	8.05	
+n_aws_iam	Nested	jdogo_auto	1	386	116	0	1431.75	5.93	
+n_graphql_resp	Nested	json_pretty	1	453	132	0	0.03	5.01	
+n_graphql_resp	Nested	json	1	234	63	0	2.86	4.38	
+n_graphql_resp	Nested	yaml	1	325	81	0	3.04	0.03	
+n_graphql_resp	Nested	xml	1	387	110	0	41.46	0.04	
+n_graphql_resp	Nested	jdogo	1	150	47	0	30.74	11.39	
+n_graphql_resp	Nested	jdogo_typed	1	164	55	0	29.82	9.02	
+n_graphql_resp	Nested	toon	1	194	55	0	13.78	18.90	
+n_graphql_resp	Nested	avro	1	47	42	0	1.53	3.26	
+n_graphql_resp	Nested	jdogo_auto	1	234	63	0	739.51	3.22	
+n_invoice_nested	Nested	json_pretty	1	623	256	0	0.03	7.23	
+n_invoice_nested	Nested	json	1	440	149	0	2.14	4.34	
+n_invoice_nested	Nested	yaml	1	453	178	0	3.07	0.03	
+n_invoice_nested	Nested	xml	1	623	215	0	33.68	0.04	
+n_invoice_nested	Nested	jdogo	1	322	118	0	30.58	13.37	
+n_invoice_nested	Nested	jdogo_typed	1	336	126	0	17.68	13.79	
+n_invoice_nested	Nested	toon	1	356	134	0	35.91	56.18	
+n_invoice_nested	Nested	avro	1	203	158	0	2.85	7.48	
+n_invoice_nested	Nested	jdogo_auto	1	440	149	0	1083.13	10.94	
+n_otel_trace	Nested	json_pretty	1	517	210	0	0.03	5.37	
+n_otel_trace	Nested	json	1	381	138	0	3.28	4.90	
+n_otel_trace	Nested	yaml	1	412	163	0	2.12	0.03	
+n_otel_trace	Nested	xml	1	555	195	0	19.75	0.03	
+n_otel_trace	Nested	jdogo	1	284	121	0	13.10	8.17	
+n_otel_trace	Nested	jdogo_typed	1	298	129	0	12.90	8.39	
+n_otel_trace	Nested	toon	1	404	160	0	19.22	24.14	
+n_otel_trace	Nested	avro	1	225	191	0	1.86	3.89	
+n_otel_trace	Nested	jdogo_auto	1	381	138	0	1080.29	28.70	
+n_fhir_bundle	Nested	json_pretty	1	384	134	0	0.03	2.75	
+n_fhir_bundle	Nested	json	1	247	70	0	2.43	2.48	
+n_fhir_bundle	Nested	yaml	1	314	86	0	2.20	0.03	
+n_fhir_bundle	Nested	xml	1	387	118	0	15.16	0.04	
+n_fhir_bundle	Nested	jdogo	1	199	64	0	33.68	10.02	
+n_fhir_bundle	Nested	jdogo_typed	1	213	72	0	19.20	10.40	
+n_fhir_bundle	Nested	toon	1	278	83	0	16.29	36.67	
+n_fhir_bundle	Nested	avro	1	86	79	0	2.38	3.51	
+n_fhir_bundle	Nested	jdogo_auto	1	247	70	0	388.74	3.65	
+n_rag_chunks	Nested	json_pretty	1	469	157	0	0.03	4.76	
+n_rag_chunks	Nested	json	1	347	93	0	2.58	4.49	
+n_rag_chunks	Nested	yaml	1	374	110	0	3.41	0.04	
+n_rag_chunks	Nested	xml	1	469	134	0	23.97	0.04	
+n_rag_chunks	Nested	jdogo	1	258	73	0	13.58	6.91	
+n_rag_chunks	Nested	jdogo_typed	1	272	81	0	7.40	7.21	
+n_rag_chunks	Nested	toon	1	263	78	0	14.83	35.31	
+n_rag_chunks	Nested	avro	1	202	175	0	2.11	3.75	
+n_rag_chunks	Nested	jdogo_auto	1	347	93	0	601.56	4.00	
+n_agent_swarm	Nested	json_pretty	1	371	128	0	0.03	3.94	
+n_agent_swarm	Nested	json	1	262	67	0	2.64	3.62	
+n_agent_swarm	Nested	yaml	1	276	80	0	2.35	0.03	
+n_agent_swarm	Nested	xml	1	378	109	0	20.40	0.08	
+n_agent_swarm	Nested	jdogo	1	196	57	0	17.03	6.66	
+n_agent_swarm	Nested	jdogo_typed	1	210	65	0	9.41	6.30	
+n_agent_swarm	Nested	toon	1	268	77	0	7.12	18.22	
+n_agent_swarm	Nested	avro	1	146	128	0	2.29	3.80	
+n_agent_swarm	Nested	jdogo_auto	1	262	67	0	411.73	3.37	
+n_nested_arrays_3d	Nested	json_pretty	1	66	50	0	0.03	2.26	
+n_nested_arrays_3d	Nested	json	1	45	35	0	0.66	2.39	
+n_nested_arrays_3d	Nested	yaml	1	106	72	0	2.10	0.03	
+n_nested_arrays_3d	Nested	xml	1	204	96	0	4.12	0.04	
+n_nested_arrays_3d	Nested	jdogo	1	29	19	0	1.99	5.25	
+n_nested_arrays_3d	Nested	jdogo_typed	1	43	27	0	1.95	4.27	
+n_nested_arrays_3d	Nested	toon	1	82	52	0	8.24	16.19	
+n_nested_arrays_3d	Nested	avro	1	78	36	0	0.80	2.76	
+n_nested_arrays_3d	Nested	jdogo_auto	1	45	35	0	150.10	2.49	
+n_hetero_arrays	Nested	json_pretty	1	99	47	0	0.02	1.31	
+n_hetero_arrays	Nested	json	1	70	27	0	1.17	1.26	
+n_hetero_arrays	Nested	yaml	1	88	46	0	1.61	0.03	
+n_hetero_arrays	Nested	xml	1	187	71	0	4.21	0.03	
+n_hetero_arrays	Nested	jdogo	1	56	25	0	1.47	4.64	
+n_hetero_arrays	Nested	jdogo_typed	1	70	33	0	1.89	5.92	
+n_hetero_arrays	Nested	toon	1	84	40	0	6.46	11.34	
+n_hetero_arrays	Nested	avro	1	62	50	0	2.07	3.63	
+n_hetero_arrays	Nested	jdogo_auto	1	70	27	0	283.13	1.29	
+n_single_nested	Nested	json_pretty	1	60	28	0	0.02	0.74	
+n_single_nested	Nested	json	1	35	13	0	0.53	0.70	
+n_single_nested	Nested	yaml	1	38	16	0	0.46	0.04	
+n_single_nested	Nested	xml	1	79	28	0	2.60	0.03	
+n_single_nested	Nested	jdogo	1	23	8	0	2.12	4.20	
+n_single_nested	Nested	jdogo_typed	1	37	16	0	2.14	4.29	
+n_single_nested	Nested	jdogo_compiled	1	23	8	0	0.24	4.04	
+n_single_nested	Nested	toon	1	30	13	0	2.36	5.87	
+n_single_nested	Nested	avro	1	9	9	0	0.50	1.34	
+n_single_nested	Nested	jdogo_auto	1	35	13	0	126.29	0.63	
+n_sibling_objects	Nested	json_pretty	1	842	372	0	0.02	6.27	
+n_sibling_objects	Nested	json	1	551	191	0	4.45	5.18	
+n_sibling_objects	Nested	yaml	1	530	230	0	4.53	0.03	
+n_sibling_objects	Nested	xml	1	827	318	0	40.34	0.03	
+n_sibling_objects	Nested	jdogo	1	198	100	0	10.19	7.26	
+n_sibling_objects	Nested	jdogo_typed	1	212	108	0	10.62	7.31	
+n_sibling_objects	Nested	toon	1	296	141	0	14.20	31.83	
+n_sibling_objects	Nested	avro	1	108	90	0	2.13	7.21	
+n_sibling_objects	Nested	jdogo_auto	1	198	100	22	471.14	3.26	
+n_knowledge_graph	Nested	json_pretty	1	405	170	0	0.02	3.04	
+n_knowledge_graph	Nested	json	1	267	88	0	1.68	2.75	
+n_knowledge_graph	Nested	yaml	1	290	113	0	2.49	0.03	
+n_knowledge_graph	Nested	xml	1	405	145	0	16.38	0.03	
+n_knowledge_graph	Nested	jdogo	1	140	57	0	10.57	6.07	
+n_knowledge_graph	Nested	jdogo_typed	1	154	65	0	13.25	9.67	
+n_knowledge_graph	Nested	toon	1	156	70	0	7.18	15.80	
+n_knowledge_graph	Nested	avro	1	92	75	0	1.43	3.17	
+n_knowledge_graph	Nested	jdogo_auto	1	140	57	22	389.30	3.86	
+n_workflow_dag	Nested	json_pretty	1	290	112	0	0.02	2.36	
+n_workflow_dag	Nested	json	1	198	57	0	2.64	2.17	
+n_workflow_dag	Nested	yaml	1	229	74	0	1.93	0.03	
+n_workflow_dag	Nested	xml	1	337	108	0	11.72	0.03	
+n_workflow_dag	Nested	jdogo	1	117	37	0	6.55	9.76	
+n_workflow_dag	Nested	jdogo_typed	1	131	45	0	11.79	9.99	
+n_workflow_dag	Nested	toon	0	206	69	0	11.79	28.10	Round trip changed the data: $.tasks[0].depends_on expected [] (ArrayList) got "[]" (String)
+n_workflow_dag	Nested	avro	1	68	64	0	2.05	6.54	
+n_workflow_dag	Nested	jdogo_auto	1	198	57	0	741.18	3.78	
+n_json_schema	Nested	json_pretty	1	369	123	0	0.03	5.06	
+n_json_schema	Nested	json	1	264	67	0	2.58	4.27	
+n_json_schema	Nested	yaml	1	259	77	0	3.19	0.04	
+n_json_schema	Nested	xml	1	395	110	0	22.42	0.04	
+n_json_schema	Nested	jdogo	1	220	61	0	14.35	9.70	
+n_json_schema	Nested	jdogo_typed	1	234	69	0	8.51	6.91	
+n_json_schema	Nested	toon	1	251	72	0	9.51	13.64	
+n_json_schema	Nested	avro	1	159	141	0	9.22	3.68	
+n_json_schema	Nested	jdogo_auto	1	264	67	0	664.57	2.52	
+i_hetero_rows	Irregular	json_pretty	1	4744	2256	0	0.03	39.77	
+i_hetero_rows	Irregular	json	1	3391	1188	0	20.47	36.20	
+i_hetero_rows	Irregular	yaml	1	3603	1682	0	42.34	0.03	
+i_hetero_rows	Irregular	xml	1	5132	1979	0	195.39	0.06	
+i_hetero_rows	Irregular	jdogo	1	1794	743	0	155.11	86.45	
+i_hetero_rows	Irregular	jdogo_typed	1	1808	751	0	135.87	91.58	
+i_hetero_rows	Irregular	toon	1	3757	1563	0	143.57	324.25	
+i_hetero_rows	Irregular	avro	1	2675	2283	0	210.84	67.63	
+i_hetero_rows	Irregular	jdogo_auto	1	1856	753	23	3250.72	34.31	
+i_mixed_column	Irregular	json_pretty	1	2808	1418	0	0.03	25.31	
+i_mixed_column	Irregular	json	1	1913	717	0	11.86	23.60	
+i_mixed_column	Irregular	yaml	1	2038	1050	0	23.63	0.03	
+i_mixed_column	Irregular	xml	1	3078	1244	0	127.55	0.03	
+i_mixed_column	Irregular	jdogo	1	661	370	0	11.51	14.64	
+i_mixed_column	Irregular	jdogo_typed	1	675	378	0	10.02	14.79	
+i_mixed_column	Irregular	jdogo_compiled	1	661	370	0	7.00	14.40	
+i_mixed_column	Irregular	toon	1	2145	986	0	76.65	252.25	
+i_mixed_column	Irregular	avro	1	556	452	0	13.66	24.91	
+i_mixed_column	Irregular	jdogo_auto	1	661	370	28	3514.15	23.80	
+i_mixed_array	Irregular	json_pretty	1	61	38	0	0.05	1.08	
+i_mixed_array	Irregular	json	1	42	25	0	0.98	0.99	
+i_mixed_array	Irregular	yaml	1	64	45	0	7.80	0.03	
+i_mixed_array	Irregular	xml	1	173	74	0	2.78	0.03	
+i_mixed_array	Irregular	jdogo	1	33	22	0	1.27	5.94	
+i_mixed_array	Irregular	jdogo_typed	1	47	30	0	1.09	6.00	
+i_mixed_array	Irregular	toon	1	73	48	0	8.96	24.98	
+i_mixed_array	Irregular	avro	1	30	19	0	3.02	5.65	
+i_mixed_array	Irregular	jdogo_auto	1	42	25	0	235.52	1.79	
+i_dynamic_keys	Irregular	json_pretty	1	16312	7002	0	0.03	193.86	
+i_dynamic_keys	Irregular	json	1	10511	3601	0	92.17	182.16	
+i_dynamic_keys	Irregular	yaml	1	10110	4200	0	177.00	0.04	
+i_dynamic_keys	Irregular	xml	1	15536	5808	0	1439.47	0.04	
+i_dynamic_keys	Irregular	jdogo	1	3918	1899	0	138.20	66.74	
+i_dynamic_keys	Irregular	jdogo_typed	1	3932	1907	0	87.53	67.47	
+i_dynamic_keys	Irregular	toon	1	5536	2410	0	447.66	506.55	
+i_dynamic_keys	Irregular	avro	1	3303	2719	0	45.67	120.86	
+i_dynamic_keys	Irregular	jdogo_auto	1	4530	2007	34	7241.76	69.91	
+i_config	Irregular	json_pretty	1	627	248	0	0.02	3.66	
+i_config	Irregular	json	1	455	143	0	1.97	3.20	
+i_config	Irregular	yaml	1	466	172	0	3.17	0.03	
+i_config	Irregular	xml	1	676	217	0	22.88	0.03	
+i_config	Irregular	jdogo	1	367	125	0	9.60	10.62	
+i_config	Irregular	jdogo_typed	1	381	133	0	10.88	11.08	
+i_config	Irregular	toon	1	409	151	0	10.52	27.33	
+i_config	Irregular	avro	1	160	141	0	1.64	7.83	
+i_config	Irregular	jdogo_auto	1	455	143	0	920.85	4.32	
+i_rag_sparse	Irregular	json_pretty	1	3420	1398	0	0.02	22.84	
+i_rag_sparse	Irregular	json	1	2683	836	0	11.58	24.33	
+i_rag_sparse	Irregular	yaml	1	2986	1186	0	24.45	0.03	
+i_rag_sparse	Irregular	xml	1	4250	1410	0	133.28	0.03	
+i_rag_sparse	Irregular	jdogo	1	1226	465	0	11.33	34.09	
+i_rag_sparse	Irregular	jdogo_typed	1	1240	473	0	19.57	28.82	
+i_rag_sparse	Irregular	jdogo_compiled	1	1226	465	0	7.43	24.10	
+i_rag_sparse	Irregular	toon	1	2901	1064	0	116.19	332.36	
+i_rag_sparse	Irregular	avro	1	1276	1152	0	81.69	24.29	
+i_rag_sparse	Irregular	jdogo_auto	1	1268	521	28	1680.16	40.73	
+i_interleaved_types	Irregular	json_pretty	1	3262	1222	0	0.02	20.65	
+i_interleaved_types	Irregular	json	1	2581	663	0	11.14	20.00	
+i_interleaved_types	Irregular	yaml	1	2540	860	0	16.42	0.03	
+i_interleaved_types	Irregular	xml	1	3546	1088	0	107.64	0.03	
+i_interleaved_types	Irregular	jdogo	1	410	224	0	27.55	9.17	
+i_interleaved_types	Irregular	jdogo_typed	1	424	232	0	59.92	15.02	
+i_interleaved_types	Irregular	toon	1	2665	822	0	59.20	215.08	
+i_interleaved_types	Irregular	avro	1	2322	2007	0	36.82	31.16	
+i_interleaved_types	Irregular	jdogo_auto	1	1394	429	23	1650.53	19.42	
+i_nested_primitives	Irregular	json_pretty	1	2392	1122	0	0.02	20.01	
+i_nested_primitives	Irregular	json	1	1711	622	0	9.75	22.95	
+i_nested_primitives	Irregular	yaml	1	2650	1180	0	40.68	0.03	
+i_nested_primitives	Irregular	xml	1	3956	1468	0	96.21	0.03	
+i_nested_primitives	Irregular	jdogo	1	117	67	0	10.88	20.70	
+i_nested_primitives	Irregular	jdogo_typed	1	131	75	0	11.83	17.18	
+i_nested_primitives	Irregular	jdogo_compiled	1	117	67	0	0.94	17.82	
+i_nested_primitives	Irregular	toon	1	1855	842	0	55.21	206.60	
+i_nested_primitives	Irregular	avro	1	562	487	0	9.56	32.31	
+i_nested_primitives	Irregular	jdogo_auto	1	117	67	44	742.74	14.57	
+i_null_in_array	Irregular	json_pretty	1	82	36	0	0.02	0.89	
+i_null_in_array	Irregular	json	1	62	23	0	1.02	1.74	
+i_null_in_array	Irregular	yaml	1	112	61	0	2.01	0.03	
+i_null_in_array	Irregular	xml	1	252	92	0	3.08	0.04	
+i_null_in_array	Irregular	jdogo	1	36	21	0	4.41	4.16	
+i_null_in_array	Irregular	jdogo_typed	1	50	29	0	2.04	3.76	
+i_null_in_array	Irregular	toon	1	82	36	0	3.64	9.71	
+i_null_in_array	Irregular	avro	1	30	24	0	1.43	2.21	
+i_null_in_array	Irregular	jdogo_auto	1	62	23	0	117.79	0.74	
+i_empty_nested	Irregular	json_pretty	1	117	43	0	0.02	1.01	
+i_empty_nested	Irregular	json	1	80	22	0	0.68	0.92	
+i_empty_nested	Irregular	yaml	1	76	21	0	0.72	0.03	
+i_empty_nested	Irregular	xml	1	151	38	0	5.70	0.03	
+i_empty_nested	Irregular	jdogo	1	69	21	0	4.71	4.67	
+i_empty_nested	Irregular	jdogo_typed	1	83	29	0	4.71	4.86	
+i_empty_nested	Irregular	toon	1	69	19	0	3.39	4.85	
+i_empty_nested	Irregular	avro	1	2	2	0	0.53	1.74	
+i_empty_nested	Irregular	jdogo_auto	1	80	22	0	176.96	1.53	
+i_partial_schema	Irregular	json_pretty	1	4092	1862	0	0.03	48.65	
+i_partial_schema	Irregular	json	1	3071	1022	0	32.63	48.65	
+i_partial_schema	Irregular	yaml	1	3130	1410	0	45.94	0.05	
+i_partial_schema	Irregular	xml	1	4866	1688	0	319.90	0.05	
+i_partial_schema	Irregular	jdogo	1	1067	550	0	110.71	42.61	
+i_partial_schema	Irregular	jdogo_typed	1	1081	558	0	109.29	42.95	
+i_partial_schema	Irregular	toon	1	3285	1322	0	188.95	477.38	
+i_partial_schema	Irregular	avro	1	2692	2321	0	62.45	52.11	
+i_partial_schema	Irregular	jdogo_auto	1	1097	580	23	4233.71	47.52	
+i_deeply_mixed	Irregular	json_pretty	1	112	58	0	0.03	2.53	
+i_deeply_mixed	Irregular	json	1	65	30	0	1.46	1.56	
+i_deeply_mixed	Irregular	yaml	1	140	54	0	1.85	0.03	
+i_deeply_mixed	Irregular	xml	1	210	80	0	5.61	0.03	
+i_deeply_mixed	Irregular	jdogo	1	42	24	0	20.51	24.71	
+i_deeply_mixed	Irregular	jdogo_typed	1	56	32	0	20.47	9.25	
+i_deeply_mixed	Irregular	jdogo_compiled	1	42	24	0	1.36	8.84	
+i_deeply_mixed	Irregular	toon	1	84	42	0	11.36	24.20	
+i_deeply_mixed	Irregular	avro	1	16	13	0	1.45	4.58	
+i_deeply_mixed	Irregular	jdogo_auto	1	65	30	0	349.79	5.26	
+i_variant_records	Irregular	json_pretty	1	259	106	0	0.03	2.00	
+i_variant_records	Irregular	json	1	202	60	0	1.12	1.90	
+i_variant_records	Irregular	yaml	1	206	79	0	1.76	0.03	
+i_variant_records	Irregular	xml	1	317	99	0	11.10	0.03	
+i_variant_records	Irregular	jdogo	1	169	54	0	14.56	9.26	
+i_variant_records	Irregular	jdogo_typed	1	183	62	0	13.47	6.77	
+i_variant_records	Irregular	toon	1	221	78	0	9.03	16.32	
+i_variant_records	Irregular	avro	1	176	160	0	3.64	5.38	
+i_variant_records	Irregular	jdogo_auto	1	202	60	0	292.10	2.50	
+i_key_superset	Irregular	json_pretty	1	5730	3318	0	0.03	80.50	
+i_key_superset	Irregular	json	1	4099	1995	0	47.23	38.27	
+i_key_superset	Irregular	yaml	1	3942	2448	0	38.96	0.03	
+i_key_superset	Irregular	xml	1	5120	3068	0	196.19	0.02	
+i_key_superset	Irregular	jdogo	1	1561	727	0	125.30	24.50	
+i_key_superset	Irregular	jdogo_typed	1	1575	735	0	129.62	27.05	
+i_key_superset	Irregular	toon	1	4409	2400	0	151.96	266.76	
+i_key_superset	Irregular	avro	1	3192	2779	0	43.73	63.98	
+i_key_superset	Irregular	jdogo_auto	1	2634	1217	23	3552.54	34.16	
+i_array_of_maps_and_scalars	Irregular	json_pretty	1	73	32	0	0.02	0.85	
+i_array_of_maps_and_scalars	Irregular	json	1	55	19	0	0.53	0.71	
+i_array_of_maps_and_scalars	Irregular	yaml	1	58	26	0	0.87	0.03	
+i_array_of_maps_and_scalars	Irregular	xml	1	132	47	0	2.33	0.07	
+i_array_of_maps_and_scalars	Irregular	jdogo	1	45	16	0	0.70	3.51	
+i_array_of_maps_and_scalars	Irregular	jdogo_typed	1	59	24	0	0.78	3.79	
+i_array_of_maps_and_scalars	Irregular	toon	1	66	29	0	2.37	7.31	
+i_array_of_maps_and_scalars	Irregular	avro	1	33	32	0	1.18	1.56	
+i_array_of_maps_and_scalars	Irregular	jdogo_auto	1	55	19	0	105.35	0.67	
+i_singleton_lists	Irregular	json_pretty	1	30	18	0	0.02	0.72	
+i_singleton_lists	Irregular	json	1	17	9	0	0.47	0.64	
+i_singleton_lists	Irregular	yaml	1	36	28	0	1.08	0.03	
+i_singleton_lists	Irregular	xml	1	118	48	0	1.35	0.03	
+i_singleton_lists	Irregular	jdogo	1	11	9	0	0.88	3.18	
+i_singleton_lists	Irregular	jdogo_typed	1	25	17	0	1.02	3.37	
+i_singleton_lists	Irregular	toon	1	48	34	0	2.49	8.92	
+i_singleton_lists	Irregular	avro	1	14	10	0	0.53	1.66	
+i_singleton_lists	Irregular	jdogo_auto	1	17	9	0	83.43	0.41	
+i_rag_metadata_map	Irregular	json_pretty	1	1257	602	0	0.02	7.43	
+i_rag_metadata_map	Irregular	json	1	1006	401	0	3.32	6.85	
+i_rag_metadata_map	Irregular	yaml	1	905	425	0	6.80	0.03	
+i_rag_metadata_map	Irregular	xml	1	1571	658	0	69.08	0.03	
+i_rag_metadata_map	Irregular	jdogo	1	856	377	0	10.63	17.69	
+i_rag_metadata_map	Irregular	jdogo_typed	1	870	385	0	10.72	17.71	
+i_rag_metadata_map	Irregular	toon	1	904	424	0	19.14	55.83	
+i_rag_metadata_map	Irregular	avro	1	217	186	0	2.67	8.07	
+i_rag_metadata_map	Irregular	jdogo_auto	1	1006	401	0	1130.49	8.72	
+i_matrix_ragged	Irregular	json_pretty	1	49	36	0	0.02	1.31	
+i_matrix_ragged	Irregular	json	1	30	21	0	0.59	0.96	
+i_matrix_ragged	Irregular	yaml	1	73	58	0	2.28	0.03	
+i_matrix_ragged	Irregular	xml	1	191	84	0	2.68	0.03	
+i_matrix_ragged	Irregular	jdogo	1	24	21	0	1.64	3.66	
+i_matrix_ragged	Irregular	jdogo_typed	1	38	29	0	1.66	3.67	
+i_matrix_ragged	Irregular	toon	1	61	46	0	3.23	12.81	
+i_matrix_ragged	Irregular	avro	1	20	16	0	1.05	2.55	
+i_matrix_ragged	Irregular	jdogo_auto	1	30	21	0	109.53	0.58	
+i_multitype_tuples	Irregular	json_pretty	1	90	44	0	0.02	1.27	
+i_multitype_tuples	Irregular	json	1	71	31	0	0.74	1.24	
+i_multitype_tuples	Irregular	yaml	1	115	66	0	2.55	0.04	
+i_multitype_tuples	Irregular	xml	1	237	95	0	3.17	0.03	
+i_multitype_tuples	Irregular	jdogo	1	61	28	0	1.96	6.71	
+i_multitype_tuples	Irregular	jdogo_typed	1	75	36	0	3.40	5.22	
+i_multitype_tuples	Irregular	toon	1	89	44	0	4.01	16.77	
+i_multitype_tuples	Irregular	avro	1	69	47	0	3.92	3.79	
+i_multitype_tuples	Irregular	jdogo_auto	1	71	31	0	156.81	1.83	
+i_numeric_keys	Irregular	json_pretty	1	88	38	0	0.02	0.94	
+i_numeric_keys	Irregular	json	1	67	21	0	0.55	1.44	
+i_numeric_keys	Irregular	yaml	1	54	20	0	0.57	0.03	
+i_numeric_keys	Irregular	xml	1	108	43	0	4.66	0.04	
+i_numeric_keys	Irregular	jdogo	1	51	21	0	1.77	4.53	
+i_numeric_keys	Irregular	jdogo_typed	1	65	29	0	1.83	5.30	
+i_numeric_keys	Irregular	toon	1	61	23	0	5.84	3.65	
+i_numeric_keys	Irregular	avro	1	52	48	0	0.89	0.97	
+i_numeric_keys	Irregular	jdogo_auto	1	67	21	0	159.80	0.78	
+i_booleans_and_strings	Irregular	json_pretty	1	140	72	0	0.02	1.41	
+i_booleans_and_strings	Irregular	json	1	91	35	0	0.89	1.33	
+i_booleans_and_strings	Irregular	yaml	1	98	52	0	1.44	0.03	
+i_booleans_and_strings	Irregular	xml	1	180	68	0	7.73	0.03	
+i_booleans_and_strings	Irregular	jdogo	1	42	19	0	3.38	5.10	
+i_booleans_and_strings	Irregular	jdogo_typed	1	56	27	0	4.97	5.80	
+i_booleans_and_strings	Irregular	jdogo_compiled	1	42	19	0	0.75	5.34	
+i_booleans_and_strings	Irregular	toon	1	55	30	0	7.18	13.77	
+i_booleans_and_strings	Irregular	avro	1	23	17	0	1.48	3.42	
+i_booleans_and_strings	Irregular	jdogo_auto	1	91	35	0	243.33	2.11	
+i_numbers_and_strings	Irregular	json_pretty	1	140	78	0	0.03	2.64	
+i_numbers_and_strings	Irregular	json	1	91	39	0	1.56	2.57	
+i_numbers_and_strings	Irregular	yaml	1	98	60	0	2.15	0.04	
+i_numbers_and_strings	Irregular	xml	1	184	76	0	10.96	0.04	
+i_numbers_and_strings	Irregular	jdogo	1	39	24	0	5.25	5.79	
+i_numbers_and_strings	Irregular	jdogo_typed	1	53	32	0	3.25	6.40	
+i_numbers_and_strings	Irregular	jdogo_compiled	1	39	24	0	1.03	5.20	
+i_numbers_and_strings	Irregular	toon	1	52	35	0	7.94	10.71	
+i_numbers_and_strings	Irregular	avro	1	29	25	0	1.39	2.29	
+i_numbers_and_strings	Irregular	jdogo_auto	1	91	39	0	146.43	1.57	
+i_null_and_string_null	Irregular	json_pretty	1	108	55	0	0.02	1.22	
+i_null_and_string_null	Irregular	json	1	71	27	0	0.72	1.12	
+i_null_and_string_null	Irregular	yaml	1	75	39	0	1.00	0.03	
+i_null_and_string_null	Irregular	xml	1	146	54	0	8.43	0.04	
+i_null_and_string_null	Irregular	jdogo	1	29	13	0	2.87	3.90	
+i_null_and_string_null	Irregular	jdogo_typed	1	43	21	0	2.34	3.80	
+i_null_and_string_null	Irregular	jdogo_compiled	1	29	13	0	0.35	5.22	
+i_null_and_string_null	Irregular	toon	1	43	22	0	6.27	10.82	
+i_null_and_string_null	Irregular	avro	1	18	13	0	0.87	1.84	
+i_null_and_string_null	Irregular	jdogo_auto	1	71	27	0	131.30	1.01	
+i_empty_string_vs_null	Irregular	json_pretty	1	103	53	0	0.02	1.42	
+i_empty_string_vs_null	Irregular	json	1	66	27	0	0.72	1.11	
+i_empty_string_vs_null	Irregular	yaml	1	72	37	0	1.02	0.03	
+i_empty_string_vs_null	Irregular	xml	1	141	53	0	5.29	0.03	
+i_empty_string_vs_null	Irregular	jdogo	1	24	13	0	2.31	4.19	
+i_empty_string_vs_null	Irregular	jdogo_typed	1	38	21	0	2.35	4.45	
+i_empty_string_vs_null	Irregular	jdogo_compiled	1	24	13	0	0.53	5.32	
+i_empty_string_vs_null	Irregular	toon	1	40	23	0	4.14	7.07	
+i_empty_string_vs_null	Irregular	avro	1	13	10	0	1.17	2.42	
+i_empty_string_vs_null	Irregular	jdogo_auto	1	66	27	0	150.83	0.95	
+i_sparse_matrix	Irregular	json_pretty	1	2093	2022	0	0.02	46.09	
+i_sparse_matrix	Irregular	json	1	1652	1601	0	11.29	44.93	
+i_sparse_matrix	Irregular	yaml	1	3271	2840	0	70.37	0.03	
+i_sparse_matrix	Irregular	xml	1	5857	3288	0	81.33	0.03	
+i_sparse_matrix	Irregular	jdogo	1	814	801	0	36.88	13.77	
+i_sparse_matrix	Irregular	jdogo_typed	1	828	809	0	37.23	13.78	
+i_sparse_matrix	Irregular	toon	1	1016	922	0	96.27	153.25	
+i_sparse_matrix	Irregular	avro	1	3242	620	0	13.72	55.85	
+i_sparse_matrix	Irregular	jdogo_auto	1	1652	1601	0	4262.36	78.49	
+e_empty_array	Edge values	json_pretty	1	3	2	0	0.02	0.27	
+e_empty_array	Edge values	json	1	2	1	0	0.22	0.20	
+e_empty_array	Edge values	yaml	1	3	1	0	0.08	0.03	
+e_empty_array	Edge values	xml	1	26	8	0	0.16	0.07	
+e_empty_array	Edge values	jdogo	1	2	1	0	0.20	3.44	
+e_empty_array	Edge values	jdogo_typed	1	16	9	0	0.35	3.57	
+e_empty_array	Edge values	toon	1	2	1	0	1.38	1.65	
+e_empty_array	Edge values	avro	1	1	2	0	0.42	0.49	
+e_empty_array	Edge values	jdogo_auto	1	2	1	0	127.33	0.24	
+e_empty_object	Edge values	json_pretty	1	3	2	0	0.03	0.39	
+e_empty_object	Edge values	json	1	2	1	0	0.25	0.44	
+e_empty_object	Edge values	yaml	1	3	1	0	0.12	0.04	
+e_empty_object	Edge values	xml	1	26	8	0	0.14	0.05	
+e_empty_object	Edge values	jdogo	1	2	1	0	0.39	5.00	
+e_empty_object	Edge values	jdogo_typed	1	16	9	0	0.53	4.27	
+e_empty_object	Edge values	toon	1	0	0	0	1.50	1.57	
+e_empty_object	Edge values	avro	1	0	0	0	0.49	0.55	
+e_empty_object	Edge values	jdogo_auto	1	2	1	0	159.99	0.28	
+e_empty_rows	Edge values	json_pretty	1	17	8	0	0.03	0.84	
+e_empty_rows	Edge values	json	1	10	5	0	0.66	0.75	
+e_empty_rows	Edge values	yaml	1	15	6	0	0.27	0.04	
+e_empty_rows	Edge values	xml	1	59	20	0	0.66	0.04	
+e_empty_rows	Edge values	jdogo	1	10	5	0	1.18	4.99	
+e_empty_rows	Edge values	jdogo_typed	1	24	13	0	1.04	5.12	
+e_empty_rows	Edge values	toon	1	16	9	0	2.92	8.74	
+e_empty_rows	Edge values	avro	1	2	3	0	0.73	1.44	
+e_empty_rows	Edge values	jdogo_auto	1	10	5	0	128.57	0.41	
+e_scalar_string	Edge values	json_pretty	1	32	9	0	0.03	0.99	
+e_scalar_string	Edge values	json	1	32	9	0	0.83	0.92	
+e_scalar_string	Edge values	yaml	1	29	8	0	0.22	0.04	
+e_scalar_string	Edge values	xml	1	64	19	0	0.55	0.03	
+e_scalar_string	Edge values	jdogo	1	32	9	0	1.66	6.91	
+e_scalar_string	Edge values	jdogo_typed	1	46	17	0	1.61	6.88	
+e_scalar_string	Edge values	toon	1	32	9	0	5.19	13.12	
+e_scalar_string	Edge values	avro	1	29	29	0	0.62	0.32	
+e_scalar_string	Edge values	jdogo_auto	1	32	9	0	208.78	1.88	
+e_scalar_number	Edge values	json_pretty	1	2	1	0	0.03	0.49	
+e_scalar_number	Edge values	json	1	2	1	0	0.46	0.48	
+e_scalar_number	Edge values	yaml	1	3	2	0	0.22	0.04	
+e_scalar_number	Edge values	xml	1	28	10	0	0.42	0.04	
+e_scalar_number	Edge values	jdogo	1	2	1	0	0.50	4.15	
+e_scalar_number	Edge values	jdogo_typed	1	16	9	0	0.56	4.44	
+e_scalar_number	Edge values	toon	1	2	1	0	1.62	5.08	
+e_scalar_number	Edge values	avro	1	1	2	0	0.50	0.41	
+e_scalar_number	Edge values	jdogo_auto	1	2	1	0	111.51	0.30	
+e_scalar_null	Edge values	json_pretty	1	4	1	0	0.03	0.46	
+e_scalar_null	Edge values	json	1	4	1	0	0.38	0.53	
+e_scalar_null	Edge values	yaml	1	5	2	0	0.10	0.04	
+e_scalar_null	Edge values	xml	1	31	9	0	0.16	0.04	
+e_scalar_null	Edge values	jdogo	1	4	1	0	0.16	4.58	
+e_scalar_null	Edge values	jdogo_typed	1	25	12	0	0.28	9.88	
+e_scalar_null	Edge values	toon	1	4	1	0	1.03	1.66	
+e_scalar_null	Edge values	avro	1	0	0	0	0.43	0.24	
+e_scalar_null	Edge values	jdogo_auto	1	4	1	0	3.41	0.33	
+e_scalar_bool	Edge values	json_pretty	1	4	1	0	0.03	0.50	
+e_scalar_bool	Edge values	json	1	4	1	0	0.47	0.56	
+e_scalar_bool	Edge values	yaml	1	5	2	0	0.23	0.04	
+e_scalar_bool	Edge values	xml	1	30	9	0	0.45	0.04	
+e_scalar_bool	Edge values	jdogo	1	4	1	0	0.40	4.90	
+e_scalar_bool	Edge values	jdogo_typed	1	18	9	0	0.45	5.79	
+e_scalar_bool	Edge values	toon	1	4	1	0	1.51	2.65	
+e_scalar_bool	Edge values	avro	1	1	2	0	0.44	0.38	
+e_scalar_bool	Edge values	jdogo_auto	1	4	1	0	158.56	0.30	
+e_special_strings	Edge values	json_pretty	1	1052	485	0	0.03	18.72	
+e_special_strings	Edge values	json	1	762	256	0	11.03	18.08	
+e_special_strings	Edge values	yaml	1	762	354	0	28.13	0.04	
+e_special_strings	Edge values	xml	1	1105	426	0	73.52	0.04	
+e_special_strings	Edge values	jdogo	1	275	119	0	44.39	53.90	
+e_special_strings	Edge values	jdogo_typed	1	289	127	0	21.77	19.45	
+e_special_strings	Edge values	jdogo_compiled	1	275	119	0	10.25	19.29	
+e_special_strings	Edge values	toon	1	413	188	0	82.09	161.19	
+e_special_strings	Edge values	avro	1	306	281	0	6.55	13.81	
+e_special_strings	Edge values	jdogo_auto	1	275	119	22	3730.58	16.05	
+e_ambiguous_strings	Edge values	json_pretty	1	575	294	0	0.03	9.86	
+e_ambiguous_strings	Edge values	json	1	382	141	0	5.75	9.52	
+e_ambiguous_strings	Edge values	yaml	1	401	220	0	8.55	0.04	
+e_ambiguous_strings	Edge values	xml	1	663	265	0	46.23	0.03	
+e_ambiguous_strings	Edge values	jdogo	1	142	76	0	7.95	9.85	
+e_ambiguous_strings	Edge values	jdogo_typed	1	156	84	0	8.13	10.39	
+e_ambiguous_strings	Edge values	jdogo_compiled	1	142	76	0	4.37	10.41	
+e_ambiguous_strings	Edge values	toon	1	180	110	0	36.00	80.35	
+e_ambiguous_strings	Edge values	avro	1	89	79	0	4.29	9.54	
+e_ambiguous_strings	Edge values	jdogo_auto	1	142	76	22	741.69	4.25	
+e_unicode	Edge values	json_pretty	1	521	229	0	0.03	12.55	
+e_unicode	Edge values	json	1	400	131	0	8.98	10.80	
+e_unicode	Edge values	yaml	1	409	177	0	27.07	0.03	
+e_unicode	Edge values	xml	1	575	215	0	64.39	0.04	
+e_unicode	Edge values	jdogo	1	249	89	0	16.26	146.02	
+e_unicode	Edge values	jdogo_typed	1	263	97	0	13.14	123.86	
+e_unicode	Edge values	jdogo_compiled	1	249	89	0	10.89	67.78	
+e_unicode	Edge values	toon	1	275	112	0	80.16	199.59	
+e_unicode	Edge values	avro	1	231	204	0	6.35	9.75	
+e_unicode	Edge values	jdogo_auto	1	249	89	22	5195.90	48.39	
+e_numbers	Edge values	json_pretty	1	433	261	0	0.03	17.58	
+e_numbers	Edge values	json	1	288	143	0	4.77	16.46	
+e_numbers	Edge values	yaml	1	323	211	0	23.78	0.04	
+e_numbers	Edge values	xml	1	481	243	0	59.57	0.04	
+e_numbers	Edge values	jdogo	1	157	90	0	11.53	301.45	
+e_numbers	Edge values	jdogo_typed	1	171	98	0	11.32	163.85	
+e_numbers	Edge values	jdogo_compiled	1	157	90	0	4.50	76.47	
+e_numbers	Edge values	toon	0	781	311	0	143.15	378.89	Round trip changed the data: $[3].n expected 1E+308 (BigDecimal) got "10000000000000000000000000000000000000000000000000000000000... (String)
+e_numbers	Edge values	avro	0	105	66	0	23.40	9.27	Round trip changed the data: $[5].n expected 123456789.123456789 (BigDecimal) got 1.2345678912345679E8 (Double)
+e_numbers	Edge values	jdogo_auto	1	161	97	23	2812.93	70.25	
+e_odd_keys	Edge values	json_pretty	1	678	338	0	0.03	24.00	
+e_odd_keys	Edge values	json	1	489	198	0	11.37	21.05	
+e_odd_keys	Edge values	yaml	1	488	260	0	20.10	0.04	
+e_odd_keys	Edge values	xml	1	730	328	0	130.95	0.04	
+e_odd_keys	Edge values	jdogo	1	197	112	0	153.93	39.10	
+e_odd_keys	Edge values	jdogo_typed	1	211	120	0	70.34	40.43	
+e_odd_keys	Edge values	jdogo_compiled	1	197	112	0	4.54	39.22	
+e_odd_keys	Edge values	toon	1	220	122	0	88.68	193.83	
+e_odd_keys	Edge values	avro	1	398	336	0	27.50	17.98	
+e_odd_keys	Edge values	jdogo_auto	1	197	112	22	4730.87	27.64	
+e_long_text	Edge values	json_pretty	1	6722	1607	0	0.03	36.82	
+e_long_text	Edge values	json	1	6551	1477	0	20.98	37.30	
+e_long_text	Edge values	yaml	1	6570	1535	0	27.50	0.04	
+e_long_text	Edge values	xml	1	6737	1544	0	82.26	0.04	
+e_long_text	Edge values	jdogo	1	2540	603	0	45.78	212.70	
+e_long_text	Edge values	jdogo_typed	1	2554	611	0	43.26	211.94	
+e_long_text	Edge values	jdogo_compiled	1	2540	603	0	40.39	189.55	
+e_long_text	Edge values	toon	1	6350	1434	0	508.18	1840.99	
+e_long_text	Edge values	avro	1	6263	5439	0	15.02	9.85	
+e_long_text	Edge values	jdogo_auto	1	2540	603	22	36067.22	150.68	
+e_delimiter_storm	Edge values	json_pretty	1	117	66	0	0.03	1.75	
+e_delimiter_storm	Edge values	json	1	95	51	0	1.21	1.67	
+e_delimiter_storm	Edge values	yaml	1	100	55	0	1.52	0.04	
+e_delimiter_storm	Edge values	xml	1	162	74	0	8.13	0.04	
+e_delimiter_storm	Edge values	jdogo	1	68	42	0	5.19	12.74	
+e_delimiter_storm	Edge values	jdogo_typed	1	82	50	0	5.17	13.39	
+e_delimiter_storm	Edge values	jdogo_compiled	1	68	42	0	0.58	10.41	
+e_delimiter_storm	Edge values	toon	1	79	50	0	14.62	44.82	
+e_delimiter_storm	Edge values	avro	1	57	52	0	1.42	1.89	
+e_delimiter_storm	Edge values	jdogo_auto	1	95	51	0	420.01	2.80	
+e_backslash_hell	Edge values	json_pretty	1	145	63	0	0.03	2.41	
+e_backslash_hell	Edge values	json	1	116	43	0	1.94	2.45	
+e_backslash_hell	Edge values	yaml	1	99	40	0	1.80	0.04	
+e_backslash_hell	Edge values	xml	1	192	70	0	11.85	0.04	
+e_backslash_hell	Edge values	jdogo	1	75	34	0	7.24	10.76	
+e_backslash_hell	Edge values	jdogo_typed	1	89	42	0	6.62	10.24	
+e_backslash_hell	Edge values	jdogo_compiled	1	75	34	0	1.23	9.79	
+e_backslash_hell	Edge values	toon	1	88	40	0	21.51	59.28	
+e_backslash_hell	Edge values	avro	1	42	39	0	1.24	2.47	
+e_backslash_hell	Edge values	jdogo_auto	1	116	43	0	465.34	2.65	
+e_rle_carat_literal	Edge values	json_pretty	1	106	55	0	0.03	2.39	
+e_rle_carat_literal	Edge values	json	1	69	28	0	1.53	2.23	
+e_rle_carat_literal	Edge values	yaml	1	71	38	0	1.99	0.04	
+e_rle_carat_literal	Edge values	xml	1	145	57	0	11.77	0.04	
+e_rle_carat_literal	Edge values	jdogo	1	26	16	0	11.39	10.06	
+e_rle_carat_literal	Edge values	jdogo_typed	1	40	24	0	11.02	9.48	
+e_rle_carat_literal	Edge values	jdogo_compiled	1	26	16	0	1.77	9.34	
+e_rle_carat_literal	Edge values	toon	1	35	24	0	14.59	32.59	
+e_rle_carat_literal	Edge values	avro	1	13	14	0	1.28	3.01	
+e_rle_carat_literal	Edge values	jdogo_auto	1	69	28	0	400.34	2.22	
+e_tilde_literal	Edge values	json_pretty	1	103	55	0	0.03	2.28	
+e_tilde_literal	Edge values	json	1	66	28	0	1.48	2.17	
+e_tilde_literal	Edge values	yaml	1	68	40	0	2.16	0.06	
+e_tilde_literal	Edge values	xml	1	136	57	0	10.93	0.03	
+e_tilde_literal	Edge values	jdogo	1	27	17	0	10.58	8.89	
+e_tilde_literal	Edge values	jdogo_typed	1	41	25	0	11.13	9.37	
+e_tilde_literal	Edge values	jdogo_compiled	1	27	17	0	2.03	8.51	
+e_tilde_literal	Edge values	toon	1	36	25	0	13.39	34.56	
+e_tilde_literal	Edge values	avro	1	16	14	0	1.20	2.88	
+e_tilde_literal	Edge values	jdogo_auto	1	66	28	0	404.03	2.00	
+e_at_literal	Edge values	json_pretty	1	110	55	0	0.03	2.21	
+e_at_literal	Edge values	json	1	73	28	0	1.72	2.16	
+e_at_literal	Edge values	yaml	1	75	40	0	1.99	0.03	
+e_at_literal	Edge values	xml	1	149	55	0	12.00	0.04	
+e_at_literal	Edge values	jdogo	1	28	15	0	11.23	9.72	
+e_at_literal	Edge values	jdogo_typed	1	42	23	0	10.00	10.69	
+e_at_literal	Edge values	jdogo_compiled	1	28	15	0	1.50	10.38	
+e_at_literal	Edge values	toon	1	39	24	0	13.30	34.36	
+e_at_literal	Edge values	avro	1	17	14	0	1.23	2.84	
+e_at_literal	Edge values	jdogo_auto	1	73	28	0	441.22	1.88	
+e_scientific_notation	Edge values	json_pretty	1	100	62	0	0.03	3.31	
+e_scientific_notation	Edge values	json	1	71	39	0	1.22	3.09	
+e_scientific_notation	Edge values	yaml	1	78	52	0	1.30	0.04	
+e_scientific_notation	Edge values	xml	1	148	68	0	6.84	0.04	
+e_scientific_notation	Edge values	jdogo	1	42	31	0	3.38	23.95	
+e_scientific_notation	Edge values	jdogo_typed	1	56	39	0	3.31	21.89	
+e_scientific_notation	Edge values	jdogo_compiled	1	42	31	0	0.64	21.46	
+e_scientific_notation	Edge values	toon	0	462	167	0	27.15	143.52	Round trip changed the data: $[1].val expected 6.022E+23 (BigDecimal) got "602200000000000000000000" (String)
+e_scientific_notation	Edge values	avro	1	34	31	0	5.46	2.53	
+e_scientific_notation	Edge values	jdogo_auto	1	69	37	0	562.32	22.24	
+e_high_precision_decimal	Edge values	json_pretty	1	185	74	0	0.03	15.89	
+e_high_precision_decimal	Edge values	json	1	170	62	0	0.88	17.17	
+e_high_precision_decimal	Edge values	yaml	1	173	68	0	0.82	0.04	
+e_high_precision_decimal	Edge values	xml	1	218	80	0	3.35	0.04	
+e_high_precision_decimal	Edge values	jdogo	1	163	60	0	6.99	55.15	
+e_high_precision_decimal	Edge values	jdogo_typed	1	177	68	0	7.64	50.11	
+e_high_precision_decimal	Edge values	toon	0	55	28	0	14.08	28.33	Round trip changed the data: $[0].pi expected 3.1415926535897932384626433832795028841971693993751058209749... (BigDecimal) got 3.141592653589793 (BigDecimal)
+e_high_precision_decimal	Edge values	avro	0	27	23	0	6.32	2.15	Round trip changed the data: $[0].pi expected 3.1415926535897932384626433832795028841971693993751058209749... (BigDecimal) got 3.141592653589793 (Double)
+e_high_precision_decimal	Edge values	jdogo_auto	1	50	22	0	411.02	4.72	
+e_bigint_massive	Edge values	json_pretty	1	157	62	0	0.03	5.87	
+e_bigint_massive	Edge values	json	1	142	51	0	10.85	6.03	
+e_bigint_massive	Edge values	yaml	1	145	56	0	9.62	0.04	
+e_bigint_massive	Edge values	xml	1	195	70	0	12.70	0.04	
+e_bigint_massive	Edge values	jdogo	1	135	49	0	40.04	16.74	
+e_bigint_massive	Edge values	jdogo_typed	1	149	57	0	39.29	16.72	
+e_bigint_massive	Edge values	toon	0	147	56	0	121.81	47.61	Round trip changed the data: $[0].big1 expected 999999999999999999999999999999999999999999999999999999999999 (BigInteger) got "99999999999999999999999999999999999999999999999999999999999... (String)
+e_bigint_massive	Edge values	avro	0	32	28	0	1.27	2.13	Round trip changed the data: $[0].big1 expected 999999999999999999999999999999999999999999999999999999999999 (BigInteger) got 1.0E60 (Double)
+e_bigint_massive	Edge values	jdogo_auto	1	142	51	0	626.12	9.78	
+e_whitespace_keys	Edge values	json_pretty	1	81	37	0	0.03	2.62	
+e_whitespace_keys	Edge values	json	1	63	23	0	1.01	2.64	
+e_whitespace_keys	Edge values	yaml	1	64	27	0	0.98	0.04	
+e_whitespace_keys	Edge values	xml	1	141	50	0	9.84	0.04	
+e_whitespace_keys	Edge values	jdogo	1	58	22	0	8.08	6.54	
+e_whitespace_keys	Edge values	jdogo_typed	1	72	30	0	8.29	7.72	
+e_whitespace_keys	Edge values	jdogo_compiled	1	58	22	0	0.93	6.80	
+e_whitespace_keys	Edge values	toon	1	67	28	0	11.41	38.21	
+e_whitespace_keys	Edge values	avro	1	53	48	0	1.28	2.29	
+e_whitespace_keys	Edge values	jdogo_auto	1	63	23	0	325.74	1.55	
+e_surrogate_pairs	Edge values	json_pretty	1	167	106	0	0.03	2.96	
+e_surrogate_pairs	Edge values	json	1	130	77	0	1.57	2.83	
+e_surrogate_pairs	Edge values	yaml	1	132	91	0	2.20	0.04	
+e_surrogate_pairs	Edge values	xml	1	203	106	0	11.80	0.04	
+e_surrogate_pairs	Edge values	jdogo	1	87	66	0	14.70	7.85	
+e_surrogate_pairs	Edge values	jdogo_typed	1	101	74	0	14.39	7.49	
+e_surrogate_pairs	Edge values	jdogo_compiled	1	87	66	0	0.81	7.72	
+e_surrogate_pairs	Edge values	toon	1	98	75	0	18.56	31.18	
+e_surrogate_pairs	Edge values	avro	1	77	64	0	2.43	4.47	
+e_surrogate_pairs	Edge values	jdogo_auto	1	130	77	0	1050.84	2.74	
+e_control_chars	Edge values	json_pretty	1	86	45	0	0.03	2.32	
+e_control_chars	Edge values	json	1	71	36	0	1.52	1.98	
+e_control_chars	Edge values	yaml	1	40	27	0	0.52	0.04	
+e_control_chars	Edge values	xml	1	90	39	0	3.81	0.04	
+e_control_chars	Edge values	jdogo	1	57	32	0	5.97	6.90	
+e_control_chars	Edge values	jdogo_typed	1	71	40	0	5.95	7.37	
+e_control_chars	Edge values	jdogo_compiled	1	57	32	0	1.41	6.71	
+e_control_chars	Edge values	toon	1	66	37	0	17.94	28.85	
+e_control_chars	Edge values	avro	1	20	17	0	0.89	1.70	
+e_control_chars	Edge values	jdogo_auto	1	71	36	0	632.31	1.77	
+e_single_char_tokens	Edge values	json_pretty	1	142	68	0	0.03	3.59	
+e_single_char_tokens	Edge values	json	1	92	31	0	1.94	3.27	
+e_single_char_tokens	Edge values	yaml	1	93	49	0	2.57	0.03	
+e_single_char_tokens	Edge values	xml	1	201	75	0	10.66	0.04	
+e_single_char_tokens	Edge values	jdogo	1	23	16	0	5.71	6.49	
+e_single_char_tokens	Edge values	jdogo_typed	1	37	24	0	5.98	7.14	
+e_single_char_tokens	Edge values	jdogo_compiled	1	23	16	0	1.01	6.11	
+e_single_char_tokens	Edge values	toon	1	44	26	0	16.20	32.33	
+e_single_char_tokens	Edge values	avro	1	16	15	0	1.84	3.32	
+e_single_char_tokens	Edge values	jdogo_auto	1	92	31	0	352.65	2.25	
+g_arabic_ledger	Global & Multi-Lingual	json_pretty	1	827	270	0	0.03	8.49	
+g_arabic_ledger	Global & Multi-Lingual	json	1	718	183	0	4.66	9.10	
+g_arabic_ledger	Global & Multi-Lingual	yaml	1	709	200	0	6.38	0.04	
+g_arabic_ledger	Global & Multi-Lingual	xml	1	775	216	0	104.18	0.03	
+g_arabic_ledger	Global & Multi-Lingual	jdogo	1	391	110	0	24.83	12.45	
+g_arabic_ledger	Global & Multi-Lingual	jdogo_typed	1	405	118	0	19.40	14.27	
+g_arabic_ledger	Global & Multi-Lingual	jdogo_compiled	1	391	110	0	3.36	12.73	
+g_arabic_ledger	Global & Multi-Lingual	toon	1	419	120	0	47.07	86.93	
+g_arabic_ledger	Global & Multi-Lingual	avro	1	664	630	0	12.59	20.38	
+g_arabic_ledger	Global & Multi-Lingual	jdogo_auto	1	396	112	23	4746.47	8.97	
+g_arabic_tashkeel	Global & Multi-Lingual	json_pretty	1	630	250	0	0.03	5.62	
+g_arabic_tashkeel	Global & Multi-Lingual	json	1	541	179	0	3.87	5.37	
+g_arabic_tashkeel	Global & Multi-Lingual	yaml	1	536	197	0	5.45	0.04	
+g_arabic_tashkeel	Global & Multi-Lingual	xml	1	670	234	0	36.36	0.04	
+g_arabic_tashkeel	Global & Multi-Lingual	jdogo	1	409	145	0	8.31	10.61	
+g_arabic_tashkeel	Global & Multi-Lingual	jdogo_typed	1	423	153	0	8.93	11.19	
+g_arabic_tashkeel	Global & Multi-Lingual	jdogo_compiled	1	409	145	0	2.49	10.07	
+g_arabic_tashkeel	Global & Multi-Lingual	toon	1	422	156	0	23.32	58.20	
+g_arabic_tashkeel	Global & Multi-Lingual	avro	1	384	353	0	3.67	6.95	
+g_arabic_tashkeel	Global & Multi-Lingual	jdogo_auto	1	409	145	22	4041.32	6.02	
+g_arabic_punctuation	Global & Multi-Lingual	json_pretty	1	515	190	0	0.03	4.66	
+g_arabic_punctuation	Global & Multi-Lingual	json	1	448	137	0	2.81	4.16	
+g_arabic_punctuation	Global & Multi-Lingual	yaml	1	444	154	0	4.09	0.04	
+g_arabic_punctuation	Global & Multi-Lingual	xml	1	584	184	0	28.81	0.04	
+g_arabic_punctuation	Global & Multi-Lingual	jdogo	1	331	112	0	10.56	8.36	
+g_arabic_punctuation	Global & Multi-Lingual	jdogo_typed	1	345	120	0	10.77	9.68	
+g_arabic_punctuation	Global & Multi-Lingual	jdogo_compiled	1	331	112	0	1.64	8.24	
+g_arabic_punctuation	Global & Multi-Lingual	toon	1	342	121	0	16.60	48.21	
+g_arabic_punctuation	Global & Multi-Lingual	avro	1	298	283	0	3.21	6.17	
+g_arabic_punctuation	Global & Multi-Lingual	jdogo_auto	1	331	112	22	1644.80	5.00	
+g_arabic_ehr	Global & Multi-Lingual	json_pretty	1	822	260	0	0.03	6.10	
+g_arabic_ehr	Global & Multi-Lingual	json	1	725	183	0	4.27	6.00	
+g_arabic_ehr	Global & Multi-Lingual	yaml	1	721	204	0	5.45	0.04	
+g_arabic_ehr	Global & Multi-Lingual	xml	1	780	203	0	82.08	0.03	
+g_arabic_ehr	Global & Multi-Lingual	jdogo	1	468	126	0	9.74	9.25	
+g_arabic_ehr	Global & Multi-Lingual	jdogo_typed	1	482	134	0	9.32	9.99	
+g_arabic_ehr	Global & Multi-Lingual	jdogo_compiled	1	468	126	0	2.69	9.78	
+g_arabic_ehr	Global & Multi-Lingual	toon	1	491	136	0	22.46	71.36	
+g_arabic_ehr	Global & Multi-Lingual	avro	1	669	630	0	8.32	13.35	
+g_arabic_ehr	Global & Multi-Lingual	jdogo_auto	1	468	126	22	1741.80	5.42	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	json_pretty	1	628	236	0	0.03	5.74	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	json	1	531	159	0	3.61	6.04	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	yaml	1	521	196	0	5.71	0.03	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	xml	1	502	185	0	50.45	0.04	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	jdogo	1	282	103	0	21.80	10.09	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	jdogo_typed	1	296	111	0	18.44	10.00	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	jdogo_compiled	1	282	103	0	3.51	10.06	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	toon	1	327	117	0	22.01	56.51	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	avro	1	489	417	0	7.62	12.62	
+g_cjk_simplified_ecommerce	Global & Multi-Lingual	jdogo_auto	1	286	107	22	1745.87	7.11	
+g_cjk_traditional_stocks	Global & Multi-Lingual	json_pretty	1	563	240	0	0.03	6.74	
+g_cjk_traditional_stocks	Global & Multi-Lingual	json	1	466	165	0	3.71	5.95	
+g_cjk_traditional_stocks	Global & Multi-Lingual	yaml	1	468	216	0	5.66	0.04	
+g_cjk_traditional_stocks	Global & Multi-Lingual	xml	1	449	171	0	47.56	0.04	
+g_cjk_traditional_stocks	Global & Multi-Lingual	jdogo	1	261	109	0	15.67	14.38	
+g_cjk_traditional_stocks	Global & Multi-Lingual	jdogo_typed	1	275	117	0	13.32	14.29	
+g_cjk_traditional_stocks	Global & Multi-Lingual	jdogo_compiled	1	261	109	0	2.39	13.30	
+g_cjk_traditional_stocks	Global & Multi-Lingual	toon	1	284	116	0	22.17	66.36	
+g_cjk_traditional_stocks	Global & Multi-Lingual	avro	1	431	363	0	9.92	11.43	
+g_cjk_traditional_stocks	Global & Multi-Lingual	jdogo_auto	1	261	109	22	1457.99	8.55	
+g_cjk_japanese_logistics	Global & Multi-Lingual	json_pretty	1	626	244	0	0.03	4.89	
+g_cjk_japanese_logistics	Global & Multi-Lingual	json	1	544	179	0	3.46	4.82	
+g_cjk_japanese_logistics	Global & Multi-Lingual	yaml	1	531	221	0	5.43	0.04	
+g_cjk_japanese_logistics	Global & Multi-Lingual	xml	1	521	196	0	39.56	0.04	
+g_cjk_japanese_logistics	Global & Multi-Lingual	jdogo	1	323	122	0	17.89	8.87	
+g_cjk_japanese_logistics	Global & Multi-Lingual	jdogo_typed	1	337	130	0	16.22	9.12	
+g_cjk_japanese_logistics	Global & Multi-Lingual	jdogo_compiled	1	323	122	0	1.94	9.26	
+g_cjk_japanese_logistics	Global & Multi-Lingual	toon	1	368	145	0	17.50	39.66	
+g_cjk_japanese_logistics	Global & Multi-Lingual	avro	1	485	414	0	5.35	10.24	
+g_cjk_japanese_logistics	Global & Multi-Lingual	jdogo_auto	1	323	122	22	1393.34	4.65	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	json_pretty	1	600	266	0	0.03	7.00	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	json	1	503	189	0	3.61	6.43	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	yaml	1	505	238	0	5.28	0.03	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	xml	1	543	233	0	37.45	0.04	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	jdogo	1	261	115	0	17.61	13.66	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	jdogo_typed	1	275	123	0	17.06	13.40	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	jdogo_compiled	1	261	115	0	2.50	14.52	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	toon	1	329	141	0	23.04	60.29	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	avro	1	488	409	0	8.07	11.81	
+g_cjk_japanese_telemetry	Global & Multi-Lingual	jdogo_auto	1	265	119	22	1209.28	10.03	
+g_cjk_korean_saas	Global & Multi-Lingual	json_pretty	1	573	228	0	0.03	4.81	
+g_cjk_korean_saas	Global & Multi-Lingual	json	1	491	163	0	3.45	5.02	
+g_cjk_korean_saas	Global & Multi-Lingual	yaml	1	484	181	0	4.70	0.03	
+g_cjk_korean_saas	Global & Multi-Lingual	xml	1	501	186	0	33.50	0.04	
+g_cjk_korean_saas	Global & Multi-Lingual	jdogo	1	276	98	0	16.59	10.28	
+g_cjk_korean_saas	Global & Multi-Lingual	jdogo_typed	1	290	106	0	16.62	9.27	
+g_cjk_korean_saas	Global & Multi-Lingual	jdogo_compiled	1	276	98	0	2.01	8.97	
+g_cjk_korean_saas	Global & Multi-Lingual	toon	1	327	119	0	15.80	38.05	
+g_cjk_korean_saas	Global & Multi-Lingual	avro	1	441	388	0	6.30	10.08	
+g_cjk_korean_saas	Global & Multi-Lingual	jdogo_auto	1	276	98	22	1579.15	4.94	
+g_cjk_korean_gaming	Global & Multi-Lingual	json_pretty	1	488	216	0	0.05	5.54	
+g_cjk_korean_gaming	Global & Multi-Lingual	json	1	391	138	0	3.28	4.97	
+g_cjk_korean_gaming	Global & Multi-Lingual	yaml	1	393	165	0	5.62	0.04	
+g_cjk_korean_gaming	Global & Multi-Lingual	xml	1	395	162	0	32.57	0.04	
+g_cjk_korean_gaming	Global & Multi-Lingual	jdogo	1	208	87	0	9.41	6.09	
+g_cjk_korean_gaming	Global & Multi-Lingual	jdogo_typed	1	222	95	0	6.52	5.96	
+g_cjk_korean_gaming	Global & Multi-Lingual	jdogo_compiled	1	208	87	0	1.02	7.07	
+g_cjk_korean_gaming	Global & Multi-Lingual	toon	1	245	98	0	8.13	22.36	
+g_cjk_korean_gaming	Global & Multi-Lingual	avro	1	338	279	0	4.03	6.40	
+g_cjk_korean_gaming	Global & Multi-Lingual	jdogo_auto	1	208	87	22	453.40	2.10	
+g_hindi_upi_ledger	Global & Multi-Lingual	json_pretty	1	904	235	0	0.02	3.12	
+g_hindi_upi_ledger	Global & Multi-Lingual	json	1	822	170	0	1.92	2.96	
+g_hindi_upi_ledger	Global & Multi-Lingual	yaml	1	815	172	0	2.81	0.03	
+g_hindi_upi_ledger	Global & Multi-Lingual	xml	1	748	184	0	31.91	0.03	
+g_hindi_upi_ledger	Global & Multi-Lingual	jdogo	1	472	99	0	8.45	6.11	
+g_hindi_upi_ledger	Global & Multi-Lingual	jdogo_typed	1	486	107	0	8.82	6.34	
+g_hindi_upi_ledger	Global & Multi-Lingual	jdogo_compiled	1	472	99	0	1.52	6.12	
+g_hindi_upi_ledger	Global & Multi-Lingual	toon	1	518	120	0	10.54	20.64	
+g_hindi_upi_ledger	Global & Multi-Lingual	avro	1	788	691	0	4.04	11.42	
+g_hindi_upi_ledger	Global & Multi-Lingual	jdogo_auto	1	476	103	22	796.14	3.65	
+g_thai_hospitality	Global & Multi-Lingual	json_pretty	1	1200	280	0	0.02	2.91	
+g_thai_hospitality	Global & Multi-Lingual	json	1	1118	215	0	1.94	2.92	
+g_thai_hospitality	Global & Multi-Lingual	yaml	1	1105	242	0	2.99	0.03	
+g_thai_hospitality	Global & Multi-Lingual	xml	1	1020	241	0	30.05	0.03	
+g_thai_hospitality	Global & Multi-Lingual	jdogo	1	748	152	0	6.69	6.60	
+g_thai_hospitality	Global & Multi-Lingual	jdogo_typed	1	762	160	0	6.79	7.22	
+g_thai_hospitality	Global & Multi-Lingual	jdogo_compiled	1	748	152	0	1.22	6.78	
+g_thai_hospitality	Global & Multi-Lingual	toon	1	792	173	0	11.23	20.05	
+g_thai_hospitality	Global & Multi-Lingual	avro	1	1060	943	0	3.72	6.72	
+g_thai_hospitality	Global & Multi-Lingual	jdogo_auto	1	748	152	22	2023.70	6.05	
+g_vietnamese_invoice	Global & Multi-Lingual	json_pretty	1	733	262	0	0.03	6.11	
+g_vietnamese_invoice	Global & Multi-Lingual	json	1	651	197	0	3.52	2.98	
+g_vietnamese_invoice	Global & Multi-Lingual	yaml	1	644	217	0	3.14	0.03	
+g_vietnamese_invoice	Global & Multi-Lingual	xml	1	798	333	0	27.44	0.03	
+g_vietnamese_invoice	Global & Multi-Lingual	jdogo	1	411	130	0	13.42	7.09	
+g_vietnamese_invoice	Global & Multi-Lingual	jdogo_typed	1	425	138	0	12.86	7.18	
+g_vietnamese_invoice	Global & Multi-Lingual	jdogo_compiled	1	411	130	0	1.34	7.03	
+g_vietnamese_invoice	Global & Multi-Lingual	toon	1	467	153	0	10.78	25.08	
+g_vietnamese_invoice	Global & Multi-Lingual	avro	1	599	535	0	4.12	6.19	
+g_vietnamese_invoice	Global & Multi-Lingual	jdogo_auto	1	411	130	22	805.04	4.03	
+g_cyrillic_telemetry	Global & Multi-Lingual	json_pretty	1	560	212	0	0.02	4.49	
+g_cyrillic_telemetry	Global & Multi-Lingual	json	1	478	147	0	2.55	3.38	
+g_cyrillic_telemetry	Global & Multi-Lingual	yaml	1	477	162	0	2.80	0.03	
+g_cyrillic_telemetry	Global & Multi-Lingual	xml	1	533	167	0	25.04	0.08	
+g_cyrillic_telemetry	Global & Multi-Lingual	jdogo	1	188	75	0	10.31	6.86	
+g_cyrillic_telemetry	Global & Multi-Lingual	jdogo_typed	1	202	83	0	10.47	7.40	
+g_cyrillic_telemetry	Global & Multi-Lingual	jdogo_compiled	1	188	75	0	1.20	7.03	
+g_cyrillic_telemetry	Global & Multi-Lingual	toon	1	302	105	0	9.42	23.83	
+g_cyrillic_telemetry	Global & Multi-Lingual	avro	1	446	400	0	3.67	8.84	
+g_cyrillic_telemetry	Global & Multi-Lingual	jdogo_auto	1	188	75	22	805.58	5.59	
+g_greek_scientific	Global & Multi-Lingual	json_pretty	1	736	255	0	0.03	5.65	
+g_greek_scientific	Global & Multi-Lingual	json	1	654	196	0	3.19	5.34	
+g_greek_scientific	Global & Multi-Lingual	yaml	1	653	208	0	4.32	0.04	
+g_greek_scientific	Global & Multi-Lingual	xml	1	709	189	0	51.21	0.03	
+g_greek_scientific	Global & Multi-Lingual	jdogo	1	377	127	0	11.70	10.71	
+g_greek_scientific	Global & Multi-Lingual	jdogo_typed	1	391	135	0	11.21	7.70	
+g_greek_scientific	Global & Multi-Lingual	jdogo_compiled	1	377	127	0	1.47	8.20	
+g_greek_scientific	Global & Multi-Lingual	toon	1	400	136	0	21.61	28.09	
+g_greek_scientific	Global & Multi-Lingual	avro	1	638	544	0	4.05	6.39	
+g_greek_scientific	Global & Multi-Lingual	jdogo_auto	1	379	129	23	659.24	4.19	
+g_hebrew_bidi	Global & Multi-Lingual	json_pretty	1	649	243	0	0.02	3.27	
+g_hebrew_bidi	Global & Multi-Lingual	json	1	567	178	0	2.42	2.96	
+g_hebrew_bidi	Global & Multi-Lingual	yaml	1	559	188	0	2.68	0.03	
+g_hebrew_bidi	Global & Multi-Lingual	xml	1	626	184	0	31.13	0.03	
+g_hebrew_bidi	Global & Multi-Lingual	jdogo	1	308	102	0	9.30	6.49	
+g_hebrew_bidi	Global & Multi-Lingual	jdogo_typed	1	322	110	0	10.38	6.39	
+g_hebrew_bidi	Global & Multi-Lingual	jdogo_compiled	1	308	102	0	1.62	6.18	
+g_hebrew_bidi	Global & Multi-Lingual	toon	1	371	122	0	11.58	22.36	
+g_hebrew_bidi	Global & Multi-Lingual	avro	1	529	428	0	3.85	5.79	
+g_hebrew_bidi	Global & Multi-Lingual	jdogo_auto	1	312	106	22	1168.42	7.31	
+g_multilingual_trade	Global & Multi-Lingual	json_pretty	1	644	205	0	0.05	2.84	
+g_multilingual_trade	Global & Multi-Lingual	json	1	569	152	0	1.96	2.68	
+g_multilingual_trade	Global & Multi-Lingual	yaml	1	560	153	0	2.70	0.03	
+g_multilingual_trade	Global & Multi-Lingual	xml	1	702	195	0	16.16	0.03	
+g_multilingual_trade	Global & Multi-Lingual	jdogo	1	451	117	0	5.65	7.26	
+g_multilingual_trade	Global & Multi-Lingual	jdogo_typed	1	465	125	0	8.14	7.44	
+g_multilingual_trade	Global & Multi-Lingual	jdogo_compiled	1	451	117	0	1.65	7.10	
+g_multilingual_trade	Global & Multi-Lingual	toon	1	460	122	0	9.72	19.43	
+g_multilingual_trade	Global & Multi-Lingual	avro	1	399	349	0	2.30	3.56	
+g_multilingual_trade	Global & Multi-Lingual	jdogo_auto	1	451	117	23	711.39	3.63	
+g_turkish_casing	Global & Multi-Lingual	json_pretty	1	394	145	0	0.02	2.27	
+g_turkish_casing	Global & Multi-Lingual	json	1	329	94	0	1.42	2.07	
+g_turkish_casing	Global & Multi-Lingual	yaml	1	322	111	0	2.00	0.03	
+g_turkish_casing	Global & Multi-Lingual	xml	1	482	146	0	13.97	0.03	
+g_turkish_casing	Global & Multi-Lingual	jdogo	1	215	70	0	5.29	5.78	
+g_turkish_casing	Global & Multi-Lingual	jdogo_typed	1	229	78	0	5.82	7.16	
+g_turkish_casing	Global & Multi-Lingual	jdogo_compiled	1	215	70	0	0.96	6.52	
+g_turkish_casing	Global & Multi-Lingual	toon	1	224	77	0	6.45	14.07	
+g_turkish_casing	Global & Multi-Lingual	avro	1	150	126	0	1.65	2.46	
+g_turkish_casing	Global & Multi-Lingual	jdogo_auto	1	215	70	22	696.71	3.01	
+g_german_compounds	Global & Multi-Lingual	json_pretty	1	580	189	0	0.02	2.88	
+g_german_compounds	Global & Multi-Lingual	json	1	498	124	0	1.83	2.82	
+g_german_compounds	Global & Multi-Lingual	yaml	1	491	141	0	2.91	0.08	
+g_german_compounds	Global & Multi-Lingual	xml	1	622	172	0	16.18	0.03	
+g_german_compounds	Global & Multi-Lingual	jdogo	1	373	95	0	4.38	5.99	
+g_german_compounds	Global & Multi-Lingual	jdogo_typed	1	387	103	0	4.43	6.21	
+g_german_compounds	Global & Multi-Lingual	jdogo_compiled	1	373	95	0	1.29	6.12	
+g_german_compounds	Global & Multi-Lingual	toon	1	384	104	0	8.14	24.28	
+g_german_compounds	Global & Multi-Lingual	avro	1	341	300	0	3.26	5.07	
+g_german_compounds	Global & Multi-Lingual	jdogo_auto	1	373	95	22	968.07	4.96	
+g_french_legal	Global & Multi-Lingual	json_pretty	1	583	185	0	0.03	2.59	
+g_french_legal	Global & Multi-Lingual	json	1	528	144	0	1.51	2.04	
+g_french_legal	Global & Multi-Lingual	yaml	1	519	146	0	1.93	0.04	
+g_french_legal	Global & Multi-Lingual	xml	1	657	193	0	13.84	0.03	
+g_french_legal	Global & Multi-Lingual	jdogo	1	430	119	0	4.29	9.76	
+g_french_legal	Global & Multi-Lingual	jdogo_typed	1	444	127	0	4.72	8.72	
+g_french_legal	Global & Multi-Lingual	jdogo_compiled	1	430	119	0	1.15	8.03	
+g_french_legal	Global & Multi-Lingual	toon	1	443	124	0	8.22	18.94	
+g_french_legal	Global & Multi-Lingual	avro	1	489	431	0	2.33	4.09	
+g_french_legal	Global & Multi-Lingual	jdogo_auto	1	430	119	22	698.87	3.50	
+g_spanish_inverted	Global & Multi-Lingual	json_pretty	1	377	114	0	0.02	2.04	
+g_spanish_inverted	Global & Multi-Lingual	json	1	332	83	0	1.64	2.04	
+g_spanish_inverted	Global & Multi-Lingual	yaml	1	329	88	0	1.61	0.08	
+g_spanish_inverted	Global & Multi-Lingual	xml	1	427	111	0	9.28	0.07	
+g_spanish_inverted	Global & Multi-Lingual	jdogo	1	271	68	0	3.28	5.61	
+g_spanish_inverted	Global & Multi-Lingual	jdogo_typed	1	285	76	0	3.28	5.57	
+g_spanish_inverted	Global & Multi-Lingual	jdogo_compiled	1	271	68	0	0.81	5.45	
+g_spanish_inverted	Global & Multi-Lingual	toon	1	280	75	0	10.61	24.10	
+g_spanish_inverted	Global & Multi-Lingual	avro	1	235	203	0	2.23	2.43	
+g_spanish_inverted	Global & Multi-Lingual	jdogo_auto	1	332	83	0	631.96	2.85	
+g_polish_ogonek	Global & Multi-Lingual	json_pretty	1	467	191	0	0.03	2.35	
+g_polish_ogonek	Global & Multi-Lingual	json	1	412	148	0	1.40	1.82	
+g_polish_ogonek	Global & Multi-Lingual	yaml	1	409	161	0	2.15	0.03	
+g_polish_ogonek	Global & Multi-Lingual	xml	1	501	187	0	10.28	0.05	
+g_polish_ogonek	Global & Multi-Lingual	jdogo	1	346	131	0	4.66	7.52	
+g_polish_ogonek	Global & Multi-Lingual	jdogo_typed	1	360	139	0	6.52	6.51	
+g_polish_ogonek	Global & Multi-Lingual	jdogo_compiled	1	346	131	0	2.17	6.80	
+g_polish_ogonek	Global & Multi-Lingual	toon	1	355	138	0	7.81	15.88	
+g_polish_ogonek	Global & Multi-Lingual	avro	1	310	267	0	1.83	3.80	
+g_polish_ogonek	Global & Multi-Lingual	jdogo_auto	1	412	148	0	695.23	4.06	
+g_scandinavian_chars	Global & Multi-Lingual	json_pretty	1	335	148	0	0.02	2.92	
+g_scandinavian_chars	Global & Multi-Lingual	json	1	270	101	0	1.36	1.92	
+g_scandinavian_chars	Global & Multi-Lingual	yaml	1	263	107	0	2.19	0.03	
+g_scandinavian_chars	Global & Multi-Lingual	xml	1	359	141	0	10.93	0.04	
+g_scandinavian_chars	Global & Multi-Lingual	jdogo	1	194	76	0	5.37	5.60	
+g_scandinavian_chars	Global & Multi-Lingual	jdogo_typed	1	208	84	0	5.27	5.36	
+g_scandinavian_chars	Global & Multi-Lingual	jdogo_compiled	1	194	76	0	0.88	5.20	
+g_scandinavian_chars	Global & Multi-Lingual	toon	1	203	83	0	5.82	12.27	
+g_scandinavian_chars	Global & Multi-Lingual	avro	1	167	145	0	1.48	2.74	
+g_scandinavian_chars	Global & Multi-Lingual	jdogo_auto	1	194	76	22	328.25	2.47	
+g_currency_symbols	Global & Multi-Lingual	json_pretty	1	297	155	0	0.02	1.96	
+g_currency_symbols	Global & Multi-Lingual	json	1	234	107	0	2.53	3.39	
+g_currency_symbols	Global & Multi-Lingual	yaml	1	222	114	0	3.77	0.05	
+g_currency_symbols	Global & Multi-Lingual	xml	1	313	150	0	18.04	0.03	
+g_currency_symbols	Global & Multi-Lingual	jdogo	1	197	101	0	8.91	6.78	
+g_currency_symbols	Global & Multi-Lingual	jdogo_typed	1	211	109	0	4.83	6.96	
+g_currency_symbols	Global & Multi-Lingual	jdogo_compiled	1	197	101	0	1.04	6.73	
+g_currency_symbols	Global & Multi-Lingual	toon	1	204	105	0	19.13	15.40	
+g_currency_symbols	Global & Multi-Lingual	avro	1	116	106	0	1.75	2.83	
+g_currency_symbols	Global & Multi-Lingual	jdogo_auto	1	234	107	0	347.06	2.64	
+g_unicode_math	Global & Multi-Lingual	json_pretty	1	495	248	0	0.02	2.07	
+g_unicode_math	Global & Multi-Lingual	json	1	440	206	0	1.44	1.95	
+g_unicode_math	Global & Multi-Lingual	yaml	1	431	215	0	2.03	0.03	
+g_unicode_math	Global & Multi-Lingual	xml	1	549	239	0	11.97	0.03	
+g_unicode_math	Global & Multi-Lingual	jdogo	1	362	190	0	4.03	10.66	
+g_unicode_math	Global & Multi-Lingual	jdogo_typed	1	376	198	0	4.02	6.86	
+g_unicode_math	Global & Multi-Lingual	jdogo_compiled	1	362	190	0	1.09	6.70	
+g_unicode_math	Global & Multi-Lingual	toon	1	371	195	0	8.71	17.38	
+g_unicode_math	Global & Multi-Lingual	avro	1	311	262	0	1.86	2.73	
+g_unicode_math	Global & Multi-Lingual	jdogo_auto	1	440	206	0	618.49	3.77	
+g_bidi_controls	Global & Multi-Lingual	json_pretty	1	320	124	0	0.02	1.53	
+g_bidi_controls	Global & Multi-Lingual	json	1	275	89	0	1.04	1.39	
+g_bidi_controls	Global & Multi-Lingual	yaml	1	276	102	0	1.49	0.03	
+g_bidi_controls	Global & Multi-Lingual	xml	1	374	125	0	8.82	0.03	
+g_bidi_controls	Global & Multi-Lingual	jdogo	1	208	73	0	3.83	5.14	
+g_bidi_controls	Global & Multi-Lingual	jdogo_typed	1	222	81	0	4.11	5.40	
+g_bidi_controls	Global & Multi-Lingual	jdogo_compiled	1	208	73	0	0.69	5.97	
+g_bidi_controls	Global & Multi-Lingual	toon	1	221	80	0	6.03	11.89	
+g_bidi_controls	Global & Multi-Lingual	avro	1	174	152	0	1.42	2.33	
+g_bidi_controls	Global & Multi-Lingual	jdogo_auto	1	275	89	0	461.56	5.01	
+g_zwj_sequences	Global & Multi-Lingual	json_pretty	1	383	168	0	0.02	1.97	
+g_zwj_sequences	Global & Multi-Lingual	json	1	318	117	0	1.22	1.75	
+g_zwj_sequences	Global & Multi-Lingual	yaml	1	311	130	0	1.90	0.03	
+g_zwj_sequences	Global & Multi-Lingual	xml	1	441	164	0	12.89	0.03	
+g_zwj_sequences	Global & Multi-Lingual	jdogo	1	219	97	0	5.68	5.83	
+g_zwj_sequences	Global & Multi-Lingual	jdogo_typed	1	233	105	0	5.75	5.81	
+g_zwj_sequences	Global & Multi-Lingual	jdogo_compiled	1	219	97	0	0.81	5.81	
+g_zwj_sequences	Global & Multi-Lingual	toon	1	228	104	0	6.59	12.79	
+g_zwj_sequences	Global & Multi-Lingual	avro	1	169	161	0	1.64	2.61	
+g_zwj_sequences	Global & Multi-Lingual	jdogo_auto	1	318	117	0	596.06	3.13	
+g_arabic_classical_poetry	Global & Multi-Lingual	json_pretty	1	605	182	0	0.02	1.63	
+g_arabic_classical_poetry	Global & Multi-Lingual	json	1	560	147	0	1.24	1.52	
+g_arabic_classical_poetry	Global & Multi-Lingual	yaml	1	553	147	0	1.63	0.03	
+g_arabic_classical_poetry	Global & Multi-Lingual	xml	1	595	168	0	10.56	0.03	
+g_arabic_classical_poetry	Global & Multi-Lingual	jdogo	1	477	132	0	2.98	4.61	
+g_arabic_classical_poetry	Global & Multi-Lingual	jdogo_typed	1	491	140	0	3.23	4.92	
+g_arabic_classical_poetry	Global & Multi-Lingual	jdogo_compiled	1	477	132	0	0.86	4.80	
+g_arabic_classical_poetry	Global & Multi-Lingual	toon	1	494	137	0	7.32	12.76	
+g_arabic_classical_poetry	Global & Multi-Lingual	avro	1	531	519	0	2.29	3.81	
+g_arabic_classical_poetry	Global & Multi-Lingual	jdogo_auto	1	560	147	0	664.26	3.58	
+g_cjk_classical_poetry	Global & Multi-Lingual	json_pretty	1	329	134	0	0.02	1.47	
+g_cjk_classical_poetry	Global & Multi-Lingual	json	1	284	101	0	1.03	1.35	
+g_cjk_classical_poetry	Global & Multi-Lingual	yaml	1	277	117	0	1.57	0.04	
+g_cjk_classical_poetry	Global & Multi-Lingual	xml	1	303	120	0	13.16	0.04	
+g_cjk_classical_poetry	Global & Multi-Lingual	jdogo	1	212	82	0	3.80	4.47	
+g_cjk_classical_poetry	Global & Multi-Lingual	jdogo_typed	1	226	90	0	3.78	4.74	
+g_cjk_classical_poetry	Global & Multi-Lingual	jdogo_compiled	1	212	82	0	0.52	4.61	
+g_cjk_classical_poetry	Global & Multi-Lingual	toon	1	236	91	0	5.38	10.47	
+g_cjk_classical_poetry	Global & Multi-Lingual	avro	1	255	235	0	1.92	3.00	
+g_cjk_classical_poetry	Global & Multi-Lingual	jdogo_auto	1	284	101	0	717.89	1.93	
+g_japanese_kana_mixed	Global & Multi-Lingual	json_pretty	1	414	177	0	0.02	2.01	
+g_japanese_kana_mixed	Global & Multi-Lingual	json	1	359	134	0	1.23	1.80	
+g_japanese_kana_mixed	Global & Multi-Lingual	yaml	1	354	150	0	1.75	0.03	
+g_japanese_kana_mixed	Global & Multi-Lingual	xml	1	514	189	0	14.23	0.03	
+g_japanese_kana_mixed	Global & Multi-Lingual	jdogo	1	254	109	0	4.52	5.78	
+g_japanese_kana_mixed	Global & Multi-Lingual	jdogo_typed	1	268	117	0	4.86	5.96	
+g_japanese_kana_mixed	Global & Multi-Lingual	jdogo_compiled	1	254	109	0	0.72	5.80	
+g_japanese_kana_mixed	Global & Multi-Lingual	toon	1	263	116	0	6.21	12.86	
+g_japanese_kana_mixed	Global & Multi-Lingual	avro	1	190	166	0	1.50	2.69	
+g_japanese_kana_mixed	Global & Multi-Lingual	jdogo_auto	1	254	109	22	350.14	2.74	
+g_mixed_bidi_numbers	Global & Multi-Lingual	json_pretty	1	410	162	0	0.02	1.91	
+g_mixed_bidi_numbers	Global & Multi-Lingual	json	1	355	119	0	1.25	1.81	
+g_mixed_bidi_numbers	Global & Multi-Lingual	yaml	1	356	134	0	2.07	0.03	
+g_mixed_bidi_numbers	Global & Multi-Lingual	xml	1	448	156	0	10.38	0.03	
+g_mixed_bidi_numbers	Global & Multi-Lingual	jdogo	1	281	105	0	4.89	5.29	
+g_mixed_bidi_numbers	Global & Multi-Lingual	jdogo_typed	1	295	113	0	5.45	5.73	
+g_mixed_bidi_numbers	Global & Multi-Lingual	jdogo_compiled	1	281	105	0	1.51	5.46	
+g_mixed_bidi_numbers	Global & Multi-Lingual	toon	1	296	112	0	7.31	14.71	
+g_mixed_bidi_numbers	Global & Multi-Lingual	avro	1	249	227	0	1.87	2.56	
+g_mixed_bidi_numbers	Global & Multi-Lingual	jdogo_auto	1	355	119	0	502.09	3.00	
+g_multilingual_dates	Global & Multi-Lingual	json_pretty	1	405	170	0	0.02	1.99	
+g_multilingual_dates	Global & Multi-Lingual	json	1	350	127	0	1.93	1.88	
+g_multilingual_dates	Global & Multi-Lingual	yaml	1	349	144	0	2.02	0.03	
+g_multilingual_dates	Global & Multi-Lingual	xml	1	469	178	0	11.07	0.03	
+g_multilingual_dates	Global & Multi-Lingual	jdogo	1	263	103	0	4.71	5.09	
+g_multilingual_dates	Global & Multi-Lingual	jdogo_typed	1	277	111	0	4.97	5.78	
+g_multilingual_dates	Global & Multi-Lingual	jdogo_compiled	1	263	103	0	0.88	6.27	
+g_multilingual_dates	Global & Multi-Lingual	toon	1	276	110	0	6.72	13.41	
+g_multilingual_dates	Global & Multi-Lingual	avro	1	217	199	0	1.42	2.59	
+g_multilingual_dates	Global & Multi-Lingual	jdogo_auto	1	263	103	22	450.40	2.76	
+g_multilingual_taxonomy	Global & Multi-Lingual	json_pretty	1	755	261	0	0.02	3.14	
+g_multilingual_taxonomy	Global & Multi-Lingual	json	1	643	172	0	2.11	2.78	
+g_multilingual_taxonomy	Global & Multi-Lingual	yaml	1	624	193	0	3.76	0.03	
+g_multilingual_taxonomy	Global & Multi-Lingual	xml	1	751	238	0	17.51	0.07	
+g_multilingual_taxonomy	Global & Multi-Lingual	jdogo	1	485	133	0	6.83	6.85	
+g_multilingual_taxonomy	Global & Multi-Lingual	jdogo_typed	1	499	141	0	7.14	6.95	
+g_multilingual_taxonomy	Global & Multi-Lingual	jdogo_compiled	1	485	133	0	1.55	6.66	
+g_multilingual_taxonomy	Global & Multi-Lingual	toon	1	503	141	0	9.34	16.03	
+g_multilingual_taxonomy	Global & Multi-Lingual	avro	1	464	421	0	2.20	3.54	
+g_multilingual_taxonomy	Global & Multi-Lingual	jdogo_auto	1	485	133	22	662.52	8.06	
+g_asian_addresses	Global & Multi-Lingual	json_pretty	1	536	197	0	0.02	5.68	
+g_asian_addresses	Global & Multi-Lingual	json	1	439	120	0	1.94	2.97	
+g_asian_addresses	Global & Multi-Lingual	yaml	1	423	144	0	3.28	0.03	
+g_asian_addresses	Global & Multi-Lingual	xml	1	617	179	0	21.84	0.08	
+g_asian_addresses	Global & Multi-Lingual	jdogo	1	256	89	0	7.26	6.38	
+g_asian_addresses	Global & Multi-Lingual	jdogo_typed	1	270	97	0	6.34	6.11	
+g_asian_addresses	Global & Multi-Lingual	jdogo_compiled	1	256	89	0	1.90	6.40	
+g_asian_addresses	Global & Multi-Lingual	toon	1	267	94	0	8.00	14.60	
+g_asian_addresses	Global & Multi-Lingual	avro	1	200	180	0	1.72	2.95	
+g_asian_addresses	Global & Multi-Lingual	jdogo_auto	1	256	89	22	377.01	3.30	
+g_emoji_status_matrix	Global & Multi-Lingual	json_pretty	1	506	198	0	0.02	2.43	
+g_emoji_status_matrix	Global & Multi-Lingual	json	1	424	133	0	1.57	2.27	
+g_emoji_status_matrix	Global & Multi-Lingual	yaml	1	411	148	0	2.41	0.03	
+g_emoji_status_matrix	Global & Multi-Lingual	xml	1	578	186	0	15.59	0.03	
+g_emoji_status_matrix	Global & Multi-Lingual	jdogo	1	269	105	0	5.75	6.14	
+g_emoji_status_matrix	Global & Multi-Lingual	jdogo_typed	1	283	113	0	6.02	6.11	
+g_emoji_status_matrix	Global & Multi-Lingual	jdogo_compiled	1	269	105	0	1.14	6.46	
+g_emoji_status_matrix	Global & Multi-Lingual	toon	1	280	111	0	8.11	15.79	
+g_emoji_status_matrix	Global & Multi-Lingual	avro	1	227	202	0	1.95	3.15	
+g_emoji_status_matrix	Global & Multi-Lingual	jdogo_auto	1	269	105	22	526.51	3.11	
+a_tool_call_def	AI Agents & Reasoning	json_pretty	1	648	166	0	0.02	3.28	
+a_tool_call_def	AI Agents & Reasoning	json	1	434	89	0	1.94	2.90	
+a_tool_call_def	AI Agents & Reasoning	yaml	1	472	98	0	2.55	0.03	
+a_tool_call_def	AI Agents & Reasoning	xml	1	581	128	0	18.84	0.03	
+a_tool_call_def	AI Agents & Reasoning	jdogo	1	374	82	0	8.06	8.45	
+a_tool_call_def	AI Agents & Reasoning	jdogo_typed	1	388	90	0	7.76	8.64	
+a_tool_call_def	AI Agents & Reasoning	toon	1	385	87	0	9.71	20.24	
+a_tool_call_def	AI Agents & Reasoning	avro	1	225	196	0	1.52	3.11	
+a_tool_call_def	AI Agents & Reasoning	jdogo_auto	1	434	89	0	712.54	4.11	
+a_tool_call_trace	AI Agents & Reasoning	json_pretty	1	320	119	0	0.02	2.00	
+a_tool_call_trace	AI Agents & Reasoning	json	1	260	77	0	1.18	1.77	
+a_tool_call_trace	AI Agents & Reasoning	yaml	1	243	82	0	1.55	0.03	
+a_tool_call_trace	AI Agents & Reasoning	xml	1	365	108	0	12.16	0.05	
+a_tool_call_trace	AI Agents & Reasoning	jdogo	1	227	74	0	6.63	6.80	
+a_tool_call_trace	AI Agents & Reasoning	jdogo_typed	1	241	82	0	6.41	6.74	
+a_tool_call_trace	AI Agents & Reasoning	toon	1	242	82	0	6.54	14.66	
+a_tool_call_trace	AI Agents & Reasoning	avro	1	129	110	0	1.00	2.36	
+a_tool_call_trace	AI Agents & Reasoning	jdogo_auto	1	260	77	0	822.65	3.42	
+a_cot_reasoning	AI Agents & Reasoning	json_pretty	1	429	112	0	0.05	1.48	
+a_cot_reasoning	AI Agents & Reasoning	json	1	398	87	0	1.05	1.52	
+a_cot_reasoning	AI Agents & Reasoning	yaml	1	383	89	0	0.98	0.03	
+a_cot_reasoning	AI Agents & Reasoning	xml	1	475	107	0	6.83	0.03	
+a_cot_reasoning	AI Agents & Reasoning	jdogo	1	379	87	0	1.99	5.89	
+a_cot_reasoning	AI Agents & Reasoning	jdogo_typed	1	393	95	0	2.46	6.22	
+a_cot_reasoning	AI Agents & Reasoning	toon	1	384	88	0	6.54	7.87	
+a_cot_reasoning	AI Agents & Reasoning	avro	1	324	291	0	0.82	2.04	
+a_cot_reasoning	AI Agents & Reasoning	jdogo_auto	1	398	87	0	714.60	3.70	
+a_react_loop	AI Agents & Reasoning	json_pretty	1	470	142	0	0.02	2.25	
+a_react_loop	AI Agents & Reasoning	json	1	408	95	0	1.43	2.04	
+a_react_loop	AI Agents & Reasoning	yaml	1	405	107	0	1.96	0.03	
+a_react_loop	AI Agents & Reasoning	xml	1	534	136	0	12.34	0.07	
+a_react_loop	AI Agents & Reasoning	jdogo	1	334	80	0	5.75	6.07	
+a_react_loop	AI Agents & Reasoning	jdogo_typed	1	348	88	0	5.25	6.01	
+a_react_loop	AI Agents & Reasoning	toon	1	422	107	0	7.95	14.09	
+a_react_loop	AI Agents & Reasoning	avro	1	380	325	0	2.31	3.37	
+a_react_loop	AI Agents & Reasoning	jdogo_auto	1	408	95	0	421.68	3.79	
+a_rag_vector_search	AI Agents & Reasoning	json_pretty	1	1534	778	0	0.02	17.43	
+a_rag_vector_search	AI Agents & Reasoning	json	1	1237	576	0	5.71	14.96	
+a_rag_vector_search	AI Agents & Reasoning	yaml	1	1929	854	0	17.54	0.03	
+a_rag_vector_search	AI Agents & Reasoning	xml	1	2321	993	0	53.89	0.04	
+a_rag_vector_search	AI Agents & Reasoning	jdogo	1	615	334	0	24.00	53.53	
+a_rag_vector_search	AI Agents & Reasoning	jdogo_typed	1	629	342	0	33.67	51.44	
+a_rag_vector_search	AI Agents & Reasoning	toon	1	1282	616	0	114.67	239.93	
+a_rag_vector_search	AI Agents & Reasoning	avro	1	1152	954	0	11.44	23.03	
+a_rag_vector_search	AI Agents & Reasoning	jdogo_auto	1	673	441	22	4211.19	68.11	
+a_git_unified_diff	AI Agents & Reasoning	json_pretty	1	419	144	0	0.03	3.09	
+a_git_unified_diff	AI Agents & Reasoning	json	1	374	115	0	2.42	3.31	
+a_git_unified_diff	AI Agents & Reasoning	yaml	1	390	124	0	3.07	0.04	
+a_git_unified_diff	AI Agents & Reasoning	xml	1	473	153	0	11.28	0.08	
+a_git_unified_diff	AI Agents & Reasoning	jdogo	1	354	113	0	5.24	6.30	
+a_git_unified_diff	AI Agents & Reasoning	jdogo_typed	1	368	121	0	5.26	6.48	
+a_git_unified_diff	AI Agents & Reasoning	toon	1	364	120	0	7.74	12.13	
+a_git_unified_diff	AI Agents & Reasoning	avro	1	300	256	0	1.45	1.87	
+a_git_unified_diff	AI Agents & Reasoning	jdogo_auto	1	374	115	0	446.71	7.30	
+a_ast_expression_tree	AI Agents & Reasoning	json_pretty	1	380	125	0	0.05	2.72	
+a_ast_expression_tree	AI Agents & Reasoning	json	1	256	60	0	1.46	2.18	
+a_ast_expression_tree	AI Agents & Reasoning	yaml	1	244	68	0	2.09	0.03	
+a_ast_expression_tree	AI Agents & Reasoning	xml	1	342	93	0	12.67	0.03	
+a_ast_expression_tree	AI Agents & Reasoning	jdogo	1	204	51	0	7.64	6.84	
+a_ast_expression_tree	AI Agents & Reasoning	jdogo_typed	1	218	59	0	8.23	7.01	
+a_ast_expression_tree	AI Agents & Reasoning	toon	1	245	67	0	7.43	25.64	
+a_ast_expression_tree	AI Agents & Reasoning	avro	1	110	98	0	2.25	2.52	
+a_ast_expression_tree	AI Agents & Reasoning	jdogo_auto	1	256	60	0	336.48	2.85	
+a_swarm_consensus	AI Agents & Reasoning	json_pretty	1	635	223	0	0.02	3.88	
+a_swarm_consensus	AI Agents & Reasoning	json	1	485	135	0	3.29	3.74	
+a_swarm_consensus	AI Agents & Reasoning	yaml	1	510	156	0	5.34	0.03	
+a_swarm_consensus	AI Agents & Reasoning	xml	1	680	203	0	22.77	0.08	
+a_swarm_consensus	AI Agents & Reasoning	jdogo	1	282	84	0	10.93	15.51	
+a_swarm_consensus	AI Agents & Reasoning	jdogo_typed	1	296	92	0	10.85	16.48	
+a_swarm_consensus	AI Agents & Reasoning	toon	1	333	103	0	11.35	20.85	
+a_swarm_consensus	AI Agents & Reasoning	avro	1	263	232	0	1.77	3.06	
+a_swarm_consensus	AI Agents & Reasoning	jdogo_auto	1	287	90	22	549.16	10.12	
+a_llm_token_usage	AI Agents & Reasoning	json_pretty	1	294	120	0	0.02	2.37	
+a_llm_token_usage	AI Agents & Reasoning	json	1	227	73	0	1.09	2.37	
+a_llm_token_usage	AI Agents & Reasoning	yaml	1	219	85	0	1.43	0.03	
+a_llm_token_usage	AI Agents & Reasoning	xml	1	381	112	0	14.89	0.03	
+a_llm_token_usage	AI Agents & Reasoning	jdogo	1	198	63	0	6.79	13.56	
+a_llm_token_usage	AI Agents & Reasoning	jdogo_typed	1	212	71	0	8.57	9.82	
+a_llm_token_usage	AI Agents & Reasoning	toon	1	218	84	0	8.88	40.35	
+a_llm_token_usage	AI Agents & Reasoning	avro	1	57	53	0	0.91	2.38	
+a_llm_token_usage	AI Agents & Reasoning	jdogo_auto	1	226	75	0	674.76	8.09	
+a_guardrail_moderation	AI Agents & Reasoning	json_pretty	1	398	151	0	0.02	2.93	
+a_guardrail_moderation	AI Agents & Reasoning	json	1	292	93	0	1.28	2.62	
+a_guardrail_moderation	AI Agents & Reasoning	yaml	1	296	108	0	1.99	0.03	
+a_guardrail_moderation	AI Agents & Reasoning	xml	1	480	141	0	18.78	0.03	
+a_guardrail_moderation	AI Agents & Reasoning	jdogo	1	254	73	0	6.47	15.71	
+a_guardrail_moderation	AI Agents & Reasoning	jdogo_typed	1	268	81	0	7.50	16.53	
+a_guardrail_moderation	AI Agents & Reasoning	toon	1	300	111	0	15.50	27.55	
+a_guardrail_moderation	AI Agents & Reasoning	avro	1	189	170	0	1.66	3.77	
+a_guardrail_moderation	AI Agents & Reasoning	jdogo_auto	1	284	103	0	490.99	12.99	
+a_persistent_agent_memory	AI Agents & Reasoning	json_pretty	1	387	123	0	0.02	1.84	
+a_persistent_agent_memory	AI Agents & Reasoning	json	1	338	90	0	1.20	1.72	
+a_persistent_agent_memory	AI Agents & Reasoning	yaml	1	330	98	0	1.68	0.03	
+a_persistent_agent_memory	AI Agents & Reasoning	xml	1	471	130	0	10.82	0.03	
+a_persistent_agent_memory	AI Agents & Reasoning	jdogo	1	311	88	0	4.46	5.99	
+a_persistent_agent_memory	AI Agents & Reasoning	jdogo_typed	1	325	96	0	4.64	6.33	
+a_persistent_agent_memory	AI Agents & Reasoning	toon	1	322	94	0	6.80	12.12	
+a_persistent_agent_memory	AI Agents & Reasoning	avro	1	210	180	0	1.17	1.79	
+a_persistent_agent_memory	AI Agents & Reasoning	jdogo_auto	1	338	90	0	391.15	3.11	
+a_agent_execution_dag	AI Agents & Reasoning	json_pretty	1	547	199	0	0.02	3.59	
+a_agent_execution_dag	AI Agents & Reasoning	json	1	399	111	0	1.96	3.08	
+a_agent_execution_dag	AI Agents & Reasoning	yaml	1	454	142	0	3.38	0.03	
+a_agent_execution_dag	AI Agents & Reasoning	xml	1	609	188	0	18.36	0.03	
+a_agent_execution_dag	AI Agents & Reasoning	jdogo	1	220	71	0	10.17	6.33	
+a_agent_execution_dag	AI Agents & Reasoning	jdogo_typed	1	234	79	0	10.56	8.41	
+a_agent_execution_dag	AI Agents & Reasoning	toon	0	413	132	0	11.96	24.12	Round trip changed the data: $.tasks[0].deps expected [] (ArrayList) got "[]" (String)
+a_agent_execution_dag	AI Agents & Reasoning	avro	1	175	152	0	2.91	3.78	
+a_agent_execution_dag	AI Agents & Reasoning	jdogo_auto	1	220	71	22	471.01	3.45	
+a_structured_function_output	AI Agents & Reasoning	json_pretty	1	231	71	0	0.02	1.64	
+a_structured_function_output	AI Agents & Reasoning	json	1	184	41	0	1.01	1.53	
+a_structured_function_output	AI Agents & Reasoning	yaml	1	189	48	0	1.43	0.03	
+a_structured_function_output	AI Agents & Reasoning	xml	1	298	74	0	8.32	0.07	
+a_structured_function_output	AI Agents & Reasoning	jdogo	1	161	41	0	4.26	5.64	
+a_structured_function_output	AI Agents & Reasoning	jdogo_typed	1	175	49	0	4.48	8.97	
+a_structured_function_output	AI Agents & Reasoning	toon	1	173	44	0	5.52	18.15	
+a_structured_function_output	AI Agents & Reasoning	avro	1	87	76	0	1.09	1.77	
+a_structured_function_output	AI Agents & Reasoning	jdogo_auto	1	184	41	0	526.02	4.35	
+a_code_gen_artifact	AI Agents & Reasoning	json_pretty	1	303	97	0	0.02	2.37	
+a_code_gen_artifact	AI Agents & Reasoning	json	1	252	63	0	1.58	1.85	
+a_code_gen_artifact	AI Agents & Reasoning	yaml	1	239	64	0	1.19	0.03	
+a_code_gen_artifact	AI Agents & Reasoning	xml	1	350	88	0	10.66	0.03	
+a_code_gen_artifact	AI Agents & Reasoning	jdogo	1	229	63	0	5.83	6.74	
+a_code_gen_artifact	AI Agents & Reasoning	jdogo_typed	1	243	71	0	5.81	7.14	
+a_code_gen_artifact	AI Agents & Reasoning	toon	1	240	65	0	10.70	15.73	
+a_code_gen_artifact	AI Agents & Reasoning	avro	1	135	111	0	1.42	2.85	
+a_code_gen_artifact	AI Agents & Reasoning	jdogo_auto	1	252	63	0	614.00	3.86	
+a_reflection_correction	AI Agents & Reasoning	json_pretty	1	332	96	0	0.03	2.20	
+a_reflection_correction	AI Agents & Reasoning	json	1	306	76	0	1.62	1.36	
+a_reflection_correction	AI Agents & Reasoning	yaml	1	294	76	0	0.96	0.04	
+a_reflection_correction	AI Agents & Reasoning	xml	1	392	98	0	8.10	0.03	
+a_reflection_correction	AI Agents & Reasoning	jdogo	1	288	75	0	1.89	5.21	
+a_reflection_correction	AI Agents & Reasoning	jdogo_typed	1	302	83	0	1.90	5.62	
+a_reflection_correction	AI Agents & Reasoning	toon	1	293	75	0	5.28	6.23	
+a_reflection_correction	AI Agents & Reasoning	avro	1	219	196	0	0.74	1.10	
+a_reflection_correction	AI Agents & Reasoning	jdogo_auto	1	306	76	0	332.10	2.78	
+a_rag_citation_map	AI Agents & Reasoning	json_pretty	1	443	154	0	0.02	2.55	
+a_rag_citation_map	AI Agents & Reasoning	json	1	353	100	0	1.50	2.27	
+a_rag_citation_map	AI Agents & Reasoning	yaml	1	378	120	0	2.15	0.03	
+a_rag_citation_map	AI Agents & Reasoning	xml	1	511	147	0	14.92	0.03	
+a_rag_citation_map	AI Agents & Reasoning	jdogo	1	267	84	0	6.02	6.33	
+a_rag_citation_map	AI Agents & Reasoning	jdogo_typed	1	281	92	0	6.54	6.51	
+a_rag_citation_map	AI Agents & Reasoning	toon	1	274	88	0	7.66	17.36	
+a_rag_citation_map	AI Agents & Reasoning	avro	1	178	161	0	1.14	2.39	
+a_rag_citation_map	AI Agents & Reasoning	jdogo_auto	1	353	100	0	422.39	3.47	
+a_model_hyperparameters	AI Agents & Reasoning	json_pretty	1	242	98	0	0.02	2.04	
+a_model_hyperparameters	AI Agents & Reasoning	json	1	198	66	0	1.06	1.87	
+a_model_hyperparameters	AI Agents & Reasoning	yaml	1	191	73	0	1.47	0.03	
+a_model_hyperparameters	AI Agents & Reasoning	xml	1	343	106	0	10.59	0.03	
+a_model_hyperparameters	AI Agents & Reasoning	jdogo	1	170	56	0	6.06	7.22	
+a_model_hyperparameters	AI Agents & Reasoning	jdogo_typed	1	184	64	0	6.07	7.70	
+a_model_hyperparameters	AI Agents & Reasoning	toon	1	181	67	0	10.04	27.66	
+a_model_hyperparameters	AI Agents & Reasoning	avro	1	85	62	0	0.93	2.04	
+a_model_hyperparameters	AI Agents & Reasoning	jdogo_auto	1	198	66	0	316.71	3.03	
+a_conversation_branching	AI Agents & Reasoning	json_pretty	1	445	152	0	0.02	2.82	
+a_conversation_branching	AI Agents & Reasoning	json	1	337	87	0	1.65	2.54	
+a_conversation_branching	AI Agents & Reasoning	yaml	1	357	108	0	2.51	0.03	
+a_conversation_branching	AI Agents & Reasoning	xml	1	513	140	0	18.44	0.03	
+a_conversation_branching	AI Agents & Reasoning	jdogo	1	187	54	0	9.49	6.52	
+a_conversation_branching	AI Agents & Reasoning	jdogo_typed	1	201	62	0	9.31	6.71	
+a_conversation_branching	AI Agents & Reasoning	toon	1	211	63	0	7.21	15.98	
+a_conversation_branching	AI Agents & Reasoning	avro	1	131	119	0	1.34	2.41	
+a_conversation_branching	AI Agents & Reasoning	jdogo_auto	1	187	54	22	455.84	3.73	
+a_semantic_cache_entry	AI Agents & Reasoning	json_pretty	1	276	97	0	0.06	1.52	
+a_semantic_cache_entry	AI Agents & Reasoning	json	1	245	74	0	0.84	1.45	
+a_semantic_cache_entry	AI Agents & Reasoning	yaml	1	232	74	0	0.90	0.03	
+a_semantic_cache_entry	AI Agents & Reasoning	xml	1	351	100	0	13.35	0.04	
+a_semantic_cache_entry	AI Agents & Reasoning	jdogo	1	224	69	0	5.56	6.18	
+a_semantic_cache_entry	AI Agents & Reasoning	jdogo_typed	1	238	77	0	3.31	5.88	
+a_semantic_cache_entry	AI Agents & Reasoning	toon	1	229	72	0	5.35	8.94	
+a_semantic_cache_entry	AI Agents & Reasoning	avro	1	139	120	0	0.76	1.29	
+a_semantic_cache_entry	AI Agents & Reasoning	jdogo_auto	1	245	74	0	298.57	2.93	
+a_agent_capability_manifest	AI Agents & Reasoning	json_pretty	1	243	81	0	0.02	1.58	
+a_agent_capability_manifest	AI Agents & Reasoning	json	1	208	53	0	1.06	1.52	
+a_agent_capability_manifest	AI Agents & Reasoning	yaml	1	208	65	0	2.00	0.03	
+a_agent_capability_manifest	AI Agents & Reasoning	xml	1	349	102	0	8.33	0.03	
+a_agent_capability_manifest	AI Agents & Reasoning	jdogo	1	180	51	0	3.08	5.15	
+a_agent_capability_manifest	AI Agents & Reasoning	jdogo_typed	1	194	59	0	3.48	5.42	
+a_agent_capability_manifest	AI Agents & Reasoning	toon	1	185	54	0	10.59	11.22	
+a_agent_capability_manifest	AI Agents & Reasoning	avro	1	111	105	0	1.04	1.91	
+a_agent_capability_manifest	AI Agents & Reasoning	jdogo_auto	1	208	53	0	296.92	2.09	
+a_eval_benchmark_suite	AI Agents & Reasoning	json_pretty	1	340	136	0	0.02	2.65	
+a_eval_benchmark_suite	AI Agents & Reasoning	json	1	245	78	0	1.39	2.47	
+a_eval_benchmark_suite	AI Agents & Reasoning	yaml	1	269	98	0	2.20	0.03	
+a_eval_benchmark_suite	AI Agents & Reasoning	xml	1	409	127	0	16.64	0.03	
+a_eval_benchmark_suite	AI Agents & Reasoning	jdogo	1	157	54	0	8.37	8.00	
+a_eval_benchmark_suite	AI Agents & Reasoning	jdogo_typed	1	171	62	0	13.51	7.79	
+a_eval_benchmark_suite	AI Agents & Reasoning	toon	1	165	63	0	13.39	17.51	
+a_eval_benchmark_suite	AI Agents & Reasoning	avro	1	75	60	0	1.13	4.99	
+a_eval_benchmark_suite	AI Agents & Reasoning	jdogo_auto	1	245	78	0	925.89	6.57	
+a_finetune_chat_sample	AI Agents & Reasoning	json_pretty	1	361	133	0	0.03	3.41	
+a_finetune_chat_sample	AI Agents & Reasoning	json	1	300	99	0	2.45	3.08	
+a_finetune_chat_sample	AI Agents & Reasoning	yaml	1	315	110	0	2.80	0.04	
+a_finetune_chat_sample	AI Agents & Reasoning	xml	1	387	129	0	12.19	0.05	
+a_finetune_chat_sample	AI Agents & Reasoning	jdogo	1	249	90	0	11.79	9.11	
+a_finetune_chat_sample	AI Agents & Reasoning	jdogo_typed	1	263	98	0	11.08	8.33	
+a_finetune_chat_sample	AI Agents & Reasoning	toon	1	253	92	0	7.08	24.45	
+a_finetune_chat_sample	AI Agents & Reasoning	avro	1	217	183	0	1.61	2.29	
+a_finetune_chat_sample	AI Agents & Reasoning	jdogo_auto	1	300	99	0	1055.49	5.63	
+a_runtime_stack_dump	AI Agents & Reasoning	json_pretty	1	360	121	0	0.03	2.12	
+a_runtime_stack_dump	AI Agents & Reasoning	json	1	288	75	0	1.31	2.24	
+a_runtime_stack_dump	AI Agents & Reasoning	yaml	1	293	87	0	1.90	0.03	
+a_runtime_stack_dump	AI Agents & Reasoning	xml	1	387	111	0	13.94	0.04	
+a_runtime_stack_dump	AI Agents & Reasoning	jdogo	1	235	65	0	7.72	6.74	
+a_runtime_stack_dump	AI Agents & Reasoning	jdogo_typed	1	249	73	0	8.16	6.08	
+a_runtime_stack_dump	AI Agents & Reasoning	toon	1	242	69	0	7.15	14.24	
+a_runtime_stack_dump	AI Agents & Reasoning	avro	1	178	155	0	1.47	2.10	
+a_runtime_stack_dump	AI Agents & Reasoning	jdogo_auto	1	288	75	0	741.15	5.44	
+a_agent_handoff_event	AI Agents & Reasoning	json_pretty	1	291	97	0	0.03	1.95	
+a_agent_handoff_event	AI Agents & Reasoning	json	1	241	62	0	2.17	2.87	
+a_agent_handoff_event	AI Agents & Reasoning	yaml	1	226	66	0	1.24	0.03	
+a_agent_handoff_event	AI Agents & Reasoning	xml	1	342	93	0	10.66	0.03	
+a_agent_handoff_event	AI Agents & Reasoning	jdogo	1	214	61	0	5.55	6.19	
+a_agent_handoff_event	AI Agents & Reasoning	jdogo_typed	1	228	69	0	5.61	8.80	
+a_agent_handoff_event	AI Agents & Reasoning	toon	1	225	65	0	9.10	9.66	
+a_agent_handoff_event	AI Agents & Reasoning	avro	1	118	105	0	1.18	1.70	
+a_agent_handoff_event	AI Agents & Reasoning	jdogo_auto	1	241	62	0	339.75	2.41	
+a_streaming_delta_chunk	AI Agents & Reasoning	json_pretty	1	260	97	0	0.02	1.94	
+a_streaming_delta_chunk	AI Agents & Reasoning	json	1	194	58	0	1.35	2.91	
+a_streaming_delta_chunk	AI Agents & Reasoning	yaml	1	193	64	0	1.29	0.03	
+a_streaming_delta_chunk	AI Agents & Reasoning	xml	1	276	83	0	9.49	0.03	
+a_streaming_delta_chunk	AI Agents & Reasoning	jdogo	1	165	56	0	6.03	4.61	
+a_streaming_delta_chunk	AI Agents & Reasoning	jdogo_typed	1	179	64	0	5.84	4.76	
+a_streaming_delta_chunk	AI Agents & Reasoning	toon	1	174	59	0	6.47	12.10	
+a_streaming_delta_chunk	AI Agents & Reasoning	avro	1	85	74	0	0.93	1.93	
+a_streaming_delta_chunk	AI Agents & Reasoning	jdogo_auto	1	194	58	0	285.46	1.97	
+s_flat_10000	Enterprise & Scale	json_pretty	1	1857476	821648	0	0.02	12307.74	
+s_flat_10000	Enterprise & Scale	json	1	1437475	491649	0	11385.89	10976.69	
+s_flat_10000	Enterprise & Scale	yaml	1	1447474	623831	0	20877.86	0.03	
+s_flat_10000	Enterprise & Scale	xml	1	1877500	678410	0	85954.07	0.03	
+s_flat_10000	Enterprise & Scale	jdogo	1	474545	252089	0	14465.47	11561.83	
+s_flat_10000	Enterprise & Scale	jdogo_typed	1	474559	252097	0	14245.80	11185.74	
+s_flat_10000	Enterprise & Scale	jdogo_compiled	1	474545	252089	0	6540.03	10771.69	
+s_flat_10000	Enterprise & Scale	toon	1	767340	336479	0	32678.81	96963.45	
+s_flat_10000	Enterprise & Scale	avro	1	679470	589328	0	9480.57	12737.88	
+s_flat_10000	Enterprise & Scale	jdogo_auto	1	627344	296479	37	1134061.23	15549.20	
+s_wide_200	Enterprise & Scale	json_pretty	1	96144	55027	0	0.02	906.00	
+s_wide_200	Enterprise & Scale	json	1	71093	34978	0	426.42	1001.34	
+s_wide_200	Enterprise & Scale	yaml	1	72767	43350	0	1128.48	0.03	
+s_wide_200	Enterprise & Scale	xml	1	105243	55083	0	6607.01	0.03	
+s_wide_200	Enterprise & Scale	jdogo	1	21491	13480	0	415.74	982.45	
+s_wide_200	Enterprise & Scale	jdogo_typed	1	21505	13488	0	493.04	1486.35	
+s_wide_200	Enterprise & Scale	jdogo_compiled	1	21491	13480	0	322.28	936.56	
+s_wide_200	Enterprise & Scale	toon	1	21662	13628	0	2098.75	6889.54	
+s_wide_200	Enterprise & Scale	avro	1	22292	18072	0	595.99	1130.95	
+s_wide_200	Enterprise & Scale	jdogo_auto	1	21606	13575	23	58531.97	1363.12	
+s_deep_64	Enterprise & Scale	json_pretty	1	19233	1671	0	0.02	58.56	
+s_deep_64	Enterprise & Scale	json	1	2212	733	0	14.98	24.32	
+s_deep_64	Enterprise & Scale	yaml	1	13736	1014	0	36.12	0.03	
+s_deep_64	Enterprise & Scale	xml	1	3191	1027	0	177.27	0.03	
+s_deep_64	Enterprise & Scale	jdogo	1	1639	606	0	60.51	38.33	
+s_deep_64	Enterprise & Scale	jdogo_typed	1	1653	614	0	61.41	38.14	
+s_deep_64	Enterprise & Scale	toon	1	13735	1008	0	153.27	287.19	
+s_deep_64	Enterprise & Scale	avro	1	312	275	0	11.83	33.57	
+s_deep_64	Enterprise & Scale	jdogo_auto	1	1639	606	22	2291.81	50.41	
+s_l2_orderbook	Enterprise & Scale	json_pretty	1	13317	6028	0	0.02	100.47	
+s_l2_orderbook	Enterprise & Scale	json	1	8294	3013	0	40.03	86.83	
+s_l2_orderbook	Enterprise & Scale	yaml	1	10683	4809	0	89.86	0.03	
+s_l2_orderbook	Enterprise & Scale	xml	1	13740	5024	0	534.07	0.03	
+s_l2_orderbook	Enterprise & Scale	jdogo	1	3104	1799	0	125.36	165.28	
+s_l2_orderbook	Enterprise & Scale	jdogo_typed	1	3118	1807	0	132.22	162.74	
+s_l2_orderbook	Enterprise & Scale	toon	1	3510	2204	0	242.05	823.94	
+s_l2_orderbook	Enterprise & Scale	avro	1	2236	1850	0	46.07	88.76	
+s_l2_orderbook	Enterprise & Scale	jdogo_auto	1	3124	1819	22	8096.52	182.15	
+s_kafka_batch	Enterprise & Scale	json_pretty	1	13406	5080	0	0.03	122.27	
+s_kafka_batch	Enterprise & Scale	json	1	8689	2817	0	44.22	78.20	
+s_kafka_batch	Enterprise & Scale	yaml	1	10231	3615	0	81.42	0.03	
+s_kafka_batch	Enterprise & Scale	xml	1	12186	4029	0	514.68	0.03	
+s_kafka_batch	Enterprise & Scale	jdogo	1	1051	745	0	245.52	57.70	
+s_kafka_batch	Enterprise & Scale	jdogo_typed	1	1065	753	0	232.86	57.63	
+s_kafka_batch	Enterprise & Scale	toon	1	3647	1726	0	157.61	436.75	
+s_kafka_batch	Enterprise & Scale	avro	1	2864	2594	0	37.58	59.80	
+s_kafka_batch	Enterprise & Scale	jdogo_auto	1	1061	755	22	6441.64	53.72	
+s_fix_protocol	Enterprise & Scale	json_pretty	1	6568	3127	0	0.02	43.06	
+s_fix_protocol	Enterprise & Scale	json	1	5017	1877	0	22.22	40.76	
+s_fix_protocol	Enterprise & Scale	yaml	1	4941	2425	0	46.00	0.03	
+s_fix_protocol	Enterprise & Scale	xml	1	7117	2833	0	331.31	0.07	
+s_fix_protocol	Enterprise & Scale	jdogo	1	427	270	0	121.04	24.80	
+s_fix_protocol	Enterprise & Scale	jdogo_typed	1	441	278	0	121.58	29.86	
+s_fix_protocol	Enterprise & Scale	jdogo_compiled	1	427	270	0	16.62	26.91	
+s_fix_protocol	Enterprise & Scale	toon	1	2062	1112	0	114.50	265.99	
+s_fix_protocol	Enterprise & Scale	avro	1	1718	1402	0	18.25	34.78	
+s_fix_protocol	Enterprise & Scale	jdogo_auto	1	1118	556	44	3042.47	27.40	
+s_enterprise_invoice	Enterprise & Scale	json_pretty	1	12179	4752	0	0.02	81.40	
+s_enterprise_invoice	Enterprise & Scale	json	1	9123	2965	0	34.96	76.01	
+s_enterprise_invoice	Enterprise & Scale	yaml	1	10257	3817	0	72.63	0.03	
+s_enterprise_invoice	Enterprise & Scale	xml	1	13324	4242	0	521.72	0.03	
+s_enterprise_invoice	Enterprise & Scale	jdogo	1	3092	1041	0	124.33	51.98	
+s_enterprise_invoice	Enterprise & Scale	jdogo_typed	1	3106	1049	0	111.80	49.15	
+s_enterprise_invoice	Enterprise & Scale	toon	1	4136	1837	0	166.58	383.97	
+s_enterprise_invoice	Enterprise & Scale	avro	1	4466	3463	0	23.71	51.49	
+s_enterprise_invoice	Enterprise & Scale	jdogo_auto	1	3099	1049	22	9527.42	45.06	
+s_otel_distributed_trace	Enterprise & Scale	json_pretty	1	15426	5736	0	0.02	75.07	
+s_otel_distributed_trace	Enterprise & Scale	json	1	11164	3529	0	42.59	134.03	
+s_otel_distributed_trace	Enterprise & Scale	yaml	1	12409	4327	0	93.96	0.03	
+s_otel_distributed_trace	Enterprise & Scale	xml	1	16249	5239	0	794.25	0.03	
+s_otel_distributed_trace	Enterprise & Scale	jdogo	1	1195	710	0	158.39	43.66	
+s_otel_distributed_trace	Enterprise & Scale	jdogo_typed	1	1209	718	0	185.41	47.93	
+s_otel_distributed_trace	Enterprise & Scale	toon	1	4319	2006	0	284.43	580.82	
+s_otel_distributed_trace	Enterprise & Scale	avro	1	5639	5044	0	99.07	74.82	
+s_otel_distributed_trace	Enterprise & Scale	jdogo_auto	1	1195	710	22	8174.56	40.93	
+s_k8s_cluster_state	Enterprise & Scale	json_pretty	1	3834	1471	0	0.02	21.39	
+s_k8s_cluster_state	Enterprise & Scale	json	1	2757	859	0	12.29	20.14	
+s_k8s_cluster_state	Enterprise & Scale	yaml	1	3069	1117	0	21.92	0.02	
+s_k8s_cluster_state	Enterprise & Scale	xml	1	3823	1251	0	134.81	0.04	
+s_k8s_cluster_state	Enterprise & Scale	jdogo	1	601	247	0	41.65	19.19	
+s_k8s_cluster_state	Enterprise & Scale	jdogo_typed	1	615	255	0	42.96	18.15	
+s_k8s_cluster_state	Enterprise & Scale	toon	1	1363	553	0	43.36	100.54	
+s_k8s_cluster_state	Enterprise & Scale	avro	1	1122	1026	0	9.01	15.99	
+s_k8s_cluster_state	Enterprise & Scale	jdogo_auto	1	601	247	22	1659.29	13.71	
+s_db_ddl_metadata	Enterprise & Scale	json_pretty	1	514	189	0	0.02	2.84	
+s_db_ddl_metadata	Enterprise & Scale	json	1	364	105	0	1.72	2.54	
+s_db_ddl_metadata	Enterprise & Scale	yaml	1	393	128	0	2.89	0.03	
+s_db_ddl_metadata	Enterprise & Scale	xml	1	544	159	0	17.97	0.03	
+s_db_ddl_metadata	Enterprise & Scale	jdogo	1	220	73	0	10.83	6.72	
+s_db_ddl_metadata	Enterprise & Scale	jdogo_typed	1	234	81	0	10.42	7.49	
+s_db_ddl_metadata	Enterprise & Scale	toon	1	375	120	0	10.41	16.44	
+s_db_ddl_metadata	Enterprise & Scale	avro	1	258	208	0	3.02	4.32	
+s_db_ddl_metadata	Enterprise & Scale	jdogo_auto	1	222	75	22	416.96	4.33	
+s_netflow_telemetry	Enterprise & Scale	json_pretty	1	5582	2672	0	0.02	30.30	
+s_netflow_telemetry	Enterprise & Scale	json	1	4321	1653	0	16.08	29.01	
+s_netflow_telemetry	Enterprise & Scale	yaml	1	4350	2100	0	34.67	0.02	
+s_netflow_telemetry	Enterprise & Scale	xml	1	6236	2438	0	222.47	0.02	
+s_netflow_telemetry	Enterprise & Scale	jdogo	1	674	374	0	40.43	17.60	
+s_netflow_telemetry	Enterprise & Scale	jdogo_typed	1	688	382	0	40.56	17.49	
+s_netflow_telemetry	Enterprise & Scale	jdogo_compiled	1	674	374	0	5.95	17.67	
+s_netflow_telemetry	Enterprise & Scale	toon	1	1868	1076	0	58.98	261.43	
+s_netflow_telemetry	Enterprise & Scale	avro	1	1352	1168	0	12.50	26.19	
+s_netflow_telemetry	Enterprise & Scale	jdogo_auto	1	1280	751	44	2371.46	18.55	
+s_cloud_iam_policy	Enterprise & Scale	json_pretty	1	5588	1886	0	0.02	25.75	
+s_cloud_iam_policy	Enterprise & Scale	json	1	4096	1158	0	14.09	22.92	
+s_cloud_iam_policy	Enterprise & Scale	yaml	1	4769	1456	0	29.38	0.03	
+s_cloud_iam_policy	Enterprise & Scale	xml	1	5816	1683	0	158.05	0.02	
+s_cloud_iam_policy	Enterprise & Scale	jdogo	1	542	191	0	56.17	22.78	
+s_cloud_iam_policy	Enterprise & Scale	jdogo_typed	1	556	199	0	62.17	19.26	
+s_cloud_iam_policy	Enterprise & Scale	toon	1	4452	1377	0	87.43	167.98	
+s_cloud_iam_policy	Enterprise & Scale	avro	1	2471	2198	0	11.65	20.13	
+s_cloud_iam_policy	Enterprise & Scale	jdogo_auto	1	542	191	22	2419.19	14.56	
+s_raft_log_entries	Enterprise & Scale	json_pretty	1	2978	1207	0	0.02	15.30	
+s_raft_log_entries	Enterprise & Scale	json	1	2156	716	0	7.63	13.47	
+s_raft_log_entries	Enterprise & Scale	yaml	1	2422	940	0	16.58	0.03	
+s_raft_log_entries	Enterprise & Scale	xml	1	3068	1057	0	96.46	0.02	
+s_raft_log_entries	Enterprise & Scale	jdogo	1	457	234	0	35.21	14.41	
+s_raft_log_entries	Enterprise & Scale	jdogo_typed	1	471	242	0	39.42	14.90	
+s_raft_log_entries	Enterprise & Scale	toon	1	1155	551	0	37.30	91.06	
+s_raft_log_entries	Enterprise & Scale	avro	1	926	848	0	7.04	21.17	
+s_raft_log_entries	Enterprise & Scale	jdogo_auto	1	457	234	22	2188.22	15.76	
+s_service_mesh_routes	Enterprise & Scale	json_pretty	1	3727	1249	0	0.04	22.16	
+s_service_mesh_routes	Enterprise & Scale	json	1	2313	666	0	11.07	17.27	
+s_service_mesh_routes	Enterprise & Scale	yaml	1	2770	844	0	14.89	0.06	
+s_service_mesh_routes	Enterprise & Scale	xml	1	3450	1011	0	119.00	0.03	
+s_service_mesh_routes	Enterprise & Scale	jdogo	1	265	118	0	37.30	13.29	
+s_service_mesh_routes	Enterprise & Scale	jdogo_typed	1	279	126	0	38.27	23.32	
+s_service_mesh_routes	Enterprise & Scale	toon	1	883	358	0	35.97	76.83	
+s_service_mesh_routes	Enterprise & Scale	avro	1	699	670	0	6.74	14.65	
+s_service_mesh_routes	Enterprise & Scale	jdogo_auto	1	265	118	22	1868.12	11.74	
+s_ecommerce_cart	Enterprise & Scale	json_pretty	1	1055	509	0	0.02	9.52	
+s_ecommerce_cart	Enterprise & Scale	json	1	672	279	0	4.33	8.69	
+s_ecommerce_cart	Enterprise & Scale	yaml	1	793	383	0	8.18	0.03	
+s_ecommerce_cart	Enterprise & Scale	xml	1	1011	426	0	42.93	0.03	
+s_ecommerce_cart	Enterprise & Scale	jdogo	1	353	189	0	20.06	30.24	
+s_ecommerce_cart	Enterprise & Scale	jdogo_typed	1	367	197	0	33.45	19.12	
+s_ecommerce_cart	Enterprise & Scale	toon	1	382	207	0	25.48	61.37	
+s_ecommerce_cart	Enterprise & Scale	avro	1	285	205	0	5.11	8.58	
+s_ecommerce_cart	Enterprise & Scale	jdogo_auto	1	367	203	22	1021.53	18.53	
+s_hospital_ehr_history	Enterprise & Scale	json_pretty	1	2185	924	0	0.02	14.68	
+s_hospital_ehr_history	Enterprise & Scale	json	1	1463	555	0	7.63	12.97	
+s_hospital_ehr_history	Enterprise & Scale	yaml	1	1666	683	0	14.00	0.07	
+s_hospital_ehr_history	Enterprise & Scale	xml	1	2048	808	0	82.40	0.03	
+s_hospital_ehr_history	Enterprise & Scale	jdogo	1	201	103	0	32.72	19.82	
+s_hospital_ehr_history	Enterprise & Scale	jdogo_typed	1	215	111	0	34.37	12.31	
+s_hospital_ehr_history	Enterprise & Scale	toon	1	677	344	0	27.22	65.16	
+s_hospital_ehr_history	Enterprise & Scale	avro	1	593	479	0	4.51	8.56	
+s_hospital_ehr_history	Enterprise & Scale	jdogo_auto	1	201	103	22	2013.69	11.63	
+s_sensor_grid_50	Enterprise & Scale	json_pretty	1	8563	4462	0	0.05	74.59	
+s_sensor_grid_50	Enterprise & Scale	json	1	6712	2962	0	45.99	71.30	
+s_sensor_grid_50	Enterprise & Scale	yaml	1	7011	3710	0	55.34	0.03	
+s_sensor_grid_50	Enterprise & Scale	xml	1	9937	4468	0	441.99	0.04	
+s_sensor_grid_50	Enterprise & Scale	jdogo	1	1851	1054	0	148.19	207.38	
+s_sensor_grid_50	Enterprise & Scale	jdogo_typed	1	1865	1062	0	114.41	123.77	
+s_sensor_grid_50	Enterprise & Scale	jdogo_compiled	1	1851	1054	0	18.78	144.94	
+s_sensor_grid_50	Enterprise & Scale	toon	1	3084	1696	0	195.01	587.51	
+s_sensor_grid_50	Enterprise & Scale	avro	1	3143	2654	0	37.85	51.04	
+s_sensor_grid_50	Enterprise & Scale	jdogo_auto	1	2439	1251	44	5358.11	117.58	
+s_cdn_purge_audit	Enterprise & Scale	json_pretty	1	2590	819	0	0.02	5.65	
+s_cdn_purge_audit	Enterprise & Scale	json	1	2508	745	0	4.57	5.31	
+s_cdn_purge_audit	Enterprise & Scale	yaml	1	2693	892	0	13.09	0.02	
+s_cdn_purge_audit	Enterprise & Scale	xml	1	2974	966	0	16.05	0.02	
+s_cdn_purge_audit	Enterprise & Scale	jdogo	1	2388	739	0	7.28	12.20	
+s_cdn_purge_audit	Enterprise & Scale	jdogo_typed	1	2402	747	0	7.40	11.90	
+s_cdn_purge_audit	Enterprise & Scale	toon	1	2494	742	0	37.88	65.31	
+s_cdn_purge_audit	Enterprise & Scale	avro	1	2341	2158	0	4.58	4.76	
+s_cdn_purge_audit	Enterprise & Scale	jdogo_auto	1	2508	745	0	2084.67	19.97	
+s_iso8583_card_stream	Enterprise & Scale	json_pretty	1	3279	1422	0	0.02	19.48	
+s_iso8583_card_stream	Enterprise & Scale	json	1	2538	823	0	10.45	18.16	
+s_iso8583_card_stream	Enterprise & Scale	yaml	1	2497	1140	0	21.35	0.03	
+s_iso8583_card_stream	Enterprise & Scale	xml	1	3583	1288	0	136.05	0.03	
+s_iso8583_card_stream	Enterprise & Scale	jdogo	1	582	249	0	14.76	13.65	
+s_iso8583_card_stream	Enterprise & Scale	jdogo_typed	1	596	257	0	15.63	15.33	
+s_iso8583_card_stream	Enterprise & Scale	jdogo_compiled	1	582	249	0	3.56	22.68	
+s_iso8583_card_stream	Enterprise & Scale	toon	1	1235	502	0	48.24	125.47	
+s_iso8583_card_stream	Enterprise & Scale	avro	1	839	765	0	8.37	14.68	
+s_iso8583_card_stream	Enterprise & Scale	jdogo_auto	1	676	267	44	2545.61	19.97	
+s_cicd_pipeline_run	Enterprise & Scale	json_pretty	1	2656	943	0	0.03	14.56	
+s_cicd_pipeline_run	Enterprise & Scale	json	1	1999	551	0	8.51	12.87	
+s_cicd_pipeline_run	Enterprise & Scale	yaml	1	2169	708	0	13.62	0.06	
+s_cicd_pipeline_run	Enterprise & Scale	xml	1	2883	863	0	88.33	0.03	
+s_cicd_pipeline_run	Enterprise & Scale	jdogo	1	292	166	0	32.03	10.83	
+s_cicd_pipeline_run	Enterprise & Scale	jdogo_typed	1	306	174	0	32.74	10.66	
+s_cicd_pipeline_run	Enterprise & Scale	toon	1	972	360	0	28.41	65.04	
+s_cicd_pipeline_run	Enterprise & Scale	avro	1	836	752	0	5.24	9.33	
+s_cicd_pipeline_run	Enterprise & Scale	jdogo_auto	1	292	166	22	1565.35	8.47	
+s_elasticsearch_dsl	Enterprise & Scale	json_pretty	1	437	145	0	0.02	2.85	
+s_elasticsearch_dsl	Enterprise & Scale	json	1	195	60	0	1.57	2.42	
+s_elasticsearch_dsl	Enterprise & Scale	yaml	1	259	75	0	1.56	0.03	
+s_elasticsearch_dsl	Enterprise & Scale	xml	1	326	105	0	14.57	0.03	
+s_elasticsearch_dsl	Enterprise & Scale	jdogo	1	155	56	0	12.41	8.53	
+s_elasticsearch_dsl	Enterprise & Scale	jdogo_typed	1	169	64	0	12.17	4.81	
+s_elasticsearch_dsl	Enterprise & Scale	toon	1	223	69	0	16.34	36.06	
+s_elasticsearch_dsl	Enterprise & Scale	avro	1	71	60	0	2.00	4.33	
+s_elasticsearch_dsl	Enterprise & Scale	jdogo_auto	1	195	60	0	304.88	2.65	
+s_jwt_claims_envelope	Enterprise & Scale	json_pretty	1	301	118	0	0.02	1.96	
+s_jwt_claims_envelope	Enterprise & Scale	json	1	254	81	0	1.25	1.74	
+s_jwt_claims_envelope	Enterprise & Scale	yaml	1	264	101	0	2.67	0.03	
+s_jwt_claims_envelope	Enterprise & Scale	xml	1	374	132	0	7.93	0.03	
+s_jwt_claims_envelope	Enterprise & Scale	jdogo	1	220	77	0	3.99	5.10	
+s_jwt_claims_envelope	Enterprise & Scale	jdogo_typed	1	234	85	0	4.14	5.37	
+s_jwt_claims_envelope	Enterprise & Scale	toon	1	240	88	0	7.30	14.88	
+s_jwt_claims_envelope	Enterprise & Scale	avro	1	169	153	0	1.15	2.17	
+s_jwt_claims_envelope	Enterprise & Scale	jdogo_auto	1	254	81	0	285.03	2.13	
+s_warehouse_picklist	Enterprise & Scale	json_pretty	1	3628	1710	0	0.02	21.96	
+s_warehouse_picklist	Enterprise & Scale	json	1	2286	923	0	11.93	20.26	
+s_warehouse_picklist	Enterprise & Scale	yaml	1	2726	1245	0	27.31	0.03	
+s_warehouse_picklist	Enterprise & Scale	xml	1	3337	1437	0	151.30	0.03	
+s_warehouse_picklist	Enterprise & Scale	jdogo	1	495	346	0	40.73	16.78	
+s_warehouse_picklist	Enterprise & Scale	jdogo_typed	1	509	354	0	39.47	16.87	
+s_warehouse_picklist	Enterprise & Scale	toon	1	892	538	0	41.95	162.46	
+s_warehouse_picklist	Enterprise & Scale	avro	1	628	516	0	19.68	23.32	
+s_warehouse_picklist	Enterprise & Scale	jdogo_auto	1	495	346	22	2393.99	15.99	
+s_telecom_cdr	Enterprise & Scale	json_pretty	1	3862	1577	0	0.02	23.69	
+s_telecom_cdr	Enterprise & Scale	json	1	3061	952	0	13.01	19.35	
+s_telecom_cdr	Enterprise & Scale	yaml	1	3085	1262	0	22.13	0.03	
+s_telecom_cdr	Enterprise & Scale	xml	1	4386	1458	0	149.23	0.03	
+s_telecom_cdr	Enterprise & Scale	jdogo	1	1247	494	0	22.46	17.44	
+s_telecom_cdr	Enterprise & Scale	jdogo_typed	1	1261	502	0	23.69	17.28	
+s_telecom_cdr	Enterprise & Scale	jdogo_compiled	1	1247	494	0	7.93	17.09	
+s_telecom_cdr	Enterprise & Scale	toon	1	1540	570	0	46.63	149.76	
+s_telecom_cdr	Enterprise & Scale	avro	1	1089	958	0	8.48	17.64	
+s_telecom_cdr	Enterprise & Scale	jdogo_auto	1	1340	518	44	1598.41	14.40	
+s_energy_smart_meter	Enterprise & Scale	json_pretty	1	672	528	0	0.02	9.94	
+s_energy_smart_meter	Enterprise & Scale	json	1	554	415	0	4.08	10.38	
+s_energy_smart_meter	Enterprise & Scale	yaml	1	927	704	0	17.55	0.03	
+s_energy_smart_meter	Enterprise & Scale	xml	1	1577	817	0	26.42	0.03	
+s_energy_smart_meter	Enterprise & Scale	jdogo	1	530	403	0	8.31	36.06	
+s_energy_smart_meter	Enterprise & Scale	jdogo_typed	1	544	411	0	7.55	37.45	
+s_energy_smart_meter	Enterprise & Scale	toon	1	534	406	0	37.56	176.02	
+s_energy_smart_meter	Enterprise & Scale	avro	1	798	687	0	4.26	13.51	
+s_energy_smart_meter	Enterprise & Scale	jdogo_auto	1	554	415	0	1286.25	33.22	
+h_delimiter_matrix	Extreme Delimiters	json_pretty	1	157	81	0	0.02	1.16	
+h_delimiter_matrix	Extreme Delimiters	json	1	132	64	0	0.86	0.99	
+h_delimiter_matrix	Extreme Delimiters	yaml	1	137	71	0	1.17	0.03	
+h_delimiter_matrix	Extreme Delimiters	xml	1	194	86	0	3.52	0.03	
+h_delimiter_matrix	Extreme Delimiters	jdogo	1	110	56	0	2.97	4.31	
+h_delimiter_matrix	Extreme Delimiters	jdogo_typed	1	124	64	0	3.05	4.30	
+h_delimiter_matrix	Extreme Delimiters	jdogo_compiled	1	110	56	0	0.81	4.50	
+h_delimiter_matrix	Extreme Delimiters	toon	1	119	63	0	3.73	7.67	
+h_delimiter_matrix	Extreme Delimiters	avro	1	93	86	0	0.60	1.17	
+h_delimiter_matrix	Extreme Delimiters	jdogo_auto	1	132	64	0	162.18	1.16	
+h_crlf_lf_mix	Extreme Delimiters	json_pretty	1	121	57	0	0.02	1.01	
+h_crlf_lf_mix	Extreme Delimiters	json	1	96	39	0	0.75	1.06	
+h_crlf_lf_mix	Extreme Delimiters	yaml	1	97	47	0	0.93	0.03	
+h_crlf_lf_mix	Extreme Delimiters	xml	1	141	53	0	3.07	0.03	
+h_crlf_lf_mix	Extreme Delimiters	jdogo	1	75	31	0	4.35	4.16	
+h_crlf_lf_mix	Extreme Delimiters	jdogo_typed	1	89	39	0	2.74	4.24	
+h_crlf_lf_mix	Extreme Delimiters	jdogo_compiled	1	75	31	0	0.65	4.21	
+h_crlf_lf_mix	Extreme Delimiters	toon	1	84	38	0	3.73	7.80	
+h_crlf_lf_mix	Extreme Delimiters	avro	1	53	45	0	0.70	1.33	
+h_crlf_lf_mix	Extreme Delimiters	jdogo_auto	1	96	39	0	151.22	1.05	
+h_whitespace_chaos	Extreme Delimiters	json_pretty	1	203	88	0	0.02	1.88	
+h_whitespace_chaos	Extreme Delimiters	json	1	158	55	0	1.06	1.44	
+h_whitespace_chaos	Extreme Delimiters	yaml	1	150	57	0	1.39	0.03	
+h_whitespace_chaos	Extreme Delimiters	xml	1	228	85	0	7.09	0.03	
+h_whitespace_chaos	Extreme Delimiters	jdogo	1	107	42	0	3.55	4.38	
+h_whitespace_chaos	Extreme Delimiters	jdogo_typed	1	121	50	0	3.72	4.50	
+h_whitespace_chaos	Extreme Delimiters	jdogo_compiled	1	107	42	0	0.63	4.57	
+h_whitespace_chaos	Extreme Delimiters	toon	1	120	49	0	4.57	8.88	
+h_whitespace_chaos	Extreme Delimiters	avro	1	76	63	0	1.17	1.76	
+h_whitespace_chaos	Extreme Delimiters	jdogo_auto	1	158	55	0	190.92	1.46	
+h_control_codes_all	Extreme Delimiters	json_pretty	1	160	80	0	0.02	1.30	
+h_control_codes_all	Extreme Delimiters	json	1	135	63	0	1.28	1.13	
+h_control_codes_all	Extreme Delimiters	yaml	1	64	42	0	0.70	0.03	
+h_control_codes_all	Extreme Delimiters	xml	1	126	54	0	3.58	0.03	
+h_control_codes_all	Extreme Delimiters	jdogo	1	118	59	0	2.47	4.47	
+h_control_codes_all	Extreme Delimiters	jdogo_typed	1	132	67	0	2.56	4.56	
+h_control_codes_all	Extreme Delimiters	jdogo_compiled	1	118	59	0	0.60	4.60	
+h_control_codes_all	Extreme Delimiters	toon	1	127	66	0	12.27	9.33	
+h_control_codes_all	Extreme Delimiters	avro	1	22	18	0	0.65	1.21	
+h_control_codes_all	Extreme Delimiters	jdogo_auto	1	135	63	0	197.04	2.52	
+h_bidi_override_hazards	Extreme Delimiters	json_pretty	1	182	80	0	0.02	1.15	
+h_bidi_override_hazards	Extreme Delimiters	json	1	147	53	0	0.74	1.03	
+h_bidi_override_hazards	Extreme Delimiters	yaml	1	146	61	0	1.15	0.03	
+h_bidi_override_hazards	Extreme Delimiters	xml	1	204	82	0	4.56	0.03	
+h_bidi_override_hazards	Extreme Delimiters	jdogo	1	111	38	0	2.66	4.15	
+h_bidi_override_hazards	Extreme Delimiters	jdogo_typed	1	125	46	0	2.78	4.45	
+h_bidi_override_hazards	Extreme Delimiters	jdogo_compiled	1	111	38	0	0.47	4.39	
+h_bidi_override_hazards	Extreme Delimiters	toon	1	120	45	0	4.24	8.46	
+h_bidi_override_hazards	Extreme Delimiters	avro	1	100	88	0	0.99	1.98	
+h_bidi_override_hazards	Extreme Delimiters	jdogo_auto	1	147	53	0	196.25	1.51	
+h_astral_plane_surrogates	Extreme Delimiters	json_pretty	1	170	94	0	0.02	1.26	
+h_astral_plane_surrogates	Extreme Delimiters	json	1	135	67	0	0.82	1.21	
+h_astral_plane_surrogates	Extreme Delimiters	yaml	1	134	80	0	1.28	0.03	
+h_astral_plane_surrogates	Extreme Delimiters	xml	1	224	100	0	7.13	0.03	
+h_astral_plane_surrogates	Extreme Delimiters	jdogo	1	70	47	0	2.68	4.45	
+h_astral_plane_surrogates	Extreme Delimiters	jdogo_typed	1	84	55	0	2.83	4.51	
+h_astral_plane_surrogates	Extreme Delimiters	jdogo_compiled	1	70	47	0	0.34	4.37	
+h_astral_plane_surrogates	Extreme Delimiters	toon	1	92	61	0	3.69	7.49	
+h_astral_plane_surrogates	Extreme Delimiters	avro	1	56	50	0	1.07	1.65	
+h_astral_plane_surrogates	Extreme Delimiters	jdogo_auto	1	135	67	0	152.70	1.27	
+h_ieee754_edge_floats	Extreme Delimiters	json_pretty	1	124	71	0	0.02	1.48	
+h_ieee754_edge_floats	Extreme Delimiters	json	1	96	49	0	0.57	1.38	
+h_ieee754_edge_floats	Extreme Delimiters	yaml	1	101	58	0	1.01	0.03	
+h_ieee754_edge_floats	Extreme Delimiters	xml	1	163	72	0	4.53	0.03	
+h_ieee754_edge_floats	Extreme Delimiters	jdogo	1	79	42	0	1.94	10.65	
+h_ieee754_edge_floats	Extreme Delimiters	jdogo_typed	1	93	50	0	2.12	11.27	
+h_ieee754_edge_floats	Extreme Delimiters	jdogo_compiled	1	79	42	0	0.38	10.69	
+h_ieee754_edge_floats	Extreme Delimiters	toon	0	976	337	0	13.68	47.03	Round trip changed the data: $[0].huge expected 1.0E+300 (BigDecimal) got "10000000000000000000000000000000000000000000000000000000000... (String)
+h_ieee754_edge_floats	Extreme Delimiters	avro	1	42	22	0	1.93	1.78	
+h_ieee754_edge_floats	Extreme Delimiters	jdogo_auto	1	96	49	0	258.04	8.49	
+h_zero_width_bom	Extreme Delimiters	json_pretty	1	202	92	0	0.02	1.85	
+h_zero_width_bom	Extreme Delimiters	json	1	157	57	0	1.41	1.39	
+h_zero_width_bom	Extreme Delimiters	yaml	1	154	67	0	2.65	0.04	
+h_zero_width_bom	Extreme Delimiters	xml	1	222	92	0	7.01	0.03	
+h_zero_width_bom	Extreme Delimiters	jdogo	1	107	42	0	8.12	4.61	
+h_zero_width_bom	Extreme Delimiters	jdogo_typed	1	121	50	0	4.68	4.70	
+h_zero_width_bom	Extreme Delimiters	jdogo_compiled	1	107	42	0	0.69	4.75	
+h_zero_width_bom	Extreme Delimiters	toon	1	116	49	0	4.71	9.59	
+h_zero_width_bom	Extreme Delimiters	avro	1	90	79	0	1.78	2.21	
+h_zero_width_bom	Extreme Delimiters	jdogo_auto	1	157	57	0	234.46	1.77	
+h_punctuation_only_keys	Extreme Delimiters	json_pretty	1	166	59	0	0.03	1.12	
+h_punctuation_only_keys	Extreme Delimiters	json	1	130	40	0	0.81	1.33	
+h_punctuation_only_keys	Extreme Delimiters	yaml	1	108	36	0	1.03	0.03	
+h_punctuation_only_keys	Extreme Delimiters	xml	1	158	60	0	5.71	0.03	
+h_punctuation_only_keys	Extreme Delimiters	jdogo	1	112	39	0	4.01	5.29	
+h_punctuation_only_keys	Extreme Delimiters	jdogo_typed	1	126	47	0	2.90	6.23	
+h_punctuation_only_keys	Extreme Delimiters	toon	1	121	41	0	5.88	5.73	
+h_punctuation_only_keys	Extreme Delimiters	avro	1	103	95	0	0.86	1.17	
+h_punctuation_only_keys	Extreme Delimiters	jdogo_auto	1	130	40	0	285.71	2.10	
+h_extreme_repetition_token	Extreme Delimiters	json_pretty	1	474	90	0	0.03	2.11	
+h_extreme_repetition_token	Extreme Delimiters	json	1	451	73	0	0.85	0.99	
+h_extreme_repetition_token	Extreme Delimiters	yaml	1	447	80	0	1.29	0.04	
+h_extreme_repetition_token	Extreme Delimiters	xml	1	505	93	0	5.86	0.04	
+h_extreme_repetition_token	Extreme Delimiters	jdogo	1	432	69	0	1.92	5.45	
+h_extreme_repetition_token	Extreme Delimiters	jdogo_typed	1	446	77	0	1.89	5.10	
+h_extreme_repetition_token	Extreme Delimiters	jdogo_compiled	1	432	69	0	0.78	5.18	
+h_extreme_repetition_token	Extreme Delimiters	toon	1	439	75	0	6.56	10.42	
+h_extreme_repetition_token	Extreme Delimiters	avro	1	410	442	0	0.69	1.15	
+h_extreme_repetition_token	Extreme Delimiters	jdogo_auto	1	451	73	0	628.99	3.21	
+h_json_lookalike_strings	Extreme Delimiters	json_pretty	1	160	77	0	0.02	1.14	
+h_json_lookalike_strings	Extreme Delimiters	json	1	135	60	0	0.90	1.04	
+h_json_lookalike_strings	Extreme Delimiters	yaml	1	140	67	0	1.13	0.03	
+h_json_lookalike_strings	Extreme Delimiters	xml	1	246	106	0	3.94	0.03	
+h_json_lookalike_strings	Extreme Delimiters	jdogo	1	110	53	0	2.68	4.16	
+h_json_lookalike_strings	Extreme Delimiters	jdogo_typed	1	124	61	0	2.95	4.41	
+h_json_lookalike_strings	Extreme Delimiters	jdogo_compiled	1	110	53	0	0.79	4.26	
+h_json_lookalike_strings	Extreme Delimiters	toon	1	119	60	0	3.92	8.30	
+h_json_lookalike_strings	Extreme Delimiters	avro	1	82	69	0	0.71	1.20	
+h_json_lookalike_strings	Extreme Delimiters	jdogo_auto	1	135	60	0	206.45	1.15	
+h_deep_empty_trees	Extreme Delimiters	json_pretty	1	37	18	0	0.02	0.68	
+h_deep_empty_trees	Extreme Delimiters	json	1	20	10	0	0.46	0.61	
+h_deep_empty_trees	Extreme Delimiters	yaml	1	52	22	0	0.69	0.03	
+h_deep_empty_trees	Extreme Delimiters	xml	1	114	40	0	1.38	0.03	
+h_deep_empty_trees	Extreme Delimiters	jdogo	1	20	10	0	0.63	3.34	
+h_deep_empty_trees	Extreme Delimiters	jdogo_typed	1	34	18	0	0.75	3.27	
+h_deep_empty_trees	Extreme Delimiters	toon	1	88	37	0	9.52	14.20	
+h_deep_empty_trees	Extreme Delimiters	avro	1	16	9	0	1.74	3.78	
+h_deep_empty_trees	Extreme Delimiters	jdogo_auto	1	20	10	0	133.49	0.54	
+h_isolated_quotes_escapes	Extreme Delimiters	json_pretty	1	134	55	0	0.03	2.45	
+h_isolated_quotes_escapes	Extreme Delimiters	json	1	99	33	0	1.89	1.34	
+h_isolated_quotes_escapes	Extreme Delimiters	yaml	1	83	33	0	1.16	0.08	
+h_isolated_quotes_escapes	Extreme Delimiters	xml	1	191	61	0	6.86	0.03	
+h_isolated_quotes_escapes	Extreme Delimiters	jdogo	1	61	25	0	3.47	4.58	
+h_isolated_quotes_escapes	Extreme Delimiters	jdogo_typed	1	75	33	0	3.34	4.20	
+h_isolated_quotes_escapes	Extreme Delimiters	jdogo_compiled	1	61	25	0	0.57	4.21	
+h_isolated_quotes_escapes	Extreme Delimiters	toon	1	70	28	0	4.14	7.88	
+h_isolated_quotes_escapes	Extreme Delimiters	avro	1	19	15	0	0.78	1.62	
+h_isolated_quotes_escapes	Extreme Delimiters	jdogo_auto	1	99	33	0	135.95	1.10	
+h_unusual_numeric_strings	Extreme Delimiters	json_pretty	1	152	74	0	0.02	1.07	
+h_unusual_numeric_strings	Extreme Delimiters	json	1	124	53	0	0.69	1.21	
+h_unusual_numeric_strings	Extreme Delimiters	yaml	1	119	62	0	0.87	0.03	
+h_unusual_numeric_strings	Extreme Delimiters	xml	1	197	79	0	5.68	0.03	
+h_unusual_numeric_strings	Extreme Delimiters	jdogo	1	103	50	0	2.15	4.95	
+h_unusual_numeric_strings	Extreme Delimiters	jdogo_typed	1	117	58	0	2.48	5.23	
+h_unusual_numeric_strings	Extreme Delimiters	jdogo_compiled	1	103	50	0	0.50	5.15	
+h_unusual_numeric_strings	Extreme Delimiters	toon	1	110	54	0	4.01	9.21	
+h_unusual_numeric_strings	Extreme Delimiters	avro	1	54	47	0	0.90	1.32	
+h_unusual_numeric_strings	Extreme Delimiters	jdogo_auto	1	124	53	0	205.28	1.20	
+h_jdogo_framing_injection	Extreme Delimiters	json_pretty	1	175	82	0	0.02	1.39	
+h_jdogo_framing_injection	Extreme Delimiters	json	1	138	55	0	0.84	1.23	
+h_jdogo_framing_injection	Extreme Delimiters	yaml	1	144	65	0	1.19	0.03	
+h_jdogo_framing_injection	Extreme Delimiters	xml	1	221	85	0	5.41	0.02	
+h_jdogo_framing_injection	Extreme Delimiters	jdogo	1	91	40	0	2.76	3.99	
+h_jdogo_framing_injection	Extreme Delimiters	jdogo_typed	1	105	48	0	3.00	4.14	
+h_jdogo_framing_injection	Extreme Delimiters	jdogo_compiled	1	91	40	0	0.64	4.09	
+h_jdogo_framing_injection	Extreme Delimiters	toon	1	102	49	0	4.00	8.17	
+h_jdogo_framing_injection	Extreme Delimiters	avro	1	71	64	0	0.72	1.45	
+h_jdogo_framing_injection	Extreme Delimiters	jdogo_auto	1	138	55	0	187.11	1.35	
