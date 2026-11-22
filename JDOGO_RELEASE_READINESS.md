@@ -48,11 +48,15 @@
 
 ### Developer Preview Readiness (RC1 = GO):
 - Core serialization, ASM compilation, streaming performance, and exact BPE tokenization are 100% verified across 31 Maven modules.
-- 200/200 lossless roundtrip conformance confirmed.
-- Verified 33.4% token reduction vs TOON 2.0.9 on the 800-row benchmark suite.
-- Initial model comprehension verified (20/20 on small prompts across 5 engines).
-- Accuracy-Aware Selection Policy implemented (`OptimizationPolicy.ACCURACY_FIRST`) as default: strictly enforces pure tabular `JDogo Standard` (or `JSON`) for any dataset with $\ge 20$ rows and for all unvalidated models, completely eliminating dictionary off-by-one comprehension risks while preserving 35–45% token savings over JSON and beating TOON.
-- Aggressive `OptimizationPolicy.COMPRESSION_FIRST` remains available for specialized token minimization, with explicit documentation of comprehension risk on dense multi-row contexts.
+- 200/200 lossless roundtrip conformance confirmed across canonical cases.
+- **Pinned TOON-Methodology 8-Dataset Suite Verified**: 
+  - Accuracy-First `JDogo AUTO` achieves **29.8% prompt token savings** (18,251 vs 26,033 tokens) over TOON 2.0.9 (and 41.0% vs compact JSON).
+  - Aggressive `JDogo Optimized` achieves **50.8% prompt token savings** (12,799 vs 26,033 tokens) over TOON 2.0.9 (and 58.6% vs compact JSON).
+  - Negative results explicitly preserved (`feature_flags`: TOON uses 775 tokens vs JDogo's 1,085).
+- **Commercial Multi-Model Pilot Post-Fix Replay (100-Row Enterprise Cohorts)**:
+  - Post-fix, `JDogo AUTO` achieved **6 / 6 (100.0%)** pass rate across Google Gemini 2.5 Flash, Anthropic Claude Haiku 5.5, and OpenAI GPT-4o-mini, completely resolving the pre-fix dictionary failures (FAIL-002, FAIL-003, FAIL-004) by enforcing `JDOGO_STANDARD` for tables $\ge 20$ rows.
+- **Security & Hygiene Clean**: All hardcoded API keys removed from test classes and repository files; environment variable `OPENROUTER_API_KEY` enforced.
+- **Reactor Reproducibility**: Documented `--also-make` (`-am`) across all Maven benchmark invocations to ensure reactor dependency freshness.
 - Permanent GA validation framework deployed: `PermanentNonInferiorityBenchmark.java` with randomized presentation ordering and paired contingency accounting.
 
 ### Mandatory Gates for Production GA (HOLD):

@@ -40,7 +40,8 @@ public class LLMEvaluationHarnessTest {
 
         String apiKey = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
         if (apiKey == null || apiKey.isBlank()) {
-            apiKey = "sk-or-v1-REDACTED_API_KEY";
+            System.out.println("Skipping live OpenRouter test: OPENROUTER_API_KEY not configured");
+            return;
         }
 
         var adapter = new LLMEvaluationHarness.GenericOpenAICompatibleAdapter(

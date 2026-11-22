@@ -261,23 +261,43 @@ To eliminate comprehension failures while preserving token efficiency, the optim
 
 ## 8. How to Reproduce All Results Locally
 
+To prevent stale snapshot artifact resolution across the multi-module reactor, always execute benchmarks with `--also-make` (`-am`):
+
 ```bash
-# 1. Run the side-by-side benchmark suites (Realistic Enterprise + Short Strings)
-mvn test -Dtest=ToonCompetitiveBenchmarkTest -pl jdogo-benchmarks
+# 1. Run the Pinned TOON-Methodology 8-Dataset Comparative Benchmark
+mvn -pl jdogo-benchmarks -am \
+  -Dtest=ToonFullReplicationBenchmarkTest \
+  -Dsurefire.failIfNoSpecifiedTests=false \
+  test
 
-# 2. Run the TOON full-payload ablation and token attribution test
-mvn test -Dtest=ToonCompetitiveBenchmarkTest#testToonFullPayloadAblation -pl jdogo-benchmarks
+# 2. Run the side-by-side benchmark suites (Realistic Enterprise + Short Strings)
+mvn -pl jdogo-benchmarks -am \
+  -Dtest=ToonCompetitiveBenchmarkTest \
+  test
 
-# 3. Run the direct 200-case JDogo Optimized lossless fidelity audit
-mvn test -Dtest=Comparison200CasesTest#testExplicitOptimized200CasesRoundTrip -pl jdogo-playground
+# 3. Run the TOON full-payload ablation and token attribution test
+mvn -pl jdogo-benchmarks -am \
+  -Dtest=ToonCompetitiveBenchmarkTest#testToonFullPayloadAblation \
+  test
 
-# 4. Run the Statistical Non-Inferiority Verification Suite
-mvn test -Dtest=StatisticalNonInferiorityBenchmarkTest -pl jdogo-benchmarks
+# 4. Run the direct 200-case JDogo Optimized lossless fidelity audit
+mvn -pl jdogo-playground -am \
+  -Dtest=Comparison200CasesTest#testExplicitOptimized200CasesRoundTrip \
+  test
 
-# 5. Run the high-throughput streaming and memory stress test
-mvn test -Dtest=MillionRecordStressServiceTest -pl jdogo-benchmarks
+# 5. Run the high-throughput streaming and memory stress test (50,000 synthetic records)
+mvn -pl jdogo-benchmarks -am \
+  -Dtest=MillionRecordStressServiceTest \
+  test
 
-# 6. Inspect raw exported fixtures
+# 6. Run live commercial model cross-evaluation (securely export key in environment)
+export OPENROUTER_API_KEY="your_api_key_here"
+mvn -pl jdogo-benchmarks -am \
+  -Dtest=LatestModelsCrossEvaluationBenchmarkTest \
+  -Dbenchmark.live=true \
+  test
+
+# 7. Inspect raw exported fixtures
 ls -la jdogo-benchmarks/target/reproduction-fixtures/
 ```
 

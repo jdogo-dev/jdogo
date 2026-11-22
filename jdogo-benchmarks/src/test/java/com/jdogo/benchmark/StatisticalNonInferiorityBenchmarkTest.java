@@ -23,7 +23,6 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class StatisticalNonInferiorityBenchmarkTest {
 
-    private static final String OPENROUTER_KEY = "sk-or-v1-REDACTED_API_KEY";
     private static final String OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
@@ -93,7 +92,8 @@ public class StatisticalNonInferiorityBenchmarkTest {
 
         String apiKey = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
         if (apiKey == null || apiKey.isBlank()) {
-            apiKey = OPENROUTER_KEY;
+            System.out.println("Skipping live statistical non-inferiority benchmark: OPENROUTER_API_KEY environment variable not configured");
+            return;
         }
 
         double inputRate = 0.30;   // Gemini 2.5 Flash $0.30 / 1M in

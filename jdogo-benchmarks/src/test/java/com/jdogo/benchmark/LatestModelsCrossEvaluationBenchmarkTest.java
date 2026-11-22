@@ -28,7 +28,6 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class LatestModelsCrossEvaluationBenchmarkTest {
 
-    private static final String DEFAULT_OPENROUTER_KEY = "sk-or-v1-REDACTED_API_KEY";
     private static final String OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
@@ -101,7 +100,8 @@ public class LatestModelsCrossEvaluationBenchmarkTest {
 
         String apiKey = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
         if (apiKey == null || apiKey.isBlank()) {
-            apiKey = DEFAULT_OPENROUTER_KEY;
+            System.out.println("Skipping live cross-evaluation: OPENROUTER_API_KEY environment variable not configured");
+            return;
         }
 
         List<ModelProfile> models = List.of(
