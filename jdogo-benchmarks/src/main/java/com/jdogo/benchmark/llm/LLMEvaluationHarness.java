@@ -127,9 +127,6 @@ public class LLMEvaluationHarness {
         if (openrouterKey == null || openrouterKey.isBlank()) {
             openrouterKey = System.getenv("OPENROUTER_API_KEY");
         }
-        if (openrouterKey == null || openrouterKey.isBlank()) {
-            openrouterKey = "sk-or-v1-REDACTED_API_KEY";
-        }
         if (openrouterKey != null && !openrouterKey.isBlank()) {
             return new GenericOpenAICompatibleAdapter("OpenRouter", "https://openrouter.ai/api/v1/chat/completions", openrouterKey);
         }

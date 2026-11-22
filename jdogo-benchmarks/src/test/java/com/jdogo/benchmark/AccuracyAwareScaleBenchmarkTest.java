@@ -20,7 +20,6 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class AccuracyAwareScaleBenchmarkTest {
 
-    private static final String OPENROUTER_KEY = "sk-or-v1-REDACTED_API_KEY";
     private static final String OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
@@ -84,7 +83,8 @@ public class AccuracyAwareScaleBenchmarkTest {
 
         String apiKey = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
         if (apiKey == null || apiKey.isBlank()) {
-            apiKey = OPENROUTER_KEY;
+            System.out.println("Skipping live accuracy-aware scale benchmark: OPENROUTER_API_KEY environment variable not configured");
+            return;
         }
 
         List<BenchmarkTask> tasks = List.of(

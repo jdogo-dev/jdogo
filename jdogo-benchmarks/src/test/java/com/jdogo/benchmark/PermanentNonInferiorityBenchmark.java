@@ -31,7 +31,6 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class PermanentNonInferiorityBenchmark {
 
-    private static final String DEFAULT_OPENROUTER_KEY = "sk-or-v1-REDACTED_API_KEY";
     private static final String OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
@@ -175,9 +174,6 @@ public class PermanentNonInferiorityBenchmark {
     public void testPermanentNonInferiorityBenchmark() {
         boolean liveEval = Boolean.getBoolean("benchmark.live");
         String apiKey = System.getProperty("openrouter.api.key", System.getenv("OPENROUTER_API_KEY"));
-        if (apiKey == null || apiKey.isBlank()) {
-            apiKey = DEFAULT_OPENROUTER_KEY;
-        }
 
         // Standard evaluation scale: 100 rows pilot (scalable to 500 and 1,000 rows via -Dbenchmark.scale=full)
         boolean fullScale = "full".equalsIgnoreCase(System.getProperty("benchmark.scale"));
