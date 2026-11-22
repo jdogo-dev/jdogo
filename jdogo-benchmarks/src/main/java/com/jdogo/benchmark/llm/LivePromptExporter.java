@@ -135,7 +135,11 @@ public class LivePromptExporter {
         String standardPayload = DocCodec.encodeStandard(dataset);
         formats.put("JDOGO_STANDARD", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + standardPayload);
 
-        // 4. JDogo Optimized
+        // 4. JDogo Legible (Constants, boundary-cut prefixes and suffixes; zero dictionary, deltas, or dittos)
+        String legiblePayload = DocCodec.encodeLegible(dataset);
+        formats.put("JDOGO_LEGIBLE", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + legiblePayload);
+
+        // 5. JDogo Optimized
         String optPayload = DocCodec.encodeOptimized(dataset);
         String optInstr = (optPayload.contains("@") && optPayload.contains(";"))
                 ? JDogoAI.JDOGO_INSTRUCTION_DICT : JDogoAI.JDOGO_INSTRUCTION_CONCISE;
