@@ -25,6 +25,18 @@
 | Mistral AI | **Mistral Large 4**<br>`mistralai/mistral-large-4-0` | `JSON` | **100%** | 10/10 | 72–100% | 0 | 0 | 3,227 | 146 | 141 | — | 2228 ms | $2.5663 | $2.5663 | $1.2110 |
 | Mistral AI | **Mistral Large 4**<br>`mistralai/mistral-large-4-0` | `TOON` | **100%** | 10/10 | 72–100% | 0 | 0 | 2,040 | 172 | 167 | — | 2828 ms | $1.7893 | $1.7893 | $0.9483 |
 
+## Paired Format Comparisons vs TOON (Exact McNemar Test)
+
+> Evaluated across matched `(case, repeat)` pairs where both formats received scored responses.
+> **b**: Format correct, TOON incorrect. **c**: Format incorrect, TOON correct.
+> **Diff**: Accuracy(Format) - Accuracy(TOON) with 95% paired Wald CI.
+> **p-value**: Exact two-sided binomial McNemar test ($H_0$: equal accuracy).
+
+| Model | Comparison | Matched Pairs ($n$) | Format Acc | TOON Acc | Diff ($\hat{d}$) | 95% CI for Diff | Discordant ($b$ / $c$) | Exact McNemar $p$ | Significant? |
+|---|---|---|---|---|---|---|---|---|---|
+| `openai/gpt-4o-mini` | `JDOGO_LEGIBLE` vs `TOON` | 10 | 100.0% | 100.0% | +0.0% | [+0.0%, +0.0%] | b=0, c=0 | 1.0000 | No ($p \ge 0.05$) |
+| `mistralai/mistral-large-4-0` | `JDOGO_LEGIBLE` vs `TOON` | 10 | 100.0% | 100.0% | +0.0% | [+0.0%, +0.0%] | b=0, c=0 | 1.0000 | No ($p \ge 0.05$) |
+
 ## Incorrect and empty answers
 
 None.
