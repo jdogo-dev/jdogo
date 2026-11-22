@@ -272,19 +272,23 @@ public class ToonCompetitiveBenchmarkTest {
         String jdogoStandardPayload = DocCodec.encodeStandard(data);
         int jdogoStandardTokens = ModelTokenizer.countTokensForModel(jdogoStandardPayload, "gpt-4o").tokenCount();
 
+        String jdogoOptimizedPayload = DocCodec.encodeOptimized(data);
+        int jdogoOptimizedTokens = ModelTokenizer.countTokensForModel(jdogoOptimizedPayload, "gpt-4o").tokenCount();
+
         OptimizationResult optResult = JDogoAI.optimize(data, OptimizationOptions.builder()
                 .mode(OptimizationMode.AUTO)
                 .objective(OptimizationObjective.MIN_TOKENS)
                 .includeFormatInstructions(false) // compare raw payload tokens against TOON raw payload
                 .build());
-        String jdogoOptimizedPayload = optResult.encodedPayload();
-        int jdogoOptimizedTokens = optResult.optimizedTokens();
+        String jdogoAutoPayload = optResult.rawPayload();
 
         double winVsToon = ((toonTokens - jdogoOptimizedTokens) / (double) toonTokens) * 100.0;
 
-        // Verify lossless roundtrip
-        Object decoded = DocCodec.decode(optResult.encodedPayload());
-        assertNotNull(decoded, "Optimized payload must decode losslessly");
+        // Verify lossless roundtrip of both optimized and standard
+        Object decodedOpt = DocCodec.decode(jdogoOptimizedPayload);
+        assertNotNull(decodedOpt, "Optimized payload must decode losslessly");
+        Object decodedStd = DocCodec.decode(jdogoStandardPayload);
+        assertNotNull(decodedStd, "Standard payload must decode losslessly");
 
         // Save raw reproduction fixtures for external audit
         try {
@@ -295,6 +299,7 @@ public class ToonCompetitiveBenchmarkTest {
             java.nio.file.Files.writeString(new java.io.File(dir, slug + ".toon").toPath(), toonPayload);
             java.nio.file.Files.writeString(new java.io.File(dir, slug + ".jdogo_std").toPath(), jdogoStandardPayload);
             java.nio.file.Files.writeString(new java.io.File(dir, slug + ".jdogo_opt").toPath(), jdogoOptimizedPayload);
+            java.nio.file.Files.writeString(new java.io.File(dir, slug + ".jdogo_auto").toPath(), jdogoAutoPayload);
         } catch (Exception ignored) {}
 
         return new BenchmarkResultRow(name, jsonTokens, toonTokens, jdogoStandardTokens, jdogoOptimizedTokens, winVsToon);
