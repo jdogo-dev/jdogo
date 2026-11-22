@@ -1,0 +1,8 @@
+ds	format	payload_bytes	enc_us	dec_us	json_enc_us	json_dec_us	roundtrip
+inventory	TOON	3475	230.4	980.5	46.4	61.6	ok
+ledger	TOON	4043	322.5	959.3	56.9	73.1	ok
+nested_orders	TOON	14934	1175.4	3315.9	101.1	157.1	ok
+orders	TOON	7309	289.5	1159.6	51.1	63.3	ok
+people	TOON	5401	277.5	1061.5	50.6	74.0	ok
+sparse_events	TOON	11591	679.4	1420.3	51.9	102.2	ok
+users	TOON	5514	293.1	1073.9	49.6	71.6	ok

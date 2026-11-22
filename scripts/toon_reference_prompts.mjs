@@ -20,7 +20,16 @@ if (!modPath) {
 const { encode, decode } = await import(pathToFileURL(path.resolve(modPath)).href);
 const pkg = JSON.parse(fs.readFileSync(path.join(path.dirname(path.resolve(modPath)), '..', 'package.json'), 'utf8'));
 const encoderTag = `${pkg.name}@${pkg.version}`;
-const MARK = '\n\nData:\n';
+const DATA = 'Data:\n';
+const QUESTION = '\n\nQuestion: ';
+
+// Prompts are laid out as [instruction\n\n]Data:\n<payload>\n\nQuestion: <question>.
+function split(prompt, id) {
+  const d = prompt.indexOf(DATA);
+  const q = prompt.lastIndexOf(QUESTION);
+  if (d < 0 || q < 0 || q < d) throw new Error(`${id}: prompt is not in the Data/Question layout`);
+  return { head: prompt.slice(0, d + DATA.length), payload: prompt.slice(d + DATA.length, q), tail: prompt.slice(q) };
+}
 
 for (const file of process.argv.slice(2)) {
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -28,13 +37,11 @@ for (const file of process.argv.slice(2)) {
   let changed = 0;
   for (const tc of cases) {
     const p = tc.prompts;
-    const jsonAt = p.JSON.indexOf(MARK);
-    const toonAt = p.TOON.indexOf(MARK);
-    if (jsonAt < 0 || toonAt < 0) throw new Error(`${file}: ${tc.id} has no Data: section`);
-    const data = JSON.parse(p.JSON.slice(jsonAt + MARK.length));
+    const data = JSON.parse(split(p.JSON, tc.id).payload);
     const toon = encode(data);
     if (JSON.stringify(decode(toon)) !== JSON.stringify(data)) throw new Error(`${file}: ${tc.id} reference TOON does not round-trip`);
-    const next = p.TOON.slice(0, toonAt + MARK.length) + toon;
+    const t = split(p.TOON, tc.id);
+    const next = t.head + toon + t.tail;
     if (next !== p.TOON) changed++;
     p.TOON = next;
   }
