@@ -172,7 +172,7 @@ public class LiveTestItemGenerator {
         prompts.put("TOON", JDogoAI.TOON_INSTRUCTION + "\n\n" + question + "\n\nData:\n" + toonPayload);
         prompts.put("JDOGO_STANDARD", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + standardPayload);
         prompts.put("JDOGO_LEGIBLE", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + legiblePayload);
-        prompts.put("JDOGO_LEGIBLE_KEYS", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + legibleKeysPayload);
+        prompts.put("JDOGO_LEGIBLE_KEYS", JDogoAI.instructionFor(legibleKeysPayload) + "\n\n" + question + "\n\nData:\n" + legibleKeysPayload);
 
         Map<String, String> autoByModel = new LinkedHashMap<>();
         for (String modelId : CANARY_MODELS) {
