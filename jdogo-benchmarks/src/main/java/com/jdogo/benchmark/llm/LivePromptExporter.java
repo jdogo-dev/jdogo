@@ -141,7 +141,7 @@ public class LivePromptExporter {
 
         // 4b. JDogo Legible Keys (Never strips prefix/suffix from identifier columns)
         String legibleKeysPayload = DocCodec.encodeLegibleKeys(dataset);
-        formats.put("JDOGO_LEGIBLE_KEYS", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + question + "\n\nData:\n" + legibleKeysPayload);
+        formats.put("JDOGO_LEGIBLE_KEYS", JDogoAI.instructionFor(legibleKeysPayload) + "\n\n" + question + "\n\nData:\n" + legibleKeysPayload);
 
         // 5. JDogo Optimized
         String optPayload = DocCodec.encodeOptimized(dataset);
