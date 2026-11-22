@@ -47,9 +47,9 @@ To ensure complete denominator consistency, we present both **Payload-Only Token
 Measures pure serialized tokens with no instructional prefix or evaluation question. Lower is better.
 
 ```
-JDogo Optimized  ██████████░░░░░░░░░░  12626 tokens  (-51.2% vs TOON, -59.0% vs JSON)
+JDogo Optimized  ██████████░░░░░░░░░░  13093 tokens  (-49.4% vs TOON, -57.5% vs JSON)
 JDogo Standard   ████████████░░░░░░░░  22071 tokens  (-14.6% vs TOON, -28.4% vs JSON)
-JDogo AUTO       ████████████░░░░░░░░  22060 tokens  (-14.7% vs TOON, -28.4% vs JSON)
+JDogo AUTO       ████████████░░░░░░░░  16081 tokens  (-37.8% vs TOON, -47.8% vs JSON)
 TOON (jtoon)     █████████████████░░░  25853 tokens  (Baseline, -16.1% vs JSON)
 JSON compact     ████████████████████  30815 tokens  (+19.2% vs TOON, Baseline)
 YAML             █████████████████████ 37018 tokens  (+43.2% vs TOON, +20.1% vs JSON)
@@ -59,9 +59,9 @@ XML              █████████████████████
 
 | Format | Payload Tokens (8 Datasets) | Avg Tokens / Dataset | Savings vs JSON Compact | Delta vs TOON 2.0.9 | Provenance |
 |---|---|---|---|---|---|
-| **JDogo Optimized** | **12,626** | **1,578** | **-59.0%** | **-51.2%** | `MEASURED_OFFLINE` |
+| **JDogo Optimized** | **13,093** | **1,636** | **-57.5%** | **-49.4%** | `MEASURED_OFFLINE` |
 | **JDogo Standard** (Pure Syntax) | **22,071** | **2,758** | **-28.4%** | **-14.6%** | `MEASURED_OFFLINE` |
-| **JDogo AUTO** (`ACCURACY_FIRST`) | **22,060** | **2,757** | **-28.4%** | **-14.7%** | `MEASURED_OFFLINE` |
+| **JDogo AUTO** (`ACCURACY_FIRST`) | **16,081** | **2,010** | **-47.8%** | **-37.8%** | `MEASURED_OFFLINE` |
 | **TOON (jtoon 2.0.9)** | 25,853 | 3,231 | -16.1% | **Baseline** | `MEASURED_OFFLINE` |
 | **JSON Compact** | 30,815 | 3,851 | **Baseline** | +19.2% | `MEASURED_OFFLINE` |
 | **YAML** | 37,018 | 4,627 | +20.1% | +43.2% | `MEASURED_OFFLINE` |
@@ -78,18 +78,18 @@ Measures the complete prompt sent to the LLM: `[Format Instruction] + [Question]
 - **JDogo Optimized**: Concise (23 tokens) or Dictionary (35 tokens) instruction + Question + Payload.
 
 ```
-JDogo Optimized  ██████████░░░░░░░░░░  12932 tokens  (-50.3% vs TOON, -58.2% vs JSON)
-JDogo Standard   ████████████░░░░░░░░  22287 tokens  (-14.4% vs TOON, -27.9% vs JSON)
-JDogo AUTO       ████████████░░░░░░░░  22276 tokens  (-14.4% vs TOON, -27.9% vs JSON)
+JDogo Optimized  ██████████░░░░░░░░░░  13413 tokens  (-48.5% vs TOON, -56.6% vs JSON)
+JDogo Standard   ████████████░░░░░░░░  22343 tokens  (-14.2% vs TOON, -27.7% vs JSON)
+JDogo AUTO       ████████████░░░░░░░░  16331 tokens  (-37.3% vs TOON, -47.2% vs JSON)
 TOON (jtoon)     █████████████████░░░  26029 tokens  (Baseline, -15.8% vs JSON)
 JSON compact     ████████████████████  30911 tokens  (+18.8% vs TOON, Baseline)
 ```
 
 | Format | Full Prompt Tokens (8 Datasets) | Avg Prompt / Dataset | Savings vs JSON Compact | Delta vs TOON 2.0.9 | Provenance |
 |---|---|---|---|---|---|
-| **JDogo Optimized** | **12,932** | **1,616** | **-58.2%** | **-50.3%** | `MEASURED_OFFLINE` |
-| **JDogo Standard** | **22,287** | **2,785** | **-27.9%** | **-14.4%** | `MEASURED_OFFLINE` |
-| **JDogo AUTO** (`ACCURACY_FIRST`) | **22,276** | **2,784** | **-27.9%** | **-14.4%** | `MEASURED_OFFLINE` |
+| **JDogo Optimized** | **13,413** | **1,676** | **-56.6%** | **-48.5%** | `MEASURED_OFFLINE` |
+| **JDogo Standard** | **22,343** | **2,792** | **-27.7%** | **-14.2%** | `MEASURED_OFFLINE` |
+| **JDogo AUTO** (`ACCURACY_FIRST`) | **16,331** | **2,041** | **-47.2%** | **-37.3%** | `MEASURED_OFFLINE` |
 | **TOON (jtoon 2.0.9)** | 26,029 | 3,253 | -15.8% | **Baseline** | `MEASURED_OFFLINE` |
 | **JSON Compact** | 30,911 | 3,863 | **Baseline** | +18.8% | `MEASURED_OFFLINE` |
 
@@ -103,22 +103,22 @@ Datasets with flat, fully tabular-eligible data where CSV is applicable.
 👥 Uniform employee records  ┊  Tabular: 100%
    CSV                 ███████████████████░     2127 tokens  (-8.8% vs TOON)
    JDogo Standard      ███████████████████░     2128 tokens  (-8.7% vs TOON)
-   JDogo Opt           ███████████████████░     2140 tokens  (-8.2% vs TOON)
-   JDogo AUTO          ███████████████████░     2128 tokens  (-8.7% vs TOON)
+   JDogo Opt           ███████████████████░     1944 tokens  (-16.6% vs TOON)
+   JDogo AUTO          ███████████████████░     1932 tokens  (-17.1% vs TOON)
    TOON                ████████████████████     2331 tokens  (Baseline)
    JSON compact        ███████████████████████  3772 tokens  (+61.8% vs TOON)
 
 📈 Time-series analytics data  ┊  Tabular: 100%
    JDogo Opt           ████████████████░░░░     1055 tokens  (-29.9% vs TOON)
-   JDogo AUTO          ████████████████░░░░     1393 tokens  (-7.4% vs TOON)
+   JDogo AUTO          ████████████████░░░░     1098 tokens  (-27.0% vs TOON)
    JDogo Standard      █████████████████░░░     1393 tokens  (-7.4% vs TOON)
    CSV                 ██████████████████░░     1392 tokens  (-7.4% vs TOON)
    TOON                ████████████████████     1504 tokens  (Baseline)
    JSON compact        ███████████████████████  2340 tokens  (+55.6% vs TOON)
 
 ⭐ Top 100 GitHub repositories  ┊  Tabular: 100%
-   JDogo Opt           ████████████████░░░░     2996 tokens  (-63.6% vs TOON)
-   JDogo AUTO          ████████████████░░░░     8038 tokens  (-2.5% vs TOON)
+   JDogo Opt           ████████████████░░░░     3689 tokens  (-55.2% vs TOON)
+   JDogo AUTO          ████████████████░░░░     3880 tokens  (-52.9% vs TOON)
    JDogo Standard      █████████████████░░░     8038 tokens  (-2.5% vs TOON)
    CSV                 ███████████████████░     8037 tokens  (-2.5% vs TOON)
    TOON                ████████████████████     8242 tokens  (Baseline)
@@ -133,17 +133,17 @@ Datasets with nested or semi-uniform structures. CSV is excluded because it cann
 
 ```
 📦 E-commerce orders with nested structures  ┊  Tabular: 33%
-   JDogo Opt           ██████████░░░░░░░░░░     2812 tokens  (-58.4% vs TOON)
+   JDogo Opt           ██████████░░░░░░░░░░     2892 tokens  (-57.2% vs TOON)
    JDogo Standard      ████████████░░░░░░░░     5127 tokens  (-24.1% vs TOON)
-   JDogo AUTO          ████████████░░░░░░░░     5127 tokens  (-24.1% vs TOON)
+   JDogo AUTO          ████████████░░░░░░░░     4784 tokens  (-29.2% vs TOON)
    JSON compact        ██████████████░░░░░░     6334 tokens  (-6.3% vs TOON)
    TOON                ████████████████████     6759 tokens  (Baseline)
    JSON pretty         ███████████████████████ 10303 tokens  (+52.4% vs TOON)
 
 📦 Semi-uniform event logs  ┊  Tabular: 50%
-   JDogo Opt           ██████████░░░░░░░░░░     1523 tokens  (-69.3% vs TOON)
+   JDogo Opt           ██████████░░░░░░░░░░     1412 tokens  (-71.5% vs TOON)
    JDogo Standard      ████████████░░░░░░░░     2692 tokens  (-45.7% vs TOON)
-   JDogo AUTO          ████████████░░░░░░░░     2692 tokens  (-45.7% vs TOON)
+   JDogo AUTO          ████████████░░░░░░░░     1882 tokens  (-62.0% vs TOON)
    JSON compact        ██████████████░░░░░░     4046 tokens  (-18.4% vs TOON)
    TOON                ████████████████████     4958 tokens  (Baseline)
    JSON pretty         ███████████████████████  5940 tokens  (+19.8% vs TOON)
@@ -151,7 +151,7 @@ Datasets with nested or semi-uniform structures. CSV is excluded because it cann
 📦 Deeply nested configuration  ┊  Tabular: 0%
    JDogo Opt           ██████████░░░░░░░░░░      119 tokens  (-11.9% vs TOON)
    JDogo Standard      ████████████░░░░░░░░      130 tokens  (-3.7% vs TOON)
-   JDogo AUTO          ████████████░░░░░░░░      119 tokens  (-11.9% vs TOON)
+   JDogo AUTO          ████████████░░░░░░░░      136 tokens  (+0.7% vs TOON)
    JSON compact        ██████████████░░░░░░      136 tokens  (+0.7% vs TOON)
    TOON                ████████████████████      135 tokens  (Baseline)
    JSON pretty         ███████████████████████   233 tokens  (+72.6% vs TOON)
@@ -165,9 +165,9 @@ Datasets with nested or semi-uniform structures. CSV is excluded because it cann
    JSON pretty         ███████████████████████  1785 tokens  (+130.3% vs TOON)
 
 📦 Contacts with nested address and plan groups  ┊  Tabular: 100%
-   JDogo Opt           ██████████░░░░░░░░░░      897 tokens  (-21.9% vs TOON)
+   JDogo Opt           ██████████░░░░░░░░░░      898 tokens  (-21.8% vs TOON)
    JDogo Standard      ████████████░░░░░░░░     1478 tokens  (+28.6% vs TOON)
-   JDogo AUTO          ████████████░░░░░░░░     1478 tokens  (+28.6% vs TOON)
+   JDogo AUTO          ████████████░░░░░░░░     1284 tokens  (+11.7% vs TOON)
    JSON compact        ██████████████░░░░░░     2071 tokens  (+80.2% vs TOON)
    TOON                ████████████████████     1149 tokens  (Baseline)
    JSON pretty         ███████████████████████  3721 tokens  (+223.8% vs TOON)
@@ -182,44 +182,44 @@ Datasets with nested or semi-uniform structures. CSV is excluded because it cann
 |---|---|---|---|---|---|---|---|
 | **Uniform employee records** | 100 | **JSON Compact** | 3,772 | 3,784 | +61.8% | +60.8% | `MEASURED_OFFLINE` |
 | | | **TOON 2.0.9** | 2,331 | 2,353 | Baseline | Baseline | `MEASURED_OFFLINE` |
-| | | **JDogo Standard** | 2,128 | 2,155 | **-8.7%** | **-8.4%** | `MEASURED_OFFLINE` |
-| | | **JDogo Optimized** | 2,140 | 2,182 | **-8.2%** | **-7.3%** | `MEASURED_OFFLINE` |
-| | | **JDogo AUTO** | 2,128 | 2,155 | **-8.7%** | **-8.4%** | `MEASURED_OFFLINE` |
+| | | **JDogo Standard** | 2,128 | 2,162 | **-8.7%** | **-8.1%** | `MEASURED_OFFLINE` |
+| | | **JDogo Optimized** | 1,944 | 1,986 | **-16.6%** | **-15.6%** | `MEASURED_OFFLINE` |
+| | | **JDogo AUTO** | 1,932 | 1,966 | **-17.1%** | **-16.4%** | `MEASURED_OFFLINE` |
 | **Time-series analytics data** | 60 | **JSON Compact** | 2,340 | 2,352 | +55.6% | +54.1% | `MEASURED_OFFLINE` |
 | | | **TOON 2.0.9** | 1,504 | 1,526 | Baseline | Baseline | `MEASURED_OFFLINE` |
-| | | **JDogo Standard** | 1,393 | 1,420 | **-7.4%** | **-6.9%** | `MEASURED_OFFLINE` |
-| | | **JDogo Optimized** | 1,055 | 1,082 | **-29.9%** | **-29.1%** | `MEASURED_OFFLINE` |
-| | | **JDogo AUTO** | 1,393 | 1,420 | **-7.4%** | **-6.9%** | `MEASURED_OFFLINE` |
+| | | **JDogo Standard** | 1,393 | 1,427 | **-7.4%** | **-6.5%** | `MEASURED_OFFLINE` |
+| | | **JDogo Optimized** | 1,055 | 1,089 | **-29.9%** | **-28.6%** | `MEASURED_OFFLINE` |
+| | | **JDogo AUTO** | 1,098 | 1,132 | **-27.0%** | **-25.8%** | `MEASURED_OFFLINE` |
 | **Top 100 GitHub repositories** | 100 | **JSON Compact** | 10,937 | 10,949 | +32.7% | +32.5% | `MEASURED_OFFLINE` |
 | | | **TOON 2.0.9** | 8,242 | 8,264 | Baseline | Baseline | `MEASURED_OFFLINE` |
-| | | **JDogo Standard** | 8,038 | 8,065 | **-2.5%** | **-2.4%** | `MEASURED_OFFLINE` |
-| | | **JDogo Optimized** | 2,996 | 3,038 | **-63.6%** | **-63.2%** | `MEASURED_OFFLINE` |
-| | | **JDogo AUTO** | 8,038 | 8,065 | **-2.5%** | **-2.4%** | `MEASURED_OFFLINE` |
+| | | **JDogo Standard** | 8,038 | 8,072 | **-2.5%** | **-2.3%** | `MEASURED_OFFLINE` |
+| | | **JDogo Optimized** | 3,689 | 3,731 | **-55.2%** | **-54.9%** | `MEASURED_OFFLINE` |
+| | | **JDogo AUTO** | 3,880 | 3,914 | **-52.9%** | **-52.6%** | `MEASURED_OFFLINE` |
 | **E-commerce orders with nested structures** | 50 | **JSON Compact** | 6,334 | 6,346 | -6.3% | -6.4% | `MEASURED_OFFLINE` |
 | | | **TOON 2.0.9** | 6,759 | 6,781 | Baseline | Baseline | `MEASURED_OFFLINE` |
-| | | **JDogo Standard** | 5,127 | 5,154 | **-24.1%** | **-24.0%** | `MEASURED_OFFLINE` |
-| | | **JDogo Optimized** | 2,812 | 2,854 | **-58.4%** | **-57.9%** | `MEASURED_OFFLINE` |
-| | | **JDogo AUTO** | 5,127 | 5,154 | **-24.1%** | **-24.0%** | `MEASURED_OFFLINE` |
+| | | **JDogo Standard** | 5,127 | 5,161 | **-24.1%** | **-23.9%** | `MEASURED_OFFLINE` |
+| | | **JDogo Optimized** | 2,892 | 2,934 | **-57.2%** | **-56.7%** | `MEASURED_OFFLINE` |
+| | | **JDogo AUTO** | 4,784 | 4,818 | **-29.2%** | **-28.9%** | `MEASURED_OFFLINE` |
 | **Semi-uniform event logs** | 75 | **JSON Compact** | 4,046 | 4,058 | -18.4% | -18.5% | `MEASURED_OFFLINE` |
 | | | **TOON 2.0.9** | 4,958 | 4,980 | Baseline | Baseline | `MEASURED_OFFLINE` |
-| | | **JDogo Standard** | 2,692 | 2,719 | **-45.7%** | **-45.4%** | `MEASURED_OFFLINE` |
-| | | **JDogo Optimized** | 1,523 | 1,565 | **-69.3%** | **-68.6%** | `MEASURED_OFFLINE` |
-| | | **JDogo AUTO** | 2,692 | 2,719 | **-45.7%** | **-45.4%** | `MEASURED_OFFLINE` |
+| | | **JDogo Standard** | 2,692 | 2,726 | **-45.7%** | **-45.3%** | `MEASURED_OFFLINE` |
+| | | **JDogo Optimized** | 1,412 | 1,454 | **-71.5%** | **-70.8%** | `MEASURED_OFFLINE` |
+| | | **JDogo AUTO** | 1,882 | 1,916 | **-62.0%** | **-61.5%** | `MEASURED_OFFLINE` |
 | **Deeply nested configuration** | 1 | **JSON Compact** | 136 | 148 | +0.7% | -5.7% | `MEASURED_OFFLINE` |
 | | | **TOON 2.0.9** | 135 | 157 | Baseline | Baseline | `MEASURED_OFFLINE` |
-| | | **JDogo Standard** | 130 | 157 | **-3.7%** | **+0.0%** | `MEASURED_OFFLINE` |
+| | | **JDogo Standard** | 130 | 164 | **-3.7%** | **+4.5%** | `MEASURED_OFFLINE` |
 | | | **JDogo Optimized** | 119 | 161 | **-11.9%** | **+2.5%** | `MEASURED_OFFLINE` |
-| | | **JDogo AUTO** | 119 | 146 | **-11.9%** | **-7.0%** | `MEASURED_OFFLINE` |
+| | | **JDogo AUTO** | 136 | 148 | **+0.7%** | **-5.7%** | `MEASURED_OFFLINE` |
 | **Feature flags keyed by name** | 40 | **JSON Compact** | 1,179 | 1,191 | +52.1% | +49.4% | `MEASURED_OFFLINE` |
 | | | **TOON 2.0.9** | 775 | 797 | Baseline | Baseline | `MEASURED_OFFLINE` |
-| | | **JDogo Standard** | 1,085 | 1,112 | **+40.0%** | **+39.5%** | `MEASURED_OFFLINE` |
-| | | **JDogo Optimized** | 1,084 | 1,111 | **+39.9%** | **+39.4%** | `MEASURED_OFFLINE` |
-| | | **JDogo AUTO** | 1,085 | 1,112 | **+40.0%** | **+39.5%** | `MEASURED_OFFLINE` |
+| | | **JDogo Standard** | 1,085 | 1,119 | **+40.0%** | **+40.4%** | `MEASURED_OFFLINE` |
+| | | **JDogo Optimized** | 1,084 | 1,118 | **+39.9%** | **+40.3%** | `MEASURED_OFFLINE` |
+| | | **JDogo AUTO** | 1,085 | 1,119 | **+40.0%** | **+40.4%** | `MEASURED_OFFLINE` |
 | **Contacts with nested address and plan groups** | 50 | **JSON Compact** | 2,071 | 2,083 | +80.2% | +77.9% | `MEASURED_OFFLINE` |
 | | | **TOON 2.0.9** | 1,149 | 1,171 | Baseline | Baseline | `MEASURED_OFFLINE` |
-| | | **JDogo Standard** | 1,478 | 1,505 | **+28.6%** | **+28.5%** | `MEASURED_OFFLINE` |
-| | | **JDogo Optimized** | 897 | 939 | **-21.9%** | **-19.8%** | `MEASURED_OFFLINE` |
-| | | **JDogo AUTO** | 1,478 | 1,505 | **+28.6%** | **+28.5%** | `MEASURED_OFFLINE` |
+| | | **JDogo Standard** | 1,478 | 1,512 | **+28.6%** | **+29.1%** | `MEASURED_OFFLINE` |
+| | | **JDogo Optimized** | 898 | 940 | **-21.8%** | **-19.7%** | `MEASURED_OFFLINE` |
+| | | **JDogo AUTO** | 1,284 | 1,318 | **+11.7%** | **+12.6%** | `MEASURED_OFFLINE` |
 
 ---
 
@@ -239,7 +239,7 @@ Every fixture in this benchmark suite was derived directly from upstream TOON so
 | `github_repos` | Top 100 GitHub repositories | 100 | 32,653 | `f5f00dd1ff548dcfb33a9df9b1fbfa01b1b57fe55b0754407503dde5f04c2562` | `MEASURED_OFFLINE` |
 | `ecommerce_orders` | E-commerce orders with nested structures | 50 | 19,029 | `9c37dcdca13705fa39a5b96cffc70494a0b85dca39347876d6f0e484e97e2271` | `MEASURED_OFFLINE` |
 | `event_logs` | Semi-uniform event logs | 75 | 13,268 | `2efe8da43517ccef601492c2e96363ffd61d2d313d39494608f45e688f97cd86` | `MEASURED_OFFLINE` |
-| `deeply_nested_config` | Deeply nested configuration | 1 | 455 | `8629bf0bac737b33dfd2a8307851265c9933df25f0ec4b21046dd528140d9fe1` | `MEASURED_OFFLINE` |
+| `deeply_nested_config` | Deeply nested configuration | 1 | 455 | `7dd61880984ce9264412e287ed8a261dfdcac1b2fcf08e1e17314fcd28066cf2` | `MEASURED_OFFLINE` |
 | `feature_flags` | Feature flags keyed by name | 40 | 3,559 | `804cc3f66cb2c88b8f80ca1edd05f2fcbd7cd4ecd014c73ce26a0c84ce4d5b02` | `MEASURED_OFFLINE` |
 | `contacts_nested` | Contacts with nested address and plan groups | 50 | 7,343 | `292a37aa2712d13bc842d4a697d04205005e9364c1f87df1fdc6aaf8342e4d70` | `MEASURED_OFFLINE` |
 
