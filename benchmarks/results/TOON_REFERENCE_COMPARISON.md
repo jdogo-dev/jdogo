@@ -61,3 +61,21 @@ JDogo's instruction line costs more than TOON's on these shapes (nested_orders +
 - Flat uniform tables: about 14–15% fewer tokens than TOON with identifiers kept intact (accuracy parity still to be confirmed live with these prompts).
 - Nested, sparse and optional-field data: about 50% fewer tokens than TOON, and fewer than JSON. Not yet validated live for accuracy.
 - Earlier live results that compare against "TOON" used the adapter. Users and ledger are unaffected (identical text); for orders, inventory and people the adapter TOON was 0–6% larger than real TOON.
+
+## CSV and Markdown baselines (full prompts, 26 questions per dataset)
+
+> Added 2026-11-22. Same items file (`scripts/live_test_items.json`, now with `CSV`, `MARKDOWN` and `JDOGO_DENSE` prompts); o200k tokens of the whole prompt (instruction + data + question), summed over a dataset's 26 questions. CSV and Markdown carry no instruction; they exist only for flat data.
+
+| Dataset | JSON | TOON | JDogo AUTO table | JDogo dense | CSV | Markdown |
+|---|---:|---:|---:|---:|---:|---:|
+| users | 79,191 | 48,563 | **36,395** | 36,395 | 42,999 | 51,189 |
+| ledger | 88,880 | 57,758 | 55,522 | 55,522 | **54,794** | 58,252 |
+| people | 93,465 | 58,183 | **46,365** | 46,365 | 53,139 | 59,119 |
+| orders | 117,006 | 83,986 | 80,840 | 80,840 | **79,306** | 82,816 |
+| inventory | 70,365 | 39,789 | **30,403** | 30,403 | 37,345 | 41,895 |
+| nested_orders | 137,087 | 139,999 | **74,245** | 74,245 | — | — |
+| sparse_events | 87,783 | 102,733 | 65,163 | 56,011 | **55,023** | 60,353 |
+
+- JDogo beats plain CSV where it hoists something (users, people, inventory: 13–19% smaller) and loses to it by its instruction where there is nothing to hoist (ledger, orders: 1–2% larger). `OptimizationOptions.plainCsv(true)` closes that gap by sending such tables as plain CSV; it is off until a live run confirms accuracy.
+- On sparse data plain CSV is 16% smaller than the `@:` hybrid rows AUTO ships, but live runs settle it for the hybrid rows: DeepSeek V4.1 Flash scored hybrid 25/26, plain CSV 18/26, dense JDogo 15/26 (`LIVE_CRITICAL_NESTED_SPARSE.md`), and Mistral Large 4 earlier 100% vs 73%. Per correct answer the hybrid rows were the cheapest.
+- Markdown tables are larger than CSV everywhere; they are not a serious contender on tokens.

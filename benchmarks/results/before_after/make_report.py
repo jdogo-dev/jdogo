@@ -47,6 +47,28 @@ spi = {(r['format'], r['case_id']): r for r in SP}
 sp_a = sum(bool(spi[('AUTO_HYBRID', c)]['correct']) and not spi[('AUTO_COMMIT_05f7ffa', c)]['correct'] for (f, c) in spi if f == 'AUTO_HYBRID')
 sp_b = sum(bool(spi[('AUTO_COMMIT_05f7ffa', c)]['correct']) and not spi[('AUTO_HYBRID', c)]['correct'] for (f, c) in spi if f == 'AUTO_HYBRID')
 
+# ---------------------------------------------------------------- large run (matched triplets)
+import glob
+LG = []
+for f in sorted(glob.glob(os.path.join(LR, 'live_large_*.jsonl'))): LG += [json.loads(l) for l in open(f)]
+LG_err = collections.Counter(r['http_status'] for r in LG if r['status'] == 'error')
+_g = collections.defaultdict(dict)
+for r in LG:
+    if r['status'] != 'error': _g[(r['model_meta']['name'], r['case_id'], r['repeat'])][r['format']] = r
+LGF = {k: v for k, v in _g.items() if len(v) == 3}
+LGS = {f: st([v[f] for v in LGF.values()]) for f in ['JDOGO_AUTO', 'TOON', 'JSON']}
+def lg_disc(b):
+    x = sum(bool(v['JDOGO_AUTO']['correct']) and not v[b]['correct'] for v in LGF.values())
+    y = sum(bool(v[b]['correct']) and not v['JDOGO_AUTO']['correct'] for v in LGF.values())
+    return x, y
+LG_models = collections.Counter(k[0] for k in LGF)
+LG_ds = collections.Counter(v['JSON']['dataset_name'] for v in LGF.values())
+# provider-reported prompt tokens (12-model run)
+PT = collections.defaultdict(int); PROV = {}
+for r in R:
+    if r['prompt_tokens']: PT[(r['model_meta']['name'], r['format'])] += r['prompt_tokens']
+    PROV[r['model_meta']['name']] = r['model_meta']['provider']
+
 # ---------------------------------------------------------------- tokens (182 live prompts)
 P = collections.defaultdict(int); PN = collections.defaultdict(int)
 for r in tsv('live_prompt_tokens.tsv') if False else []: pass
@@ -90,18 +112,18 @@ w('# JDogo — benchmark report')
 w('')
 w('**Token-efficient, lossless data for LLM prompts.** This report measures JDogo against TOON, JSON, YAML, XML and Avro on tokens, live LLM accuracy, cost, round-trip fidelity and speed, and compares the current code with the last commit (`05f7ffa`).')
 w('')
-w('`tokenizer: o200k` · `live models: 12 via OpenRouter` · `live calls: ' + num(len(R) + len(N) + len(SP) + len(CV)) + '` · `offline cases: 200 + 182` · `generated 2026-11-22`')
+w('`tokenizer: o200k` · `live models: 12 via OpenRouter` · `live calls: ' + num(len(R) + len(N) + len(SP) + len(CV) + sum(1 for r in LG if r['status'] != 'error')) + '` · `offline cases: 200 + 182` · `generated 2026-11-22`')
 w('')
 a182, t182, j182 = P[('JDOGO_AUTO', '*')], P[('TOON', '*')], P[('JSON', '*')]
 w('> [!TIP]')
 w(f'> **JDogo AUTO has the lowest cost per correct answer of every format tested**: ${A["cost"]:.3f} per 1,000 correct answers, against ${T["cost"]:.3f} for TOON and ${J["cost"]:.3f} for JSON (12 models). Its prompts are **{100*(1-a182/t182):.1f}% smaller than TOON** and **{100*(1-a182/j182):.1f}% smaller than JSON**, and it round-trips **200/200** playground cases losslessly (TOON 192/200).')
 w('')
 w('> [!NOTE]')
-w(f'> JDogo does not win everything. On raw accuracy TOON is ahead in the 12-model run ({T["c"]}/{T["n"]} vs {A["c"]}/{A["n"]}); that gap is not statistically significant, and in a larger nested-data run the two are level. See [Where JDogo does not win](#where-jdogo-does-not-win).')
+w(f'> JDogo does not win everything. On raw accuracy TOON is slightly ahead: {T["c"]}/{T["n"]} vs {A["c"]}/{A["n"]} in the 12-model run and {LGS["TOON"]["c"]} vs {LGS["JDOGO_AUTO"]["c"]} of {LGS["TOON"]["n"]} matched questions in the 9-model run. Neither gap is statistically significant, and in the larger nested-data run the two are level. See [Where JDogo does not win](#where-jdogo-does-not-win).')
 w('')
 w('## Table of contents')
 w('')
-for h in ['At a glance', 'Before and after (commit 05f7ffa → now)', 'Retrieval accuracy (live, OpenRouter)', 'Token efficiency', 'Lossless round-trip (200 playground cases)', 'Speed and throughput', 'Where JDogo does not win', 'Run configuration and reproduction']:
+for h in ['At a glance', 'Before and after (commit 05f7ffa → now)', 'Retrieval accuracy (live, OpenRouter)', 'Token efficiency', 'Lossless round-trip (200 playground cases)', 'Speed and throughput', 'Cost calculator', 'SDK conformance', 'Where JDogo does not win', 'Run configuration and reproduction']:
     w(f'- [{h}](#{h.lower().replace(" ", "-").replace("(", "").replace(")", "").replace(",", "").replace("→", "").replace(".", "")})')
 w('')
 # ------------------------------------------------ at a glance
@@ -154,7 +176,7 @@ rows = [
  ('AUTO encode time, 200 playground cases†', f'{pab["e"]/1000:,.0f} ms', f'{paa["e"]/1000:,.0f} ms', pct(100*(paa["e"]/pab["e"]-1)), '✅'),
  ('AUTO encode time, 7 live datasets', f'{eb/1000:.1f} ms', f'{ea/1000:.1f} ms', pct(100*(ea/eb-1)), '✅'),
  ('Decode time, 7 live datasets', f'{db:,.0f} µs', f'{da:,.0f} µs', pct(100*(da/db-1)), '❌'),
- ('Tests passing (whole build)', '215', '215', '0', '✅'),
+ ('Tests passing (whole build)', '215', '220', '+5', '✅'),
 ]
 for r in rows: w('| ' + ' | '.join(r) + ' |')
 w('')
@@ -243,6 +265,30 @@ w('```')
 w('')
 w(f'Same accuracy within 2 answers, with {100*(1-ns["inp"]/nt["inp"]):.0f}% fewer input tokens and {100*(1-ns["cost"]/nt["cost"]):.0f}% lower cost per correct answer. Models: Qwen3.8 Flash, Mistral Large 4, GLM 5.3 Flash, DeepSeek V4.1 Flash, Gemini 2.5 Flash, GPT-4o-mini.')
 w('')
+if LGF:
+    w('### Large run: 9 models, matched questions')
+    w('')
+    nerr = sum(LG_err.values())
+    w(f'Planned: all 182 questions × 9 models × 3 formats × 2 repeats ({len(LG):,} calls). The OpenRouter key reached its spending limit part-way, so {nerr:,} calls were refused (HTTP 403 "key limit exceeded" and 402 "insufficient credits") and are excluded. Only questions where **all three formats** were answered for the same model and repeat are scored: {len(LGF):,} matched triples, mostly flat datasets because the question file is ordered by dataset.')
+    w('')
+    w('```')
+    w(f'Matched questions, 9 models ({len(LGF):,} per format)')
+    for f in ['JDOGO_AUTO', 'TOON', 'JSON']:
+        x = LGS[f]; mark = '→' if f == 'JDOGO_AUTO' else ' '
+        w(f'{mark} {LN[f]:<12} {bar(x["acc"])}   {100*x["acc"]:5.1f}% ({x["c"]}/{x["n"]})   {x["inp"]:,.0f} tok   ${x["cost"]:.3f}/1k correct')
+    w('```')
+    w('')
+    a1, b1 = lg_disc('TOON'); a2, b2 = lg_disc('JSON')
+    w(f'Paired: AUTO vs TOON {a1}–{b1} (p = {mcn(a1, b1):.2f}), AUTO vs JSON {a2}–{b2} (p = {mcn(a2, b2):.2f}); neither is significant. Cost per correct answer: AUTO {pct(100*(LGS["JDOGO_AUTO"]["cost"]/LGS["TOON"]["cost"]-1))} vs TOON, {pct(100*(LGS["JDOGO_AUTO"]["cost"]/LGS["JSON"]["cost"]-1))} vs JSON.')
+    w('')
+    w('| Model | Matched | JDogo AUTO | TOON | JSON |')
+    w('|---|---:|---:|---:|---:|')
+    for m, n in LG_models.most_common():
+        cs = [sum(bool(v[f]['correct']) for k, v in LGF.items() if k[0] == m) for f in ['JDOGO_AUTO', 'TOON', 'JSON']]
+        w(f'| {m} | {n} | {cs[0]} | {cs[1]} | {cs[2]} |')
+    w('')
+    w('Matched questions per dataset: ' + ', '.join(f'{d} {n}' for d, n in LG_ds.most_common()) + '. Gemini 2.5 Flash (no reasoning step) accounts for most of the gap: 12 questions it got right with TOON and wrong with AUTO, mostly two-condition counts and sums; the misses show no format-specific pattern.')
+    w('')
 # ------------------------------------------------ tokens
 w('## Token efficiency')
 w('')
@@ -265,6 +311,18 @@ for d in DS + ['*']:
 o[-1:] = []
 w('```')
 w('')
+w('### Provider tokenizers (12 models, as billed)')
+w('')
+w('Input tokens reported by each provider for the same 12 prompts per format, so each model\'s own tokenizer is used.')
+w('')
+w('```')
+for m in models:
+    a_, t_, j_ = PT[(m, 'JDOGO_AUTO')], PT[(m, 'TOON')], PT[(m, 'JSON')]
+    w(f'{m:<20} {PROV[m]:<12} {bar(a_, j_)}   AUTO {a_:>6,}  │  {pct(100*(a_/t_-1))} vs TOON  │  {pct(100*(a_/j_-1))} vs JSON')
+w('```')
+w('')
+w('(Bar = AUTO as a share of JSON for that model.) The saving holds on every tokenizer family tested: OpenAI, Anthropic, Google, Meta, Qwen, Mistral, DeepSeek, GLM, xAI and Moonshot.')
+w('')
 w('### Playground suite (200 cases, 8 groups)')
 w('')
 w('Payload tokens (o200k) per format across all 200 cases; JDogo AUTO includes its instruction line.')
@@ -284,6 +342,8 @@ gc = collections.Counter(r['group'] for r in PA if r['format'] == 'json')
 for g in GROUPS:
     G = PGA[g]
     w(f'| {g} | {gc[g]} | {G["jdogo"]:,} | {G["jdogo_auto"]:,} | {G["toon"]:,} | {G["json"]:,} | {G["yaml"]:,} | {pct(100*(G["jdogo_auto"]/G["toon"]-1))} |')
+w('')
+w('The playground counts TOON payloads without TOON\'s own instruction line (about 10 tokens), while JDogo AUTO includes its instruction, so small cases are measured in TOON\'s favour.')
 w('')
 w('JDogo compact is the playground\'s default encoder (dictionaries, deltas, hoisted prefixes): smallest, but meant for storage and transport; AUTO is the accuracy-first form for prompts. Avro is binary and is counted as base64 text.')
 w('')
@@ -336,6 +396,38 @@ for f in ['json', 'jdogo', 'jdogo_typed', 'jdogo_auto', 'toon', 'avro']:
 w('')
 w('Formats whose code did not change between the builds (JSON, TOON, Avro) also moved, by up to 41% (Avro), because the second run was faster overall. Read this table as same-run comparisons between formats, not as before/after speed changes. The AUTO encode speed-up shows in both benchmarks (−21% on the live datasets, −33% here), but its exact size is uncertain.')
 w('')
+# ------------------------------------------------ cost calculator
+w('## Cost calculator')
+w('')
+w('`CostEstimator` (jdogo-optimizer) and `jdogo cost` turn a dataset, model prices and traffic into a monthly bill for JSON and for JDogo AUTO, counting tokens with the model\'s tokenizer and billing the cached instruction+data prefix at the cached rate.')
+w('')
+w('```bash')
+w('jdogo cost users.json --model gpt-4o-mini --price-in 0.15 --price-out 0.60 \\')
+w('  --calls 1000000 --output-tokens 20 --question "What is the sum of id for users with role Analyst?"')
+w('```')
+w('')
+w('```')
+w('Format      Input tok/call       $/call          $/month')
+w('JSON                 3,040     0.000468           468.00')
+w('JDOGO_AUTO           1,395     0.000221           221.25')
+w('Saving: $246.75/month (52.7% of the bill, 54.1% of input tokens)')
+w('```')
+w('')
+w('The share of the bill saved falls when answers are long (output tokens are the same for both formats) and when most calls hit the prompt cache.')
+w('')
+# ------------------------------------------------ sdk conformance
+w('## SDK conformance')
+w('')
+w('`conformance_wire_vectors.json` holds payloads written by the Java encoder (hybrid rows, prefix/suffix and constant columns, nested headers, nulls, quoting). The Java test fails if the encoder output changes; the Python and TypeScript SDKs must decode every vector to the same data.')
+w('')
+w('```')
+w('→ Java        ████████████████████   5/5 vectors match the encoder and decode')
+w('→ Python      ████████████████████   5/5 vectors decode (42 SDK tests pass)')
+w('→ TypeScript  ████████████████████   5/5 vectors decode (all SDK suites pass)')
+w('```')
+w('')
+w('Writing these vectors exposed that both SDKs ignored suffix columns (`col$S`) and nulls inside affix columns, so they returned wrong values for AUTO payloads; both are fixed.')
+w('')
 # ------------------------------------------------ not winning
 w('## Where JDogo does not win')
 w('')
@@ -343,10 +435,12 @@ w(f'- **Raw accuracy on the 12-model run:** TOON {T["c"]}/144, JDogo AUTO {A["c"
 w(f'- **Token limit:** AUTO hit the limit {A["trunc"]} times, TOON {T["trunc"]}, JSON {J["trunc"]}. Reasoning models sometimes re-check row by row after finding the answer; the item-count experiment that targeted this did not help overall and was reverted.')
 w('- **Sparse data size:** the hybrid rows that fixed sparse accuracy cost 17% more tokens than the previous CSV form (still 37% fewer than TOON), and sparse encode/decode is about 2× slower than before.')
 w('- **Sparse data is still the weakest dataset in the 12-model run:** AUTO 8/12, TOON and JSON 10/12. The larger Mistral run (26/26) shows the hybrid form works, but not yet across every model.')
-w(f'- **Multilingual text:** in the playground\'s Global & Multi-Lingual group AUTO is {pct(100*(PGA["Global & Multi-Lingual"]["jdogo_auto"]/PGA["Global & Multi-Lingual"]["toon"]-1))} larger than TOON; the cause has not been investigated.')
+_g = PGA["Global & Multi-Lingual"]
+w(f'- **Small multilingual tables:** in the playground\'s Global & Multi-Lingual group (35 tables of 2–5 rows) AUTO is {pct(100*(_g["jdogo_auto"]/_g["toon"]-1))} against TOON, counting AUTO\'s instruction but not TOON\'s. With TOON\'s 10-token instruction added, AUTO is {pct(100*(_g["jdogo_auto"]/(_g["toon"]+350)-1))}. On such small tables the instruction line is a large share of the prompt; trimming it to the features each payload uses took this group from +8.3% to {pct(100*(_g["jdogo_auto"]/_g["toon"]-1))}.')
 w('- **Weak models stay weak:** GPT-4o-mini (4–6 of 12) and Gemini 2.5 Flash (7–8 of 12) score low with every format.')
 w('- **Ledger and orders:** with code-like IDs and UUID keys kept verbatim for accuracy, AUTO is only about 4% smaller than TOON.')
-w('- **Sample size:** the 12-model run has 12 questions per model; differences of a few answers are within noise.')
+w('- **Sample size:** the 12-model run has 12 questions per model; differences of a few answers are within noise. The large run was cut short by the API key\'s spending limit and covers nested and sparse data only thinly.')
+w('- **Not yet tested on real customer data:** every dataset here is synthetic or hand-built.')
 w('')
 # ------------------------------------------------ config
 w('## Run configuration and reproduction')
@@ -358,11 +452,13 @@ w('- Models (OpenRouter): ' + ', '.join(models) + '.')
 w('- max_tokens 2000, temperature default, 1 repeat (nested run: 2 repeats). Every logged call stores the SHA-256 of its prompt; all match the item files.')
 w('- Tokenizer o200k (jtokkit 1.1.0). Reference TOON `@toon-format/toon@4.4.0`; the playground uses JToon 2.0.9 (Java).')
 w('- Prompt layout for every format: `[instruction]` then `Data:` then the payload then `Question:`.')
-w('- Before = commit `05f7ffa`, built in a separate worktree; now = current working tree (not committed).')
+w('- Before = commit `05f7ffa`, built in a separate worktree; now = commit `b67c622` plus the uncommitted working tree (small-table instruction, SDK fixes, cost calculator).')
 w('')
 w('| Data | File |')
 w('|---|---|')
 w('| 12-model live run | `benchmarks/results/live_runs/live_2per_type_all_models.jsonl` |')
+w('| 9-model large run (partial) | `benchmarks/results/live_runs/live_large_*.jsonl` |')
+w('| SDK wire vectors | `conformance_wire_vectors.json` |')
 w('| Nested live run | `benchmarks/results/live_runs/live_nested_counted.jsonl` |')
 w('| Mistral sparse / mixed runs | `live_sparse_three_way_mistral.jsonl`, `live_commit_vs_now_mistral.jsonl` |')
 w('| 200 playground cases | `benchmarks/results/before_after/playground_200_*.tsv` (harness `Pg200.java`) |')

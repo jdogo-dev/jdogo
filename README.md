@@ -130,6 +130,10 @@ print(wire)
 # Zero-copy conversion into Pandas DataFrame
 df = jdogo.to_pandas(wire)
 print(df)
+
+# The prompt JDogo AUTO sends for tables (byte-identical to the Java encoder): instruction + data + question
+prompt = jdogo.format_prompt(data, "Which service returned 500?")
+payload = jdogo.encode_legible_keys(data)  # just the table
 ```
 
 ### 3. TypeScript / Node.js SDK
@@ -155,6 +159,10 @@ const decoder = new StreamingJDogoDecoder((row) => {
   console.log("Streamed complete row:", row);
 });
 decoder.feed("@step,agent,status\n1|planner|completed\n");
+
+// 3. The prompt JDogo AUTO sends for tables (byte-identical to the Java encoder)
+import { formatPrompt, encodeLegibleKeys } from "jdogo";
+const prompt = formatPrompt(events, "Which agent is still running?");
 ```
 
 ---
@@ -178,6 +186,14 @@ jdogo diff v1.json v2.jdogo
 
 # Generate GBNF grammar for llama.cpp constrained generation:
 jdogo gbnf dataset.json -o grammar.gbnf
+```
+
+The Java CLI (`jdogo-cli`) also estimates the monthly bill for a dataset, JSON vs JDogo AUTO, with the model's tokenizer (prices in USD per million tokens):
+
+```bash
+jdogo cost dataset.json --model gpt-4o-mini --price-in 0.15 --price-out 0.60 \
+  --calls 1000000 --output-tokens 20 --cache-hit 0.5 --price-cached 0.075 \
+  --question "How many users have role Analyst?"
 ```
 
 ---
