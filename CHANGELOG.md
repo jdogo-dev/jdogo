@@ -20,6 +20,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Benchmark items v3 (`LiveTestItemGeneratorV3`, `scripts/live_test_items_v3.json`): flat datasets with random, uneven values and only questions that need reading the table (lookups, small distinct counts). The v2 flat questions were guessable ("20" answered a third of `users`). A test caps any single answer at 20% of a dataset.
 
 ### Changed
+- AUTO prompts label JDogo row tables with their row count, "Data (60 rows):" (`OptimizationResult.layoutCounted`, Python `layout_counted`, TypeScript `layoutCounted`). Gemini 2.5 Flash answered counting questions exactly 29/66 times instead of 20/66 (p = 0.004), ahead of JSON (23) and TOON (22). No regression on DeepSeek or GPT-4o-mini. `CostEstimator` counts the label.
 - AUTO instruction for nested tables lists each row's cells in order ("Each row's cells, in order: order_id, status, customer_id, …; items is a list in [ ] …") instead of the generic `col{a,b}` line. DeepSeek V4.1 Flash wrote 16% fewer output tokens (p = 0.002) at the same input size. See `LIVE_FIX_ROUND.md`.
 - AUTO instruction names each prefix or suffix column ("Header 'email$@corp.example' is column email: add '@corp.example' after each value."): −32% output on `users3` (p = 0.001). Constant columns keep the generic line: naming them did not help (+11% output, p = 0.19).
 - Same instruction changes in the Python and TypeScript `instruction_for` / `instructionFor`, still byte-identical to Java.
