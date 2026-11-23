@@ -3,6 +3,35 @@
 All notable changes to the JDogo ecosystem are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `CostEstimator` (jdogo-optimizer) and the `jdogo cost` CLI command: monthly bill for a dataset as JSON vs JDogo AUTO, with prompt-cache pricing and the model's tokenizer.
+- Hybrid row decoding (`@:`) in the Python and TypeScript SDKs.
+- `conformance_wire_vectors.json`: payloads written by the Java encoder (hybrid rows, prefix/suffix and constant columns, nested headers, nulls) that every SDK must decode to the same data; the Java test fails if the encoder output drifts.
+
+- Python (`jdogo.encode_legible_keys`, `format_prompt`, `instruction_for`) and TypeScript (`encodeLegibleKeys`, `formatPrompt`, `instructionFor`) ports of the AUTO table encoder. Previously the SDKs could only write the older compact form (ID deltas, `^` repeats), which is not what the benchmarks measured.
+- `conformance_encode_vectors.json` (245 cases: the 200 playground shapes and the live datasets with questions), written by the Java tests. Python matches Java byte for byte on all of them; TypeScript on 175, and by value on the 70 that hold values `JSON.parse` cannot keep apart (`5.0` vs `5`, integer-like keys).
+- `DocCodec.encodeLegibleKeysDense`: wide sparse rows as one CSV table (empty cell = absent) instead of `@:` hybrid rows, for experiments only. Live runs rejected it: DeepSeek V4.1 Flash 15/26 vs 25/26 for hybrid rows (p = 0.002), Mistral Large 4 73% vs 100%. Plain CSV on sparse data scored 18/26 (p = 0.02). See `LIVE_CRITICAL_NESTED_SPARSE.md`.
+- `OptimizationOptions.plainCsv(true)`: when the chosen table uses no JDogo feature it is sent as plain CSV with no `@` and no instruction (ledger: 27 fewer tokens per prompt). Off by default until live runs confirm accuracy. `JDogoAI.decodePayload` reads either form.
+- Live benchmark items gain `JDOGO_DENSE`, `CSV` and `MARKDOWN` prompts (CSV and Markdown only for flat data), so runs can answer "why not just CSV?". Existing prompts are unchanged.
+- `scripts/live_benchmark_openrouter.py`: `--budget-usd` (refuses to start above the estimate, stops before passing it), `--dry-run` cost estimate, `--resume` from the JSONL log, `--datasets` / `--max-cases-per-dataset`, datasets interleaved by default, and an immediate stop on HTTP 402/403 (credit or key limit) instead of thousands of failing calls.
+
+- Benchmark items v3 (`LiveTestItemGeneratorV3`, `scripts/live_test_items_v3.json`): flat datasets with random, uneven values and only questions that need reading the table (lookups, small distinct counts). The v2 flat questions were guessable ("20" answered a third of `users`). A test caps any single answer at 20% of a dataset.
+
+### Changed
+- AUTO instruction for nested tables lists each row's cells in order ("Each row's cells, in order: order_id, status, customer_id, …; items is a list in [ ] …") instead of the generic `col{a,b}` line. DeepSeek V4.1 Flash wrote 16% fewer output tokens (p = 0.002) at the same input size. See `LIVE_FIX_ROUND.md`.
+- AUTO instruction names each prefix or suffix column ("Header 'email$@corp.example' is column email: add '@corp.example' after each value."): −32% output on `users3` (p = 0.001). Constant columns keep the generic line: naming them did not help (+11% output, p = 0.19).
+- Same instruction changes in the Python and TypeScript `instruction_for` / `instructionFor`, still byte-identical to Java.
+- `plainCsv` stays off by default: same accuracy, but without the instruction DeepSeek wrote 41% more output.
+
+### Fixed
+- Python and TypeScript decoders stopped a bare value at `:`, so timestamps, URLs and `key: value` text in a cell failed to decode (12 of the 203 Java AUTO payloads). They now stop where Java does.
+- Python decoder: an empty cell before `;` or `]` inside a list item returned an internal placeholder, and an unwrapped nested object consumed one separator too many, shifting later fields.
+- Live benchmark: `JDOGO_AUTO` was recorded as a copy of `JDOGO_LEGIBLE_KEYS` whenever both ran in one call, even when the two prompts differed (small tables).
+- Python and TypeScript SDKs did not decode suffix columns (`col$S`), chained affixes, or `~` (null) inside an affix column, so they returned wrong values for AUTO payloads.
+- AUTO on small tables attached an instruction describing prefix, suffix and null markers even when the payload used none of them (up to 22 tokens per prompt); it now names only the features present.
+
 ## [2.1.0-RC1] - 2026-11-21
 
 ### Summary

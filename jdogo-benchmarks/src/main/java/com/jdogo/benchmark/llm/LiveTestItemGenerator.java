@@ -158,7 +158,7 @@ public class LiveTestItemGenerator {
         return allItems;
     }
 
-    private static Map<String, Object> encodeDatasetPrompts(List<Map<String, Object>> dataset, String question) {
+    static Map<String, Object> encodeDatasetPrompts(List<Map<String, Object>> dataset, String question) {
         String jsonPayload = JSON_MAPPER.encode(dataset);
         String toonPayload;
         try {
@@ -176,6 +176,15 @@ public class LiveTestItemGenerator {
         prompts.put("JDOGO_STANDARD", OptimizationResult.layout(JDogoAI.JDOGO_INSTRUCTION_CONCISE, standardPayload, question));
         prompts.put("JDOGO_LEGIBLE", OptimizationResult.layout(JDogoAI.JDOGO_INSTRUCTION_CONCISE, legiblePayload, question));
         prompts.put("JDOGO_LEGIBLE_KEYS", OptimizationResult.layout(JDogoAI.instructionFor(legibleKeysPayload), legibleKeysPayload, question));
+        // Candidate: wide sparse rows as one dense table instead of "@:" hybrid rows (equal to
+        // LEGIBLE_KEYS on every dataset that is not wide and sparse).
+        String densePayload = DocCodec.encodeLegibleKeysDense(dataset, question);
+        prompts.put("JDOGO_DENSE", OptimizationResult.layout(JDogoAI.instructionFor(densePayload), densePayload, question));
+        // Instruction-free baselines models already know; only for flat lists of objects.
+        String csv = BaselineFormats.csv(dataset);
+        if (csv != null) prompts.put("CSV", OptimizationResult.layout("", csv, question));
+        String md = BaselineFormats.markdown(dataset);
+        if (md != null) prompts.put("MARKDOWN", OptimizationResult.layout("", md, question));
 
         Map<String, String> autoByModel = new LinkedHashMap<>();
         for (String modelId : CANARY_MODELS) {
@@ -452,7 +461,7 @@ public class LiveTestItemGenerator {
     }
 
     @SuppressWarnings("unchecked")
-    private static List<TestItem> buildItemsForNestedOrders(List<Map<String, Object>> data) {
+    static List<TestItem> buildItemsForNestedOrders(List<Map<String, Object>> data) {
         List<TestItem> items = new ArrayList<>(26);
         java.util.function.Function<Map<String, Object>, Map<String, Object>> cust = r -> (Map<String, Object>) r.get("customer");
         java.util.function.Function<Map<String, Object>, String> city = r -> String.valueOf(((Map<String, Object>) cust.apply(r).get("address")).get("city"));

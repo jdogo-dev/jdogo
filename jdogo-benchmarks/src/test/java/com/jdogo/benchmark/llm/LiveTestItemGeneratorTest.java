@@ -36,6 +36,10 @@ public class LiveTestItemGeneratorTest {
             assertTrue(item.prompts().containsKey("JDOGO_LEGIBLE"));
             assertTrue(item.prompts().containsKey("JDOGO_LEGIBLE_KEYS"));
             assertTrue(item.prompts().containsKey("JDOGO_AUTO"));
+            assertTrue(item.prompts().containsKey("JDOGO_DENSE"));
+            boolean flat = !item.datasetName().startsWith("nested");
+            assertEquals(flat, item.prompts().containsKey("CSV"), item.id());
+            assertEquals(flat, item.prompts().containsKey("MARKDOWN"), item.id());
         }
     }
 
