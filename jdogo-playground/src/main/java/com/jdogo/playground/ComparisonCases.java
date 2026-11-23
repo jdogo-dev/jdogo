@@ -1685,7 +1685,7 @@ public final class ComparisonCases {
         for (int i = 0; i < 50; i++) {
             messages.add(obj(
                 "offset", 1045000L + i,
-                "timestamp", System.currentTimeMillis() + i * 10,
+                "timestamp", 1795390809350L + i * 10L,
                 "key", "sensor-batch-" + (i % 5),
                 "headers", obj("trace_id", "trace_" + i, "app", "iot-gateway"),
                 "value", obj("sensor_id", i, "temp", 22.5 + (i % 10) * 0.1, "status", "OK")
