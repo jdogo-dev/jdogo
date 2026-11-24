@@ -15,3 +15,5 @@ sdk/python/dist/
 sdk/python/build/
 *.tgz
 jdogo-playground.backup-pre-ui/
+review/items_heldout_grounded.json
+scripts/live_test_items_v4_grounded.json
