@@ -17,3 +17,6 @@ sdk/python/build/
 jdogo-playground.backup-pre-ui/
 review/items_heldout_grounded.json
 scripts/live_test_items_v4_grounded.json
+review/projection/*.json
+review/scale/*.json
+review/scale/*.jsonl

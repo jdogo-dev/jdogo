@@ -110,9 +110,9 @@ public final class LiveTestItemGeneratorV3 {
 
     // ------------------------------------------------------------------ questions
 
-    private record Q(String id, String type, String question, String expected, String answerType, List<String> expectedIds) {
+    private record Q(String id, String type, String question, String expected, String answerType, List<String> expectedIds, List<String> columnsUsed) {
         Q(String id, String type, String question, String expected, String answerType) {
-            this(id, type, question, expected, answerType, null);
+            this(id, type, question, expected, answerType, null, null);
         }
     }
 
@@ -122,10 +122,11 @@ public final class LiveTestItemGeneratorV3 {
         for (Object[] c : candidates) {
             if (k == 0) break;
             @SuppressWarnings("unchecked") Predicate<Map<String, Object>> p = (Predicate<Map<String, Object>>) c[3];
+            @SuppressWarnings("unchecked") List<String> cols = c.length > 4 ? (List<String>) c[4] : null;
             List<String> ids = data.stream().filter(p).map(m -> String.valueOf(m.get(idCol))).toList();
             long n = ids.size();
             if (n < lo || n > hi || !seen.add(n)) continue;
-            out.add(new Q((String) c[0], (String) c[1], (String) c[2], String.valueOf(n), "number", ids));
+            out.add(new Q((String) c[0], (String) c[1], (String) c[2], String.valueOf(n), "number", ids, cols));
             k--;
         }
     }
@@ -141,19 +142,19 @@ public final class LiveTestItemGeneratorV3 {
         List<Q> q = new ArrayList<>();
         for (int i : rows(r, d.size(), 4)) {
             Map<String, Object> m = d.get(i);
-            q.add(new Q("l3_pt_" + i, "point_lookup", "Find the transaction where tx_id is " + m.get("tx_id") + ". What is its amount? Respond with only the number.", fmtNum(m.get("amount")), "number"));
+            q.add(new Q("l3_pt_" + i, "point_lookup", "Find the transaction where tx_id is " + m.get("tx_id") + ". What is its amount? Respond with only the number.", fmtNum(m.get("amount")), "number", null, List.of("tx_id", "amount")));
         }
         for (int i : rows(r, d.size(), 4)) {
             Map<String, Object> m = d.get(i);
-            q.add(new Q("l3_rev_" + i, "reverse_lookup", "Find the transaction with amount " + fmtNum(m.get("amount")) + ". What is its tx_id? Respond with only the tx_id.", (String) m.get("tx_id"), "string"));
+            q.add(new Q("l3_rev_" + i, "reverse_lookup", "Find the transaction with amount " + fmtNum(m.get("amount")) + ". What is its tx_id? Respond with only the tx_id.", (String) m.get("tx_id"), "string", null, List.of("amount", "tx_id")));
         }
         List<Object[]> one = new ArrayList<>(), two = new ArrayList<>();
         for (String st : List.of("PENDING", "FLAGGED", "FAILED", "REVERSED", "SETTLED"))
-            one.add(new Object[]{"l3_cnt_" + st.toLowerCase(Locale.ROOT), "filter_count", "How many transactions have status " + st + "? Respond with only the count.", (Predicate<Map<String, Object>>) m -> st.equals(m.get("status"))});
+            one.add(new Object[]{"l3_cnt_" + st.toLowerCase(Locale.ROOT), "filter_count", "How many transactions have status " + st + "? Respond with only the count.", (Predicate<Map<String, Object>>) m -> st.equals(m.get("status")), List.of("status")});
         for (int a = 0; a < 12; a++) for (String st : List.of("SETTLED", "PENDING")) {
             String acc = "ACC_" + a;
             two.add(new Object[]{"l3_two_" + a + "_" + st.toLowerCase(Locale.ROOT), "two_condition_filter", "How many transactions are from account " + acc + " with status " + st + "? Respond with only the count.",
-                    (Predicate<Map<String, Object>>) m -> acc.equals(m.get("account_from")) && st.equals(m.get("status"))});
+                    (Predicate<Map<String, Object>>) m -> acc.equals(m.get("account_from")) && st.equals(m.get("status")), List.of("account_from", "status")});
         }
         Collections.shuffle(two, r);
         addCounts(q, d, one, 4, 1, 40, "tx_id");
@@ -165,20 +166,20 @@ public final class LiveTestItemGeneratorV3 {
         List<Q> q = new ArrayList<>();
         for (int i : rows(r, d.size(), 4)) {
             Map<String, Object> m = d.get(i);
-            q.add(new Q("u3_pt_" + i, "point_lookup", "Find the user with email " + m.get("email") + ". What is their department? Respond with only the department name.", (String) m.get("department"), "string"));
+            q.add(new Q("u3_pt_" + i, "point_lookup", "Find the user with email " + m.get("email") + ". What is their department? Respond with only the department name.", (String) m.get("department"), "string", null, List.of("email", "department")));
         }
         for (int i : rows(r, d.size(), 4)) {
             Map<String, Object> m = d.get(i);
-            q.add(new Q("u3_rev_" + i, "reverse_lookup", "Find the user whose username is " + m.get("username") + ". What is their id? Respond with only the numeric id.", String.valueOf(m.get("id")), "number"));
+            q.add(new Q("u3_rev_" + i, "reverse_lookup", "Find the user whose username is " + m.get("username") + ". What is their id? Respond with only the numeric id.", String.valueOf(m.get("id")), "number", null, List.of("username", "id")));
         }
         List<Object[]> one = new ArrayList<>(), two = new ArrayList<>();
         for (String dp : List.of("Legal", "Finance", "Support", "Sales", "Engineering"))
-            one.add(new Object[]{"u3_cnt_" + dp.toLowerCase(Locale.ROOT), "filter_count", "How many users are in the " + dp + " department? Respond with only the count.", (Predicate<Map<String, Object>>) m -> dp.equals(m.get("department"))});
+            one.add(new Object[]{"u3_cnt_" + dp.toLowerCase(Locale.ROOT), "filter_count", "How many users are in the " + dp + " department? Respond with only the count.", (Predicate<Map<String, Object>>) m -> dp.equals(m.get("department")), List.of("department")});
         for (String dp : List.of("Engineering", "Sales", "Support", "Finance")) for (String ro : List.of("Manager", "Analyst", "Director", "Engineer")) {
             two.add(new Object[]{"u3_two_" + dp.toLowerCase(Locale.ROOT) + "_" + ro.toLowerCase(Locale.ROOT), "two_condition_filter", "How many users are in department " + dp + " with role " + ro + "? Respond with only the count.",
-                    (Predicate<Map<String, Object>>) m -> dp.equals(m.get("department")) && ro.equals(m.get("role"))});
+                    (Predicate<Map<String, Object>>) m -> dp.equals(m.get("department")) && ro.equals(m.get("role")), List.of("department", "role")});
             two.add(new Object[]{"u3_inact_" + dp.toLowerCase(Locale.ROOT) + "_" + ro.toLowerCase(Locale.ROOT), "two_condition_filter", "How many inactive users (active is false) are in department " + dp + " with role " + ro + "? Respond with only the count.",
-                    (Predicate<Map<String, Object>>) m -> dp.equals(m.get("department")) && ro.equals(m.get("role")) && Boolean.FALSE.equals(m.get("active"))});
+                    (Predicate<Map<String, Object>>) m -> dp.equals(m.get("department")) && ro.equals(m.get("role")) && Boolean.FALSE.equals(m.get("active")), List.of("department", "role", "active")});
         }
         Collections.shuffle(two, r);
         addCounts(q, d, one, 4, 1, 40, "id");
@@ -190,20 +191,20 @@ public final class LiveTestItemGeneratorV3 {
         List<Q> q = new ArrayList<>();
         for (int i : rows(r, d.size(), 4)) {
             Map<String, Object> m = d.get(i);
-            q.add(new Q("i3_pt_" + i, "point_lookup", "Find the item with sku " + m.get("sku") + ". What is its quantity? Respond with only the number.", String.valueOf(m.get("quantity")), "number"));
+            q.add(new Q("i3_pt_" + i, "point_lookup", "Find the item with sku " + m.get("sku") + ". What is its quantity? Respond with only the number.", String.valueOf(m.get("quantity")), "number", null, List.of("sku", "quantity")));
         }
         for (int i : rows(r, d.size(), 4)) {
             Map<String, Object> m = d.get(i);
-            q.add(new Q("i3_rev_" + i, "reverse_lookup", "Find the item with unit_cost " + fmtNum(m.get("unit_cost")) + ". What is its sku? Respond with only the sku.", (String) m.get("sku"), "string"));
+            q.add(new Q("i3_rev_" + i, "reverse_lookup", "Find the item with unit_cost " + fmtNum(m.get("unit_cost")) + ". What is its sku? Respond with only the sku.", (String) m.get("sku"), "string", null, List.of("unit_cost", "sku")));
         }
         List<Object[]> one = new ArrayList<>(), two = new ArrayList<>();
         for (String c : List.of("Audio", "Displays", "Storage", "Cables", "Hardware"))
-            one.add(new Object[]{"i3_cnt_" + c.toLowerCase(Locale.ROOT), "filter_count", "How many items are in category " + c + "? Respond with only the count.", (Predicate<Map<String, Object>>) m -> c.equals(m.get("category"))});
+            one.add(new Object[]{"i3_cnt_" + c.toLowerCase(Locale.ROOT), "filter_count", "How many items are in category " + c + "? Respond with only the count.", (Predicate<Map<String, Object>>) m -> c.equals(m.get("category")), List.of("category")});
         for (String c : List.of("Hardware", "Cables", "Storage", "Displays")) for (int t : List.of(50, 100, 200)) {
             two.add(new Object[]{"i3_two_" + c.toLowerCase(Locale.ROOT) + "_lt" + t, "two_condition_filter", "How many items in category " + c + " have quantity below " + t + "? Respond with only the count.",
-                    (Predicate<Map<String, Object>>) m -> c.equals(m.get("category")) && ((Number) m.get("quantity")).intValue() < t});
+                    (Predicate<Map<String, Object>>) m -> c.equals(m.get("category")) && ((Number) m.get("quantity")).intValue() < t, List.of("category", "quantity")});
             two.add(new Object[]{"i3_reo_" + c.toLowerCase(Locale.ROOT) + "_lt" + t, "two_condition_filter", "How many items in category " + c + " are marked for reorder and have quantity below " + t + "? Respond with only the count.",
-                    (Predicate<Map<String, Object>>) m -> c.equals(m.get("category")) && Boolean.TRUE.equals(m.get("reorder")) && ((Number) m.get("quantity")).intValue() < t});
+                    (Predicate<Map<String, Object>>) m -> c.equals(m.get("category")) && Boolean.TRUE.equals(m.get("reorder")) && ((Number) m.get("quantity")).intValue() < t, List.of("category", "reorder", "quantity")});
         }
         Collections.shuffle(two, r);
         addCounts(q, d, one, 4, 1, 40, "sku");
@@ -337,18 +338,19 @@ public final class LiveTestItemGeneratorV3 {
         addFlat(items, "users3", u, userQuestions(u, r));
         addFlat(items, "inventory3", inv, inventoryQuestions(inv, r));
         // v2 nested_orders: same data and questions, plus the nested variants
-        List<Map<String, Object>> nested = NestedSparseTokenBenchmark.nestedOrders(new Random(seed + 11), 60);
+        List<Map<String, Object>> nested = NestedSparseTokenBenchmark.nestedOrders(
+                new Random(seed == DEFAULT_SEED ? (LiveTestItemGenerator.DEFAULT_SEED + 11) : (seed + 11)), 60);
         for (LiveTestItemGenerator.TestItem t : LiveTestItemGenerator.buildItemsForNestedOrders(nested)) {
             Map<String, Object> prompts = new LinkedHashMap<>(t.prompts());
             addNestedVariants(prompts, nested, t.question());
-            items.add(new LiveTestItemGenerator.TestItem(t.id(), t.datasetName(), t.questionType(), t.question(), t.expected(), t.answerType(), prompts, t.expectedIds()));
+            items.add(new LiveTestItemGenerator.TestItem(t.id(), t.datasetName(), t.questionType(), t.question(), t.expected(), t.answerType(), prompts, t.expectedIds(), t.columnsUsed()));
         }
         return items;
     }
 
     private static void addFlat(List<LiveTestItemGenerator.TestItem> items, String ds, List<Map<String, Object>> data, List<Q> qs) {
         for (Q q : qs) items.add(new LiveTestItemGenerator.TestItem(q.id(), ds, q.type(), q.question(), q.expected(), q.answerType(),
-                LiveTestItemGenerator.encodeDatasetPrompts(data, q.question()), q.expectedIds()));
+                LiveTestItemGenerator.encodeDatasetPrompts(data, q.question()), q.expectedIds(), q.columnsUsed()));
     }
 
     /** Share of a dataset's questions taken by its most common expected answer. */
@@ -365,6 +367,7 @@ public final class LiveTestItemGeneratorV3 {
         long seed = args.length > 1 ? Long.parseLong(args[1]) : DEFAULT_SEED;
         List<LiveTestItemGenerator.TestItem> items = generate(seed);
         boolean emitIds = Boolean.getBoolean("jdogo.emitExpectedIds");
+        boolean emitCols = Boolean.getBoolean("jdogo.emitColumnsUsed");
         List<Map<String, Object>> list = new ArrayList<>();
         for (var t : items) {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -376,6 +379,9 @@ public final class LiveTestItemGeneratorV3 {
             m.put("answer_type", t.answerType());
             if (emitIds && t.expectedIds() != null) {
                 m.put("expected_ids", t.expectedIds());
+            }
+            if (emitCols && t.columnsUsed() != null) {
+                m.put("columns_used", t.columnsUsed());
             }
             m.put("prompts", t.prompts());
             list.add(m);
