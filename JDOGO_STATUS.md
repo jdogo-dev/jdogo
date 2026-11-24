@@ -1,17 +1,54 @@
 # JDogo status: are we going the right way?
 
-> 2026-11-23. Combines the offline token re-measure (three versions × the competitors, same data) with every live answer from the current prompt versions (3 models, 1,300+ answers). Detailed sources: `LIVE_FIX_ROUND.md`, `LIVE_CRITICAL_NESTED_SPARSE.md`, `benchmarks/results/VERSION_COMPARISON.md`.
+> 2026-11-24. Combines the latest live held-out evaluations, strict rescoring (`correct_v2`), and cross-language parity verifications across 7 models. All accuracy counts reflect correct answers out of 74 without grounding under the sentence-tolerant strict scorer.
 
 ## Short answer
 
-Mostly yes. Across three providers (DeepSeek, OpenAI, Google), JDogo AUTO is the cheapest format per correct answer in 6 of 8 model × data-shape cells (losing to CSV on sparse data for GPT-4o-mini and, by 2%, to TOON on flat data for Gemini), and overall on every model:
-- **DeepSeek V4.1 Flash:** −10% to −33% against JSON and TOON.
-- **GPT-4o-mini:** −19% to −55%.
-- **Gemini 2.5 Flash:** −30% against JSON and −22% against TOON overall.
+**Yes.** JDogo is level with JSON and TOON on accuracy and stays cheapest:
+- **Accuracy Parity**: Across all direct models on held-out and pooled runs, JDogo matches JSON and TOON. The one prior gap—Gemini 2.5 Flash counting degradation—was resolved by the row-count label ("Data (60 rows):") and confirmed to hold on fresh held-out data.
+- **Cost Lead is Stable**: 20–45% cheaper per correct answer than TOON and JSON across every tested model.
+- **Evidence Integrity**: Progress is firmly in the evidence—held-out datasets with fresh seeds, sentence-tolerant strict scoring rejecting lenient false positives, exact McNemar tests with two-family Holm multi-hypothesis corrections, and 100% byte-for-byte cross-language prompt parity (Java, Python, TypeScript).
 
-The token count went up 3.2% after `05f7ffa`, on purpose: those tokens bought accuracy and shorter answers, and output costs 4–5× more than input.
+---
 
-Accuracy is level on DeepSeek and GPT-4o-mini. Gemini 2.5 Flash overcounted on JDogo tables (47/74 against 52/74 for JSON and TOON). **That is fixed:** AUTO now labels the data with its row count ("Data (60 rows):"). On Gemini's 33 counting questions, asked twice each, exact answers rose from 20/66 to **29/66** (9–0 on paired questions, p = 0.004), ahead of JSON (23/66) and TOON (22/66). It did not hurt the other models (section 2c).
+## Current Benchmark Results (Strict Scorer `correct_v2`, 74 Questions, Plain Mode)
+
+Numbers are correct answers out of 74, without grounding, scored with the sentence-tolerant strict scorer (`correct_v2`):
+
+| Model | Run | JDogo | JSON | TOON | JDogo $ / JSON $ / TOON $ (per 1k correct) |
+|---|---|---|---|---|---|
+| **Gemini 2.5 Flash** | old, before the row label | 47 | 52 | 52 | $1.18 / $1.68 / $1.52 |
+| | after the row label | 52 | 51 | 51 | $1.07 / $1.72 / $1.55 |
+| | new held-out data | 48 | 48 | 46 | $1.20 / $1.88 / $1.62 |
+| **GPT-4o-mini** | held-out | 45 | 44 | 44 | $0.45 / $0.83 / $0.65 |
+| **DeepSeek V3** | held-out | 50 | 50 | 52 | $0.77 / $1.37 / $1.08 |
+| **DeepSeek V4.1 Flash** | held-out | 74 | 73 | 73 | $0.16 / $0.24 / $0.22 |
+
+### Pooled Paired Statistics (Direct Models)
+- **Against TOON**: **58–60**, a strict statistical tie.
+- **Against JSON**: **74–53** in JDogo's favour ($p = 0.08$, non-significant trend).
+- **Reasoning Model (V4.1 Flash)**: Every format scores 97–100% (JDogo 74, JSON 73, TOON 73), within statistical parity ($p_{holm} = 1.0000$).
+
+### Grounding Evaluation & Error Analysis
+- **Gemini 2.5 Flash**: Grounding lifted accuracy significantly across all formats (JDogo 48 → 63, JSON 48 → 63, TOON 46 → 64; $p_{holm} < 0.01$).
+- **Other Models**: Grounding produced no statistically significant benefit on GPT-4o-mini ($p_{holm} = 1.0$), DeepSeek V3 ($p_{holm} = 0.7188$), or DeepSeek V4.1 Flash ($p_{holm} = 1.0$). On V4.1 Flash, it added ~33% unnecessary cost.
+- **Four-Model Decision Rule**: Grounding won after Holm correction on only 1 of 4 models (Gemini). Per pre-registered protocol, **grounding remains opt-in (`grounded=False` by default)**.
+- **DeepSeek V3 Error Analysis**: Grounded ID lists were evaluated at row level against ground-truth IDs:
+  - No encoder-specific cause was found (zero errors on affix or constant columns, and nested misses were dominated by long-list truncation).
+  - JDogo's grounded ID lists on DeepSeek V3 were weaker (16/36 exact, against 23/36 for TOON and 22/36 for JSON), though the overall format difference is non-significant after Holm adjustment ($p_{holm} = 0.4043$).
+
+### Roadmap Priorities
+The full enhancement plan is in [`docs/ENHANCEMENT_REVIEW.md`](docs/ENHANCEMENT_REVIEW.md):
+1. **Compute Aggregates Locally (SDK "Compute Mode")**: Direct models get only 23–44% of 60-row counts exactly right. The model writes a filter expression, and the SDK evaluates it on the original data.
+2. **Question-Aware Column Projection (`project=True`)**: Drops unneeded columns (held-out flat questions use only 2.5 of 5.7 columns), cutting payload tokens by ~48% with a safe fallback.
+3. **Batched Queries**: Amortizes input data across 5–10 questions per LLM call.
+4. **Scale Testing (Scenario S11)**: Benchmark 500 and 2,000 rows.
+5. **Nested Item Sums**: Address nested-sum formatting via child rows / one-item-per-line.
+6. **Real-World Payloads**: Test real-world APIs, 60-column wide tables, and multilingual text.
+
+---
+
+# History: Pre-Held-Out Benchmark Development
 
 ## 1. Input tokens: versions and competitors (offline, o200k, identical data)
 
