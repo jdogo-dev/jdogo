@@ -243,17 +243,35 @@ public class ToonFullReplicationBenchmarkTest {
         pool.put("idleTimeout", 30000);
         db.put("pool", pool);
 
-        List<Map<String, Object>> replicas = List.of(
-                Map.of("host", "replica-1.corp.internal", "port", 5432, "priority", 1),
-                Map.of("host", "replica-2.corp.internal", "port", 5432, "priority", 2)
-        );
+        Map<String, Object> replica1 = new LinkedHashMap<>();
+        replica1.put("host", "replica-1.corp.internal");
+        replica1.put("port", 5432);
+        replica1.put("priority", 1);
+
+        Map<String, Object> replica2 = new LinkedHashMap<>();
+        replica2.put("host", "replica-2.corp.internal");
+        replica2.put("port", 5432);
+        replica2.put("priority", 2);
+
+        List<Map<String, Object>> replicas = List.of(replica1, replica2);
         db.put("replicas", replicas);
         cfg.put("database", db);
 
         Map<String, Object> features = new LinkedHashMap<>();
-        features.put("darkMode", Map.of("enabled", true, "rollout", 100));
-        features.put("aiOptimizations", Map.of("enabled", true, "rollout", 75));
-        features.put("streamingV2", Map.of("enabled", true, "rollout", 50));
+        Map<String, Object> fDark = new LinkedHashMap<>();
+        fDark.put("enabled", true);
+        fDark.put("rollout", 100);
+        features.put("darkMode", fDark);
+
+        Map<String, Object> fAi = new LinkedHashMap<>();
+        fAi.put("enabled", true);
+        fAi.put("rollout", 75);
+        features.put("aiOptimizations", fAi);
+
+        Map<String, Object> fStream = new LinkedHashMap<>();
+        fStream.put("enabled", true);
+        fStream.put("rollout", 50);
+        features.put("streamingV2", fStream);
         cfg.put("features", features);
 
         return cfg;

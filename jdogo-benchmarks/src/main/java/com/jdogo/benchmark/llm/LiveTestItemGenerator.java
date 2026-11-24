@@ -46,10 +46,15 @@ public class LiveTestItemGenerator {
             String expected,
             String answerType,
             Map<String, Object> prompts,
-            List<String> expectedIds
+            List<String> expectedIds,
+            List<String> columnsUsed
     ) {
         public TestItem(String id, String datasetName, String questionType, String question, String expected, String answerType, Map<String, Object> prompts) {
-            this(id, datasetName, questionType, question, expected, answerType, prompts, null);
+            this(id, datasetName, questionType, question, expected, answerType, prompts, null, null);
+        }
+
+        public TestItem(String id, String datasetName, String questionType, String question, String expected, String answerType, Map<String, Object> prompts, List<String> expectedIds) {
+            this(id, datasetName, questionType, question, expected, answerType, prompts, expectedIds, null);
         }
     }
 
@@ -475,7 +480,7 @@ public class LiveTestItemGenerator {
         for (int i : new int[]{4, 17, 29, 41, 58}) {
             Map<String, Object> r = data.get(i - 1);
             String q = "Find the order where order_id is " + r.get("order_id") + ". In which city is its customer's address? Respond with only the city name.";
-            items.add(new TestItem("nest_pt_" + i, d, "point_lookup", q, city.apply(r), "string", encodeDatasetPrompts(data, q)));
+            items.add(new TestItem("nest_pt_" + i, d, "point_lookup", q, city.apply(r), "string", encodeDatasetPrompts(data, q), null, List.of("order_id", "customer.address.city")));
         }
         // reverse lookup: customer names that occur exactly once
         Map<String, Long> nameCount = new HashMap<>();
@@ -485,28 +490,28 @@ public class LiveTestItemGenerator {
             String name = String.valueOf(cust.apply(r).get("name"));
             if (nameCount.get(name) != 1 || added >= 5 || (data.indexOf(r) % 7) != 3) continue;
             String q = "Which order belongs to the customer named " + name + "? Respond with only the order_id.";
-            items.add(new TestItem("nest_rev_" + (data.indexOf(r) + 1), d, "reverse_lookup", q, String.valueOf(r.get("order_id")), "string", encodeDatasetPrompts(data, q)));
+            items.add(new TestItem("nest_rev_" + (data.indexOf(r) + 1), d, "reverse_lookup", q, String.valueOf(r.get("order_id")), "string", encodeDatasetPrompts(data, q), null, List.of("customer.name", "order_id")));
             added++;
         }
         for (String st : List.of("SHIPPED", "DELIVERED", "PENDING", "CANCELLED")) {
             List<String> ids = data.stream().filter(r -> st.equals(r.get("status"))).map(r -> String.valueOf(r.get("order_id"))).toList();
             String q = "How many orders have status " + st + "? Respond with only the count.";
-            items.add(new TestItem("nest_cnt_" + st.toLowerCase(Locale.ROOT), d, "filter_count", q, String.valueOf(ids.size()), "number", encodeDatasetPrompts(data, q), ids));
+            items.add(new TestItem("nest_cnt_" + st.toLowerCase(Locale.ROOT), d, "filter_count", q, String.valueOf(ids.size()), "number", encodeDatasetPrompts(data, q), ids, List.of("status")));
         }
         List<String> multiIds = data.stream().filter(r -> lines.apply(r).size() >= 3).map(r -> String.valueOf(r.get("order_id"))).toList();
         String qMulti = "How many orders have 3 or more line items? Respond with only the count.";
-        items.add(new TestItem("nest_cnt_3plus_items", d, "filter_count", qMulti, String.valueOf(multiIds.size()), "number", encodeDatasetPrompts(data, qMulti), multiIds));
+        items.add(new TestItem("nest_cnt_3plus_items", d, "filter_count", qMulti, String.valueOf(multiIds.size()), "number", encodeDatasetPrompts(data, qMulti), multiIds, List.of("items")));
         for (String sku : List.of("SKU-1005", "SKU-1012", "SKU-1020", "SKU-1033")) {
             long qty = 0;
             for (Map<String, Object> r : data) for (Map<String, Object> li : lines.apply(r)) if (sku.equals(li.get("sku"))) qty += ((Number) li.get("qty")).longValue();
             String q = "What is the total qty of line items with sku " + sku + " across all orders? Respond with only the numeric sum.";
-            items.add(new TestItem("nest_sum_" + sku.toLowerCase(Locale.ROOT).replace("-", ""), d, "sum_or_avg", q, String.valueOf(qty), "number", encodeDatasetPrompts(data, q)));
+            items.add(new TestItem("nest_sum_" + sku.toLowerCase(Locale.ROOT).replace("-", ""), d, "sum_or_avg", q, String.valueOf(qty), "number", encodeDatasetPrompts(data, q), null, List.of("items.sku", "items.qty")));
         }
         String[][] pairs = {{"DELIVERED", "Berlin"}, {"SHIPPED", "Tokyo"}, {"PENDING", "Paris"}, {"CANCELLED", "London"}};
         for (String[] pr : pairs) {
             List<String> ids = data.stream().filter(r -> pr[0].equals(r.get("status")) && pr[1].equals(city.apply(r))).map(r -> String.valueOf(r.get("order_id"))).toList();
             String q = "How many orders with status " + pr[0] + " have a customer address in " + pr[1] + "? Respond with only the count.";
-            items.add(new TestItem("nest_two_" + pr[0].toLowerCase(Locale.ROOT) + "_" + pr[1].toLowerCase(Locale.ROOT), d, "two_condition_filter", q, String.valueOf(ids.size()), "number", encodeDatasetPrompts(data, q), ids));
+            items.add(new TestItem("nest_two_" + pr[0].toLowerCase(Locale.ROOT) + "_" + pr[1].toLowerCase(Locale.ROOT), d, "two_condition_filter", q, String.valueOf(ids.size()), "number", encodeDatasetPrompts(data, q), ids, List.of("status", "customer.address.city")));
         }
         for (String[] col : new String[][]{{"customer name", "name"}, {"zip code", "zip"}, {"status", "status"}}) {
             List<String> ids = data.stream().filter(r -> {
@@ -519,7 +524,12 @@ public class LiveTestItemGenerator {
                 return v == null;
             }).map(r -> String.valueOf(r.get("order_id"))).toList();
             String q = "How many orders have no " + col[0] + " (missing or null)? Respond with only the count.";
-            items.add(new TestItem("nest_null_" + col[1], d, "null_handling", q, String.valueOf(ids.size()), "number", encodeDatasetPrompts(data, q), ids));
+            List<String> cUsed = switch (col[1]) {
+                case "name" -> List.of("customer.name");
+                case "zip" -> List.of("customer.address.zip");
+                default -> List.of("status");
+            };
+            items.add(new TestItem("nest_null_" + col[1], d, "null_handling", q, String.valueOf(ids.size()), "number", encodeDatasetPrompts(data, q), ids, cUsed));
         }
         return items;
     }
