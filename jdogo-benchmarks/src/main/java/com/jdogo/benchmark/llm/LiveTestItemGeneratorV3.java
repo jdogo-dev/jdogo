@@ -110,17 +110,22 @@ public final class LiveTestItemGeneratorV3 {
 
     // ------------------------------------------------------------------ questions
 
-    private record Q(String id, String type, String question, String expected, String answerType) {}
+    private record Q(String id, String type, String question, String expected, String answerType, List<String> expectedIds) {
+        Q(String id, String type, String question, String expected, String answerType) {
+            this(id, type, question, expected, answerType, null);
+        }
+    }
 
     /** Picks up to k candidate count questions with distinct answers in [lo, hi]. */
-    private static void addCounts(List<Q> out, List<Map<String, Object>> data, List<Object[]> candidates, int k, int lo, int hi) {
+    private static void addCounts(List<Q> out, List<Map<String, Object>> data, List<Object[]> candidates, int k, int lo, int hi, String idCol) {
         Set<Long> seen = new HashSet<>();
         for (Object[] c : candidates) {
             if (k == 0) break;
             @SuppressWarnings("unchecked") Predicate<Map<String, Object>> p = (Predicate<Map<String, Object>>) c[3];
-            long n = data.stream().filter(p).count();
+            List<String> ids = data.stream().filter(p).map(m -> String.valueOf(m.get(idCol))).toList();
+            long n = ids.size();
             if (n < lo || n > hi || !seen.add(n)) continue;
-            out.add(new Q((String) c[0], (String) c[1], (String) c[2], String.valueOf(n), "number"));
+            out.add(new Q((String) c[0], (String) c[1], (String) c[2], String.valueOf(n), "number", ids));
             k--;
         }
     }
@@ -151,8 +156,8 @@ public final class LiveTestItemGeneratorV3 {
                     (Predicate<Map<String, Object>>) m -> acc.equals(m.get("account_from")) && st.equals(m.get("status"))});
         }
         Collections.shuffle(two, r);
-        addCounts(q, d, one, 4, 1, 40);
-        addCounts(q, d, two, 4, 1, 9);
+        addCounts(q, d, one, 4, 1, 40, "tx_id");
+        addCounts(q, d, two, 4, 1, 9, "tx_id");
         return q;
     }
 
@@ -176,8 +181,8 @@ public final class LiveTestItemGeneratorV3 {
                     (Predicate<Map<String, Object>>) m -> dp.equals(m.get("department")) && ro.equals(m.get("role")) && Boolean.FALSE.equals(m.get("active"))});
         }
         Collections.shuffle(two, r);
-        addCounts(q, d, one, 4, 1, 40);
-        addCounts(q, d, two, 4, 1, 9);
+        addCounts(q, d, one, 4, 1, 40, "id");
+        addCounts(q, d, two, 4, 1, 9, "id");
         return q;
     }
 
@@ -201,8 +206,8 @@ public final class LiveTestItemGeneratorV3 {
                     (Predicate<Map<String, Object>>) m -> c.equals(m.get("category")) && Boolean.TRUE.equals(m.get("reorder")) && ((Number) m.get("quantity")).intValue() < t});
         }
         Collections.shuffle(two, r);
-        addCounts(q, d, one, 4, 1, 40);
-        addCounts(q, d, two, 4, 1, 9);
+        addCounts(q, d, one, 4, 1, 40, "sku");
+        addCounts(q, d, two, 4, 1, 9, "sku");
         return q;
     }
 
@@ -332,18 +337,18 @@ public final class LiveTestItemGeneratorV3 {
         addFlat(items, "users3", u, userQuestions(u, r));
         addFlat(items, "inventory3", inv, inventoryQuestions(inv, r));
         // v2 nested_orders: same data and questions, plus the nested variants
-        List<Map<String, Object>> nested = NestedSparseTokenBenchmark.nestedOrders(new Random(LiveTestItemGenerator.DEFAULT_SEED + 11), 60);
+        List<Map<String, Object>> nested = NestedSparseTokenBenchmark.nestedOrders(new Random(seed + 11), 60);
         for (LiveTestItemGenerator.TestItem t : LiveTestItemGenerator.buildItemsForNestedOrders(nested)) {
             Map<String, Object> prompts = new LinkedHashMap<>(t.prompts());
             addNestedVariants(prompts, nested, t.question());
-            items.add(new LiveTestItemGenerator.TestItem(t.id(), t.datasetName(), t.questionType(), t.question(), t.expected(), t.answerType(), prompts));
+            items.add(new LiveTestItemGenerator.TestItem(t.id(), t.datasetName(), t.questionType(), t.question(), t.expected(), t.answerType(), prompts, t.expectedIds()));
         }
         return items;
     }
 
     private static void addFlat(List<LiveTestItemGenerator.TestItem> items, String ds, List<Map<String, Object>> data, List<Q> qs) {
         for (Q q : qs) items.add(new LiveTestItemGenerator.TestItem(q.id(), ds, q.type(), q.question(), q.expected(), q.answerType(),
-                LiveTestItemGenerator.encodeDatasetPrompts(data, q.question())));
+                LiveTestItemGenerator.encodeDatasetPrompts(data, q.question()), q.expectedIds()));
     }
 
     /** Share of a dataset's questions taken by its most common expected answer. */
@@ -359,6 +364,7 @@ public final class LiveTestItemGeneratorV3 {
         String path = args.length > 0 ? args[0] : "scripts/live_test_items_v3.json";
         long seed = args.length > 1 ? Long.parseLong(args[1]) : DEFAULT_SEED;
         List<LiveTestItemGenerator.TestItem> items = generate(seed);
+        boolean emitIds = Boolean.getBoolean("jdogo.emitExpectedIds");
         List<Map<String, Object>> list = new ArrayList<>();
         for (var t : items) {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -368,6 +374,9 @@ public final class LiveTestItemGeneratorV3 {
             m.put("question", t.question());
             m.put("expected", t.expected());
             m.put("answer_type", t.answerType());
+            if (emitIds && t.expectedIds() != null) {
+                m.put("expected_ids", t.expectedIds());
+            }
             m.put("prompts", t.prompts());
             list.add(m);
         }

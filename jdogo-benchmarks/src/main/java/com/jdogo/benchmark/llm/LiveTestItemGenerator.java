@@ -45,8 +45,13 @@ public class LiveTestItemGenerator {
             String question,
             String expected,
             String answerType,
-            Map<String, Object> prompts
-    ) {}
+            Map<String, Object> prompts,
+            List<String> expectedIds
+    ) {
+        public TestItem(String id, String datasetName, String questionType, String question, String expected, String answerType, Map<String, Object> prompts) {
+            this(id, datasetName, questionType, question, expected, answerType, prompts, null);
+        }
+    }
 
     // --- Datasets ---
 
@@ -484,13 +489,13 @@ public class LiveTestItemGenerator {
             added++;
         }
         for (String st : List.of("SHIPPED", "DELIVERED", "PENDING", "CANCELLED")) {
-            long c = data.stream().filter(r -> st.equals(r.get("status"))).count();
+            List<String> ids = data.stream().filter(r -> st.equals(r.get("status"))).map(r -> String.valueOf(r.get("order_id"))).toList();
             String q = "How many orders have status " + st + "? Respond with only the count.";
-            items.add(new TestItem("nest_cnt_" + st.toLowerCase(Locale.ROOT), d, "filter_count", q, String.valueOf(c), "number", encodeDatasetPrompts(data, q)));
+            items.add(new TestItem("nest_cnt_" + st.toLowerCase(Locale.ROOT), d, "filter_count", q, String.valueOf(ids.size()), "number", encodeDatasetPrompts(data, q), ids));
         }
-        long multi = data.stream().filter(r -> lines.apply(r).size() >= 3).count();
+        List<String> multiIds = data.stream().filter(r -> lines.apply(r).size() >= 3).map(r -> String.valueOf(r.get("order_id"))).toList();
         String qMulti = "How many orders have 3 or more line items? Respond with only the count.";
-        items.add(new TestItem("nest_cnt_3plus_items", d, "filter_count", qMulti, String.valueOf(multi), "number", encodeDatasetPrompts(data, qMulti)));
+        items.add(new TestItem("nest_cnt_3plus_items", d, "filter_count", qMulti, String.valueOf(multiIds.size()), "number", encodeDatasetPrompts(data, qMulti), multiIds));
         for (String sku : List.of("SKU-1005", "SKU-1012", "SKU-1020", "SKU-1033")) {
             long qty = 0;
             for (Map<String, Object> r : data) for (Map<String, Object> li : lines.apply(r)) if (sku.equals(li.get("sku"))) qty += ((Number) li.get("qty")).longValue();
@@ -499,12 +504,12 @@ public class LiveTestItemGenerator {
         }
         String[][] pairs = {{"DELIVERED", "Berlin"}, {"SHIPPED", "Tokyo"}, {"PENDING", "Paris"}, {"CANCELLED", "London"}};
         for (String[] pr : pairs) {
-            long c = data.stream().filter(r -> pr[0].equals(r.get("status")) && pr[1].equals(city.apply(r))).count();
+            List<String> ids = data.stream().filter(r -> pr[0].equals(r.get("status")) && pr[1].equals(city.apply(r))).map(r -> String.valueOf(r.get("order_id"))).toList();
             String q = "How many orders with status " + pr[0] + " have a customer address in " + pr[1] + "? Respond with only the count.";
-            items.add(new TestItem("nest_two_" + pr[0].toLowerCase(Locale.ROOT) + "_" + pr[1].toLowerCase(Locale.ROOT), d, "two_condition_filter", q, String.valueOf(c), "number", encodeDatasetPrompts(data, q)));
+            items.add(new TestItem("nest_two_" + pr[0].toLowerCase(Locale.ROOT) + "_" + pr[1].toLowerCase(Locale.ROOT), d, "two_condition_filter", q, String.valueOf(ids.size()), "number", encodeDatasetPrompts(data, q), ids));
         }
         for (String[] col : new String[][]{{"customer name", "name"}, {"zip code", "zip"}, {"status", "status"}}) {
-            long c = data.stream().filter(r -> {
+            List<String> ids = data.stream().filter(r -> {
                 Map<String, Object> cu = cust.apply(r);
                 Object v = switch (col[1]) {
                     case "name" -> cu.get("name");
@@ -512,9 +517,9 @@ public class LiveTestItemGenerator {
                     default -> r.get("status");
                 };
                 return v == null;
-            }).count();
+            }).map(r -> String.valueOf(r.get("order_id"))).toList();
             String q = "How many orders have no " + col[0] + " (missing or null)? Respond with only the count.";
-            items.add(new TestItem("nest_null_" + col[1], d, "null_handling", q, String.valueOf(c), "number", encodeDatasetPrompts(data, q)));
+            items.add(new TestItem("nest_null_" + col[1], d, "null_handling", q, String.valueOf(ids.size()), "number", encodeDatasetPrompts(data, q), ids));
         }
         return items;
     }
