@@ -149,6 +149,25 @@ public final class LiveTestItemGeneratorLong {
         return prompts;
     }
 
+    public static Map<String, Object> encodePromptsWithGrounded(List<Map<String, Object>> dataset, String question, String idCol) {
+        Map<String, Object> prompts = encodePrompts(dataset, question);
+        if (idCol != null) {
+            String gQuestion = JDogoAI.ground(question, idCol);
+            Map<String, String> groundedByModel = new LinkedHashMap<>();
+            for (String modelId : LiveTestItemGenerator.CANARY_MODELS) {
+                OptimizationResult res = JDogoAI.optimize(dataset, OptimizationOptions.builder()
+                        .model(modelId)
+                        .policy(OptimizationPolicy.ACCURACY_FIRST)
+                        .mode(OptimizationMode.AUTO)
+                        .question(gQuestion)
+                        .build());
+                groundedByModel.put(modelId, res.formatPrompt(gQuestion));
+            }
+            prompts.put("JDOGO_GROUNDED", groundedByModel);
+        }
+        return prompts;
+    }
+
     // ------------------------------------------------------------------ Scale Questions
 
     public static List<Map<String, Object>> generateItems(long seed, List<Integer> sizes) {
@@ -245,6 +264,99 @@ public final class LiveTestItemGeneratorLong {
         return cases;
     }
 
+    public static List<Map<String, Object>> generateTwoConditionItems(long seed, int size) {
+        List<Map<String, Object>> cases = new ArrayList<>();
+        List<Map<String, Object>> ledger = generateLedger(new Random(seed + 1 + size), size);
+        List<Map<String, Object>> users = generateUsers(new Random(seed + 2 + size), size);
+        List<Map<String, Object>> inventory = generateInventory(new Random(seed + 3 + size), size);
+
+        // Ledger Q1
+        List<String> l1Ids = ledger.stream()
+                .filter(m -> "ACC_1".equals(m.get("account_from")) && "SETTLED".equals(m.get("status")))
+                .map(m -> String.valueOf(m.get("tx_id"))).toList();
+        String l1Q = "How many transactions from account ACC_1 have status SETTLED? Respond with only the count.";
+        cases.add(buildItem("twocond_500_l_from1_settled", "ledger", "two_condition_filter", l1Q, String.valueOf(l1Ids.size()), "number", size, null, l1Ids, encodePromptsWithGrounded(ledger, l1Q, "tx_id")));
+
+        // Ledger Q2 (similar named columns: account_from / account_to)
+        List<String> l2Ids = ledger.stream()
+                .filter(m -> "ACC_2".equals(m.get("account_from")) && "ACC_4".equals(m.get("account_to")))
+                .map(m -> String.valueOf(m.get("tx_id"))).toList();
+        String l2Q = "How many transactions from account ACC_2 were sent to account ACC_4? Respond with only the count.";
+        cases.add(buildItem("twocond_500_l_from2_to4", "ledger", "two_condition_filter", l2Q, String.valueOf(l2Ids.size()), "number", size, null, l2Ids, encodePromptsWithGrounded(ledger, l2Q, "tx_id")));
+
+        // Ledger Q3
+        List<String> l3Ids = ledger.stream()
+                .filter(m -> "ACC_0".equals(m.get("account_to")) && "PENDING".equals(m.get("status")))
+                .map(m -> String.valueOf(m.get("tx_id"))).toList();
+        String l3Q = "How many transactions to account ACC_0 have status PENDING? Respond with only the count.";
+        cases.add(buildItem("twocond_500_l_to0_pending", "ledger", "two_condition_filter", l3Q, String.valueOf(l3Ids.size()), "number", size, null, l3Ids, encodePromptsWithGrounded(ledger, l3Q, "tx_id")));
+
+        // Ledger Q4
+        List<String> l4Ids = ledger.stream()
+                .filter(m -> "ACC_8".equals(m.get("account_from")) && "FLAGGED".equals(m.get("status")))
+                .map(m -> String.valueOf(m.get("tx_id"))).toList();
+        String l4Q = "How many transactions from account ACC_8 have status FLAGGED? Respond with only the count.";
+        cases.add(buildItem("twocond_500_l_from8_flagged", "ledger", "two_condition_filter", l4Q, String.valueOf(l4Ids.size()), "number", size, null, l4Ids, encodePromptsWithGrounded(ledger, l4Q, "tx_id")));
+
+        // Users Q1 (plain: department + role)
+        List<String> u1Ids = users.stream()
+                .filter(m -> "Engineering".equals(m.get("department")) && "Manager".equals(m.get("role")))
+                .map(m -> String.valueOf(m.get("id"))).toList();
+        String u1Q = "How many users in department Engineering have role Manager? Respond with only the count.";
+        cases.add(buildItem("twocond_500_u_eng_mgr", "users", "two_condition_filter", u1Q, String.valueOf(u1Ids.size()), "number", size, null, u1Ids, encodePromptsWithGrounded(users, u1Q, "id")));
+
+        // Users Q2
+        List<String> u2Ids = users.stream()
+                .filter(m -> "Sales".equals(m.get("department")) && "Director".equals(m.get("role")))
+                .map(m -> String.valueOf(m.get("id"))).toList();
+        String u2Q = "How many users in department Sales have role Director? Respond with only the count.";
+        cases.add(buildItem("twocond_500_u_sales_dir", "users", "two_condition_filter", u2Q, String.valueOf(u2Ids.size()), "number", size, null, u2Ids, encodePromptsWithGrounded(users, u2Q, "id")));
+
+        // Users Q3
+        List<String> u3Ids = users.stream()
+                .filter(m -> "Finance".equals(m.get("department")) && Boolean.TRUE.equals(m.get("active")))
+                .map(m -> String.valueOf(m.get("id"))).toList();
+        String u3Q = "How many active users are in department Finance? Respond with only the count.";
+        cases.add(buildItem("twocond_500_u_fin_active", "users", "two_condition_filter", u3Q, String.valueOf(u3Ids.size()), "number", size, null, u3Ids, encodePromptsWithGrounded(users, u3Q, "id")));
+
+        // Users Q4
+        List<String> u4Ids = users.stream()
+                .filter(m -> "Support".equals(m.get("department")) && "Analyst".equals(m.get("role")))
+                .map(m -> String.valueOf(m.get("id"))).toList();
+        String u4Q = "How many users in department Support have role Analyst? Respond with only the count.";
+        cases.add(buildItem("twocond_500_u_supp_analyst", "users", "two_condition_filter", u4Q, String.valueOf(u4Ids.size()), "number", size, null, u4Ids, encodePromptsWithGrounded(users, u4Q, "id")));
+
+        // Inventory Q1
+        List<String> i1Ids = inventory.stream()
+                .filter(m -> "Audio".equals(m.get("category")) && Boolean.TRUE.equals(m.get("reorder")))
+                .map(m -> String.valueOf(m.get("sku"))).toList();
+        String i1Q = "How many items in category Audio are marked for reorder? Respond with only the count.";
+        cases.add(buildItem("twocond_500_i_audio_reorder", "inventory", "two_condition_filter", i1Q, String.valueOf(i1Ids.size()), "number", size, null, i1Ids, encodePromptsWithGrounded(inventory, i1Q, "sku")));
+
+        // Inventory Q2
+        List<String> i2Ids = inventory.stream()
+                .filter(m -> "Hardware".equals(m.get("category")) && Boolean.TRUE.equals(m.get("reorder")))
+                .map(m -> String.valueOf(m.get("sku"))).toList();
+        String i2Q = "How many items in category Hardware are marked for reorder? Respond with only the count.";
+        cases.add(buildItem("twocond_500_i_hw_reorder", "inventory", "two_condition_filter", i2Q, String.valueOf(i2Ids.size()), "number", size, null, i2Ids, encodePromptsWithGrounded(inventory, i2Q, "sku")));
+
+        // Inventory Q3
+        List<String> i3Ids = inventory.stream()
+                .filter(m -> "Storage".equals(m.get("category")) && Boolean.FALSE.equals(m.get("reorder")))
+                .map(m -> String.valueOf(m.get("sku"))).toList();
+        String i3Q = "How many items in category Storage are not marked for reorder? Respond with only the count.";
+        cases.add(buildItem("twocond_500_i_storage_noreorder", "inventory", "two_condition_filter", i3Q, String.valueOf(i3Ids.size()), "number", size, null, i3Ids, encodePromptsWithGrounded(inventory, i3Q, "sku")));
+
+        // Inventory Q4
+        List<String> i4Ids = inventory.stream()
+                .filter(m -> "Displays".equals(m.get("category")) && Boolean.TRUE.equals(m.get("reorder")))
+                .map(m -> String.valueOf(m.get("sku"))).toList();
+        String i4Q = "How many items in category Displays are marked for reorder? Respond with only the count.";
+        cases.add(buildItem("twocond_500_i_disp_reorder", "inventory", "two_condition_filter", i4Q, String.valueOf(i4Ids.size()), "number", size, null, i4Ids, encodePromptsWithGrounded(inventory, i4Q, "sku")));
+
+        return cases;
+    }
+
     private static Map<String, Object> buildItem(
             String id,
             String datasetName,
@@ -283,13 +395,16 @@ public final class LiveTestItemGeneratorLong {
             sizes = Arrays.stream(args[2].split(",")).map(String::trim).map(Integer::parseInt).toList();
         }
 
-        List<Map<String, Object>> cases = generateItems(seed, sizes);
+        boolean isTwoCondition = path.contains("twocond") || path.contains("diagnosis") || (args.length > 3 && "--two-condition".equals(args[3]));
+        List<Map<String, Object>> cases = isTwoCondition
+                ? generateTwoConditionItems(seed, sizes.isEmpty() ? 500 : sizes.get(0))
+                : generateItems(seed, sizes);
 
         Map<String, Object> root = new LinkedHashMap<>();
         root.put("version", GENERATOR_VERSION);
         root.put("generator", LiveTestItemGeneratorLong.class.getName());
         root.put("seed", seed);
-        root.put("sizes", sizes);
+        root.put("sizes", isTwoCondition ? List.of(sizes.isEmpty() ? 500 : sizes.get(0)) : sizes);
         root.put("items_count", cases.size());
         root.put("test_cases", cases);
 
@@ -298,6 +413,6 @@ public final class LiveTestItemGeneratorLong {
             f.getParentFile().mkdirs();
         }
         Files.writeString(Path.of(path), JSON_MAPPER.encode(root));
-        System.out.println("Exported " + cases.size() + " scale items across sizes " + sizes + " to " + path + " (seed=" + seed + ")");
+        System.out.println("Exported " + cases.size() + (isTwoCondition ? " two-condition diagnosis" : " scale") + " items to " + path + " (seed=" + seed + ")");
     }
 }

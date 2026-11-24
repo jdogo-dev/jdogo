@@ -20,3 +20,6 @@ scripts/live_test_items_v4_grounded.json
 review/projection/*.json
 review/scale/*.json
 review/scale/*.jsonl
+review/**/*.jsonl
+review/**/items_*.json
+
