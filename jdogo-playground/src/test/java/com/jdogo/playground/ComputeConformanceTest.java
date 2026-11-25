@@ -41,9 +41,11 @@ public class ComputeConformanceTest {
                 if (expOk) {
                     if (exp.get("value") == null) {
                         assertThat(res.value()).as("value null on " + name).isNull();
+                    } else if (exp.get("value") instanceof Number expNum) {
+                        double expVal = expNum.doubleValue();
+                        assertThat(((Number) res.value()).doubleValue()).as("value on " + name).isCloseTo(expVal, within(1e-4));
                     } else {
-                        double expVal = ((Number) exp.get("value")).doubleValue();
-                        assertThat(res.value()).as("value on " + name).isCloseTo(expVal, within(1e-4));
+                        assertThat(res.value()).as("value on " + name).isEqualTo(exp.get("value"));
                     }
                 } else {
                     assertThat(res.error()).as("error on " + name).isNotNull();
