@@ -54,6 +54,8 @@ public class PlaygroundServer {
         server.createContext("/api/stress/million", new MillionStressHandler());
         server.createContext("/api/compute/eval", new ComputeEvalHandler());
         server.createContext("/api/compute/schemacard", new ComputeSchemaCardHandler());
+        server.createContext("/api/compute/ask", new ComputeAskHandler());
+        server.createContext("/api/test/suite", new TestSuiteHandler());
 
         server.start();
     }
@@ -644,6 +646,68 @@ public class PlaygroundServer {
                 sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
             } catch (Exception e) {
                 sendResponse(exchange, 200, "{\"ok\":false,\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    private class ComputeAskHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                String body = readBody(exchange);
+                Map<String, Object> req = service.getObjectMapper().readValue(body, new TypeReference<>() {});
+                String question = (String) req.get("question");
+                Object data = req.get("data");
+                String mockResponse = (String) req.get("mockResponse");
+                boolean allowGroupBy = Boolean.TRUE.equals(req.get("allowGroupBy"));
+
+                if (question == null || data == null) {
+                    sendResponse(exchange, 400, "{\"ok\":false,\"error\":\"question and data are required\"}");
+                    return;
+                }
+
+                PlaygroundService.AskSimulationResponse resp = service.simulateAsk(question, data, mockResponse, allowGroupBy);
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
+            } catch (Exception e) {
+                sendResponse(exchange, 200, "{\"ok\":false,\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    private class TestSuiteHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            String method = exchange.getRequestMethod();
+            if (!"GET".equalsIgnoreCase(method) && !"POST".equalsIgnoreCase(method)) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                boolean full = false;
+                String query = exchange.getRequestURI().getQuery();
+                if (query != null && query.contains("full=true")) {
+                    full = true;
+                }
+                if ("POST".equalsIgnoreCase(method)) {
+                    String body = readBody(exchange);
+                    if (body != null && !body.trim().isEmpty()) {
+                        try {
+                            Map<String, Object> req = service.getObjectMapper().readValue(body, new TypeReference<>() {});
+                            if (Boolean.TRUE.equals(req.get("full"))) {
+                                full = true;
+                            }
+                        } catch (Exception ignored) {}
+                    }
+                }
+
+                PlaygroundService.TestSuiteReport report = service.runTestSuite(full);
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(report));
+            } catch (Exception e) {
+                sendResponse(exchange, 500, "{\"ok\":false,\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
             }
         }
     }

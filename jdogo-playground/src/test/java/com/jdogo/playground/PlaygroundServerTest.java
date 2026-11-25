@@ -219,4 +219,36 @@ class PlaygroundServerTest {
         assertThat(resp.statusCode()).isEqualTo(200);
         assertThat(resp.body()).contains("schemaCard").contains("Table: 2 rows").contains("tokens");
     }
+
+    @Test
+    void testComputeAskEndpoint() throws Exception {
+        String payload = "{\"question\":\"How many engineers?\",\"data\":[{\"dept\":\"Engineering\",\"salary\":150000,\"active\":true},{\"dept\":\"Legal\",\"salary\":120000,\"active\":false}]}";
+        HttpResponse<String> resp = post("/api/compute/ask", payload);
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body())
+                .contains("\"ok\"")
+                .contains("true")
+                .contains("\"routeChosen\"")
+                .contains("\"compute\"")
+                .contains("\"tokenReductionPct\"")
+                .contains("\"result\"");
+    }
+
+    @Test
+    void testTestSuiteEndpoint() throws Exception {
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/test/suite"))
+                .GET()
+                .build();
+        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body())
+                .contains("\"allPassed\"")
+                .contains("true")
+                .contains("JDogo Compute AST Conformance")
+                .contains("200-Case Lossless Fidelity Matrix")
+                .contains("AI Ask Pipeline & Safety Fallback Guards")
+                .contains("Streaming Throughput & Bounded Memory")
+                .contains("Universal Format Codecs & Spec Compliance");
+    }
 }
