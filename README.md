@@ -178,6 +178,12 @@ jdogo stats dataset.json
 # Compress JSON to JDogo tabular wire format:
 cat dataset.json | jdogo compact - > dataset.jdogo
 
+# Generate a compact JDogo Schema Card:
+cat dataset.json | jdogo schemacard -
+
+# Locally evaluate an AST query expression over data:
+cat dataset.json | jdogo eval "sum(amount) where active = true" -
+
 # Decode JDogo wire format back to JSON:
 cat dataset.jdogo | jdogo decode - > restored.json
 
@@ -197,6 +203,57 @@ jdogo cost dataset.json --model gpt-4o-mini --price-in 0.15 --price-out 0.60 \
 ```
 
 ---
+
+## Compute Mode & Adaptive Query Routing (`ask()`)
+
+JDogo Compute Mode decouples semantic question answering from large-scale arithmetic. Instead of transmitting thousand-row datasets into the prompt, JDogo transmits a hoisted **Schema Card** ($\approx 400$ tokens, saving **85–92% of context tokens**).
+
+1. The LLM returns a compact deterministic query expression (e.g., `count distinct(city)` or `sum(salary) where active = true`) or replies `NEED_ROWS` if it requires row-level retrieval.
+2. The client SDK safely evaluates the expression directly over local data using an AST tree walker. **Zero execution of model text** (no `eval()` or SQL).
+3. If the model emits `NEED_ROWS` or an unparseable syntax, JDogo automatically falls back to full row retrieval.
+
+```python
+from jdogo.ai import ask
+
+# Automatically routes query via Schema Card or safely falls back to rows
+result = ask("What is the total salary for active employees?", employees, llm_caller)
+print("Route:", result.route)     # "compute"
+print("Answer:", result.answer)   # 240000.0
+print("Tokens saved:", result.tokens_saved) # ~88%
+```
+
+---
+
+## AI Framework Adapters & Tool Calling
+
+### Pandas & Polars Accessor (`.jdogo`)
+```python
+import pandas as pd
+import jdogo.adapters  # Registers .jdogo namespace
+
+df = pd.DataFrame(employees)
+
+# Compact serialization
+encoded = df.jdogo.encode()
+
+# Hoisted Schema Card
+schema_card = df.jdogo.schema_card()
+
+# Query routing
+res = df.jdogo.ask("How many employees are in Engineering?", llm_caller)
+```
+
+### Vercel AI SDK & LangChain.js Tool Wrappers
+```typescript
+import { createJDogoTool, toSchemaCard, compressDocuments } from "jdogo";
+
+// Automatically compresses database output into JDogo format for LLM tools
+export const getEmployeesTool = createJDogoTool({
+  name: "getEmployees",
+  description: "Fetches employee records",
+  execute: async ({ department }) => db.employees.find({ department })
+});
+```
 
 ## Web Framework Middleware & Drop-in Integration
 
