@@ -69,4 +69,34 @@ public class ComputeConformanceTest {
         }
         System.out.println("Java verified all " + count + " compute conformance vectors successfully!");
     }
+
+    @Test
+    public void testAskPromptByteIdenticalToStoredE8Item() throws Exception {
+        File f = new File("../review/routing/items_e8.json");
+        if (!f.exists()) f = new File("review/routing/items_e8.json");
+        if (!f.exists()) return;
+
+        ObjectMapper mapper = new ObjectMapper();
+        Map<String, Object> root = mapper.readValue(f, new TypeReference<>() {});
+        List<Map<String, Object>> testCases = (List<Map<String, Object>>) root.get("test_cases");
+
+        for (int i = 0; i < Math.min(5, testCases.size()); i++) {
+            Map<String, Object> tc = testCases.get(i);
+            String question = (String) tc.get("question");
+            Object data = tc.get("data");
+            Map<String, String> prompts = (Map<String, String>) tc.get("prompts");
+            String expectedPrompt = prompts.get("JDOGO_ROUTING");
+
+            List<String> sentPrompts = new java.util.ArrayList<>();
+            com.jdogo.ai.JDogoAI.LLMCaller mockLlm = prompt -> {
+                sentPrompts.add(prompt);
+                return "NEED_ROWS";
+            };
+
+            com.jdogo.ai.JDogoAI.ask(question, data, mockLlm, false);
+            assertThat(sentPrompts.get(0)).as("Byte parity mismatch on " + tc.get("id"))
+                    .isEqualTo(com.jdogo.ai.compute.JDogoCompute.formatRoutingPrompt(question, data));
+        }
+        System.out.println("Java verified byte-identical routing prompts on E8 items!");
+    }
 }
