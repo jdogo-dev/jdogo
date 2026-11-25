@@ -89,6 +89,36 @@ public class PlaygroundService {
         return delta.toWireFormat();
     }
 
+    public String generateSchemaCard(Object data) throws Exception {
+        if (data instanceof List<?> list) {
+            List<Map<String, Object>> rows = new ArrayList<>();
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> m) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> casted = (Map<String, Object>) m;
+                    rows.add(casted);
+                }
+            }
+            return com.jdogo.ai.compute.JDogoCompute.generateSchemaCard(rows);
+        }
+        throw new IllegalArgumentException("Expected an array of objects to generate schema card");
+    }
+
+    public Object runCompute(String expression, Object data) throws Exception {
+        if (data instanceof List<?> list) {
+            List<Map<String, Object>> rows = new ArrayList<>();
+            for (Object item : list) {
+                if (item instanceof Map<?, ?> m) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> casted = (Map<String, Object>) m;
+                    rows.add(casted);
+                }
+            }
+            return com.jdogo.ai.compute.JDogoCompute.runCompute(expression, rows);
+        }
+        throw new IllegalArgumentException("Expected an array of objects for compute execution");
+    }
+
     public ObjectMapper getObjectMapper() {
         return objectMapper;
     }

@@ -2127,6 +2127,7 @@
       </a>
       <div class="view-switch" role="tablist" aria-label="View">
         <button id="vsPlay" class="active" onclick="setView('play')">Playground</button>
+        <button id="vsCompute" onclick="setView('compute')">Compute Mode</button>
         <button id="vsCmp" onclick="setView('compare')">Competitor Matrix</button>
         <button id="vsLlm" onclick="setView('llm')">Live LLM Arena</button>
         <button id="vsHistory" onclick="setView('history')">Run History</button>
@@ -2683,6 +2684,111 @@ compact_wire = jdogo.dumps(large_json_records)
   </main>
 
   <!-- ========================================================================
+       COMPUTE VIEW: Schema-Hoisted Compute Mode & Token Savings Calculator
+       ======================================================================== -->
+  <section id="computeView" style="display:none; padding: 24px; max-width: 1400px; margin: 0 auto;">
+    <div style="background-color: #0f1117; border: 1px solid #1e293b; border-radius: 8px; padding: 24px; margin-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+        <div>
+          <h1 style="font-size: 1.5rem; font-weight: 700; color: #f8fafc; margin: 0 0 8px 0;">JDogo 2.1 — Schema-Hoisted Compute Mode</h1>
+          <p style="color: #94a3b8; font-size: 0.9rem; margin: 0; line-height: 1.5;">
+            Zero-token-waste deterministic inference. The LLM receives a ~150-token hoisted Schema Card and emits an AST query evaluated natively in machine RAM in microseconds.
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-sm btn-ghost" onclick="JDogoComputeUI.setPreset('ledger')" style="background-color:#161922; border:1px solid #334155; color:#f8fafc;">Ledger (8 rows)</button>
+          <button class="btn btn-sm btn-ghost" onclick="JDogoComputeUI.setPreset('inventory')" style="background-color:#161922; border:1px solid #334155; color:#f8fafc;">Inventory (6 rows)</button>
+          <button class="btn btn-sm btn-ghost" onclick="JDogoComputeUI.setPreset('custom')" style="background-color:#161922; border:1px solid #334155; color:#f8fafc;">From Editor</button>
+        </div>
+      </div>
+      <div style="font-size: 0.8rem; color: #64748b; font-family: 'JetBrains Mono', monospace;" id="computeStatus">Ready.</div>
+    </div>
+
+    <!-- Dual Track Comparison Grid -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+      <!-- Track A: Hoisted Schema Card -->
+      <div style="background-color: #0f1117; border: 1px solid #1e293b; border-radius: 8px; padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span style="font-weight: 600; color: #38bdf8; font-size: 0.95rem;">Track A: Hoisted Schema Card</span>
+          <span class="badge" id="schemaTokensBadge" style="background-color:#161922; color:#38bdf8; border:1px solid #1e293b; font-family:'JetBrains Mono', monospace; font-size:0.75rem; padding:2px 8px; border-radius:4px;">142 tokens</span>
+        </div>
+        <pre id="schemaCardOutput" style="background-color: #08090d; border: 1px solid #1e293b; border-radius: 6px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #94a3b8; height: 260px; overflow-y: auto; margin: 0 0 16px 0; white-space: pre-wrap;"></pre>
+
+        <!-- Live AST Query Runner -->
+        <div>
+          <div style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; font-weight: 600;">Interactive AST Query Expression:</div>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input type="text" id="computeQueryInput" value="sum(amount) where account_from = &quot;ACC_3&quot; and status = &quot;SETTLED&quot;" style="flex: 1; background-color: #08090d; border: 1px solid #334155; border-radius: 6px; padding: 8px 12px; color: #f8fafc; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;">
+            <button onclick="JDogoComputeUI.executeQuery()" class="btn btn-sm btn-primary" style="background-color: #2563eb; color: #ffffff; border: 1px solid #3b82f6; border-radius: 6px; padding: 0 16px; font-weight: 600; cursor: pointer;">Execute AST</button>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button class="btn btn-xs" onclick="JDogoComputeUI.executeQuery('count where status = &quot;SETTLED&quot;')" style="background-color:#161922; border:1px solid #334155; color:#cbd5e1; font-family:'JetBrains Mono', monospace; font-size:0.75rem; padding:3px 8px; border-radius:4px; cursor:pointer;">count where status = "SETTLED"</button>
+            <button class="btn btn-xs" onclick="JDogoComputeUI.executeQuery('sum(amount) where status = &quot;SETTLED&quot;')" style="background-color:#161922; border:1px solid #334155; color:#cbd5e1; font-family:'JetBrains Mono', monospace; font-size:0.75rem; padding:3px 8px; border-radius:4px; cursor:pointer;">sum(amount)</button>
+            <button class="btn btn-xs" onclick="JDogoComputeUI.executeQuery('count distinct(currency)')" style="background-color:#161922; border:1px solid #334155; color:#cbd5e1; font-family:'JetBrains Mono', monospace; font-size:0.75rem; padding:3px 8px; border-radius:4px; cursor:pointer;">count distinct(currency)</button>
+            <button class="btn btn-xs" onclick="JDogoComputeUI.executeQuery('top 1 group by account_from with sum(amount)')" style="background-color:#161922; border:1px solid #334155; color:#cbd5e1; font-family:'JetBrains Mono', monospace; font-size:0.75rem; padding:3px 8px; border-radius:4px; cursor:pointer;">top 1 group by</button>
+          </div>
+          <div id="computeResultBox" style="display: none; margin-top: 12px; background-color: #08090d; border: 1px solid #1e293b; border-radius: 6px; padding: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.8rem; color: #94a3b8;">Deterministic Result:</span>
+              <span id="computeResultLatency" style="font-size: 0.75rem; color: #64748b; font-family: 'JetBrains Mono', monospace;"></span>
+            </div>
+            <div id="computeResultVal" style="font-size: 1.1rem; font-weight: 700; color: #10b981; font-family: 'JetBrains Mono', monospace; margin-top: 4px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track B: Token & Economic Scaling Calculator -->
+      <div style="background-color: #0f1117; border: 1px solid #1e293b; border-radius: 8px; padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span style="font-weight: 600; color: #f8fafc; font-size: 0.95rem;">Token Scaling & Enterprise Economic Calculator</span>
+          <span class="badge" id="rowScaleLabel" style="background-color:#161922; color:#38bdf8; border:1px solid #1e293b; font-family:'JetBrains Mono', monospace; font-size:0.75rem; padding:2px 8px; border-radius:4px;">500 rows</span>
+        </div>
+        <p style="color: #94a3b8; font-size: 0.85rem; margin: 0 0 16px 0;">
+          Simulate prompt token compression and operational API cost reduction at enterprise dataset scales:
+        </p>
+
+        <div style="margin-bottom: 24px;">
+          <label style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 8px;">
+            <span>Dataset Row Scale</span>
+            <span style="font-family:'JetBrains Mono', monospace; color:#38bdf8;">60 → 10,000 rows</span>
+          </label>
+          <input type="range" id="rowScaleSlider" min="50" max="10000" step="50" value="500" oninput="JDogoComputeUI.updateTokenEconomics()" style="width: 100%; accent-color: #2563eb; cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #64748b; font-family: 'JetBrains Mono', monospace; margin-top: 4px;">
+            <span>50 rows</span>
+            <span>500 rows</span>
+            <span>2,000 rows</span>
+            <span>10,000 rows</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+          <div style="background-color: #08090d; border: 1px solid #1e293b; border-radius: 6px; padding: 14px;">
+            <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">Plain Raw Prompt</div>
+            <div id="calcRawTokens" style="font-size: 1.25rem; font-weight: 700; color: #ef4444; font-family: 'JetBrains Mono', monospace;">4,480 tk</div>
+            <div style="font-size: 0.72rem; color: #64748b; margin-top: 4px;">Full rows in prompt</div>
+          </div>
+          <div style="background-color: #08090d; border: 1px solid #1e293b; border-radius: 6px; padding: 14px;">
+            <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">JDogo Compute Mode</div>
+            <div id="calcSchemaTokens" style="font-size: 1.25rem; font-weight: 700; color: #10b981; font-family: 'JetBrains Mono', monospace;">164 tk</div>
+            <div style="font-size: 0.72rem; color: #64748b; margin-top: 4px;">Hoisted Schema Card</div>
+          </div>
+        </div>
+
+        <div style="background-color: #161922; border: 1px solid #334155; border-radius: 6px; padding: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 0.85rem; color: #f8fafc; font-weight: 600;">Ingress Token Reduction</span>
+            <span id="calcReductionPct" style="font-size: 1.1rem; font-weight: 700; color: #10b981; font-family: 'JetBrains Mono', monospace;">−96.3%</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.85rem; color: #f8fafc; font-weight: 600;">Est. Cost Saved / 100k Queries</span>
+            <span id="calcCostSavings" style="font-size: 1.1rem; font-weight: 700; color: #38bdf8; font-family: 'JetBrains Mono', monospace;">$129.48</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        COMPARE VIEW: JDogo vs JSON vs TOON vs Avro (all numbers measured by /api/compare)
        ======================================================================== -->
   <section id="compareView">
@@ -3212,6 +3318,7 @@ compact_wire = jdogo.dumps(large_json_records)
   <script src="https://unpkg.com/tippy.js@6"></script>
   <script src="/jdogo-opt.js"></script>
   <script src="/compare.js" defer></script>
+  <script src="/compute_ui.js" defer></script>
   <script src="/assets/js/ui-ux-enhancer.js" defer></script>
   <script>
     /* ----------------------------------------------------------------------
@@ -5196,22 +5303,26 @@ ${keys.map(k => "• " + k).join("\n")}
     /* --------------------------------------------------------------------------
        INITIALIZATION
        -------------------------------------------------------------------------- */
-    /* View switch: Playground | Compare | Live LLM Arena | Run History */
+    /* View switch: Playground | Compute Mode | Compare | Live LLM Arena | Run History */
     function setView(v) {
       const cmp = v === 'compare';
       const llm = v === 'llm';
       const hist = v === 'history';
-      const play = v === 'play' || (!cmp && !llm && !hist);
+      const comp = v === 'compute';
+      const play = v === 'play' || (!cmp && !llm && !hist && !comp);
 
       document.body.classList.toggle('view-compare', cmp);
       document.body.classList.toggle('view-llm', llm);
       document.body.classList.toggle('view-history', hist);
+      document.body.classList.toggle('view-compute', comp);
 
       if (document.getElementById('vsPlay')) document.getElementById('vsPlay').classList.toggle('active', play);
+      if (document.getElementById('vsCompute')) document.getElementById('vsCompute').classList.toggle('active', comp);
       if (document.getElementById('vsCmp')) document.getElementById('vsCmp').classList.toggle('active', cmp);
       if (document.getElementById('vsLlm')) document.getElementById('vsLlm').classList.toggle('active', llm);
       if (document.getElementById('vsHistory')) document.getElementById('vsHistory').classList.toggle('active', hist);
 
+      if (comp && window.JDogoComputeUI) window.JDogoComputeUI.open();
       if (cmp && window.JDogoCompare) window.JDogoCompare.open();
       if (llm && window.JDogoCompare && window.JDogoCompare.runLlm) {
         const respEl = document.getElementById('llmJsonResp');

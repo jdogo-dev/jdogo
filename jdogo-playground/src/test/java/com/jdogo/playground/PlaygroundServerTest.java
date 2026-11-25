@@ -203,4 +203,20 @@ class PlaygroundServerTest {
         assertThat(resp.statusCode()).isEqualTo(200);
         assertThat(resp.body()).contains("cl100k").contains("o200k");
     }
+
+    @Test
+    void testComputeEvalEndpoint() throws Exception {
+        String payload = "{\"expression\":\"count where active = true\",\"data\":[{\"dept\":\"Eng\",\"active\":true},{\"dept\":\"Eng\",\"active\":false}]}";
+        HttpResponse<String> resp = post("/api/compute/eval", payload);
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("true").contains("result").contains("1.0");
+    }
+
+    @Test
+    void testComputeSchemaCardEndpoint() throws Exception {
+        String payload = "{\"data\":[{\"dept\":\"Eng\",\"salary\":150000},{\"dept\":\"Sales\",\"salary\":100000}]}";
+        HttpResponse<String> resp = post("/api/compute/schemacard", payload);
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("schemaCard").contains("Table: 2 rows").contains("tokens");
+    }
 }
