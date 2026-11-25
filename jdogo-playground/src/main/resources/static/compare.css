@@ -3,15 +3,16 @@
 .view-switch button { border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 6px; cursor: pointer; }
 .view-switch button.active { background: var(--surface); color: var(--brand); box-shadow: 0 0 0 1px var(--border); }
 
-#compareView, #llmView, #historyView { display: none; flex: 1; min-height: 0; overflow-y: auto; background: var(--bg); }
+#compareView, #llmView, #historyView, #computeView { display: none; flex: 1; min-height: 0; overflow-y: auto; background: var(--bg); }
 body.view-compare #compareView { display: block; }
 body.view-llm #llmView { display: block; }
 body.view-history #historyView { display: block; }
-body.view-compare .cat-tabs, body.view-llm .cat-tabs, body.view-history .cat-tabs,
-body.view-compare .scenario-bar, body.view-llm .scenario-bar, body.view-history .scenario-bar,
-body.view-compare #mainWorkspace, body.view-llm #mainWorkspace, body.view-history #mainWorkspace,
-body.view-compare .format-segmented-control, body.view-llm .format-segmented-control, body.view-history .format-segmented-control { display: none !important; }
-body.view-compare .navbar .nav-right, body.view-llm .navbar .nav-right, body.view-history .navbar .nav-right { margin-left: auto; }
+body.view-compute #computeView { display: block; }
+body.view-compare .cat-tabs, body.view-llm .cat-tabs, body.view-history .cat-tabs, body.view-compute .cat-tabs,
+body.view-compare .scenario-bar, body.view-llm .scenario-bar, body.view-history .scenario-bar, body.view-compute .scenario-bar,
+body.view-compare #mainWorkspace, body.view-llm #mainWorkspace, body.view-history #mainWorkspace, body.view-compute #mainWorkspace,
+body.view-compare .format-segmented-control, body.view-llm .format-segmented-control, body.view-history .format-segmented-control, body.view-compute .format-segmented-control { display: none !important; }
+body.view-compare .navbar .nav-right, body.view-llm .navbar .nav-right, body.view-history .navbar .nav-right, body.view-compute .navbar .nav-right { margin-left: auto; }
 
 .cmp-wrap { max-width: 1360px; margin: 0 auto; padding: 22px 24px 60px; display: flex; flex-direction: column; gap: 22px; }
 .cmp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }

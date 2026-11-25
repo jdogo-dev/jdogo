@@ -10,6 +10,7 @@ import java.io.*;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.Executors;
 
@@ -51,6 +52,8 @@ public class PlaygroundServer {
         server.createContext("/api/columnar", new ColumnarHandler());
         server.createContext("/api/llm/compare", new LlmCompareHandler());
         server.createContext("/api/stress/million", new MillionStressHandler());
+        server.createContext("/api/compute/eval", new ComputeEvalHandler());
+        server.createContext("/api/compute/schemacard", new ComputeSchemaCardHandler());
 
         server.start();
     }
@@ -580,6 +583,67 @@ public class PlaygroundServer {
                 sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
             } catch (Exception e) {
                 sendResponse(exchange, 500, "{\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    private class ComputeEvalHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                String body = readBody(exchange);
+                Map<String, Object> req = service.getObjectMapper().readValue(body, new TypeReference<>() {});
+                String expression = (String) req.get("expression");
+                Object data = req.get("data");
+
+                if (expression == null || data == null) {
+                    sendResponse(exchange, 400, "{\"ok\":false,\"error\":\"expression and data are required\"}");
+                    return;
+                }
+
+                Object result = service.runCompute(expression, data);
+                Map<String, Object> resp = new LinkedHashMap<>();
+                resp.put("ok", true);
+                resp.put("expression", expression);
+                resp.put("result", result);
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
+            } catch (Exception e) {
+                sendResponse(exchange, 200, "{\"ok\":false,\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    private class ComputeSchemaCardHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                String body = readBody(exchange);
+                Map<String, Object> req = service.getObjectMapper().readValue(body, new TypeReference<>() {});
+                Object data = req.get("data");
+
+                if (data == null) {
+                    sendResponse(exchange, 400, "{\"ok\":false,\"error\":\"data is required\"}");
+                    return;
+                }
+
+                String schemaCard = service.generateSchemaCard(data);
+                int tokens = com.jdogo.ai.tokenizer.ModelTokenizer.countTokens(schemaCard, com.jdogo.ai.tokenizer.EncodingType.CL100K_BASE);
+                Map<String, Object> resp = new LinkedHashMap<>();
+                resp.put("ok", true);
+                resp.put("schemaCard", schemaCard);
+                resp.put("tokens", tokens);
+                resp.put("routingInstruction", com.jdogo.ai.compute.JDogoCompute.COMPUTE_ROUTING_INSTRUCTION);
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
+            } catch (Exception e) {
+                sendResponse(exchange, 200, "{\"ok\":false,\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
             }
         }
     }
