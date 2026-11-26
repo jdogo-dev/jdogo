@@ -2159,124 +2159,66 @@
     </div>
   </nav>
 
-  <!-- ========================================================================
-       EXECUTIVE SALES & ROI BANNER
-       ======================================================================== -->
-  <section class="exec-banner" id="execSalesBanner">
-    <div class="exec-metrics-row">
-      <span class="exec-tag">Enterprise AI Context Engine</span>
-      <div class="exec-metric">
-        <span>Token Reduction</span>
-        <b class="accent">−60% to −75%</b>
-      </div>
-      <div class="exec-metric">
-        <span>Prompt Speedup (TTFT)</span>
-        <b class="accent">1.5× – 2.8× Faster</b>
-      </div>
-      <div class="exec-metric">
-        <span>Throughput (JVM)</span>
-        <b class="emerald">280+ MB/s</b>
-      </div>
-      <div class="exec-metric">
-        <span>Fidelity Guarantee</span>
-        <b class="emerald">200 / 200 Lossless</b>
-      </div>
+  <!-- Hidden legacy containers so no external script throws null exceptions -->
+  <div style="display:none;" id="legacyStudioElements" aria-hidden="true">
+    <div id="execSalesBanner"></div>
+    <div class="scenario-bar" id="scenarioBar">
+      <div id="catTabs"></div>
+      <input type="text" id="scenarioFilterInput">
+      <div id="scnChips"></div>
+      <div id="hoistWrap"><input type="checkbox" id="hoistToggle" checked></div>
+      <span id="scenVerify"></span>
+      <span id="scenShape"></span>
     </div>
-    <div class="exec-actions">
-      <button class="btn btn-sm btn-ghost" onclick="setView('llm')" title="Connect live Gemini or Codex API" data-tippy-content="Connect live Gemini or Codex API">
-        <i data-lucide="cpu" style="width:13px; height:13px;"></i> Live LLM Arena
-      </button>
-      <button class="btn btn-sm btn-ghost" onclick="setView('compare')" title="Competitor benchmark matrix" data-tippy-content="Compare JDogo vs JSON, TOON, Avro across 200 cases">
-        <i data-lucide="bar-chart-2" style="width:13px; height:13px;"></i> Competitors
-      </button>
-      <button class="btn btn-sm btn-ghost" onclick="setView('history')" title="Benchmark run history" data-tippy-content="Audit & execution timeline">
-        <i data-lucide="history" style="width:13px; height:13px;"></i> Run History
-      </button>
-      <button class="btn btn-sm btn-ghost" onclick="openPromptBuilderModal()" title="Generate LLM System Prompt from active schema" data-tippy-content="Build zero-shot AI system prompt from current columnar schema">
-        <i data-lucide="bot" style="width:13px; height:13px;"></i> AI Prompt Builder
-      </button>
-      <button class="btn btn-sm btn-ghost" onclick="openRoiModal()" title="Calculate Dollar & Token Savings" data-tippy-content="Fleet-wide LLM cost & token reduction calculator">
-        <i data-lucide="calculator" style="width:13px; height:13px;"></i> ROI Calculator
-      </button>
-      <button class="btn btn-sm btn-ghost" onclick="openExportModal()" title="Export ready-to-use SDK Code" data-tippy-content="Generate Python, TypeScript, or Java drop-in code">
-        <i data-lucide="code" style="width:13px; height:13px;"></i> Export SDK Code
-      </button>
-      <button class="btn btn-sm btn-primary" onclick="copyExecutivePitchDeck()" data-tippy-content="Copy complete executive technical summary to clipboard">
-        <i data-lucide="clipboard-copy" style="width:13px; height:13px;"></i> Copy Pitch Deck
-      </button>
-    </div>
-  </section>
-
-  <!-- Complete Enterprise Scenario Explorer -->
-  <div class="scenario-bar">
-    <div class="scenario-cats-row">
-      <div class="cat-tabs" id="catTabs" role="tablist"></div>
-      <div class="scenario-search-box">
-        <i data-lucide="search" style="width:13px; height:13px; color:var(--text-muted);"></i>
-        <input type="text" id="scenarioFilterInput" placeholder="Filter 18 enterprise scenarios..." oninput="filterScenarioChips(this.value)">
-      </div>
-    </div>
-    <div class="scenario-chips-row">
-      <div class="scn-chips" id="scnChips"></div>
-      <div class="scn-right">
-        <label class="hoist-toggle" id="hoistWrap" style="display:none;" title="Hoist nested object paths into dotted columns (e.g. customer.address.city). Verified lossless via the real decoder before use.">
-          <input type="checkbox" id="hoistToggle" checked onchange="runCompaction()"> Advanced optimizer
-        </label>
-        <span class="verify-chip" id="scenVerify"></span>
-        <span class="shape-chip" id="scenShape" title="Structure of the current JSON payload"></span>
-      </div>
+    <div id="scenNote"></div>
+    <div id="syntaxWasteBanner">
+      <span id="wastePct"></span>
+      <div id="barKeys"></div><div id="barPunct"></div><div id="barData"></div>
     </div>
   </div>
 
   <!-- ========================================================================
-       MAIN STUDIO WORKSPACE (IMMEDIATELY BELOW NAVBAR)
+       MAIN STUDIO WORKSPACE (TWO-PANE CLEAN PRODUCTION ENVIRONMENT)
        ======================================================================== -->
   <main class="workspace" id="mainWorkspace">
     <!-- LEFT PANE: SOURCE JSON -->
     <section class="studio-panel" id="panelLeft">
       <header class="panel-header">
         <div class="panel-title">
-          <span style="font-weight:600; color:var(--text-primary);">Source JSON Baseline</span>
+          <span style="font-weight:600; color:var(--text-primary);">Source JSON</span>
           <span class="panel-meta" id="inputRecordCount">20 records</span>
         </div>
-        <div class="panel-actions">
-          <button class="btn btn-xs btn-ghost" onclick="toggleWasteBanner()" title="Analyze JSON token waste" data-tippy-content="Analyze schema waste & token distribution">
-            <i data-lucide="pie-chart" style="width:12px; height:12px;"></i> Waste Breakdown
-          </button>
-          <button class="btn btn-xs btn-ghost" onclick="formatInputJson()" title="Prettify JSON" data-tippy-content="Format JSON (Indent 2 spaces)">Prettify</button>
-          <button class="btn btn-xs btn-ghost" onclick="minifyInputJson()" title="Minify JSON" data-tippy-content="Minify JSON (Strip whitespace)">Minify</button>
-          <button class="btn btn-xs btn-ghost" onclick="document.getElementById('fileUpload').click()" title="Upload file" data-tippy-content="Upload JSON file from disk">Upload</button>
-          <input type="file" id="fileUpload" style="display:none;" onchange="handleFileUpload(event)">
-          <button class="btn btn-xs btn-ghost" onclick="clearInput()" title="Clear editor" data-tippy-content="Clear input editor">Clear</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <select id="samplePresetSelect" class="clean-preset-select" onchange="handlePresetSelect(this.value)" title="Load enterprise scenario preset">
+            <option value="portfolio_swarm">💼 Portfolio Risk Swarm</option>
+            <option value="agent_tool_pipeline">🤖 Agent Tool Call Pipeline</option>
+            <option value="chat_tool_calls">💬 Chat & Tool Context</option>
+            <option value="ecommerce_catalog">🛒 E-Commerce Large Catalog</option>
+            <option value="otel_spans">📊 OpenTelemetry Distributed Traces</option>
+            <option value="k8s_telemetry">☸️ Kubernetes Pod Telemetry</option>
+            <option value="fhir_patients">🏥 FHIR Healthcare Records</option>
+          </select>
+          <div class="panel-actions">
+            <button class="btn btn-xs btn-ghost" onclick="formatInputJson()" title="Prettify JSON" data-tippy-content="Format JSON (Indent 2 spaces)">Prettify</button>
+            <button class="btn btn-xs btn-ghost" onclick="minifyInputJson()" title="Minify JSON" data-tippy-content="Minify JSON (Strip whitespace)">Minify</button>
+            <button class="btn btn-xs btn-ghost" onclick="document.getElementById('fileUpload').click()" title="Upload file" data-tippy-content="Upload JSON file from disk">Upload</button>
+            <input type="file" id="fileUpload" style="display:none;" onchange="handleFileUpload(event)">
+            <button class="btn btn-xs btn-ghost" onclick="clearInput()" title="Clear editor" data-tippy-content="Clear input editor">Clear</button>
+          </div>
         </div>
       </header>
-
-      <div class="scen-note" id="scenNote"></div>
-
-      <!-- Syntax Waste Callout Banner (collapsible) -->
-      <div class="syntax-waste-banner" id="syntaxWasteBanner" style="display:none;">
-        <div class="waste-stat-row">
-          <span>⚠️ <strong>Syntax Overhead Detected:</strong> <span id="wastePct">71.0%</span> of this JSON payload consists of repeated keys and delimiter syntax.</span>
-          <span class="waste-close-btn" onclick="toggleWasteBanner()">✕ Close</span>
-        </div>
-        <div class="waste-bar-track">
-          <div class="waste-segment seg-keys" id="barKeys" style="width: 52%;" title="Repeated Object Keys (Hoisted in JDogo)">52% Repeated Keys</div>
-          <div class="waste-segment seg-punct" id="barPunct" style="width: 24%;" title="Delimiters: {}, [], :, ,, quotes">24% Delimiters</div>
-          <div class="waste-segment seg-data" id="barData" style="width: 24%;" title="Actual Pure Data Values">24% Pure Data</div>
-        </div>
-      </div>
 
       <div class="editor-container">
         <textarea id="jsonInput" class="editor-textarea" spellcheck="false" placeholder="Enter or paste JSON payload here..." oninput="debounceCompaction()"></textarea>
       </div>
 
       <footer class="panel-footer">
-        <span id="jsonStatusText">Status: Valid JSON</span>
+        <span id="jsonStatusText">● Valid JSON</span>
         <span id="jsonSizeText">0 B</span>
       </footer>
     </section>
 
-    <!-- RIGHT PANE: OUTPUT STUDIO & ANIMATED MESH -->
+    <!-- RIGHT PANE: OUTPUT STUDIO -->
     <section class="studio-panel" id="panelRight">
       <header class="panel-header">
         <div class="output-tabs">
@@ -2288,8 +2230,8 @@
           <button class="output-tab-btn" id="tab-vectors" onclick="switchTab('vectors')">Vectors</button>
         </div>
         <div class="panel-actions">
-          <button class="btn btn-xs btn-ghost" onclick="copyWireOutput()" data-tippy-content="Copy compact JDogo wire format to clipboard">
-            <i data-lucide="copy" style="width:12px; height:12px;"></i> Copy
+          <button class="btn btn-xs btn-primary" onclick="copyWireOutput()" data-tippy-content="Copy compact JDogo wire format to clipboard">
+            <i data-lucide="copy" style="width:12px; height:12px;"></i> Copy Output
           </button>
           <button class="btn btn-xs btn-ghost" onclick="downloadWireOutput()" data-tippy-content="Download JDogo wire payload">
             <i data-lucide="download" style="width:12px; height:12px;"></i> Download
@@ -2297,49 +2239,36 @@
         </div>
       </header>
 
-      <!-- Output Value Impact Bar (Selling Point) -->
-      <div class="output-kpi-bar" id="outputKpiBar">
-        <div class="kpi-group">
-          <span class="kpi-chip kpi-tokens" title="Tokens reduced compared to raw JSON" data-tippy-content="OpenAI CL100K token reduction vs baseline JSON">
-            <span class="kpi-label">Tokens:</span>
-            <strong id="kpiTokReduction">⚡ -68.8%</strong>
-            <span class="kpi-sub" id="kpiTokRatio">(2,420 → 755)</span>
-          </span>
-          <span class="kpi-chip kpi-speed" title="Prompt size vs raw JSON (token ratio)" data-tippy-content="Context window compression multiplier">
-            <span class="kpi-label">Prompt:</span>
-            <strong id="kpiSpeedup">3.2× smaller</strong>
-          </span>
-          <span class="kpi-chip kpi-cost" title="Annual estimated savings for 1M requests/mo on GPT-4o" data-tippy-content="Estimated annual dollar savings on GPT-4o">
-            <span class="kpi-label">Est.:</span>
-            <strong id="kpiAnnualSavings">≈ $24.9k / yr</strong>
-          </span>
+      <!-- Sleek Production KPI Bar (High contrast, solid colors, zero gradient) -->
+      <div class="production-kpi-bar" id="cleanKpiBar">
+        <div class="stat-pills-row">
+          <span class="stat-pill ok" id="cleanTokenStat">⚡ <b>-68.8%</b> Tokens</span>
+          <span class="stat-pill info" id="cleanByteStat">📦 <b>-71.2%</b> Bytes</span>
+          <span class="stat-pill muted" id="cleanLatencyStat">⏱ <b>12µs</b> JVM</span>
+          <span class="stat-pill ok" id="cleanFidelityStat">🛡️ <b>100%</b> Lossless</span>
         </div>
-        <button class="kpi-calc-btn" onclick="openRoiModal()" title="Open Interactive LLM Fleet Cost Calculator" data-tippy-content="Open Interactive Fleet ROI Calculator">
-          <span>💰 Estimate ROI</span>
+        <button class="btn btn-xs btn-ghost" onclick="openRoiModal()" title="Fleet ROI Calculator" style="border:1px solid var(--border); font-size:11px;">
+          <i data-lucide="calculator" style="width:12px; height:12px;"></i> ROI Calc
         </button>
       </div>
 
-      <!-- Before / After measured comparison -->
-      <div class="ba-panel" id="baPanel">
-        <div class="ba-head"><span>BEFORE vs AFTER (measured via /api/compact)</span><span class="ba-legend"><span><i style="background:#ef4444"></i>JSON</span><span><i style="background:#10b981"></i>JDogo</span></span></div>
-        <div class="ba-row"><span class="ba-name">Tokens</span><div class="ba-track"><div class="ba-bar before" id="baTokB" style="width:100%"></div><div class="ba-bar after" id="baTokA" style="width:40%"></div></div><div class="ba-val" id="baTokV"></div></div>
-        <div class="ba-row"><span class="ba-name">Bytes</span><div class="ba-track"><div class="ba-bar before" id="baByteB" style="width:100%"></div><div class="ba-bar after" id="baByteA" style="width:40%"></div></div><div class="ba-val" id="baByteV"></div></div>
-        <div class="ba-row"><span class="ba-name">Est. $/yr</span><div class="ba-track"><div class="ba-bar before" id="baCostB" style="width:100%"></div><div class="ba-bar after" id="baCostA" style="width:40%"></div></div><div class="ba-val" id="baCostV"></div></div>
-        <div class="ba-stages" id="baStages" style="display:none"></div>
-      </div>
-
-      <!-- Real-time Token & Byte Savings Decomposition Card -->
-      <div class="savings-decomposition-card" id="savingsDecompositionCard" style="display:flex; align-items:center; justify-content:space-between; background:var(--surface-subtle); border-bottom:1px solid var(--border); padding:7px 14px; font-size:11px; font-family:var(--font-mono);">
-        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-          <span style="color:var(--text-muted); font-weight:600;"><i data-lucide="layers" style="width:12px; height:12px; vertical-align:-1px;"></i> Savings Decomposition:</span>
-          <span id="decompKeys" style="color:var(--brand-text); cursor:help;" data-tippy-content="Savings from declaring keys once in the @header instead of repeating on every row">Schema Keys: <b>-51.2%</b></span>
-          <span id="decompDelim" style="color:var(--info-text); cursor:help;" data-tippy-content="Savings from single-byte pipe '|' delimiters instead of JSON quotes, colons, commas, and curly braces">Delimiters: <b>-16.8%</b></span>
-          <span id="decompNet" style="color:var(--success-text); font-weight:700; cursor:help;" data-tippy-content="Total combined compression across the entire payload on the wire">Net Wire: <b>-68.0%</b></span>
+      <!-- Hidden legacy KPI elements for JS backwards-compatibility -->
+      <div style="display:none;" id="legacyKpiElements" aria-hidden="true">
+        <span id="kpiTokReduction"></span>
+        <span id="kpiTokRatio"></span>
+        <span id="kpiSpeedup"></span>
+        <span id="kpiAnnualSavings"></span>
+        <div id="outputKpiBar"></div>
+        <div id="baPanel">
+          <div id="baTokB"></div><div id="baTokA"></div><div id="baTokV"></div>
+          <div id="baByteB"></div><div id="baByteA"></div><div id="baByteV"></div>
+          <div id="baCostB"></div><div id="baCostA"></div><div id="baCostV"></div>
+          <div id="baStages"></div>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span class="badge" style="background:var(--success-surface); color:var(--success-text); border:1px solid var(--success-border); font-size:10px; padding:1px 6px; border-radius:3px; cursor:help;" data-tippy-content="Verified lossless: byte-for-byte roundtrip equality across all 200 test cases">
-            <i data-lucide="shield-check" style="width:11px; height:11px; vertical-align:-1px;"></i> 100% Lossless
-          </span>
+        <div id="savingsDecompositionCard">
+          <span id="decompKeys"></span>
+          <span id="decompDelim"></span>
+          <span id="decompNet"></span>
         </div>
       </div>
 
@@ -4105,12 +4034,16 @@ public ResponseEntity<String> getCompactData() {
 
     function handlePresetSelect(val) {
       _stageSel = null;
+      const sel = document.getElementById('samplePresetSelect');
+      if (sel && sel.value !== val) {
+        sel.value = val;
+      }
       const meta = SHOWCASE_METADATA[val];
-      if (!meta) return;
+      if (!meta && !PRESETS[val]) return;
       if (currentCategoryFilter === 'all') {
         renderCategoryTabs('all');
         renderAllScenarioChips(val);
-      } else {
+      } else if (meta) {
         const cat = categoryOf(val);
         renderCategoryTabs(cat.id);
         renderScenarioChips(cat, val);
@@ -4400,6 +4333,14 @@ public ResponseEntity<String> getCompactData() {
         if (kpiSpeedup) kpiSpeedup.innerText = `${speedup}× smaller`;
         const kpiAnnualSavings = document.getElementById('kpiAnnualSavings');
         if (kpiAnnualSavings) kpiAnnualSavings.innerText = `≈ $${(annualSavings/1000).toFixed(1)}k / yr`;
+
+        // Clean Production KPI pills
+        const cleanTok = document.getElementById('cleanTokenStat');
+        if (cleanTok) cleanTok.innerHTML = `⚡ <b>-${data.tokenReductionPct.toFixed(1)}%</b> Tokens`;
+        const cleanByte = document.getElementById('cleanByteStat');
+        if (cleanByte) cleanByte.innerHTML = `📦 <b>-${data.byteReductionPct.toFixed(1)}%</b> Bytes`;
+        const cleanLatency = document.getElementById('cleanLatencyStat');
+        if (cleanLatency) cleanLatency.innerHTML = `⏱ <b>${duration}ms</b> Latency`;
 
         window.__lastMeasured = data;
         const setBA = (k, b, a, bl, al, pct) => {
