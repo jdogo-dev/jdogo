@@ -54,8 +54,8 @@ class PlaygroundServerTest {
         HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
 
         assertThat(resp.statusCode()).isEqualTo(200);
-        assertThat(resp.body()).contains("JDogo 2.0");
-        assertThat(resp.body()).contains("Interactive Playground");
+        assertThat(resp.body()).contains("JDogo Studio");
+        assertThat(resp.body()).contains("data format for transfer and AI");
     }
 
     @Test
@@ -188,6 +188,27 @@ class PlaygroundServerTest {
                 HttpResponse.BodyHandlers.ofString());
         assertThat(resp.statusCode()).isEqualTo(200);
         assertThat(resp.body()).contains("t_flat_100").contains("e_empty_array");
+
+        com.fasterxml.jackson.databind.JsonNode cases = new com.fasterxml.jackson.databind.ObjectMapper().readTree(resp.body());
+        assertThat(cases.isArray()).isTrue();
+        assertThat(cases.size()).isEqualTo(200);
+        int bench = 0;
+        int corr = 0;
+        for (com.fasterxml.jackson.databind.JsonNode c : cases) {
+            assertThat(c.has("set")).isTrue();
+            String set = c.get("set").asText();
+            if ("benchmark".equals(set)) bench++;
+            else if ("correctness".equals(set)) corr++;
+        }
+        assertThat(bench).isEqualTo(60);
+        assertThat(corr).isEqualTo(140);
+    }
+
+    @Test
+    void testStudioLivePublicPostForbidden() throws Exception {
+        HttpResponse<String> resp = post("/api/studio/live", "{}");
+        assertThat(resp.statusCode()).isEqualTo(403);
+        assertThat(resp.body()).contains("POST /api/studio/live is disabled in public mode");
     }
 
     @Test
@@ -250,5 +271,78 @@ class PlaygroundServerTest {
                 .contains("AI Ask Pipeline & Safety Fallback Guards")
                 .contains("Streaming Throughput & Bounded Memory")
                 .contains("Universal Format Codecs & Spec Compliance");
+    }
+
+    @Test
+    void testTokenSpansJoinBackToTheInput() throws Exception {
+        // Multi-byte characters can end mid-token; the pieces must still be valid text that joins back exactly.
+        String text = "{\"name\":\"Zoë Ünal\",\"city\":\"東京\"}\n@id,name\n1,Ana";
+        String body = new com.fasterxml.jackson.databind.ObjectMapper()
+                .writeValueAsString(java.util.Map.of("text", text, "encoding", "cl100k"));
+        HttpResponse<String> resp = post("/api/tokens/spans", body);
+        assertThat(resp.statusCode()).isEqualTo(200);
+
+        com.fasterxml.jackson.databind.JsonNode json = new com.fasterxml.jackson.databind.ObjectMapper().readTree(resp.body());
+        StringBuilder joined = new StringBuilder();
+        json.get("pieces").forEach(p -> joined.append(p.asText()));
+        assertThat(joined.toString()).isEqualTo(text);
+        assertThat(json.get("encoding").asText()).isEqualTo("cl100k_base");
+        assertThat(json.get("tokens").asInt()).isGreaterThanOrEqualTo(json.get("pieces").size());
+    }
+
+    @Test
+    void testTokenSpansRejectsOversizedText() throws Exception {
+        String body = "{\"text\":\"" + "a".repeat(TokenSpans.MAX_CHARS + 1) + "\"}";
+        HttpResponse<String> resp = post("/api/tokens/spans", body);
+        assertThat(resp.statusCode()).isEqualTo(413);
+    }
+
+    /** The playground's self-test reads its own copy of the shared compute vectors; it must not drift. */
+    @Test
+    void bundledComputeVectorsMatchTheSharedFile() throws Exception {
+        byte[] bundled;
+        try (java.io.InputStream is = getClass().getResourceAsStream("/compute_vectors.json")) {
+            bundled = is.readAllBytes();
+        }
+        byte[] shared = java.nio.file.Files.readAllBytes(java.nio.file.Path.of("../compute_vectors.json"));
+        assertThat(new String(bundled, java.nio.charset.StandardCharsets.UTF_8))
+                .as("copy compute_vectors.json into jdogo-playground/src/main/resources")
+                .isEqualTo(new String(shared, java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void testStudioLiveReportsItsState() throws Exception {
+        // Tests start the server without main(), so no background measurement runs; GET only reports.
+        HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/studio/live")).GET().build(), HttpResponse.BodyHandlers.ofString());
+        assertThat(resp.statusCode()).isEqualTo(200);
+        assertThat(resp.body()).contains("\"state\"").contains("\"total\" : " + ComparisonCases.all().size());
+    }
+
+    @Test
+    void testStudioPromptMatchesTheSdk() throws Exception {
+        String payload = "{\"question\":\"How many rows?\",\"data\":[{\"id\":1,\"city\":\"Paris\"},{\"id\":2,\"city\":\"Oslo\"}]}";
+        HttpResponse<String> resp = post("/api/studio/prompt", payload);
+        assertThat(resp.statusCode()).isEqualTo(200);
+        com.fasterxml.jackson.databind.JsonNode json = new com.fasterxml.jackson.databind.ObjectMapper().readTree(resp.body());
+        java.util.List<Object> rows = new com.fasterxml.jackson.databind.ObjectMapper().readValue(
+                "[{\"id\":1,\"city\":\"Paris\"},{\"id\":2,\"city\":\"Oslo\"}]", new com.fasterxml.jackson.core.type.TypeReference<>() {});
+        String expected = com.jdogo.ai.JDogoAI.formatQueryPrompt("How many rows?", rows);
+        assertThat(json.get("prompt").asText()).isEqualTo(expected).contains("@id,city");
+        assertThat(json.get("tokens").asInt()).isPositive();
+    }
+
+    @Test
+    void testStudioPageAndAssetsAreServed() throws Exception {
+        assertThat(client.send(HttpRequest.newBuilder().uri(URI.create("http://localhost:" + port + "/")).GET().build(),
+                HttpResponse.BodyHandlers.ofString()).body()).contains("JDogo Studio").contains("/studio/studio.js");
+        for (String path : new String[] {"/studio/studio.js", "/studio/studio.css", "/studio/evidence.json"}) {
+            HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:" + port + path)).GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(resp.statusCode()).as(path).isEqualTo(200);
+        }
+        HttpResponse<String> ev = client.send(HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/studio/evidence.json")).GET().build(), HttpResponse.BodyHandlers.ofString());
+        assertThat(ev.body()).contains("\"transfer\"").contains("\"reading\"").contains("\"experiments\"");
     }
 }

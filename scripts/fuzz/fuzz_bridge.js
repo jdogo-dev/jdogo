@@ -1,0 +1,63 @@
+// TypeScript-SDK side of scripts/fuzz_codecs.py (uses the built sdk/typescript/dist).
+//   node fuzz_bridge.js encode in.json out.json   in: JSON array of JSON texts; out: [{ok, text | error}]
+//   node fuzz_bridge.js decode in.json out.json   in: JSON array of encodings (or null); out: [{ok, json | error}]
+//   streamwrite (in: {columns, rows} texts) and streamread (in: tables) are used by scripts/fuzz_streams.py
+// BigInt values from the decoder are written back as plain JSON numbers.
+const fs = require("fs");
+const path = require("path");
+const sdk = require(path.join(__dirname, "..", "..", "sdk", "typescript", "dist", "index.js"));
+const { docEncode, docDecode, DocStreamReader, DocStreamWriter, typedEncode, typedDecode, stringify, parse } = sdk;
+
+const [mode, inFile, outFile] = process.argv.slice(2);
+const input = JSON.parse(fs.readFileSync(inFile, "utf8"));
+const MARK = "__jdogo_bigint__:";
+
+function toJson(v) {
+  const s = JSON.stringify(v, (k, x) => (typeof x === "bigint" ? MARK + x.toString() : x));
+  return s.replace(new RegExp(`"${MARK}(-?\\d+)"`, "g"), "$1");
+}
+
+const out = input.map((item) => {
+  const t0 = process.hrtime.bigint();
+  let r;
+  try {
+    if (mode === "encode") r = { ok: true, text: docEncode(JSON.parse(item)) };
+    else if (mode === "typedencode") r = { ok: true, text: typedEncode(JSON.parse(item)) };
+    else if (mode === "typeddecode") {
+      if (item === null) throw new Error("no input");
+      r = { ok: true, json: toJson(typedDecode(item)) };
+    } else if (mode === "legacyencode") r = { ok: true, text: stringify(JSON.parse(item)) };
+    else if (mode === "legacydecode") {
+      if (item === null) throw new Error("no input");
+      r = { ok: true, json: toJson(parse(item)) };
+    } else if (mode === "streamwrite") {
+      const spec = JSON.parse(item);
+      const w = new DocStreamWriter();
+      let text = w.header(spec.columns);
+      for (const row of spec.rows) text += w.row(row);
+      r = { ok: true, text };
+    } else if (mode === "streamread") {
+      if (item === null) throw new Error("no input");
+      // Fed in pieces of 1-40 characters, cut anywhere (inside quotes, between \r and \n).
+      const reader = new DocStreamReader();
+      const rows = [];
+      let seed = item.length;
+      for (let i = 0; i < item.length; ) {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        const n = 1 + (seed % 40);
+        rows.push(...reader.feed(item.slice(i, i + n)));
+        i += n;
+      }
+      rows.push(...reader.end());
+      r = { ok: true, json: toJson(rows) };
+    } else {
+      if (item === null) throw new Error("no input");
+      r = { ok: true, json: toJson(docDecode(item)) };
+    }
+  } catch (e) {
+    r = { ok: false, error: `${e.name}: ${String(e.message).split("\n")[0]}`, errorType: e.name };
+  }
+  r.ms = Number(process.hrtime.bigint() - t0) / 1e6;
+  return r;
+});
+fs.writeFileSync(outFile, JSON.stringify(out));

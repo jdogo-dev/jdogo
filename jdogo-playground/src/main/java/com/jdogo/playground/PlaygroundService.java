@@ -200,7 +200,7 @@ public class PlaygroundService {
                 return chosenMock;
             };
 
-            com.jdogo.ai.JDogoAI.AskResult askResult = com.jdogo.ai.JDogoAI.ask(question, rows, mockLlm);
+            com.jdogo.ai.JDogoAI.AskResult askResult = com.jdogo.ai.JDogoAI.ask(question, rows, mockLlm, true, allowGroupBy);
             long elapsedNs = System.nanoTime() - startNs;
             long elapsedUs = Math.max(1, elapsedNs / 1000);
 
@@ -265,7 +265,7 @@ public class PlaygroundService {
         int grandPassed = 0;
         int grandFailed = 0;
 
-        // 1. COMPUTE CONFORMANCE (138 Vectors)
+        // 1. COMPUTE CONFORMANCE (every vector in compute_vectors.json)
         {
             long start = System.currentTimeMillis();
             List<String> logs = new ArrayList<>();
@@ -331,7 +331,7 @@ public class PlaygroundService {
             logs.add("Executed " + total + " AST compute & schema card vectors: " + passed + " passed, " + failed + " failed.");
 
             long dur = System.currentTimeMillis() - start;
-            suites.add(new SubsystemReport("compute", "JDogo Compute AST Conformance (138 Vectors)", "COMPUTE", failed == 0 ? "PASSED" : "FAILED", total, passed, failed, dur, logs, metrics));
+            suites.add(new SubsystemReport("compute", "JDogo Compute AST Conformance (" + total + " Vectors)", "COMPUTE", failed == 0 ? "PASSED" : "FAILED", total, passed, failed, dur, logs, metrics));
             grandTotal += total; grandPassed += passed; grandFailed += failed;
         }
 

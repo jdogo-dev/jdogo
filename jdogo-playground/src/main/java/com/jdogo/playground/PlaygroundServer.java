@@ -20,24 +20,46 @@ public class PlaygroundServer {
     private final ComparisonService comparison = new ComparisonService();
     private final MillionRecordStressService stressService = new MillionRecordStressService();
     private final Object comparisonLock = new Object();   // timings are only meaningful when runs do not overlap
+    private final StudioLiveService studioLive = new StudioLiveService(comparison, comparisonLock);
     private HttpServer server;
 
     public static void main(String[] args) throws Exception {
         int port = 8080;
+        boolean refreshLive = "true".equalsIgnoreCase(System.getProperty("jdogo.refresh.live"));
         if (args.length > 0) {
             try {
                 port = Integer.parseInt(args[0]);
             } catch (NumberFormatException ignored) {}
+            for (String arg : args) {
+                if ("--refresh-live".equalsIgnoreCase(arg)) {
+                    refreshLive = true;
+                }
+            }
         }
         PlaygroundServer playgroundServer = new PlaygroundServer();
         playgroundServer.start(port);
+        if (refreshLive) {
+            System.out.println("Refreshing live comparison measurements in background...");
+            playgroundServer.studioLive.refreshAsync();
+        }
         System.out.println("🐕 JDogo Playground running at: http://localhost:" + playgroundServer.getPort());
         System.out.println("Press Ctrl+C to exit.");
     }
 
+    /** Developer endpoints (re-measure, million-row stress, LLM proxy) run only with -Djdogo.dev=true. */
+    static boolean devMode() {
+        return "true".equalsIgnoreCase(System.getProperty("jdogo.dev"));
+    }
+
+    private static boolean refuseUnlessDev(HttpExchange exchange, String what) throws IOException {
+        if (devMode()) return false;
+        sendResponse(exchange, 403, "{\"error\":\"" + what + " is only available when the server runs with -Djdogo.dev=true\"}");
+        return true;
+    }
+
     public synchronized void start(int port) throws IOException {
         server = HttpServer.create(new InetSocketAddress(port), 0);
-        server.setExecutor(Executors.newCachedThreadPool());
+        server.setExecutor(Executors.newFixedThreadPool(Math.max(4, 2 * Runtime.getRuntime().availableProcessors())));
 
         server.createContext("/", new StaticFileHandler());
         server.createContext("/api/health", exchange -> sendResponse(exchange, 200, "{\"status\":\"UP\"}"));
@@ -45,6 +67,7 @@ public class PlaygroundServer {
         server.createContext("/api/decode", new DecodeHandler());
         server.createContext("/api/diff", new DiffHandler());
         server.createContext("/api/tokens", new TokensHandler());
+        server.createContext("/api/tokens/spans", new TokenSpansHandler());
         server.createContext("/api/compare/cases", new CompareCasesHandler());
         server.createContext("/api/compare", new CompareHandler());
         server.createContext("/api/gbnf", new GbnfHandler());
@@ -56,6 +79,8 @@ public class PlaygroundServer {
         server.createContext("/api/compute/schemacard", new ComputeSchemaCardHandler());
         server.createContext("/api/compute/ask", new ComputeAskHandler());
         server.createContext("/api/test/suite", new TestSuiteHandler());
+        server.createContext("/api/studio/live", new StudioLiveHandler());
+        server.createContext("/api/studio/prompt", new StudioPromptHandler());
 
         server.start();
     }
@@ -235,6 +260,84 @@ public class PlaygroundServer {
         }
     }
 
+    /** POST {"text": "...", "encoding": "cl100k" | "o200k"} returns the token pieces of the text. */
+    private class TokenSpansHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                com.fasterxml.jackson.databind.JsonNode req = service.getObjectMapper().readTree(readBody(exchange));
+                String text = req.path("text").asText("");
+                if (text.length() > TokenSpans.MAX_CHARS) {
+                    sendResponse(exchange, 413, "{\"error\":\"Text is longer than " + TokenSpans.MAX_CHARS + " characters\"}");
+                    return;
+                }
+                TokenSpans.Result r = TokenSpans.split(text, req.path("encoding").asText("cl100k"));
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(r));
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    /** GET: progress and the latest live measurement. POST: start a new measurement (dev only). */
+    private class StudioLiveHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            String method = exchange.getRequestMethod();
+            try {
+                if ("POST".equalsIgnoreCase(method)) {
+                    // Only the server's own setting counts: a request header would let any visitor turn it on.
+                    if (!devMode()) {
+                        sendResponse(exchange, 403, "{\"error\":\"POST /api/studio/live is disabled in public mode. Use dev flag or scripts/build_studio_evidence.py.\"}");
+                        return;
+                    }
+                    studioLive.refreshAsync();
+                } else if (!"GET".equalsIgnoreCase(method)) {
+                    sendResponse(exchange, 405, "Method Not Allowed");
+                    return;
+                }
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(studioLive.snapshot()));
+            } catch (Exception e) {
+                sendResponse(exchange, 500, "{\"error\":\"" + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    /** POST {"question", "data"}: the prompt this build's JDogo would send to a model, with its token count. */
+    private class StudioPromptHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                Map<String, Object> req = service.getObjectMapper().readValue(readBody(exchange), new TypeReference<>() {});
+                String question = String.valueOf(req.getOrDefault("question", ""));
+                Object data = req.get("data");
+                if (data == null) {
+                    sendResponse(exchange, 400, "{\"error\":\"data is required\"}");
+                    return;
+                }
+                String prompt = com.jdogo.ai.JDogoAI.formatQueryPrompt(question, data);
+                Map<String, Object> resp = new java.util.LinkedHashMap<>();
+                resp.put("prompt", prompt);
+                resp.put("tokens", comparison.tokens(prompt).cl100k());
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
     private class CompareCasesHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange exchange) throws IOException {
@@ -246,6 +349,7 @@ public class PlaygroundServer {
                     m.put("group", c.group());
                     m.put("title", c.title());
                     m.put("description", c.description());
+                    m.put("set", c.set());
                     m.put("large", c.large());
                     out.add(m);
                 }
@@ -381,6 +485,7 @@ public class PlaygroundServer {
 
         @Override
         public void handle(HttpExchange exchange) throws IOException {
+            if (refuseUnlessDev(exchange, "The live model comparison")) return;
             if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
                 sendResponse(exchange, 405, "Method Not Allowed");
                 return;
@@ -547,6 +652,7 @@ public class PlaygroundServer {
     private class MillionStressHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange exchange) throws IOException {
+            if (refuseUnlessDev(exchange, "The million-row stress test")) return;
             if (!"POST".equalsIgnoreCase(exchange.getRequestMethod()) && !"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
                 sendResponse(exchange, 405, "Method Not Allowed");
                 return;
