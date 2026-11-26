@@ -5,6 +5,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (wire format of the convenience API)
+- **Python `dumps` / `loads` and TypeScript `stringify` / `parse` now use the document format**, the same text as `doc_encode` / `docEncode` and Java's `DocCodec.encode`. Before, they wrote the older 1.x pipe-delimited format, a different format from Java's compact mode that round-tripped only 155 of the 203 conformance vectors. Now all 203 round-trip in Python, and every JS-exact vector in TypeScript. Python and TypeScript SDK versions are now 2.1.0.
+- **Reading old text still works.** `loads` / `parse` read typed text, then document text, and fall back to the 1.x reader when the text is not a valid document. Of the 203 vectors written in the 1.x format, 202 load exactly as before; the one exception (`pg_e_backslash_hell`, control characters) was already lossy in 1.x.
+- **Writing 1.x text** is still possible with `dumps(obj, mode="v1")` / `stringify(obj, "v1")`, and reading it explicitly with `loads(s, format="v1")` / `parse(s, "v1")`. `format="doc"` refuses anything but the document format. Unknown modes now raise instead of silently using compact.
+- **Migration:** a consumer that parses the text itself (splitting rows on `|`) must switch to an SDK decoder or ask for `mode="v1"`. Whole floats such as `88.0` now come back as `88`, as in JSON; this matches Java and the spec (section 1).
+- `dumps` / `stringify` refuse values nested deeper than 64 levels. The document encoder used to write such values, and every decoder then rejected them.
+- The prompt helpers (`optimize_prompt`, `calculate_savings` and their TypeScript versions) are unchanged: they still send the 1.x table text the live accuracy runs measured.
+
 ### Added
 - `CostEstimator` (jdogo-optimizer) and the `jdogo cost` CLI command: monthly bill for a dataset as JSON vs JDogo AUTO, with prompt-cache pricing and the model's tokenizer.
 - Hybrid row decoding (`@:`) in the Python and TypeScript SDKs.

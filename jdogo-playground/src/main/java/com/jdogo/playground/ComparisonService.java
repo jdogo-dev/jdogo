@@ -36,6 +36,9 @@ public class ComparisonService {
         public String label;
         public boolean encodeOk;
         public boolean decodeOk;
+        /** False when the playground has no parser for the format (YAML, XML): decodeOk, lossless and
+         *  orderKept are then false because nothing was decoded, not because data changed. */
+        public boolean decodeMeasured = true;
         public boolean lossless;
         public boolean orderKept;
         public String error;
@@ -57,6 +60,8 @@ public class ComparisonService {
         public int inputBytes;
         public int prettyBytes;
         public int prettyTokensCl100k;
+        /** Sampling time per encode and per decode measurement (35 ms light, 250 ms full, 8 ms for pasted data). */
+        public int timingBudgetMs;
         public String dataJson;      // returned when small enough for the in-browser optimizer
         public List<FormatResult> formats = new ArrayList<>();
     }
@@ -80,23 +85,30 @@ public class ComparisonService {
 
     // ---------------------------------------------------------------------- run
     public CaseResult run(String id, String group, String title, String description, String dataJson, boolean fullPerf) throws Exception {
+        return run(id, group, title, description, dataJson, fullPerf ? 250 : 35, fullPerf ? 100 : 15);
+    }
+
+    /** Same as {@link #run(String, String, String, String, String, boolean)} with explicit timing
+     *  budgets: budgetMs of samples and warmMs of warm-up per encode and per decode. */
+    public CaseResult run(String id, String group, String title, String description, String dataJson, int budgetMs, int warmMs) throws Exception {
         warmUp();
         Object tree = mapper.readValue(dataJson, Object.class);
         String jsonMin = mapper.writeValueAsString(tree);
 
         CaseResult cr = new CaseResult();
         cr.id = id; cr.group = group; cr.title = title; cr.description = description;
+        cr.timingBudgetMs = budgetMs;
         cr.inputBytes = jsonMin.getBytes(StandardCharsets.UTF_8).length;
         String pretty = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(tree);
         cr.prettyBytes = pretty.getBytes(StandardCharsets.UTF_8).length;
         cr.prettyTokensCl100k = CL100K.countTokensOrdinary(pretty);
         if (cr.inputBytes <= 150_000) cr.dataJson = jsonMin;
 
-        long budgetNs = (fullPerf ? 250 : 35) * 1_000_000L;
-        long warmNs = (fullPerf ? 100 : 15) * 1_000_000L;
+        long budgetNs = budgetMs * 1_000_000L;
+        long warmNs = warmMs * 1_000_000L;
 
         cr.formats.add(measure("json_pretty", "JSON (pretty)", tree, budgetNs, warmNs,
-                () -> pretty,
+                () -> mapper.writerWithDefaultPrettyPrinter().writeValueAsString(tree),
                 w -> mapper.readValue((String) w, Object.class),
                 w -> (String) w, null));
 
@@ -107,12 +119,12 @@ public class ComparisonService {
 
         cr.formats.add(measure("yaml", "YAML", tree, budgetNs, warmNs,
                 () -> toYaml(tree),
-                w -> tree,
+                null,
                 w -> (String) w, null));
 
         cr.formats.add(measure("xml", "XML", tree, budgetNs, warmNs,
                 () -> toXml(tree),
-                w -> tree,
+                null,
                 w -> (String) w, null));
 
         cr.formats.add(measure("jdogo", "JDogo (compact)", tree, budgetNs, warmNs,
@@ -209,6 +221,14 @@ public class ComparisonService {
             r.setupUs = avro.setupNanos / 1000.0;
             String sj = avro.schemaJson();
             r.note = (r.note == null ? "" : r.note + " ") + "Schema (" + r.schemaBytes + " B, inferred): " + (sj.length() > 400 ? sj.substring(0, 400) + "..." : sj);
+        }
+        if (dec == null) {
+            // No parser for this format here: report the size and encode time only. Returning the
+            // input as the "decoded" value would claim a round trip that was never measured.
+            r.decodeMeasured = false;
+            r.note = (r.note == null ? "" : r.note + " ") + "Not decoded: the playground has no parser for this format, so the round trip is not measured.";
+            r.encodeUs = timeMicros(() -> enc.call(), budgetNs, warmNs);
+            return r;
         }
         try {
             Object back = dec.apply(wire);

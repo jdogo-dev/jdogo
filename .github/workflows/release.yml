@@ -19,8 +19,14 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Package Java Reactor
-        run: mvn clean package -DskipTests
+      - name: Test and package Java reactor
+        run: mvn -B clean verify
+
+      - name: Check the tag matches the SDK versions
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          grep -q "version = \"$TAG\"" sdk/python/pyproject.toml || { echo "pyproject.toml is not $TAG"; exit 1; }
+          grep -q "\"version\": \"$TAG\"" sdk/typescript/package.json || { echo "package.json is not $TAG"; exit 1; }
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,7 +36,7 @@ jobs:
       - name: Build Python Distribution
         run: |
           python -m pip install --upgrade build twine
-          cd sdk/python && python -m build
+          cd sdk/python && python -m build && twine check dist/*
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -49,7 +55,7 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            jdogo-playground/target/jdogo-playground-*-shaded.jar
+            jdogo-playground/target/jdogo-playground-*.jar
             sdk/python/dist/*
             sdk/typescript/*.tgz
         env:

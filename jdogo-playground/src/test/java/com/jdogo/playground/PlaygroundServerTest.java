@@ -219,6 +219,28 @@ class PlaygroundServerTest {
     }
 
     @Test
+    void testCompareFullTimingIsDevOnlyAndPastedDataIsCheap() throws Exception {
+        HttpResponse<String> full = post("/api/compare", "{\"caseId\":\"t_flat_100\",\"perf\":\"full\"}");
+        assertThat(full.statusCode()).isEqualTo(200);
+        assertThat(full.body()).containsPattern("\"timingBudgetMs\"\\s*:\\s*35\\b");
+        HttpResponse<String> pasted = post("/api/compare", "{\"data\":[{\"id\":1,\"a\":\"x\"},{\"id\":2,\"a\":\"y\"}]}");
+        assertThat(pasted.statusCode()).isEqualTo(200);
+        assertThat(pasted.body()).containsPattern("\"timingBudgetMs\"\\s*:\\s*8\\b");
+    }
+
+    @Test
+    void testYamlAndXmlRoundTripsAreNotClaimed() throws Exception {
+        HttpResponse<String> resp = post("/api/compare", "{\"caseId\":\"t_flat_100\"}");
+        com.fasterxml.jackson.databind.JsonNode formats = new com.fasterxml.jackson.databind.ObjectMapper().readTree(resp.body()).get("formats");
+        for (com.fasterxml.jackson.databind.JsonNode f : formats) {
+            String id = f.get("id").asText();
+            boolean measured = f.get("decodeMeasured").asBoolean();
+            assertThat(measured).as(id).isEqualTo(!id.equals("yaml") && !id.equals("xml"));
+            if (!measured) assertThat(f.get("lossless").asBoolean()).as(id).isFalse();
+        }
+    }
+
+    @Test
     void testTokensEndpoint() throws Exception {
         HttpResponse<String> resp = post("/api/tokens", "hello world");
         assertThat(resp.statusCode()).isEqualTo(200);
