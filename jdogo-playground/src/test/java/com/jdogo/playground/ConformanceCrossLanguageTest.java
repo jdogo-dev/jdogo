@@ -84,6 +84,8 @@ public class ConformanceCrossLanguageTest {
         assertThat(vectors).hasSizeGreaterThanOrEqualTo(200);
         for (Map<String, Object> vec : vectors) {
             Object data = vec.get("data");
+            assertThat(DocCodec.encode(data)).as(vec.get("id") + ": compact encoding changed; regenerate conformance_encode_vectors.json")
+                    .isEqualTo(vec.get("compact"));
             for (Map<String, Object> v : (List<Map<String, Object>>) vec.get("variants")) {
                 String q = (String) v.get("question");
                 String id = vec.get("id") + (q == null ? "" : " / " + q);
@@ -157,6 +159,8 @@ public class ConformanceCrossLanguageTest {
         // first, and rounds integers past 2^53. The TypeScript test checks such vectors by value only.
         m.put("js_exact", jsExact(data));
         m.put("data", data);
+        // The compact transfer encoding: the Python and TypeScript SDKs must decode it back to `data`.
+        m.put("compact", DocCodec.encode(data));
         m.put("variants", variants);
         return m;
     }

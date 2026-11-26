@@ -40,6 +40,8 @@ public class ComparisonService {
         public boolean orderKept;
         public String error;
         public int bytes;
+        /** Size after gzip (level 6, the usual HTTP default): what actually crosses a compressed connection. */
+        public int gzipBytes;
         public int tokensCl100k;
         public int tokensO200k;
         public double encodeUs;
@@ -60,6 +62,17 @@ public class ComparisonService {
     }
 
     public record Tokens(int cl100k, int o200k, int bytes) {}
+
+    /** Size of the bytes after gzip at the default level, as an HTTP server or object store would send them. */
+    static int gzipSize(byte[] raw) {
+        java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream(Math.max(64, raw.length / 4));
+        try (java.util.zip.GZIPOutputStream gz = new java.util.zip.GZIPOutputStream(bos)) {
+            gz.write(raw);
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+        return bos.size();
+    }
 
     public Tokens tokens(String text) {
         return new Tokens(CL100K.countTokensOrdinary(text), O200K.countTokensOrdinary(text), text.getBytes(StandardCharsets.UTF_8).length);
@@ -110,6 +123,13 @@ public class ComparisonService {
         cr.formats.add(measure("jdogo_typed", "JDogo (typed)", tree, budgetNs, warmNs,
                 () -> jdogoTyped.encode(tree),
                 w -> jdogoTyped.decode((String) w, Object.class),
+                w -> (String) w, null));
+
+        // Readable JDogo: full key names and full values, no deltas, hoisted prefixes or ditto marks.
+        // For logs and debugging; it is also the layout the AI prompt builder sends to models.
+        cr.formats.add(measure("jdogo_readable", "JDogo (readable)", tree, budgetNs, warmNs,
+                () -> com.jdogo.core.doc.DocCodec.encodeLegibleKeys(tree),
+                w -> com.jdogo.core.doc.DocCodec.decode((String) w),
                 w -> (String) w, null));
 
         // JDogo compiled schema: schema is compiled once up front, exactly like Avro.
@@ -173,7 +193,9 @@ public class ComparisonService {
             r.error = "Encode failed: " + oneLine(e);
             return r;
         }
-        r.bytes = binary ? ((byte[]) wire).length : text.getBytes(StandardCharsets.UTF_8).length;
+        byte[] raw = binary ? (byte[]) wire : text.getBytes(StandardCharsets.UTF_8);
+        r.bytes = raw.length;
+        r.gzipBytes = gzipSize(raw);
         r.tokensCl100k = CL100K.countTokensOrdinary(text);
         r.tokensO200k = O200K.countTokensOrdinary(text);
         if (binary) {

@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""Differential fuzzer for the JDogo document codec across the Java, Python and TypeScript SDKs.
+
+Generates random JSON values aimed at the places a text format breaks (delimiters, quotes, control
+characters, number-like strings, extreme numbers, odd keys, and tables that cross Java's 64-row
+inference sample with every column style the encoder optimises). Each value is encoded by all three
+SDKs (Java twice: its text API and its byte-stream API) and every encoding is decoded by all four: 16 pairs per value.
+
+    python3 scripts/fuzz_codecs.py --count 2000 --seed 1
+    python3 scripts/fuzz_codecs.py --count 500 --seed 7 --keep /tmp/fuzz   # keep the batch files
+
+Needs: built TypeScript SDK (sdk/typescript/dist), Java modules installed in ~/.m2 (mvn -o install),
+node and a JDK on PATH. Exit code 1 if any pair changed or failed to read a value.
+"""
+import argparse
+import json
+import math
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The harness writes results with json.dumps, which needs this for integers past 4,300 digits (the SDK itself
+# does not: jdogo.doc reads and writes them without changing the process-wide limit).
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(0)
+sys.path.insert(0, os.path.join(ROOT, "sdk", "python"))
+from jdogo import doc_decode, doc_encode  # noqa: E402
+
+FUZZ = os.path.join(ROOT, "scripts", "fuzz")
+# "javab" is Java through its byte-stream API (DocCodec.encode(value, OutputStream) / decode(InputStream)).
+SDKS = ("java", "javab", "py", "ts")
+
+# ------------------------------------------------------------------ generator
+
+SPECIAL = list(",;[]{}()\"\\\n\r\t~^@$+=:?#|/' ")
+TRICKY = ["true", "false", "null", "~", "^", "007", "1e5", ".5", "-0", "0", "1.0", "-1", "+1", "NaN",
+          "Infinity", "", " ", "  x  ", "a b", "ORD-0001", "SKU-100", "x,y", "é", "東京", "١٢٣", "😀",
+          "\u0000", "\u001f", '"quoted"', "a\\b", "@id", "$ref", "=x", "x=", "-", "--", ".", "e", "1e",
+          "1.", "0x1F", "1_000", "[a]", "{a:1}", "(x)", "~~", "^^", "a;b", "line\nbreak", "tab\there"]
+
+
+def rstr(r, short=False):
+    k = r.random()
+    if k < 0.35:
+        return r.choice(TRICKY)
+    n = r.randint(0, 6 if short else 14)
+    alphabet = SPECIAL + list("abcXYZ019 -_.") + ["é", "東", "😀"]
+    return "".join(r.choice(alphabet) for _ in range(n))
+
+
+def rnum(r):
+    k = r.random()
+    if k < 0.25:
+        return r.randint(-20, 120)
+    if k < 0.35:
+        return r.choice([2 ** 31, -2 ** 31 - 1, 2 ** 53, 2 ** 53 + 1, 2 ** 63 - 1, -2 ** 63, 10 ** 20, -10 ** 19])
+    if k < 0.6:
+        return round(r.uniform(-1000, 1000), r.randint(0, 6))
+    return r.choice([0.5, -0.5, 0.1, 1e300, -1e-7, 1e-7, 123.456, 2.5e-5, 1e21, 1e15, 3.0, -0.0, 0.0,
+                     9007199254740993.0, 1.7976931348623157e308, 5e-324])
+
+
+def rkey(r):
+    if r.random() < 0.7:
+        return r.choice(["id", "name", "a", "b", "value", "type", "items", "user", "created_at", "x"]) + (
+            "" if r.random() < 0.6 else str(r.randint(0, 9)))
+    return rstr(r, short=True)
+
+
+def rscalar(r):
+    k = r.random()
+    if k < 0.4:
+        return rstr(r)
+    if k < 0.75:
+        return rnum(r)
+    if k < 0.9:
+        return r.random() < 0.5
+    return None
+
+
+def rvalue(r, depth=0):
+    k = r.random()
+    if depth > 3 or k < 0.3:
+        return rscalar(r)
+    if k < 0.45:
+        return [rvalue(r, depth + 1) for _ in range(r.randint(0, 5))]
+    if k < 0.6:
+        return {rkey(r): rvalue(r, depth + 1) for _ in range(r.randint(0, 5))}
+    return rtable(r, depth)
+
+
+def column(r, nrows):
+    """One column of a table, in one of the styles the encoder has a special form for."""
+    style = r.choice(["const", "prefix", "prefix0", "dict", "delta", "bool", "float", "str", "mixed",
+                      "late", "nested", "list", "objlist", "null"])
+    if style == "const":
+        v = rscalar(r)
+        return [v] * nrows
+    if style == "prefix":
+        p = r.choice(["ORD-", "SKU-", "usr_", "tenant_", "id"])
+        s = r.randint(0, 100000)
+        return [p + str(s + i * r.choice([1, 1, 2, 10])) for i in range(nrows)]
+    if style == "prefix0":
+        p = r.choice(["ORD-", "X"])
+        return [p + str(i).zfill(r.choice([3, 5])) for i in range(nrows)]
+    if style == "dict":
+        vals = [rstr(r, short=True) or "v" for _ in range(r.randint(2, 5))]
+        return [r.choice(vals) for _ in range(nrows)]
+    if style == "delta":
+        s = r.randint(-1000, 10 ** 6)
+        return [s + i * r.randint(1, 3) for i in range(nrows)]
+    if style == "bool":
+        return [r.random() < 0.5 for _ in range(nrows)]
+    if style == "float":
+        return [round(r.uniform(-100, 100), 2) for _ in range(nrows)]
+    if style == "str":
+        return [rstr(r) for _ in range(nrows)]
+    if style == "late":
+        # Uniform for the first 64 rows, then different: the case Java's sampled inference must handle.
+        cut = min(64, nrows - 1)
+        base = [r.choice(["A", "B", "C"]) for _ in range(cut)]
+        tail_kind = r.choice(["newstr", "float", "null", "zeros", "int"])
+        tail = {"newstr": lambda i: "Z" + str(i), "float": lambda i: i + 0.5, "null": lambda i: None,
+                "zeros": lambda i: "A" + str(i).zfill(4), "int": lambda i: i}[tail_kind]
+        return base + [tail(i) for i in range(nrows - cut)]
+    if style == "nested":
+        keys = [rkey(r) for _ in range(r.randint(1, 3))]
+        return [{k: rscalar(r) for k in keys if r.random() < 0.8} for _ in range(nrows)]
+    if style == "list":
+        return [[rscalar(r) for _ in range(r.randint(0, 3))] for _ in range(nrows)]
+    if style == "objlist":
+        keys = [rkey(r) for _ in range(r.randint(1, 3))]
+        return [[{k: rscalar(r) for k in keys if r.random() < 0.7} for _ in range(r.randint(0, 3))] for _ in range(nrows)]
+    if style == "null":
+        return [None] * nrows
+    return [rscalar(r) for _ in range(nrows)]
+
+
+def rtable(r, depth):
+    nrows = r.choice([1, 2, 3, 8, 20, 70, 120])
+    ncols = r.randint(1, 6)
+    keys = []
+    while len(keys) < ncols:
+        k = rkey(r)
+        if k not in keys:
+            keys.append(k)
+    cols = {k: column(r, nrows) for k in keys}
+    sparse = r.random() < 0.3
+    rows = []
+    for i in range(nrows):
+        row = {}
+        for k in keys:
+            if sparse and r.random() < 0.25:
+                continue
+            row[k] = cols[k][i]
+        rows.append(row)
+    return rows if depth == 0 or r.random() < 0.5 else {rkey(r): rows}
+
+
+# ------------------------------------------------------------------ comparison
+
+def is_index_key(k):
+    return k == "0" or (k[:1] in "123456789" and k.isdigit() and int(k) < 2 ** 32 - 1)
+
+
+def js_exact(v):
+    """Whether JavaScript's own JSON.parse keeps this value exactly (big integers, index-like keys, -0)."""
+    if isinstance(v, bool) or v is None or isinstance(v, str):
+        return True
+    if isinstance(v, int):
+        return abs(v) <= 2 ** 53
+    if isinstance(v, float):
+        return not (v == 0 and math.copysign(1, v) < 0)
+    if isinstance(v, list):
+        return all(js_exact(x) for x in v)
+    return all(not is_index_key(k) and js_exact(x) for k, x in v.items())
+
+
+def same(a, b, strict=True):
+    if isinstance(a, dict):
+        if not isinstance(b, dict):
+            return False
+        ka, kb = list(a), list(b)
+        if (ka if strict else sorted(ka)) != (kb if strict else sorted(kb)):
+            return False
+        return all(same(a[k], b[k], strict) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(same(x, y, strict) for x, y in zip(a, b))
+    if isinstance(a, bool) or isinstance(b, bool) or a is None or b is None:
+        return a is b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        if strict:
+            if isinstance(a, float) and isinstance(b, float) and a == 0 and b == 0:
+                return math.copysign(1, a) == math.copysign(1, b)
+            return a == b
+        return a == b or float(a) == float(b)
+    return a == b
+
+
+# ------------------------------------------------------------------ runners
+
+def java_classpath(work):
+    cp_file = os.path.join(work, "cp.txt")
+    subprocess.run(["mvn", "-q", "-o", "-pl", "jdogo-playground", "dependency:build-classpath",
+                    f"-Dmdep.outputFile={cp_file}"], cwd=ROOT, check=True, capture_output=True)
+    with open(cp_file) as f:
+        cp = f.read().strip()
+    classes = os.path.join(work, "classes")
+    os.makedirs(classes, exist_ok=True)
+    subprocess.run(["javac", "-d", classes, "-cp", cp, os.path.join(FUZZ, "FuzzBridge.java")], check=True)
+    return classes + os.pathsep + cp
+
+
+def run_bridge(sdk, mode, items, work, cp):
+    src = os.path.join(work, f"{sdk}_{mode}_in.json")
+    dst = os.path.join(work, f"{sdk}_{mode}_out.json")
+    with open(src, "w", encoding="utf-8") as f:
+        json.dump(items, f)
+    if sdk in ("java", "javab"):
+        jmode = mode + "bytes" if sdk == "javab" else mode
+        subprocess.run(["java", "-Xss64m", "-cp", cp, "FuzzBridge", jmode, src, dst], check=True)
+    elif sdk == "ts":
+        subprocess.run(["node", os.path.join(FUZZ, "fuzz_bridge.js"), mode, src, dst], check=True)
+    else:
+        import time
+        out = []
+        for item in items:
+            t0 = time.perf_counter()
+            try:
+                if mode == "encode":
+                    r = {"ok": True, "text": doc_encode(json.loads(item))}
+                else:
+                    if item is None:
+                        raise ValueError("no input")
+                    r = {"ok": True, "json": json.dumps(doc_decode(item), ensure_ascii=False)}
+            except BaseException as e:  # noqa: BLE001 - every failure is a finding, RecursionError included
+                r = {"ok": False, "error": f"{type(e).__name__}: {str(e).splitlines()[0] if str(e) else ''}",
+                     "errorType": type(e).__name__}
+            r["ms"] = (time.perf_counter() - t0) * 1000
+            out.append(r)
+        with open(dst, "w", encoding="utf-8") as f:
+            json.dump(out, f)
+    with open(dst, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--count", type=int, default=1000)
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--keep", help="Directory to keep the batch files and findings in")
+    ap.add_argument("--show", type=int, default=3, help="Examples to print per encoder/decoder pair")
+    args = ap.parse_args()
+
+    r = random.Random(args.seed)
+    values = [rvalue(r) for _ in range(args.count)]
+    texts = [json.dumps(v, ensure_ascii=False) for v in values]
+    work = args.keep or tempfile.mkdtemp(prefix="jdogo-fuzz-")
+    os.makedirs(work, exist_ok=True)
+    cp = java_classpath(work)
+
+    enc = {sdk: run_bridge(sdk, "encode", texts, work, cp) for sdk in SDKS}
+    findings = {}
+    for e in SDKS:
+        items = [x["text"] if x["ok"] else None for x in enc[e]]
+        for d in SDKS:
+            dec = run_bridge(d, "decode", items, work, cp)
+            bad = []
+            for i, (v, x, y) in enumerate(zip(values, enc[e], dec)):
+                if not x["ok"]:
+                    if d == e:  # report an encoder failure once
+                        bad.append((i, "encode failed: " + x["error"], None))
+                    continue
+                if not y["ok"]:
+                    bad.append((i, "decode failed: " + y["error"], x["text"]))
+                    continue
+                strict = js_exact(v) or "ts" not in (e, d)
+                if not same(v, json.loads(y["json"]), strict):
+                    bad.append((i, "changed: " + y["json"][:160], x["text"]))
+            findings[(e, d)] = bad
+
+    total = 0
+    print(f"{args.count} values, seed {args.seed}\n")
+    for (e, d), bad in findings.items():
+        total += len(bad)
+        print(f"{e:>4} -> {d:<4} {'OK' if not bad else f'{len(bad)} problem(s)'}")
+        for i, msg, text in sorted(bad, key=lambda b: len(texts[b[0]]))[: args.show]:
+            print(f"      input: {texts[i][:200]}")
+            if text is not None:
+                print(f"      wire:  {text[:200]!r}")
+            print(f"      {msg}")
+    if args.keep:
+        with open(os.path.join(work, "findings.json"), "w", encoding="utf-8") as f:
+            json.dump({f"{e}->{d}": [{"input": texts[i], "wire": t, "problem": m} for i, m, t in bad]
+                       for (e, d), bad in findings.items()}, f, ensure_ascii=False, indent=1)
+    else:
+        shutil.rmtree(work, ignore_errors=True)
+    print(f"\n{'No problems.' if not total else f'{total} problem(s) in total.'}")
+    return 1 if total else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

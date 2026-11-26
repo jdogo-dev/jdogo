@@ -14,7 +14,40 @@ import java.util.function.Supplier;
  */
 public final class ComparisonCases {
 
-    public record Case(String id, String group, String title, String description, boolean large, Supplier<Object> data) {}
+    public record Case(String id, String group, String title, String description, String set, boolean large, Supplier<Object> data) {
+        public Case(String id, String group, String title, String description, boolean large, Supplier<Object> data) {
+            this(id, group, title, description, BENCHMARK_IDS.contains(id) ? "benchmark" : "correctness", large, data);
+        }
+    }
+
+    /**
+     * Realistic production payloads (about 60 cases). Token, size, gzip and speed
+     * figures come from this set only. All other cases belong to the "correctness" set.
+     */
+    public static final Set<String> BENCHMARK_IDS = Set.of(
+        // 1. Tabular (12 cases)
+        "t_flat_100", "t_flat_2000", "t_wide_30", "t_wide_60", "t_timeseries", "t_sparse_20",
+        "t_sensor_telemetry", "t_financial_blotter", "t_server_logs", "t_ecommerce_skus",
+        "t_user_directory", "t_geo_tracking",
+        // 2. Nested & Hierarchical (13 cases)
+        "n_orders", "n_patients", "n_chat", "n_matrix", "n_github_pr", "n_k8s_manifest",
+        "n_aws_iam", "n_graphql_resp", "n_invoice_nested", "n_otel_trace", "n_fhir_bundle",
+        "n_rag_chunks", "n_agent_swarm",
+        // 3. Irregular & Mixed (2 cases)
+        "i_config", "i_rag_sparse",
+        // 5. Global & Multi-Lingual (8 cases)
+        "g_arabic_ledger", "g_arabic_ehr", "g_cjk_simplified_ecommerce", "g_cjk_traditional_stocks",
+        "g_cjk_japanese_logistics", "g_cjk_korean_saas", "g_hindi_upi_ledger", "g_multilingual_trade",
+        // 6. AI Agents & Reasoning (12 cases)
+        "a_tool_call_def", "a_tool_call_trace", "a_cot_reasoning", "a_react_loop",
+        "a_rag_vector_search", "a_git_unified_diff", "a_ast_expression_tree", "a_swarm_consensus",
+        "a_llm_token_usage", "a_guardrail_moderation", "a_persistent_agent_memory", "a_agent_execution_dag",
+        // 7. Enterprise & Scale (13 cases)
+        "s_l2_orderbook", "s_kafka_batch", "s_fix_protocol", "s_enterprise_invoice",
+        "s_otel_distributed_trace", "s_k8s_cluster_state", "s_db_ddl_metadata", "s_netflow_telemetry",
+        "s_cloud_iam_policy", "s_ecommerce_cart", "s_hospital_ehr_history", "s_iso8583_card_stream",
+        "s_telecom_cdr"
+    );
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final List<Case> CASES = new ArrayList<>(200);
@@ -251,7 +284,12 @@ public final class ComparisonCases {
     }
 
     private static void add(String id, String group, String title, String desc, boolean large, Supplier<Object> data) {
-        CASES.add(new Case(id, group, title, desc, large, data));
+        String set = BENCHMARK_IDS.contains(id) ? "benchmark" : "correctness";
+        CASES.add(new Case(id, group, title, desc, set, large, data));
+    }
+
+    private static void add(String id, String group, String title, String desc, String set, boolean large, Supplier<Object> data) {
+        CASES.add(new Case(id, group, title, desc, set, large, data));
     }
 
     // ------------------------------------------------------------------ helpers

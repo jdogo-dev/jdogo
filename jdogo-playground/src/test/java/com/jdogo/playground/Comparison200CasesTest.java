@@ -31,6 +31,11 @@ public class Comparison200CasesTest {
         assertThat(ai).isEqualTo(25);
         assertThat(enterprise).isEqualTo(25);
         assertThat(hazards).isEqualTo(15);
+
+        long benchmarkCount = cases.stream().filter(c -> "benchmark".equals(c.set())).count();
+        long correctnessCount = cases.stream().filter(c -> "correctness".equals(c.set())).count();
+        assertThat(benchmarkCount).isEqualTo(60);
+        assertThat(correctnessCount).isEqualTo(140);
     }
 
     @Test
@@ -41,20 +46,37 @@ public class Comparison200CasesTest {
         int jsonPass = 0;
         int jdogoPass = 0;
         int jdogoCompiledPass = 0;
+        int jdogoCompiledCases = 0; // compile() applies to table-shaped data only
+        int jdogoReadablePass = 0;
         int toonPass = 0;
         int avroPass = 0;
+
+        int jdogoBenchPass = 0;
+        int jdogoCorrPass = 0;
+        int toonBenchPass = 0;
+        int toonCorrPass = 0;
 
         for (ComparisonCases.Case c : cases) {
             String json = ComparisonCases.toJson(c.data().get());
             ComparisonService.CaseResult res = service.run(c.id(), c.group(), c.title(), c.description(), json, false);
 
             for (ComparisonService.FormatResult f : res.formats) {
+                if (f.id.equals("jdogo_compiled")) jdogoCompiledCases++;
                 if (f.encodeOk && f.decodeOk && f.lossless) {
                     switch (f.id) {
                         case "json" -> jsonPass++;
-                        case "jdogo" -> jdogoPass++;
+                        case "jdogo" -> {
+                            jdogoPass++;
+                            if ("benchmark".equals(c.set())) jdogoBenchPass++;
+                            else if ("correctness".equals(c.set())) jdogoCorrPass++;
+                        }
                         case "jdogo_compiled" -> jdogoCompiledPass++;
-                        case "toon" -> toonPass++;
+                        case "jdogo_readable" -> jdogoReadablePass++;
+                        case "toon" -> {
+                            toonPass++;
+                            if ("benchmark".equals(c.set())) toonBenchPass++;
+                            else if ("correctness".equals(c.set())) toonCorrPass++;
+                        }
                         case "avro" -> avroPass++;
                     }
                 }
@@ -65,15 +87,23 @@ public class Comparison200CasesTest {
         System.out.println("   200 CASES ROUND-TRIP FIDELITY AUDIT RESULTS   ");
         System.out.println("=================================================");
         System.out.println("JSON           : " + jsonPass + " / 200");
-        System.out.println("JDogo (dynamic): " + jdogoPass + " / 200");
-        System.out.println("JDogo compiled : " + jdogoCompiledPass + " / 200");
-        System.out.println("TOON           : " + toonPass + " / 200");
+        System.out.println("JDogo (dynamic): " + jdogoPass + " / 200 (Bench: " + jdogoBenchPass + "/60, Corr: " + jdogoCorrPass + "/140)");
+        System.out.println("JDogo compiled : " + jdogoCompiledPass + " / " + jdogoCompiledCases + " (the cases a schema compiles for)");
+        System.out.println("TOON           : " + toonPass + " / 200 (Bench: " + toonBenchPass + "/60, Corr: " + toonCorrPass + "/140)");
         System.out.println("Apache Avro    : " + avroPass + " / 200");
         System.out.println("=================================================");
 
-        // JDogo must maintain 200/200 (100.0%) lossless fidelity
+        // JDogo must maintain 200/200 (100.0%) lossless fidelity, in compact and readable form
         assertThat(jdogoPass).isEqualTo(200);
+        assertThat(jdogoReadablePass).as("JDogo (readable) round trips").isEqualTo(200);
         assertThat(jsonPass).isEqualTo(200);
+        assertThat(jdogoCompiledPass).as("compiled-schema round trips").isEqualTo(jdogoCompiledCases);
+
+        // Per-set assertions
+        assertThat(jdogoBenchPass).as("JDogo benchmark pass count").isEqualTo(60);
+        assertThat(jdogoCorrPass).as("JDogo correctness pass count").isEqualTo(140);
+        assertThat(toonBenchPass).as("TOON benchmark pass count").isEqualTo(59);
+        assertThat(toonCorrPass).as("TOON correctness pass count").isEqualTo(133);
     }
 
     @Test
