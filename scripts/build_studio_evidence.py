@@ -343,7 +343,9 @@ def compute_set_totals(transfer):
                 st["bytes"] += f.get("bytes", 0)
                 if f.get("gzip") is not None:
                     st["gzip"] += f.get("gzip", 0)
-                if f.get("roundTrip"):
+                if f.get("roundTrip") is None:
+                    st["exactRoundTrips"] = None  # not measured for this format
+                elif f.get("roundTrip") and st["exactRoundTrips"] is not None:
                     st["exactRoundTrips"] += 1
         return fmts
 
@@ -352,10 +354,10 @@ def compute_set_totals(transfer):
     a_sum = sum_set(transfer)
 
     failing = {}
-    for fid in ["toon", "avro", "yaml", "jdogo", "json"]:
+    for fid in ["toon", "avro", "jdogo", "json"]:
         failing[fid] = [
             {"id": c["id"], "title": c["title"], "group": c["group"]}
-            for c in corr if not c["formats"].get(fid, {}).get("roundTrip")
+            for c in corr if c["formats"].get(fid, {}).get("roundTrip") is False
         ]
 
     tok_jd = b_sum.get("jdogo", {}).get("tokensCl100k", 0)
@@ -408,7 +410,9 @@ def transfer_run(server):
             "set": c.get("set", "benchmark" if c["id"] in BENCHMARK_IDS else "correctness"),
             "formats": {f["id"]: {
                 "label": f["label"], "ok": bool(f["encodeOk"]),
-                "roundTrip": bool(f["encodeOk"] and f["decodeOk"] and f["lossless"] and f["orderKept"]),
+                # None when the playground has no parser for the format (YAML, XML): not measured
+                "roundTrip": (bool(f["encodeOk"] and f["decodeOk"] and f["lossless"] and f["orderKept"])
+                              if f.get("decodeMeasured", True) else None),
                 "bytes": f["bytes"], "gzip": f.get("gzipBytes"), "cl100k": f["tokensCl100k"], "o200k": f["tokensO200k"],
                 "encodeUs": f.get("encodeUs"), "decodeUs": f.get("decodeUs"),
             } for f in r["formats"]},
@@ -428,6 +432,9 @@ def speed_run(server, case_id="t_flat_2000", repeats=3):
                       headers={"Content-Type": "application/json"})
         with urlopen(req, timeout=600) as resp:
             r = json.loads(resp.read())
+        if r.get("timingBudgetMs", 250) < 250:
+            raise SystemExit("The speed run needs full timings: start the playground with -Djdogo.dev=true "
+                             "(or pass --skip-transfer to keep the existing speed data).")
         for f in r["formats"]:
             s = samples.setdefault(f["id"], {"label": f["label"], "bytes": f["bytes"], "enc": [], "dec": []})
             s["enc"].append(f.get("encodeUs") or 0)

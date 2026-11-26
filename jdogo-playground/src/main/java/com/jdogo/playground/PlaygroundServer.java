@@ -20,6 +20,10 @@ public class PlaygroundServer {
     private final ComparisonService comparison = new ComparisonService();
     private final MillionRecordStressService stressService = new MillionRecordStressService();
     private final Object comparisonLock = new Object();   // timings are only meaningful when runs do not overlap
+    /** Compares run one at a time (for honest timings), so admit one running plus a few waiting and
+     *  answer the rest with 503 at once, instead of letting blocked threads pile up behind the lock. */
+    static final int MAX_QUEUED_COMPARES = 6;
+    private final java.util.concurrent.Semaphore compareAdmission = new java.util.concurrent.Semaphore(1 + MAX_QUEUED_COMPARES);
     private final StudioLiveService studioLive = new StudioLiveService(comparison, comparisonLock);
     private HttpServer server;
 
@@ -367,9 +371,15 @@ public class PlaygroundServer {
                 sendResponse(exchange, 405, "Method Not Allowed");
                 return;
             }
+            if (!compareAdmission.tryAcquire()) {
+                exchange.getResponseHeaders().set("Retry-After", "5");
+                sendResponse(exchange, 503, "{\"error\":\"The playground is busy comparing other data. Try again in a few seconds.\"}");
+                return;
+            }
             try {
                 com.fasterxml.jackson.databind.JsonNode req = service.getObjectMapper().readTree(readBody(exchange));
-                boolean full = "full".equalsIgnoreCase(req.path("perf").asText("light"));
+                // Full timing (250 ms per measurement) is for local benchmarking only.
+                boolean full = devMode() && "full".equalsIgnoreCase(req.path("perf").asText("light"));
                 ComparisonService.CaseResult result;
                 synchronized (comparisonLock) {
                     if (req.hasNonNull("caseId")) {
@@ -381,7 +391,10 @@ public class PlaygroundServer {
                         result = comparison.run(c.id(), c.group(), c.title(), c.description(), ComparisonCases.toJson(c.data().get()), full);
                     } else if (req.has("data")) {
                         String title = req.path("title").asText("Your JSON");
-                        result = comparison.run("custom", "Custom", title, "JSON pasted in the playground editor.", req.get("data").toString(), full);
+                        // Pasted data: short timing loops, so one request costs a fraction of a second
+                        result = full
+                                ? comparison.run("custom", "Custom", title, "JSON pasted in the playground editor.", req.get("data").toString(), true)
+                                : comparison.run("custom", "Custom", title, "JSON pasted in the playground editor.", req.get("data").toString(), 8, 4);
                     } else {
                         sendResponse(exchange, 400, "{\"error\":\"Provide caseId or data\"}");
                         return;
@@ -392,6 +405,8 @@ public class PlaygroundServer {
                 sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
             } catch (Exception e) {
                 sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
+            } finally {
+                compareAdmission.release();
             }
         }
     }

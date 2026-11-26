@@ -2,9 +2,9 @@ name: CI Suite
 
 on:
   push:
-    branches: [ main, feature/* ]
+    branches: [ master, main, 'feature/**' ]
   pull_request:
-    branches: [ main ]
+    branches: [ master, main ]
 
 jobs:
   java-build-test:
@@ -45,7 +45,7 @@ jobs:
           python -m pip install --upgrade pip pytest
           pip install -e sdk/python
       - name: Run Python SDK Tests
-        run: python -m unittest discover -s sdk/python/tests
+        run: PYTHONPATH=sdk/python:sdk/python/tests python -m unittest discover -s sdk/python/tests
       - name: Test Python CLI
         run: |
           jdogo --version
@@ -83,3 +83,44 @@ jobs:
           node sdk/typescript/examples/demo.js
           node sdk/typescript/examples/agent_demo.js
           node sdk/typescript/examples/vercel_streaming_demo.js
+
+  cross-sdk:
+    name: Cross-SDK fuzzing, scripts and playground smoke test
+    runs-on: ubuntu-latest
+    needs: [java-build-test, typescript-sdk-test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: 17
+          distribution: 'temurin'
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Java modules and build the TypeScript SDK
+        run: |
+          mvn -B -q install -DskipTests
+          npm ci --prefix sdk/typescript || npm install --prefix sdk/typescript
+          npm run build --prefix sdk/typescript
+      - name: Script tests
+        run: python -m unittest discover -s scripts/tests
+      # Fixed seeds, so a failure reproduces locally with the same command.
+      - name: Fuzz the document codec (Java, Java bytes, Python, TypeScript)
+        run: python scripts/fuzz_codecs.py --count 1500 --seed 1
+      - name: Fuzz the stream writers and readers
+        run: python scripts/fuzz_streams.py --count 800 --seed 1
+      - name: Fuzz the typed format
+        run: python scripts/fuzz_typed.py --count 800 --seed 1 --only typed
+      - name: Fuzz malformed input
+        run: python scripts/fuzz_malformed.py --count 3000 --seed 1
+      - name: Playground smoke test
+        run: |
+          mvn -B -q -pl jdogo-playground package -DskipTests
+          JAR=$(ls jdogo-playground/target/jdogo-playground-*.jar | grep -v -e original- -e -sources -e -javadoc)
+          java -jar "$JAR" 8095 &
+          for i in $(seq 60); do curl -sf localhost:8095/api/health && break; sleep 2; done
+          python scripts/studio_smoke_test.py --url http://localhost:8095
