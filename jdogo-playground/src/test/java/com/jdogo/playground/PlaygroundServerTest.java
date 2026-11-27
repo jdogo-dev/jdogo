@@ -232,13 +232,14 @@ class PlaygroundServerTest {
     }
 
     @Test
-    void testYamlAndXmlRoundTripsAreNotClaimed() throws Exception {
+    void testOnlyXmlRoundTripsAreNotClaimed() throws Exception {
+        // YAML is written and read by a YAML library, so its round trip is measured; XML has no reader
         HttpResponse<String> resp = post("/api/compare", "{\"caseId\":\"t_flat_100\"}");
         com.fasterxml.jackson.databind.JsonNode formats = new com.fasterxml.jackson.databind.ObjectMapper().readTree(resp.body()).get("formats");
         for (com.fasterxml.jackson.databind.JsonNode f : formats) {
             String id = f.get("id").asText();
             boolean measured = f.get("decodeMeasured").asBoolean();
-            assertThat(measured).as(id).isEqualTo(!id.equals("yaml") && !id.equals("xml"));
+            assertThat(measured).as(id).isEqualTo(!id.equals("xml"));
             if (!measured) assertThat(f.get("lossless").asBoolean()).as(id).isFalse();
         }
     }

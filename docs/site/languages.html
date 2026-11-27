@@ -1,0 +1,37 @@
+<!-- title: Languages and compatibility -->
+<!-- description: JDogo in Java, Python and TypeScript: every SDK reads every other's output, checked on every build. -->
+<h1>Languages and compatibility</h1>
+<p class="lead">Write JDogo in one language and read it in another. Java, Python and TypeScript implement the same format, the same limits and the same compute language.</p>
+
+<h2>What each SDK does</h2>
+<table>
+  <thead><tr><th></th><th>Java 17+</th><th>Python 3.9+</th><th>TypeScript / Node</th></tr></thead>
+  <tbody>
+    <tr><td>Encode and decode</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Readable and typed modes</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Streaming reader and writer</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Prompt builder, byte-identical prompts</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td><code>ask()</code> and the compute language</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td><code>jdogo</code> command</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>MCP server</td><td>✓</td><td></td><td></td></tr>
+    <tr><td>Framework integrations</td><td>Spring Boot, Spring AI, Jackson</td><td>pandas, FastAPI, Flask, LangChain</td><td>Express, Next.js, Vercel AI SDK</td></tr>
+    <tr><td>Runtime dependencies</td><td>Jackson</td><td>none</td><td>none</td></tr>
+  </tbody>
+</table>
+
+<h2>How compatibility is checked</h2>
+<ul>
+  <li><strong>Shared reference vectors.</strong> 203 encodings written by Java, which every SDK must decode to the same value, plus 158 compute vectors with the same answers in all three.</li>
+  <li><strong>Cross-language fuzzing.</strong> Every build encodes thousands of random values in each SDK and decodes each result in all three: nine writer–reader pairs. A separate fuzzer feeds every decoder broken and hostile text.</li>
+  <li><strong>Identical prompts.</strong> The prompt builders produce byte-identical text in all three SDKs, so a prompt measured in one language behaves the same in another.</li>
+</ul>
+
+<h2>Same data, same text?</h2>
+<p>Decoding is exact everywhere. Encoding can differ in small ways: Python and TypeScript pick the same column forms as Java on most tables, but Java decides some forms from the first 64 rows, and spells some numbers differently (<code>0.5</code> against <code>.5</code>). Every version decodes to the same value in every SDK.</p>
+
+<h2>Known differences</h2>
+<ul>
+  <li><strong>Very large numbers.</strong> Java reads numbers beyond a 64-bit float exactly, as <code>BigDecimal</code>. Python and TypeScript reject them rather than return infinity.</li>
+  <li><strong>JavaScript numbers.</strong> <code>JSON.parse</code> rounds integers past 2<sup>53</sup> and cannot tell <code>5.0</code> from <code>5</code>. The TypeScript decoder itself reads large integers exactly, as <code>BigInt</code>.</li>
+</ul>
+<p>The full list is in section 9 of <a href="https://github.com/khaledmos3ad/jdogo/blob/master/spec/SPEC_2.0.md">the specification</a>.</p>

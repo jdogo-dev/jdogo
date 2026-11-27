@@ -2,7 +2,7 @@
 
 **Half the tokens. Every value back.**
 
-JDogo writes JSON as a table: each key once in a header, then rows of values. Models read it, services decode it exactly, and prompts get a lot cheaper.
+The token-efficient data layer for LLM apps. JDogo writes JSON as a table, each key once and then rows of values, so models read about half the tokens, agents get exact answers, and every byte decodes back exactly in Java, Python or TypeScript.
 
 ```text
 JSON (121 tokens)                                          JDogo (69 tokens)
@@ -19,6 +19,7 @@ JSON (121 tokens)                                          JDogo (69 tokens)
 | Gzipped size, same payloads | **−29.0% vs JSON**, smaller than TOON and binary Avro |
 | Exact round trips, 200 cases incl. torture tests | **JDogo 200**, TOON 192, Avro 161 |
 | Counting questions answered right with `ask()` | **150 of 150**, against 74 when models read rows |
+| TOON's own published dataset, TOON's tokenizer | **−7.9% vs TOON**, with TOON's numbers reproduced exactly |
 
 Every number comes from `scripts/build_studio_evidence.py` and is listed case by case on the website's Benchmarks page. Models read JDogo, JSON and TOON rows about equally accurately; JDogo's gain there is cost.
 
@@ -29,7 +30,7 @@ From a clone (registry packages arrive with the 2.1.0 release):
 ```bash
 pip install ./sdk/python          # Python 3.9+, no dependencies
 npm install ./sdk/typescript      # Node and browsers, no dependencies
-mvn -q install -DskipTests        # Java 17+: com.jdogo:jdogo-core:2.0.0-SNAPSHOT
+mvn -q install -DskipTests        # Java 17+: com.jdogo:jdogo-core:2.1.0
 ```
 
 ## Use
@@ -54,14 +55,22 @@ String text = DocCodec.encode(orders);
 Object back = DocCodec.decode(text);
 ```
 
-Plain JSON is valid JDogo, so every reader accepts both and you can switch one service at a time.
+Plain JSON is valid JDogo, so every reader accepts both and you can switch one service at a time. Java, Python and TypeScript read each other's output; shared vectors and cross-language fuzzing check every pair on every build.
+
+## Agents (MCP)
+
+```bash
+java -jar jdogo-cli/target/jdogo-cli-2.1.0.jar mcp start
+```
+
+Add that command to Claude Desktop, Cursor or any MCP client to give agents eight tools, including `jdogo_compute` (exact counts and totals computed locally), `jdogo_schema_card` and `jdogo_prompt`.
 
 ## Website, docs and playground
 
 One server hosts the site, the documentation and the interactive playground:
 
 ```bash
-java -jar jdogo-playground/target/jdogo-playground-2.0.0-SNAPSHOT.jar 8090
+java -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8090
 ```
 
 - `http://localhost:8090/`: overview

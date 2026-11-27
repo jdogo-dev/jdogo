@@ -23,3 +23,6 @@ review/scale/*.jsonl
 review/**/*.jsonl
 review/**/items_*.json
 
+
+# Third-party data downloaded by scripts/toon_upstream_benchmark.py
+review/toon_upstream/

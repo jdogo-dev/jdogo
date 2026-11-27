@@ -118,7 +118,7 @@ def main():
     check(ok, f"Try it API round-trip: {msg}")
 
     # 2. Every page is served
-    docs = ["", "install", "quickstart", "vs-toon", "release-notes", "format", "modes", "ai", "compute", "streaming", "cli", "api",
+    docs = ["", "install", "quickstart", "vs-toon", "release-notes", "mcp", "languages", "format", "modes", "ai", "compute", "streaming", "cli", "api",
             "integrations", "security", "migration", "playground"]
     for slug in docs:
         try:

@@ -60,4 +60,4 @@ node examples/agent_demo.js
 ## How to Review
 1. Start with [`README.md`](README.md) and [`docs/architecture/JDOGO_2_ARCHITECTURE.md`](docs/architecture/JDOGO_2_ARCHITECTURE.md).
 2. Review [`CHANGELOG.md`](CHANGELOG.md) for a summary of all new components.
-3. Launch the web playground: `java -jar jdogo-playground/target/jdogo-playground-2.0.0-SNAPSHOT.jar 8080`.
+3. Launch the web playground: `java -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8080`.

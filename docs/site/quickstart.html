@@ -13,6 +13,7 @@ users = [
     {"id": 1001, "name": "Ada Lovelace", "role": "admin", "active": True},
     {"id": 1002, "name": "Grace Hopper", "role": "editor", "active": True},
     {"id": 1003, "name": "Alan Turing", "role": "viewer", "active": False},
+    {"id": 1004, "name": "Katherine Johnson", "role": "editor", "active": True},
 ]
 
 text = jdogo.dumps(users)
@@ -26,6 +27,7 @@ const users = [
   { id: 1001, name: "Ada Lovelace", role: "admin", active: true },
   { id: 1002, name: "Grace Hopper", role: "editor", active: true },
   { id: 1003, name: "Alan Turing", role: "viewer", active: false },
+  { id: 1004, name: "Katherine Johnson", role: "editor", active: true },
 ];
 
 const text = stringify(users);
@@ -41,18 +43,20 @@ record User(int id, String name, String role, boolean active) {}
 var users = List.of(
     new User(1001, "Ada Lovelace", "admin", true),
     new User(1002, "Grace Hopper", "editor", true),
-    new User(1003, "Alan Turing", "viewer", false));
+    new User(1003, "Alan Turing", "viewer", false),
+    new User(1004, "Katherine Johnson", "editor", true));
 
 String text = DocCodec.encode(users);
 Object back = DocCodec.decode(text);   // List of Maps, same keys and values
 </tab>
 </codetabs>
-<p>Python prints this. Each SDK may pick slightly different column forms on a table this small; all three read each other's output exactly.</p>
+<p>Output:</p>
 <codeblock>
 @id+,name,role,active
 1001,Ada Lovelace,admin,true
 1,Grace Hopper,editor,true
 1,Alan Turing,viewer,false
+1,Katherine Johnson,editor,true
 </codeblock>
 <p><code>id+</code> stores each id as the step from the row above. The <a href="/docs/format">format guide</a> covers every symbol.</p>
 

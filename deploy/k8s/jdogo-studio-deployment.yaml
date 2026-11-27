@@ -22,7 +22,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: jdogo-studio
-          image: jdogo/studio:2.0.0
+          image: jdogo/studio:2.1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8090
@@ -34,8 +34,12 @@ spec:
               value: "jdogo-redis-service"
             - name: REDIS_PORT
               value: "6379"
-            - name: JAVA_OPTS
-              value: "-XX:+UseG1GC -XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom"
+            # The image reads JVM_OPTS (JAVA_OPTS was ignored)
+            - name: JVM_OPTS
+              value: "-XX:+UseG1GC -XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp"
+            # Pods sit behind the ingress controller on the cluster network: trust its X-Real-IP, never a client's
+            - name: JDOGO_TRUSTED_PROXIES
+              value: "private"
           resources:
             requests:
               cpu: 250m
@@ -49,17 +53,25 @@ spec:
             capabilities:
               drop:
                 - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           livenessProbe:
             httpGet:
-              path: /api/schema
+              path: /api/health
               port: 8090
             initialDelaySeconds: 15
             periodSeconds: 10
             timeoutSeconds: 3
           readinessProbe:
             httpGet:
-              path: /api/schema
+              path: /api/health
               port: 8090
             initialDelaySeconds: 5
             periodSeconds: 5
             timeoutSeconds: 2
+      # readOnlyRootFilesystem: the JVM still needs a writable temp directory
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

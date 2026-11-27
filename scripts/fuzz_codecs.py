@@ -96,7 +96,21 @@ def rvalue(r, depth=0):
 def column(r, nrows):
     """One column of a table, in one of the styles the encoder has a special form for."""
     style = r.choice(["const", "prefix", "prefix0", "dict", "delta", "bool", "float", "str", "mixed",
-                      "late", "nested", "list", "objlist", "null"])
+                      "late", "nested", "list", "objlist", "null", "affix", "affix", "constobj"])
+    if style == "affix":
+        # Shared prefixes and suffixes, including the header's own marker characters (+ $ ^ @ = , ;):
+        # a '$' inside an unquoted prefix once decoded to different text in Python and TypeScript.
+        pre = r.choice(["", "", "$US-PAY-", "PAY+X-", "a^b-", "@at:", "x$y^z+-", "#tag_", 'q"x-', "c,d-", "e;f-",
+                        "g=h/", "tenant_", "ORD-"])
+        suf = r.choice(["", "@company.internal", "$x/END", "^x/END", "/a+b", ".io$", "-v1^", ":8080", "_tmp",
+                        "@x,y", "/a;b"])
+        mids = [r.choice(["alpha", "beta", "gamma", "delta", "0", "007", "12", "x y", "~", "^", "true", "1e5"])
+                + (str(i) if r.random() < 0.5 else "") for i in range(nrows)]
+        return [pre + m + suf for m in mids]
+    if style == "constobj":
+        v = r.choice([["s3:Get", "s3:Put"], [1, 2.5, None], [], {}, {"k": "v", "n": 1}, {"a:b": [True]},
+                      [{"x": 1}], ["$x", "^", "+"]])
+        return [v] * nrows
     if style == "const":
         v = rscalar(r)
         return [v] * nrows

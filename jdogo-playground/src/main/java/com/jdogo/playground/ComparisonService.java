@@ -118,8 +118,8 @@ public class ComparisonService {
                 w -> (String) w, null));
 
         cr.formats.add(measure("yaml", "YAML", tree, budgetNs, warmNs,
-                () -> toYaml(tree),
-                null,
+                () -> YAML.writeValueAsString(tree),
+                w -> YAML.readValue((String) w, Object.class),
                 w -> (String) w, null));
 
         cr.formats.add(measure("xml", "XML", tree, budgetNs, warmNs,
@@ -369,6 +369,16 @@ public class ComparisonService {
         return true;
     }
 
+    /** Block-style YAML as people write it: no '---' line, quotes only where YAML needs them. */
+    private static final com.fasterxml.jackson.dataformat.yaml.YAMLMapper YAML = com.fasterxml.jackson.dataformat.yaml.YAMLMapper.builder()
+            .disable(com.fasterxml.jackson.dataformat.yaml.YAMLGenerator.Feature.WRITE_DOC_START_MARKER)
+            .enable(com.fasterxml.jackson.dataformat.yaml.YAMLGenerator.Feature.MINIMIZE_QUOTES)
+            // a string that looks like a number stays a string (without this, "8" came back as 8)
+            .enable(com.fasterxml.jackson.dataformat.yaml.YAMLGenerator.Feature.ALWAYS_QUOTE_NUMBERS_AS_STRINGS)
+            .enable(com.fasterxml.jackson.databind.DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
+            .build();
+
+    /** The old hand-written emitter, kept for reference; the comparison uses the YAML library above. */
     public static String toYaml(Object v) {
         StringBuilder sb = new StringBuilder(512);
         emitYaml(v, 0, sb, false);

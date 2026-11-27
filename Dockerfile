@@ -7,7 +7,7 @@ FROM eclipse-temurin:17-jre-alpine
 
 LABEL org.opencontainers.image.title="JDogo Playground & Context Studio" \
       org.opencontainers.image.description="Efficient Structured Data Serialization & Versioned AI Context Studio" \
-      org.opencontainers.image.version="2.0.0" \
+      org.opencontainers.image.version="2.1.0" \
       org.opencontainers.image.authors="JDogo Team" \
       org.opencontainers.image.licenses="Apache-2.0"
 
@@ -21,8 +21,8 @@ RUN addgroup -g 1001 jdogo && \
 WORKDIR /app
 
 # Copy executable uber-jars
-COPY jdogo-playground/target/jdogo-playground-2.0.0-SNAPSHOT.jar /app/jdogo-playground.jar
-COPY jdogo-cli/target/jdogo-cli-2.0.0-SNAPSHOT.jar /app/jdogo-cli.jar
+COPY jdogo-playground/target/jdogo-playground-2.1.0.jar /app/jdogo-playground.jar
+COPY jdogo-cli/target/jdogo-cli-2.1.0.jar /app/jdogo-cli.jar
 
 # Setup permissions
 RUN chown -R jdogo:jdogo /app
