@@ -60,7 +60,8 @@ java -jar jdogo-cli-2.1.0.jar mcp start
 <h2>In your own MCP server</h2>
 <p>Already run a Java MCP server? Compact any tool result before returning it:</p>
 <codeblock>
-var optimizer = new McpToolOptimizer(new JDogoOptimizer());
-McpToolResponse res = optimizer.optimizeToolResult("search_products", products);
+var optimizer = new McpToolOptimizer();      // or new McpToolOptimizer(JDogoOptimizer.builder().build(), true)
+McpToolResponse res = optimizer.optimize(products, Map.of("tool", "search_products"));
+// res.getContent() holds the JDogo text; the metadata adds jdogo_format and jdogo_token_count
 </codeblock>
 <p>In Python and TypeScript, wrap tool functions with <code>@jdogo_tool</code> or <code>createJDogoTool</code>; see <a href="/docs/integrations#agents-and-tools">Integrations</a>.</p>

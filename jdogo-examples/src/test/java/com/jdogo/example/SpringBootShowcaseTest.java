@@ -45,8 +45,9 @@ public class SpringBootShowcaseTest {
 
         String body = response.getBodyAsString();
         assertThat(body).startsWith("@");
-        assertThat(body).contains("PROD-001|Ultra High-Performance NVMe SSD");
-        assertThat(body).contains("PROD-002|Ergonomic Mechanical Keyboard");
+        // A 2.x document: the same text jdogo.dumps writes in Python
+        Object rows = com.jdogo.core.doc.DocCodec.decode(body);
+        assertThat(rows.toString()).contains("Ultra High-Performance NVMe SSD").contains("Ergonomic Mechanical Keyboard");
 
         // Verify compactness: JDogo body must be significantly smaller than JSON body
         HttpResponse jsonResponse = controller.getProducts("application/json");

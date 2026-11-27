@@ -1,0 +1,73 @@
+<!-- title: Schemas and Arrow -->
+<!-- description: Describe JDogo tables with versioned schemas, check that changes stay compatible, store schemas in a database, and move column batches in and out of JDogo. -->
+<h1>Schemas and Arrow</h1>
+<p class="lead">For teams that share tables between services: give each table a versioned schema, block changes that would break a reader, and move column batches without hand-written conversion.</p>
+<p>Java modules: <code>jdogo-schema</code>, <code>jdogo-schema-jdbc</code> and <code>jdogo-arrow</code>. Documents never need a schema to be read; schemas are for checking and governance.</p>
+
+<h2>Define or infer a schema</h2>
+<codeblock>
+import com.jdogo.schema.*;
+
+record Order(long id, String sku, int qty, String note) {}
+
+SchemaDefinition v1 = SchemaInference.infer(Order.class);      // fields and types from the record
+
+SchemaDefinition v2 = SchemaDefinition.builder("Order", 2)
+    .addField("id", FieldType.INT64)
+    .addField("sku", FieldType.STRING)
+    .addField("qty", FieldType.INT32)
+    .addField(new FieldDefinition.Builder("note", FieldType.STRING).optional(true).build())
+    .addField(new FieldDefinition.Builder("channel", FieldType.STRING).defaultValue("web").build())
+    .build();
+</codeblock>
+<p>Field types cover the Java scalars, <code>BIG_DECIMAL</code>, <code>BIG_INTEGER</code>, <code>UUID</code>, the <code>java.time</code> types, <code>BYTES</code>, <code>ENUM</code>, and nested <code>OBJECT</code>, <code>RECORD</code>, <code>LIST</code>, <code>SET</code> and <code>MAP</code>. Each schema has a fingerprint computed from its fields.</p>
+
+<h2>Check a change before you ship it</h2>
+<codeblock>
+var result = SchemaEvolutionValidator.validate(v1, v2, SchemaEvolutionValidator.CompatibilityMode.FULL);
+if (!result.valid()) {
+    result.violations().forEach(System.err::println);
+    // New required field 'channel' added without default value breaks BACKWARD compatibility
+}
+</codeblock>
+<table>
+  <thead><tr><th>Mode</th><th>Rejects</th></tr></thead>
+  <tbody>
+    <tr><td><code>BACKWARD</code></td><td>New required fields without a default; type changes</td></tr>
+    <tr><td><code>FORWARD</code></td><td>Removing a required field</td></tr>
+    <tr><td><code>FULL</code></td><td>Both</td></tr>
+    <tr><td><code>NONE</code></td><td>Nothing</td></tr>
+  </tbody>
+</table>
+<p>Run it in CI against the schema you have in production.</p>
+
+<h2>Registries</h2>
+<codeblock>
+SchemaRegistry registry = new InMemorySchemaRegistry();
+// or, shared by every service:
+SchemaRegistry registry = JdbcSchemaRegistry.create(dataSource);   // creates jdogo_schemas and jdogo_schema_fields
+
+registry.register(v2);
+registry.findLatest("Order");
+registry.findById(v2.getId());
+registry.findByFingerprint(v2.getFingerprint());
+</codeblock>
+<p><code>JdbcSchemaRegistry</code> uses portable SQL with bound parameters. The test suite runs it on H2; bring the driver for your database.</p>
+
+<h2>Column batches</h2>
+<p><code>ArrowColumnBatch</code> holds named int, long, double, boolean and string vectors with null masks. Copy your Apache Arrow vectors into it, or fill it from any columnar source, and write it as the same 2.x table every SDK reads.</p>
+<codeblock>
+import com.jdogo.format.arrow.*;
+
+var batch = new ArrowColumnBatch(List.of(
+    new ArrowColumnVector.IntVector("id", ids, null),
+    new ArrowColumnVector.StringVector("symbol", symbols),
+    new ArrowColumnVector.DoubleVector("price", prices, priceNulls)));
+
+var out = new StringWriter();
+ArrowJDogoBridge.exportToJDogo(batch, out);
+
+ArrowColumnBatch back = ArrowJDogoBridge.importFromJDogo(new StringReader(out.toString()),
+    List.of(Integer.class, String.class, Double.class));
+</codeblock>
+<p>Nulls stay nulls in both directions. Reading also accepts the 1.x pipe-delimited form. For pandas and polars in Python, use <code>jdogo.to_dataframe(text)</code>; see <a href="/docs/integrations#dataframes">Integrations</a>.</p>
