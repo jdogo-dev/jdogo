@@ -90,7 +90,7 @@
 
     // ---------- round trips ----------
     const ct = ev.totals.correctness;
-    const tripIds = [['jdogo', 'JDogo'], ['json', 'JSON'], ['toon', 'TOON'], ['avro', 'Avro']];
+    const tripIds = [['jdogo', 'JDogo'], ['json', 'JSON'], ['yaml', 'YAML'], ['toon', 'TOON'], ['avro', 'Avro']].filter(([k]) => ct.formats[k]?.exactRoundTrips != null);
     $('#trips').innerHTML = tripIds.map(([k, l]) => {
       const x = ct.formats[k];
       const ok = x.exactRoundTrips === ct.count;
@@ -103,6 +103,7 @@
     };
     fails('toon', 'TOON');
     fails('avro', 'Avro');
+    if (ct.failing?.yaml) fails('yaml', 'YAML'); else document.getElementById('yamlFailHead')?.parentElement.remove();
 
     // ---------- speed ----------
     const sp = ev.speed?.formats || {};

@@ -27,6 +27,7 @@ jobs:
           TAG="${GITHUB_REF_NAME#v}"
           grep -q "version = \"$TAG\"" sdk/python/pyproject.toml || { echo "pyproject.toml is not $TAG"; exit 1; }
           grep -q "\"version\": \"$TAG\"" sdk/typescript/package.json || { echo "package.json is not $TAG"; exit 1; }
+          test "$(mvn -q -B help:evaluate -Dexpression=project.version -DforceStdout)" = "$TAG" || { echo "pom.xml is not $TAG"; exit 1; }
 
       - name: Set up Python
         uses: actions/setup-python@v5

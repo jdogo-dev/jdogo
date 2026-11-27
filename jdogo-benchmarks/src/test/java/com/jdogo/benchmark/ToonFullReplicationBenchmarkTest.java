@@ -701,10 +701,10 @@ public class ToonFullReplicationBenchmarkTest {
         // Generate Markdown Document with Provenance & Integrity Standards
         String report = generateComparativeMarkdownReport(datasets, payloadMatrix, promptMatrix);
 
-        File outputFile = new File("../TOON_BENCHMARK_REPLICATION_AND_JDOGO_COMPARISON.md");
-        if (!outputFile.getParentFile().exists()) {
-            outputFile = new File("TOON_BENCHMARK_REPLICATION_AND_JDOGO_COMPARISON.md");
-        }
+        // Build output, not the repository: the archived copy lives in docs/archive/reports/, and the current
+        // TOON comparison is scripts/toon_upstream_benchmark.py on TOON's own data.
+        File outputFile = new File("target/TOON_BENCHMARK_REPLICATION_AND_JDOGO_COMPARISON.md");
+        Files.createDirectories(outputFile.toPath().getParent());
         Files.writeString(outputFile.toPath(), report);
         System.out.println("\nSUCCESS: Comparative report successfully written to: " + outputFile.getAbsolutePath());
     }

@@ -17,6 +17,20 @@
 </table>
 <p>Tokens counted with cl100k (GPT-4). TOON is JToon 2.0.9, the reference Java implementation. Every case is on the <a href="/benchmarks">benchmarks page</a>.</p>
 
+<h2>On TOON's own benchmark</h2>
+<p>TOON publishes one of its benchmark datasets as a data file: the top 100 GitHub repositories. <code>scripts/toon_upstream_benchmark.py</code> downloads it from TOON's repository at a pinned commit and counts it with the same tokenizer TOON uses (o200k). Our JSON and TOON counts reproduce TOON's published ones exactly.</p>
+<table>
+  <thead><tr><th>Top 100 GitHub repositories</th><th>Tokens</th><th>vs TOON</th></tr></thead>
+  <tbody>
+    <tr><td>JSON, pretty (TOON's figure: 15,337)</td><td>15,337</td><td>+71.6%</td></tr>
+    <tr><td>JSON, compact (11,640)</td><td>11,640</td><td>+30.2%</td></tr>
+    <tr><td>TOON (8,937)</td><td>8,937</td><td>baseline</td></tr>
+    <tr><td>CSV, TOON's figure</td><td>8,711</td><td>−2.5%</td></tr>
+    <tr><td><strong>JDogo</strong></td><td><strong>8,233</strong></td><td><strong>−7.9%</strong></td></tr>
+  </tbody>
+</table>
+<p>This dataset is flat and full of unique text, which leaves less to remove than the mixed payloads above, so the margin is smaller. JDogo still beats TOON and CSV, and decodes back exactly.</p>
+
 <h2>Where JDogo pulls ahead</h2>
 <ul>
   <li><strong>Values, not just keys.</strong> TOON removes repeated keys. JDogo also stores ids as steps, lifts shared prefixes and suffixes, writes constant columns once and uses dictionaries for repeated strings.</li>

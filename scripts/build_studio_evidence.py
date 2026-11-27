@@ -354,7 +354,7 @@ def compute_set_totals(transfer):
     a_sum = sum_set(transfer)
 
     failing = {}
-    for fid in ["toon", "avro", "jdogo", "json"]:
+    for fid in ["toon", "avro", "yaml", "jdogo", "json"]:
         failing[fid] = [
             {"id": c["id"], "title": c["title"], "group": c["group"]}
             for c in corr if c["formats"].get(fid, {}).get("roundTrip") is False
@@ -477,6 +477,8 @@ def main():
                     help="Running playground used for the 200-case transfer run (default %(default)s)")
     ap.add_argument("--skip-transfer", action="store_true", help="Keep the transfer data from the existing file")
     ap.add_argument("--summary-only", action="store_true", help="Only rewrite summary.json from the existing evidence.json")
+    ap.add_argument("--keep-speed", action="store_true",
+                    help="Re-run the 200 cases but keep the speed figures from the existing file (for a busy machine)")
     args = ap.parse_args()
     if args.summary_only:
         with open(OUT, encoding="utf-8") as f:
@@ -493,6 +495,9 @@ def main():
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f)
         transfer, speed = old.get("transfer"), old.get("speed")
+    if args.keep_speed and os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as f:
+            speed = json.load(f).get("speed")
     if transfer is None:
         print(f"Running the 200-case transfer comparison on {args.server} …")
         transfer = transfer_run(args.server)

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JDogo: half the tokens, every value back</title>
-  <meta name="description" content="JDogo writes JSON as a table: keys once, then values. Fewer prompt tokens than JSON and TOON, exact round trips, SDKs for Python, TypeScript and Java.">
+  <meta name="description" content="The token-efficient data layer for LLM apps: 53% fewer prompt tokens than JSON, exact answers with ask() and MCP, lossless in Java, Python and TypeScript.">
   <meta property="og:title" content="JDogo: half the tokens, every value back">
   <meta property="og:description" content="JDogo writes JSON as a table: keys once, then values. Fewer prompt tokens than JSON and TOON, exact round trips, SDKs for Python, TypeScript and Java.">
   <meta property="og:type" content="website">
@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/site/logo.svg">
   <link rel="preload" href="/site/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/site.css?v=4">
-  <link rel="stylesheet" href="/site/home.css?v=4">
+  <link rel="stylesheet" href="/site/site.css?v=5">
+  <link rel="stylesheet" href="/site/home.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1>Half the tokens.<br>Every value back.</h1>
-          <p class="hero-sub">JDogo writes your JSON as a table: each key once, then just values. Models read it. Your services decode it exactly. Your prompt bill shrinks.</p>
+          <p class="hero-sub">The token-efficient data layer for LLM apps. Send models half the tokens, get exact numbers back, and read every byte in Java, Python or TypeScript.</p>
           <div class="hero-actions">
           <div class="hero-cta">
             <a class="btn mark" href="/playground">Try it on your data</a>
@@ -103,6 +103,7 @@
           <h2 id="proofTitle">Smallest prompt on 60 production payloads.</h2>
           <p>Tables, nested API responses, logs, time series and agent traces. Same data, every format, one tokenizer.</p>
           <a class="text-link" href="/benchmarks">See every case</a>
+          <p class="proof-check"><b>Checked on TOON's own data.</b> We reproduce TOON's published counts token for token, and JDogo comes in 7.9% under TOON and under CSV. <a href="/docs/vs-toon#on-toon-s-own-benchmark">How</a></p>
         </div>
         <div class="bars" id="proofBars" role="img" aria-label="Total prompt tokens on the 60-case benchmark set">
           <div class="bar"><span>JSON, pretty</span><i style="--w:100%"></i><b>399,832</b></div>
@@ -206,12 +207,51 @@
       </div>
     </section>
 
+    <!-- Agents: MCP -->
+    <section class="section agents" aria-labelledby="mcpTitle">
+      <div class="wrap agents-grid">
+        <div>
+          <h2 id="mcpTitle">Give your agents exact answers.</h2>
+          <p class="lede">JDogo ships an MCP server. Claude Desktop, Cursor and any MCP client get eight tools: compress data, build prompts, summarise tables, and compute counts and totals locally instead of guessing.</p>
+          <a class="text-link" href="/docs/mcp">Set up the MCP server</a>
+        </div>
+        <div class="mcp-card">
+          <div class="pane-head"><b>claude_desktop_config.json</b><span>one entry</span></div>
+<pre>{
+  "mcpServers": {
+    "jdogo": {
+      "command": "java",
+      "args": ["-jar", "jdogo-cli-2.1.0.jar", "mcp", "start"]
+    }
+  }
+}</pre>
+          <ul class="mcp-tools" aria-label="MCP tools">
+            <li><code>jdogo_compute</code><span>exact counts, sums, averages</span></li>
+            <li><code>jdogo_prompt</code><span>the measured prompt layout</span></li>
+            <li><code>jdogo_schema_card</code><span>a table in a few hundred tokens</span></li>
+            <li><code>jdogo_compress</code> <code>jdogo_decode</code><span>lossless both ways</span></li>
+            <li><code>jdogo_tokens</code><span>exact token counts</span></li>
+            <li><code>jdogo_diff</code> <code>jdogo_patch</code><span>send only what changed</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- Code -->
     <section class="section" aria-labelledby="codeTitle">
       <div class="wrap code-grid">
         <div>
-          <h2 id="codeTitle">Two lines to switch.</h2>
-          <p class="lede">Same API shape in Python, TypeScript and Java. All three read each other's output, checked by shared test vectors and cross-language fuzzing.</p>
+          <h2 id="codeTitle">Write in one language. Read in any.</h2>
+          <p class="lede">Java, Python and TypeScript write the same format and decode each other's output exactly. Every pair is checked on every build.</p>
+          <table class="matrix" aria-label="Which SDK reads which SDK's output">
+            <thead><tr><th scope="col"><span class="visually-hidden">Written by</span></th><th scope="col">Java reads</th><th scope="col">Python reads</th><th scope="col">TypeScript reads</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Java writes</th><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Python writes</th><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">TypeScript writes</th><td>✓</td><td>✓</td><td>✓</td></tr>
+            </tbody>
+          </table>
+          <p class="matrix-note">203 shared reference vectors and thousands of fuzzed values per build, plus a <code>jdogo</code> command in all three.</p>
           <ul class="stack-list" aria-label="Integrations">
             <li>pandas</li><li>FastAPI</li><li>Flask</li><li>Express</li><li>Next.js</li><li>Vercel AI SDK</li><li>LangChain</li><li>Spring Boot</li><li>Spring AI</li><li>MCP</li><li>Jackson</li><li>llama.cpp grammars</li>
           </ul>
@@ -300,6 +340,6 @@ var r = JDogoAI.ask(<span class="s">"Total revenue?"</span>, orders, llm);</pre>
     </div>
   </footer>
 
-  <script src="/site/site.js?v=4"></script>
+  <script src="/site/site.js?v=5"></script>
 </body>
 </html>

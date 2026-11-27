@@ -1,0 +1,5 @@
+# Build context for the playground image: only the two jars and the nginx config are needed
+*
+!jdogo-playground/target/jdogo-playground-*.jar
+!jdogo-cli/target/jdogo-cli-*.jar
+!docker/

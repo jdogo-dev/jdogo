@@ -37,7 +37,7 @@ mvn -q install -DskipTests
 <dependency>
   <groupId>com.jdogo</groupId>
   <artifactId>jdogo-core</artifactId>
-  <version>2.0.0-SNAPSHOT</version>
+  <version>2.1.0</version>
 </dependency>
 </codeblock>
 <p>Add <code>jdogo-optimizer</code> (same group and version) for the prompt builder and <code>ask()</code>. Integration modules are listed under <a href="/docs/integrations">Integrations</a>.</p>
@@ -46,6 +46,6 @@ mvn -q install -DskipTests
 <p>Installing the Python or Node package also installs a <code>jdogo</code> command. The Java CLI is a single jar:</p>
 <codeblock>
 mvn -q package -pl jdogo-cli -am -DskipTests
-java -jar jdogo-cli/target/jdogo-cli-2.0.0-SNAPSHOT.jar help
+java -jar jdogo-cli/target/jdogo-cli-2.1.0.jar help
 </codeblock>
 <p>Next: <a href="/docs/quickstart">Quick start</a>.</p>

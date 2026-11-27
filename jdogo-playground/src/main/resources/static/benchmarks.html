@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/site/logo.svg">
   <link rel="preload" href="/site/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/site.css?v=4">
-  <link rel="stylesheet" href="/site/bench.css?v=4">
+  <link rel="stylesheet" href="/site/site.css?v=5">
+  <link rel="stylesheet" href="/site/bench.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@
         </div>
       </div>
       <div class="table-wrap"><table class="data" id="totTable"><caption class="visually-hidden">Totals by format</caption><tbody class="ph" aria-hidden="true"><tr><td colspan="8"><i></i></td></tr><tr><td colspan="8"><i></i></td></tr><tr><td colspan="8"><i></i></td></tr><tr><td colspan="8"><i></i></td></tr><tr><td colspan="8"><i></i></td></tr><tr><td colspan="8"><i></i></td></tr><tr><td colspan="8"><i></i></td></tr><tr><td colspan="8"><i></i></td></tr><tr><td colspan="8"><i></i></td></tr></tbody></table></div>
-      <p class="note">Tokens: cl100k (GPT-4) or o200k (GPT-4o, GPT-5 family). Gzip: deflate, default level. Round trip: decoded value deep-equals the input, key order included. YAML and XML are encoded only; the server has no parser for them.</p>
+      <p class="note">Tokens: cl100k (GPT-4) or o200k (GPT-4o, GPT-5 family). Gzip: deflate, default level. Round trip: decoded value deep-equals the input, key order included. YAML is written and read with Jackson's YAML module; XML is encoded only, the server has no XML reader.</p>
     </section>
 
     <section aria-labelledby="caseTitle">
@@ -82,6 +82,7 @@
       <div class="fails">
         <div><h3 id="toonFailHead">Where TOON changes data</h3><ul id="toonFails"></ul></div>
         <div><h3 id="avroFailHead">Where Avro changes data</h3><ul id="avroFails"></ul></div>
+        <div><h3 id="yamlFailHead">Where YAML changes data</h3><ul id="yamlFails"></ul></div>
       </div>
     </section>
 
@@ -105,7 +106,7 @@
       <div class="sec-head"><h2 id="methTitle">How it was measured</h2></div>
       <ul class="method">
         <li><strong>Cases:</strong> <code>ComparisonCases.java</code>, 60 production payloads and 140 correctness cases.</li>
-        <li><strong>Encoders:</strong> JDogo 2.1, TOON (JToon 2.0.9), Avro 1.12 with an inferred schema, Jackson for JSON, YAML and XML.</li>
+        <li><strong>Encoders:</strong> JDogo 2.1, TOON (JToon 2.0.9), Avro 1.12 with an inferred schema, Jackson for JSON and YAML (jackson-dataformat-yaml 2.16), a small writer for XML.</li>
         <li><strong>Tokens:</strong> jtokkit, the Java port of OpenAI's tiktoken.</li>
         <li><strong>Build:</strong> <code>scripts/build_studio_evidence.py</code> runs every case on a live server and writes this page's data file, <a href="/studio/evidence.json">evidence.json</a>.</li>
         <li><strong>Model runs:</strong> paid OpenRouter runs; logs in <code>review/</code>, re-scored by the same script.</li>
@@ -115,7 +116,7 @@
 
   <footer class="footer slim"><div class="wrap"><p>Disagree with a number? Run <code>scripts/build_studio_evidence.py</code> yourself, or <a href="https://github.com/khaledmos3ad/jdogo/issues">open an issue</a>.</p></div></footer>
 
-  <script src="/site/site.js?v=4"></script>
-  <script src="/site/bench.js?v=4"></script>
+  <script src="/site/site.js?v=5"></script>
+  <script src="/site/bench.js?v=5"></script>
 </body>
 </html>
