@@ -1,0 +1,43 @@
+<!-- title: RAG context -->
+<!-- description: Put more retrieved context in the same prompt budget with JDogo. -->
+<h1>RAG context</h1>
+<p class="lead">Retrieved chunks arrive as lists of records with the same metadata keys. JDogo writes those keys once, so the same budget holds more context.</p>
+
+<h2>Measured</h2>
+<table>
+  <thead><tr><th>Benchmark case</th><th>JSON</th><th>TOON</th><th>JDogo</th><th>vs JSON</th></tr></thead>
+  <tbody>
+    <tr><td>Sparse RAG chunks</td><td>836</td><td>1,064</td><td><strong>465</strong></td><td>−44%</td></tr>
+    <tr><td>RAG vector retrieval, top-K</td><td>570</td><td>611</td><td><strong>332</strong></td><td>−42%</td></tr>
+    <tr><td>RAG chunks with metadata (3 chunks)</td><td>93</td><td>79</td><td><strong>74</strong></td><td>−20%</td></tr>
+  </tbody>
+</table>
+<p>GPT-4 tokens (cl100k) for the JDogo document. The savings grow with the number of chunks: three chunks have little to share, twenty have a lot. TOON is larger than JSON on two of these because the metadata is nested or sparse.</p>
+
+<h2>How</h2>
+<codetabs>
+<tab name="Python">
+from jdogo import compress_context
+
+context = compress_context(retrieved_chunks)        # instruction + data, ready for the prompt
+prompt = f"{context}\n\nQuestion: {question}"
+</tab>
+<tab name="TypeScript">
+import { compressContext } from "jdogo";
+
+const context = compressContext(retrievedChunks);
+</tab>
+<tab name="LangChain">
+from jdogo import JDogoDocumentCompressor
+
+context = JDogoDocumentCompressor().compress_documents(docs)   # page_content + metadata as rows
+</tab>
+</codetabs>
+<p>The default layout is the one measured in live model runs: full ids and values, so the model can quote them back. Models read it about as accurately as JSON, for about half the tokens.</p>
+
+<h2>When it helps less</h2>
+<ul>
+  <li>A few long chunks of free text: the text itself dominates, and there are few keys to save.</li>
+  <li>Chunks whose metadata keys differ widely: JDogo falls back to record lines, which save less.</li>
+</ul>
+<p>Paste your own retrieval results into the <a href="/playground#explain">playground</a> to see the saving column by column.</p>

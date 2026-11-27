@@ -64,7 +64,7 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast(`Downloaded ${name}`);
   };
-  const codeBlock = (text, lang, extra = '') => `<pre class="code-out ${extra}">${lang === 'json' ? HL.json(text) : lang === 'jdogo' ? HL.jdogo(text) : esc(text)}</pre>`;
+  const codeBlock = (text, lang, extra = '') => `<pre class="code-out ${extra}" tabindex="0">${lang === 'json' ? HL.json(text) : lang === 'jdogo' ? HL.jdogo(text) : esc(text)}</pre>`;
 
   // ---------- tokenizer ----------
   let tok = store.get('jdogo-pg-tok') || 'cl100k';
@@ -126,7 +126,9 @@
       const v = JSON.parse(text);
       setStatus('ok', `${from}JSON, ${describe(v)}, ${size(bytes)}`);
     } catch {
-      setStatus('', `${from}not JSON, so it will be read as JDogo. ${size(bytes)}`);
+      const other = bytes < 300000 ? parseTabular(text) : null;
+      if (other) setStatus('ok', `${from}${other.kind}, ${describe(other.rows)}, ${size(bytes)}`);
+      else setStatus('', `${from}not JSON, CSV or NDJSON, so it will be read as JDogo. ${size(bytes)}`);
     }
   }
   let saveT, paintT;
@@ -164,6 +166,12 @@
     try {
       data = JSON.parse(text);
     } catch (jsonErr) {
+      const other = parseTabular(text);
+      if (other) {
+        parsed = { text, data: other.rows };
+        setStatus('ok', `${sampleName ? `${sampleName}: ` : ''}${other.kind}, ${describe(other.rows)}`);
+        return other.rows;
+      }
       try {
         data = await call('/api/decode', { raw: text, signal });
         setStatus('ok', `${sampleName ? `${sampleName}: ` : ''}JDogo, decoded to ${describe(data)}`);
@@ -176,6 +184,65 @@
     parsed = { text, data };
     return data;
   }
+  /** NDJSON, CSV or TSV (as pasted from a spreadsheet) as a list of rows, or null. JDogo starts with '@' or '!'. */
+  function parseTabular(text) {
+    const lines = text.replace(/\r\n?/g, '\n').split('\n').filter((l) => l.trim());
+    if (lines.length < 2 || /^[@!]/.test(lines[0])) return null;
+    if (lines.every((l) => /^\s*\{/.test(l))) {
+      try { return { kind: 'NDJSON', rows: lines.map((l) => JSON.parse(l)) }; } catch { return null; }
+    }
+    const tabs = (lines[0].match(/\t/g) || []).length, commas = (lines[0].match(/,/g) || []).length;
+    const sep = tabs > 0 && tabs >= commas ? '\t' : commas > 0 ? ',' : null;
+    if (!sep) return null;
+    const split = (line) => {
+      const out = [];
+      let cur = '', q = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (q) {
+          if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c;
+        } else if (c === '"' && cur === '') q = true;
+        else if (c === sep) { out.push(cur); cur = ''; } else cur += c;
+      }
+      out.push(cur);
+      return out;
+    };
+    const head = split(lines[0]).map((h) => h.trim());
+    if (head.some((h) => !h) || new Set(head).size !== head.length) return null;
+    const NUM = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/;
+    const cell = (v) => (v === '' ? null : v === 'true' ? true : v === 'false' ? false : NUM.test(v) && Number.isSafeInteger(Math.trunc(Number(v))) ? Number(v) : v);
+    const rows = [];
+    for (const line of lines.slice(1)) {
+      const cells = split(line);
+      if (cells.length !== head.length) return null;
+      rows.push(Object.fromEntries(head.map((h, i) => [h, cell(cells[i])])));
+    }
+    return { kind: sep === '\t' ? 'TSV' : 'CSV', rows };
+  }
+
+  // ---------- recent inputs (kept in this browser only) ----------
+  const recentSel = $('#recent');
+  const readRecent = () => { try { return JSON.parse(store.get('jdogo-pg-recent') || '[]'); } catch { return []; } };
+  function fillRecent() {
+    const list = readRecent();
+    recentSel.hidden = !list.length;
+    const when = (t) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    recentSel.innerHTML = '<option value="">Recent…</option>' + list.map((r, i) => `<option value="${i}">${esc(r.name)} (${size(r.size)}, ${when(r.at)})</option>`).join('');
+  }
+  function rememberInput() {
+    const text = input.value;
+    if (!text.trim() || text.length > 100000) return;
+    const list = readRecent().filter((r) => r.text !== text);
+    list.unshift({ name: sampleName || 'Your data', text, size: new Blob([text]).size, at: Date.now() });
+    store.set('jdogo-pg-recent', JSON.stringify(list.slice(0, 10)));
+    fillRecent();
+  }
+  recentSel.addEventListener('change', () => {
+    const r = readRecent()[Number(recentSel.value)];
+    recentSel.value = '';
+    if (r) { setInput(r.text, r.name); toast(`Loaded ${r.name}`); runTool(); }
+  });
+
   function setInput(text, name = null) {
     input.value = text;
     sampleName = name;
@@ -384,7 +451,10 @@
     startLoading(tool, job);
     try {
       await r(job);
-      if (job.live()) markDone(tool, performance.now() - job.t0);
+      if (job.live()) {
+        markDone(tool, performance.now() - job.t0);
+        if (tool !== 'decode' && tool !== 'tests') rememberInput();
+      }
     } catch (e) {
       if (e.name !== 'AbortError' && job.live()) showError(tool, e, { auto: opts.auto, job });
     } finally {
@@ -393,8 +463,22 @@
     }
   }
   $$('[data-run]').forEach((b) => b.addEventListener('click', () => runTool(b.dataset.run)));
+  const focusBtn = $('#focusBtn');
+  const setFocus = (on) => {
+    document.body.classList.toggle('focus', on);
+    focusBtn.setAttribute('aria-pressed', String(on));
+    store.set('jdogo-pg-focus', on ? '1' : '');
+  };
+  focusBtn.addEventListener('click', () => setFocus(!document.body.classList.contains('focus')));
+  if (store.get('jdogo-pg-focus')) setFocus(true);
+  $('#keysBtn').addEventListener('click', () => $('#keysDlg').showModal());
   addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runTool(); }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runTool(); return; }
+    if (e.altKey && /^[1-9]$/.test(e.key) && TOOLS[Number(e.key) - 1]) { e.preventDefault(); showTool(TOOLS[Number(e.key) - 1]); return; }
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === '?') { e.preventDefault(); $('#keysDlg').showModal(); }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); setFocus(!document.body.classList.contains('focus')); }
   });
 
   // ---------- Compare ----------
@@ -425,7 +509,7 @@
         <div><b class="${pct(jd?.[k], tn?.[k]) <= 0 ? 'good' : 'bad'}">${signed(pct(jd?.[k], tn?.[k]))}</b><span>vs TOON (${n(tn?.[k])})</span></div>
         <div><b>${jd?.lossless && jd?.orderKept ? 'Exact' : 'Changed'}</b><span>JDogo round trip</span></div>
       </div>
-      <div class="table-scroll"><table class="ftable" aria-label="All formats">
+      <div class="table-scroll" tabindex="0"><table class="ftable" aria-label="All formats">
         <thead><tr><th>Format</th><th>${tokName()}</th><th>vs JSON</th><th>Bytes</th><th>Gzipped</th><th>Round trip</th><th>Encode</th><th>Decode</th></tr></thead>
         <tbody>${rows.map((f) => `<tr class="${f.id === 'jdogo' ? 'jd' : ''}" data-f="${esc(f.id)}" tabindex="0" aria-selected="${f.id === selectedFormat}">
           <td>${esc(LABEL[f.id] || f.label)}</td>
@@ -436,7 +520,10 @@
           <td>${f.decodeMeasured === false ? '—' : f.decodeUs != null ? `${f.decodeUs.toFixed(0)} µs` : '—'}</td></tr>`).join('')}</tbody>
       </table></div>
       <p class="note">Timings are short single-request runs on a shared server: a rough guide, not a benchmark. Select a row to put that format next to JSON.</p>
+      <p class="export-row"><button class="btn-q" data-md>Copy as Markdown</button><button class="btn-q" data-png>Download PNG</button></p>
       <div class="preview" id="preview"></div>`;
+    $('#compareOut [data-md]').addEventListener('click', () => copyText(compareMarkdown(r, rows), 'Markdown copied'));
+    $('#compareOut [data-png]').addEventListener('click', () => comparePng(r, rows));
     $$('#compareOut tbody tr').forEach((tr) => {
       const pick = () => {
         selectedFormat = tr.dataset.f;
@@ -449,6 +536,58 @@
     });
     showPreview(r);
   }
+  function compareRows(r, rows) {
+    const k = tokKey();
+    const js = r.formats.find((f) => f.id === 'json');
+    return rows.map((f) => [LABEL[f.id] || f.label, n(f[k]), f.id === 'json' ? 'baseline' : signed(pct(f[k], js?.[k])), size(f.bytes), size(f.gzipBytes),
+      f.decodeMeasured === false ? 'not measured' : f.lossless && f.orderKept ? 'exact' : 'changed']);
+  }
+  function compareMarkdown(r, rows) {
+    const head = ['Format', tokName(), 'vs JSON', 'Bytes', 'Gzipped', 'Round trip'];
+    const name = sampleName || 'Your data';
+    return `### JDogo comparison: ${name}\n\n| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n`
+      + compareRows(r, rows).map((c) => `| ${c.join(' | ')} |`).join('\n')
+      + `\n\nMeasured ${new Date().toISOString().slice(0, 10)} in the JDogo playground.\n`;
+  }
+  function comparePng(r, rows) {
+    const css = getComputedStyle(document.documentElement);
+    const v = (name) => css.getPropertyValue(name).trim();
+    const data = compareRows(r, rows);
+    const W = 1200, rowH = 44, top = 150, H = top + rowH * (data.length + 1) + 70;
+    const cv = document.createElement('canvas');
+    const dpr = 2;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const g = cv.getContext('2d');
+    g.scale(dpr, dpr);
+    g.fillStyle = v('--paper'); g.fillRect(0, 0, W, H);
+    g.fillStyle = v('--ink'); g.font = '700 34px "Bricolage Grotesque", sans-serif';
+    g.fillText(`JDogo comparison: ${sampleName || 'Your data'}`.slice(0, 60), 48, 72);
+    g.fillStyle = v('--ink-3'); g.font = '400 18px "Bricolage Grotesque", sans-serif';
+    g.fillText(`${tokName()}, measured ${new Date().toISOString().slice(0, 10)} in the JDogo playground`, 48, 108);
+    const cols = [48, 330, 520, 690, 850, 1010];
+    const head = ['Format', tokName(), 'vs JSON', 'Bytes', 'Gzipped', 'Round trip'];
+    g.font = '600 16px "Bricolage Grotesque", sans-serif';
+    g.fillStyle = v('--ink-3');
+    head.forEach((h, i) => g.fillText(h, cols[i], top));
+    data.forEach((c, ri) => {
+      const y = top + rowH * (ri + 1);
+      if (rows[ri].id === 'jdogo') { g.fillStyle = v('--mark-soft'); g.fillRect(36, y - 28, W - 72, rowH - 4); }
+      g.font = `${rows[ri].id === 'jdogo' ? 700 : 400} 18px "Bricolage Grotesque", sans-serif`;
+      c.forEach((t, i) => {
+        g.fillStyle = i === 2 && t.startsWith('−') ? v('--ok') : i === 2 && t.startsWith('+') ? v('--waste') : v('--ink');
+        g.fillText(t, cols[i], y);
+      });
+    });
+    cv.toBlob((b) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = 'jdogo-comparison.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('Downloaded jdogo-comparison.png');
+    });
+  }
+
   function showPreview(r) {
     const by = Object.fromEntries(r.formats.map((f) => [f.id, f]));
     const f = by[selectedFormat] || by.jdogo;
@@ -471,6 +610,181 @@
       runTool('encode');
     });
   }
+
+  // ---------- Explain: a linked JSON <-> JDogo view and what each column costs ----------
+  OUT.explain = '#explainOut';
+  VERB.explain = 'Explaining';
+  DONE.explain = 'Explanation ready';
+  const SHOW_ROWS = 40;
+  let explainOff = [];
+
+  /** Split on a separator at depth 0, outside quotes: header fields, row cells. */
+  function splitTop(line, sep) {
+    const out = [];
+    let cur = '', depth = 0, q = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (q) {
+        cur += c;
+        if (c === '\\') { cur += line[++i] ?? ''; continue; }
+        if (c === '"') q = false;
+        continue;
+      }
+      if (c === '"') { q = true; cur += c; continue; }
+      if (c === '[' || c === '{' || c === '(') depth++;
+      if (c === ']' || c === '}' || c === ')') depth--;
+      if (c === sep && depth === 0) { out.push(cur); cur = ''; continue; }
+      cur += c;
+    }
+    out.push(cur);
+    return out;
+  }
+  /** One header field: its name and what its form means. */
+  function parseField(spec) {
+    let name, i;
+    if (spec[0] === '"') {
+      let j = 1;
+      while (j < spec.length && spec[j] !== '"') j += spec[j] === '\\' ? 2 : 1;
+      name = JSON.parse(spec.slice(0, j + 1));
+      i = j + 1;
+    } else {
+      i = spec.search(/[+^$=@?{[]/);
+      if (i < 0) i = spec.length;
+      name = spec.slice(0, i);
+    }
+    const form = spec.slice(i);
+    const f = { name, spec, form, kind: 'plain' };
+    if (!form) return f;
+    if (form[0] === '{' || form[0] === '[' || form[0] === '?') f.kind = 'nested';
+    else if (form[0] === '=') { f.kind = 'const'; f.constText = form.slice(1); }
+    else if (form[0] === '@') { f.kind = 'dict'; f.dict = splitTop(form.slice(1), ';'); }
+    else if (form === '+') f.kind = 'delta';
+    else {
+      f.kind = 'affix';
+      const read = (t) => (t[0] === '"' ? JSON.parse(t.match(/^"(?:[^"\\]|\\.)*"/)[0]) : t.split(/[$^+]/)[0]);
+      const pm = form.match(/\^("(?:[^"\\]|\\.)*"|[^$+]*)/);
+      const sm = form.match(/\$("(?:[^"\\]|\\.)*"|[^^+]*)/);
+      if (pm) f.prefix = read(pm[1]);
+      if (sm) f.suffix = read(sm[1]);
+      f.step = form.endsWith('+');
+    }
+    return f;
+  }
+  const FORM_TEXT = {
+    plain: () => 'written as is',
+    delta: () => 'whole numbers stored as the step from the row above',
+    const: (f) => `the same value in every row, written once: ${f.constText}`,
+    dict: (f) => `a dictionary of ${f.dict.length} values; each cell is an index`,
+    affix: (f) => [f.prefix != null && `shared prefix "${f.prefix}"`, f.suffix != null && `shared suffix "${f.suffix}"`, f.step && 'the rest stored as a step'].filter(Boolean).join(', '),
+  };
+  function cellMeaning(f, cell, r) {
+    if (cell === '') return 'empty: the field is missing from this row';
+    if (cell === '~') return '~ means null';
+    if (cell === '^') return '^ means the same value as the row above';
+    if (f.kind === 'delta') return r === 0 ? 'the first value' : `the step from the row above (+${cell})`;
+    if (f.kind === 'dict') return `entry ${cell} of the dictionary`;
+    if (f.kind === 'affix') return `${f.prefix != null ? `"${f.prefix}" + ` : ''}${f.step && r > 0 ? `step ${cell}` : cell}${f.suffix != null ? ` + "${f.suffix}"` : ''}`;
+    return 'written as is';
+  }
+
+  runners.explain = async (job) => {
+    const out = $('#explainOut');
+    const data = await getData(job.signal);
+    if (!Array.isArray(data) || !data.length || !data.every((x) => x && typeof x === 'object' && !Array.isArray(x))) {
+      throw new ServerError('Explain works on tables: a JSON list of objects. Load a table sample, or use Compare for other data.', 0, null);
+    }
+    const enc = await call('/api/encode', { json: { data, mode: 'compact' }, signal: job.signal });
+    const lines = enc.text.split('\n');
+    if (!lines[0].startsWith('@') || /^@(=|\{\}|\[\]|:)/.test(lines[0])) {
+      throw new ServerError('This data is not written as a table, so there are no columns to explain. Compare shows how it is written.', 0, null);
+    }
+    const fields = splitTop(lines[0].slice(1), ',').map(parseField);
+    if (fields.some((f) => f.kind === 'nested')) {
+      throw new ServerError('This table has nested columns (objects or lists inside rows). Explain covers flat tables; Compare and Encode show nested ones.', 0, null);
+    }
+    const cellFields = fields.filter((f) => f.kind !== 'const');
+    const rows = lines.slice(1).map((l) => splitTop(l, ','));
+    // What each column costs: its keys and values in JSON, against its header entry and cells in JDogo
+    const texts = [];
+    fields.forEach((f) => {
+      texts.push(data.filter((row) => f.name in row).map((row) => `${JSON.stringify(f.name)}:${JSON.stringify(row[f.name])}`).join(','));
+      const ci = cellFields.indexOf(f);
+      texts.push(ci < 0 ? f.spec : [f.spec, ...rows.map((cells) => cells[ci] ?? '')].join(','));
+    });
+    const { tokens: counts } = await call('/api/tokens/batch', { json: { texts, encoding: tok }, signal: job.signal });
+    if (!job.live()) return;
+    const cost = fields.map((f, i) => ({ f, json: counts[2 * i], jd: counts[2 * i + 1] }));
+    const shown = Math.min(SHOW_ROWS, data.length);
+
+    const jsonHtml = data.slice(0, shown).map((row, r) => '{' + Object.keys(row).map((k) => {
+      const c = fields.findIndex((f) => f.name === k);
+      return `<span class="xk" data-c="${c}">${esc(JSON.stringify(k))}</span>:<span class="xv" data-r="${r}" data-c="${c}">${esc(JSON.stringify(row[k]))}</span>`;
+    }).join(',') + '}').join(',\n');
+    const head = '@' + fields.map((f, c) => `<span class="xf" data-c="${c}" tabindex="0">${esc(f.spec)}</span>`).join(',');
+    const body = rows.slice(0, shown).map((cells, r) => cells.map((cell, ci) => {
+      const c = fields.indexOf(cellFields[ci]);
+      return `<span class="xc" data-r="${r}" data-c="${c}" tabindex="${r === 0 && ci === 0 ? 0 : -1}">${esc(cell) || '&#8203;'}</span>`;
+    }).join(',')).join('\n');
+    const maxJ = Math.max(...cost.map((x) => x.json), 1);
+    const sorted = [...cost].sort((a, b) => (b.json - b.jd) - (a.json - a.jd));
+    out.innerHTML = `
+      <p class="x-caption" id="xCaption" aria-live="polite">Point at a cell or a column name.</p>
+      <div class="pv-grid x-grid">
+        <div class="pv"><div class="preview-head"><h3>JSON</h3><span class="muted">${n(enc[tok === 'cl100k' ? 'jsonTokensCl100k' : 'jsonTokensO200k'])} tokens</span></div><pre class="code-out" id="xJson" tabindex="0">${jsonHtml}${data.length > shown ? '\n…' : ''}</pre></div>
+        <div class="pv"><div class="preview-head"><h3>JDogo</h3><span class="muted">${n(enc[tokKey()])} tokens</span></div><pre class="code-out" id="xJd" tabindex="0">${head}\n${body}${rows.length > shown ? '\n…' : ''}</pre></div>
+      </div>
+      ${data.length > shown ? `<p class="note">Showing the first ${shown} of ${n(data.length)} rows. Column costs below cover all of them.</p>` : ''}
+      <h3 class="x-h">Where the tokens go, by column</h3>
+      <div class="x-costs" role="list">${sorted.map(({ f, json, jd }) => `
+        <div class="x-cost" role="listitem" data-c="${fields.indexOf(f)}">
+          <span class="x-name">${esc(f.name)}<small>${esc(FORM_TEXT[f.kind](f))}</small></span>
+          <span class="x-bars"><i class="j" style="width:${(json / maxJ * 100).toFixed(1)}%"></i><i class="d" style="width:${(jd / maxJ * 100).toFixed(1)}%"></i></span>
+          <span class="x-num">${n(json)} → <b>${n(jd)}</b><small class="${jd <= json ? 'good' : 'bad'}">${signed(pct(jd, json))}</small></span>
+        </div>`).join('')}</div>
+      <p class="note">Grey: the column in JSON (its key repeated in every row, plus values). Yellow: the same column in JDogo (named once, plus cells). ${tokName()}.</p>`;
+
+    const cap = $('#xCaption');
+    const mark = (sel) => {
+      $$('#explainOut .on').forEach((e) => e.classList.remove('on'));
+      $$(sel, out).forEach((e) => e.classList.add('on'));
+    };
+    const showCell = (el) => {
+      const r = +el.dataset.r, c = +el.dataset.c, f = fields[c];
+      mark(`[data-r="${r}"][data-c="${c}"], .xf[data-c="${c}"]`);
+      const v = data[r]?.[f.name];
+      cap.innerHTML = `<b>${esc(f.name)}</b>, row ${r + 1}: <code>${esc(el.textContent.replace(/​/g, ''))}</code> is ${esc(cellMeaning(f, el.textContent.replace(/​/g, ''), r))}, so the value is <code>${esc(f.name in (data[r] || {}) ? JSON.stringify(v) : '(missing)')}</code>.`;
+    };
+    const showField = (el) => {
+      const c = +el.dataset.c, f = fields[c], x = cost[c];
+      mark(`.xk[data-c="${c}"], .xv[data-c="${c}"], .xc[data-c="${c}"], .xf[data-c="${c}"], .x-cost[data-c="${c}"]`);
+      const count = data.filter((row) => f.name in row).length;
+      cap.innerHTML = `<b>${esc(f.name)}</b>: named once instead of ${n(count)} times; ${esc(FORM_TEXT[f.kind](f))}. ${n(x.json)} tokens in JSON, ${n(x.jd)} in JDogo.`;
+    };
+    // One set of listeners per run: remove the previous run's, or they would pile up on the same element
+    explainOff.forEach(([t, h]) => out.removeEventListener(t, h));
+    explainOff = [];
+    const on = (t, h) => { out.addEventListener(t, h); explainOff.push([t, h]); };
+    on('mouseover', (e) => {
+      const el = e.target.closest('.xc, .xv, .xf, .xk, .x-cost');
+      if (!el) return;
+      if (el.matches('.xc, .xv')) showCell($(`.xc[data-r="${el.dataset.r}"][data-c="${el.dataset.c}"]`, out) || el);
+      else showField(el);
+    });
+    on('focusin', (e) => {
+      if (e.target.matches('.xc')) showCell(e.target);
+      else if (e.target.matches('.xf')) showField(e.target);
+    });
+    on('keydown', (e) => {
+      const el = e.target;
+      if (!el.matches('.xc')) return;
+      const r = +el.dataset.r, c = +el.dataset.c;
+      const ci = cellFields.indexOf(fields[c]);
+      const go = { ArrowRight: [r, ci + 1], ArrowLeft: [r, ci - 1], ArrowDown: [r + 1, ci], ArrowUp: [r - 1, ci] }[e.key];
+      if (!go) return;
+      const t = cellFields[go[1]] && $(`.xc[data-r="${go[0]}"][data-c="${fields.indexOf(cellFields[go[1]])}"]`, out);
+      if (t) { e.preventDefault(); el.tabIndex = -1; t.tabIndex = 0; t.focus(); }
+    });
+  };
 
   // ---------- Encode ----------
   const setSeg = (sel, key, val) => $$(`${sel} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === val)));
@@ -730,7 +1044,7 @@
       </div>
       <table class="ftable"><thead><tr><th>Format</th><th>${tokName()} per request</th><th>Per month</th><th>vs JSON</th></tr></thead><tbody>
       ${ids.filter((id) => by[id]).map((id) => `<tr class="${id === 'jdogo' ? 'jd' : ''}"><td>${LABEL[id]}</td><td>${n(by[id][k])}</td><td>${usd(cost(id))}</td><td class="${cost(id) - base <= 0 ? 'good' : 'bad'}">${id === 'json' ? 'baseline' : `${cost(id) - base <= 0 ? '−' : '+'}${usd(Math.abs(cost(id) - base))}`}</td></tr>`).join('')}
-      </tbody></table><p class="note">Input tokens only, for this exact payload, at your price. Output tokens and prompt caching are not included.</p>`;
+      </tbody></table><p class="note">Input tokens only, for this exact payload, at your price. Output tokens and prompt caching are not included.${priceNote}</p>`;
   }
   runners.cost = async (job) => {
     if (!last.compare || last.compareText !== input.value) {
@@ -742,7 +1056,19 @@
     }
     renderCost();
   };
-  ['#cPrice', '#cCalls'].forEach((s) => $(s).addEventListener('input', () => { if (last.compare) renderCost(); }));
+  ['#cPrice', '#cCalls'].forEach((s) => $(s).addEventListener('input', () => { if (s === '#cPrice') $('#cModel').value = ''; if (last.compare) renderCost(); }));
+  let priceNote = '';
+  fetch('/studio/summary.json').then((x) => x.json()).then((sm) => {
+    const prices = Object.entries(sm.prices || {}).sort((a, b) => a[1].inputPer1M - b[1].inputPer1M);
+    if (!prices.length) return;
+    $('#cModel').innerHTML = '<option value="">Custom price</option>' + prices.map(([id, p]) => `<option value="${esc(String(p.inputPer1M))}">${esc(p.name)}: $${p.inputPer1M}</option>`).join('');
+    const d = sm.runDates?.reading;
+    priceNote = d ? ` Model prices: list prices recorded for our model runs, ${d.from} to ${sm.runDates?.E8?.to || d.to}.` : '';
+  }).catch(() => { /* custom price still works */ });
+  $('#cModel').addEventListener('change', () => {
+    if ($('#cModel').value) $('#cPrice').value = $('#cModel').value;
+    if (last.compare) renderCost();
+  });
   onShow.cost = () => { if (last.compare && last.compareText === input.value) renderCost(); };
 
   // ---------- Grammar ----------
@@ -766,7 +1092,7 @@
     const names = Object.keys(r.columns || {});
     const out = $('#columnsOut');
     out.innerHTML = `<div class="stats"><span><b class="big">${n(r.rowCount)}</b> rows</span><span><b>${n(r.columnCount)}</b> columns</span><span class="act"><button class="btn-q" data-c>Copy as JSON</button></span></div>
-      <div class="table-scroll"><table class="cols"><thead><tr><th>Column</th><th>Type</th><th>First values</th></tr></thead><tbody>
+      <div class="table-scroll" tabindex="0"><table class="cols"><thead><tr><th>Column</th><th>Type</th><th>First values</th></tr></thead><tbody>
       ${names.map((c) => `<tr><td><b>${esc(c)}</b></td><td>${esc(r.types?.[c] || '')}</td><td class="vals">${esc(r.columns[c].slice(0, 8).map((v) => (v === null ? 'null' : typeof v === 'object' ? JSON.stringify(v) : String(v))).join(', '))}</td></tr>`).join('')}
       </tbody></table></div><p class="note">Read with <code>JDogoColumnarReader</code>: one array per column, ready for analytics.</p>`;
     $('[data-c]', out).addEventListener('click', () => copyText(JSON.stringify(r.columns, null, 2)));
@@ -835,6 +1161,7 @@
 
   // ---------- start ----------
   setTok(tok);
+  fillRecent();
   paintEditor();
   checkInput();
   applyHash().then(async ({ tool, sampleId, hasData }) => {

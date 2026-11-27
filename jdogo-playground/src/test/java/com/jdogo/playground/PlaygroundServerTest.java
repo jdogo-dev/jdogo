@@ -474,4 +474,16 @@ class PlaygroundServerTest {
         PlaygroundServer.RateLimitingFilter.sweep(System.currentTimeMillis() + 3_600_000L);
         assertThat(PlaygroundServer.RateLimitingFilter.trackedClients()).isZero();
     }
+
+    @Test
+    void testTokenBatchCountsEachTextInOrder() throws Exception {
+        HttpResponse<String> resp = post("/api/tokens/batch", "{\"texts\":[\"hello world\",\"\",\"@id,name\\n1,Ada\"],\"encoding\":\"o200k\"}");
+        assertThat(resp.statusCode()).isEqualTo(200);
+        com.fasterxml.jackson.databind.JsonNode tokens = new com.fasterxml.jackson.databind.ObjectMapper().readTree(resp.body()).get("tokens");
+        assertThat(tokens.size()).isEqualTo(3);
+        assertThat(tokens.get(0).asInt()).isEqualTo(2);
+        assertThat(tokens.get(1).asInt()).isZero();
+        assertThat(tokens.get(2).asInt()).isPositive();
+        assertThat(post("/api/tokens/batch", "{\"texts\":\"nope\"}").statusCode()).isEqualTo(400);
+    }
 }

@@ -5,6 +5,12 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### UI plan, phases 1 to 4 (2026-11-27, third round)
+- **Explain** (new playground tool): JDogo and JSON side by side and linked. Point at a cell to see the value it stands for, or at a column to see what it saves; per-column token costs for the whole table. `POST /api/tokens/batch` counts many texts in one request.
+- **Editable home-page demo**, **Open in playground** on every docs data sample, **CSV, TSV and NDJSON** input (paste from a spreadsheet), **recent inputs**, **Copy as Markdown** and **Download PNG** for comparisons, **model price presets** (the list prices recorded for our runs, with dates), **focus mode** (F) and a **shortcut sheet** (?).
+- **Docs**: four use-case pages with measured figures, a step-through of the format where every step is a valid document, **Copy as Markdown** on every page, a version label, and a social card per page (built by `scripts/build_docs_site.py` with the site's fonts, kept in `scripts/assets/fonts`).
+- **Quality gates** (`scripts/qa_site.py`, in CI): axe-core accessibility on 11 pages in light and dark, every playground tool end to end, page-weight budgets, and local visual snapshots at three widths. They found, and this round fixed: two colour pairs under 4.5:1 (red keys on light red, green figures on a selected row), scrollable code blocks and tables that keyboards could not reach, and footer links shown only by colour.
+
 ### Production pass (2026-11-27, second round)
 - **Version 2.1.0 everywhere**: Java modules, CLI and MCP server version strings, Docker labels, Kubernetes image tags and docs. The release workflow also checks the pom version against the tag.
 - **Affix cells were misread in all three SDKs (Java too)**: a prefix or suffix column whose remaining text started with `~` or was `^` was written bare and read back as null or as "same as above". Those cells are now quoted. The fuzzer now generates shared prefixes and suffixes with marker characters and constant lists and objects, which found this.
