@@ -1,0 +1,51 @@
+<!-- title: Install -->
+<!-- description: Install the JDogo SDK for Python, TypeScript and Node, or Java. -->
+<h1>Install</h1>
+<p class="lead">One package per language. Python and TypeScript have no runtime dependencies.</p>
+
+<div class="callout">
+  <p><strong>Before the 2.1.0 release:</strong> the packages are not on PyPI, npm or Maven Central yet. Install from a clone of the repository as shown below.</p>
+</div>
+
+<codeblock>
+git clone https://github.com/khaledmos3ad/jdogo.git
+cd jdogo
+</codeblock>
+
+<h2>Python</h2>
+<p>Needs Python 3.9 or newer. pandas is optional and only used by the DataFrame helpers.</p>
+<codeblock>
+pip install ./sdk/python
+python -c "import jdogo; print(jdogo.__version__)"
+</codeblock>
+
+<h2>TypeScript and Node</h2>
+<p>Works in Node and in bundlers. Ships with type definitions.</p>
+<codeblock>
+npm install ./sdk/typescript
+</codeblock>
+<codeblock>
+import { stringify, parse } from "jdogo";
+</codeblock>
+
+<h2>Java</h2>
+<p>Needs Java 17 or newer and Maven. Build once to put the modules in your local Maven repository.</p>
+<codeblock>
+mvn -q install -DskipTests
+</codeblock>
+<codeblock>
+<dependency>
+  <groupId>com.jdogo</groupId>
+  <artifactId>jdogo-core</artifactId>
+  <version>2.0.0-SNAPSHOT</version>
+</dependency>
+</codeblock>
+<p>Add <code>jdogo-optimizer</code> (same group and version) for the prompt builder and <code>ask()</code>. Integration modules are listed under <a href="/docs/integrations">Integrations</a>.</p>
+
+<h2>Command line</h2>
+<p>Installing the Python or Node package also installs a <code>jdogo</code> command. The Java CLI is a single jar:</p>
+<codeblock>
+mvn -q package -pl jdogo-cli -am -DskipTests
+java -jar jdogo-cli/target/jdogo-cli-2.0.0-SNAPSHOT.jar help
+</codeblock>
+<p>Next: <a href="/docs/quickstart">Quick start</a>.</p>

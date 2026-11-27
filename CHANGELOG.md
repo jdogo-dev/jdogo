@@ -5,6 +5,29 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added: website, documentation and a new playground
+- **The playground server now hosts the whole website**: home page (`/`), documentation (`/docs/`, 14 pages), benchmarks (`/benchmarks`) and the playground (`/playground`). Paths without an extension serve the matching page, unknown pages get the 404 page; static files are sent with `Cache-Control: no-cache` and are not rate limited (only `/api/` is).
+- **Playground** rebuilt as a workbench: one input (JSON or JDogo, paste, open or drop a file, 65 samples) and eleven tools: Compare (ten formats, either tokenizer), Encode (compact, readable, typed, token view, copy, download), Decode, Ask (try a model reply against `ask()` routing, or replay recorded model runs), Query, Prompt, Diff, Cost, Grammar, Columns and Tests. Ctrl+Enter runs the current tool.
+- `POST /api/encode`: the exact text the SDKs write for a mode, with token counts and sizes next to minified JSON's.
+- **Playground controls and feedback**: syntax highlighting and line numbers in the editor, a resizable divider, JSON next to the chosen format in Compare, share links (`#tool&s=sample` or the data itself as JDogo), a first-visit guide, and loading states: a progress bar, the previous result dimmed, an elapsed-time counter on the run button, cancellation of superseded requests, and an automatic retry after 429 or 503.
+- **Docs search** (Ctrl+K or `/`) over every section, highlighted JDogo and JSON samples, a 404 page, social preview images, and two new pages: JDogo vs TOON, and release notes.
+- **No third-party requests**: the two fonts are served from the site (SIL Open Font License), and the content-security policy allows only the site itself. The home page reads a 3 KB `studio/summary.json` instead of the 555 KB evidence file.
+- Light-mode muted text now meets 4.5:1 contrast everywhere; the playground's tabs name their panels, and the editor can be left with Esc then Tab.
+- **Docs** are written in `docs/site/*.html` and built into the server by `scripts/build_docs_site.py` (`--check` fails when a page is out of date).
+- `scripts/studio_smoke_test.py` now checks every page, the figures against `evidence.json`, the playground's first comparison and 375px rendering (39 checks).
+- Java's `DocCodec` encoders refuse values nested deeper than 64 levels, like Python and TypeScript.
+- Playground deployment: nginx reverse proxy in `docker-compose.yml` (rate limit, gzip, security headers), request logging and a per-client API rate limit in the server, and a Content-Security-Policy on pages.
+
+### Fixed
+- **Python and TypeScript wrote a prefix containing `$` without quotes**, so `$US-PAY-alpha` decoded as `alphaUS-PAY-` with no error. Prefixes and suffixes with `+ $ ^` are now quoted, as Java and the spec do. Regression tests in both SDKs.
+- **Python and TypeScript encoders closed most of the size gap with Java**: they now hoist shared suffixes (`email$@company.internal`) and constant lists and objects (`actions=[s3:Get,s3:Put]`). On the 203 shared vectors their output was up to 2.9 times Java's on six payloads; now none is more than 5% larger, and in total Python writes 10.1% and TypeScript 7.6% fewer bytes than Java. Decoders give each row its own copy of a constant list or object.
+- **The playground's per-client rate limit could be bypassed**: it trusted `X-Forwarded-For` from anyone, and kept every address it ever saw. Forwarding headers now count only from trusted proxies (`JDOGO_TRUSTED_PROXIES`), idle clients are dropped, and 429 responses carry `Retry-After`. `docker-compose.yml` trusts the nginx container; nginx no longer sends duplicate security headers or overrides the app's caching.
+- **Java's depth check ran two or three times per encode.** It now runs once per call, which took about 15% off encoding a 20,000-row table; the engine's own `maxDepth` now applies when it is above 64.
+- `scripts/load_test_compare.py` counts 429 as rate limited, not as an error.
+- **The `jdogo compact` command (Python and Node) wrote the 1.x format** after `dumps` / `stringify` moved to 2.x. It now writes the 2.x document by default, with `-m readable|typed|v1` and `-r`; `decode` and `stats` read and measure 2.x.
+- **The HTTP middleware (FastAPI, Flask, Express, Next.js helpers) sent and expected 1.x bodies.** `format_jdogo_body` / `formatJDogoBody` now write the 2.x document (`mode="v1"` keeps 1.x for old clients), and request bodies are read as 2.x with a 1.x fallback.
+- **Grammars were wrong for anything but flat tables.** The playground split the header on commas, so nested columns, constants and dictionaries gave the wrong number of cells; it now builds from the plain table form and returns the generic grammar (`kind: "generic"`) when a column-exact one is impossible. The Python and Node `jdogo gbnf` commands wrote `|`-separated (1.x) rows, and the Node one a literal `" | "`; both now describe 2.x rows.
+
 ### Changed (wire format of the convenience API)
 - **Python `dumps` / `loads` and TypeScript `stringify` / `parse` now use the document format**, the same text as `doc_encode` / `docEncode` and Java's `DocCodec.encode`. Before, they wrote the older 1.x pipe-delimited format, a different format from Java's compact mode that round-tripped only 155 of the 203 conformance vectors. Now all 203 round-trip in Python, and every JS-exact vector in TypeScript. Python and TypeScript SDK versions are now 2.1.0.
 - **Reading old text still works.** `loads` / `parse` read typed text, then document text, and fall back to the 1.x reader when the text is not a valid document. Of the 203 vectors written in the 1.x format, 202 load exactly as before; the one exception (`pg_e_backslash_hell`, control characters) was already lossy in 1.x.

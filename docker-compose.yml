@@ -8,19 +8,41 @@
 version: '3.8'
 
 services:
+  proxy:
+    image: nginx:alpine
+    container_name: jdogo-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      playground:
+        condition: service_healthy
+    networks:
+      - jdogo-network
+
   playground:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: jdogo-playground
     restart: unless-stopped
-    ports:
-      - "8090:8090"
+    expose:
+      - "8090"
     environment:
       - PORT=8090
       - REDIS_HOST=redis
+      # Trust X-Real-IP only from the nginx container (private Docker network), never from clients
+      - JDOGO_TRUSTED_PROXIES=private
       - REDIS_PORT=6379
       - JVM_OPTS=-Xms64m -Xmx512m -XX:+UseG1GC
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8090/api/health"]
+      interval: 10s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
     depends_on:
       redis:
         condition: service_healthy

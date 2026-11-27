@@ -1,0 +1,104 @@
+<!-- title: Quick start -->
+<!-- description: Encode, decode and build a model prompt with JDogo in five minutes. -->
+<h1>Quick start</h1>
+<p class="lead">Three calls cover most of what you'll do: encode, decode, and build a prompt.</p>
+
+<h2>Encode and decode</h2>
+<p>Pass any JSON-compatible value. You get JDogo text back, and decoding it returns exactly the same value.</p>
+<codetabs>
+<tab name="Python">
+import jdogo
+
+users = [
+    {"id": 1001, "name": "Ada Lovelace", "role": "admin", "active": True},
+    {"id": 1002, "name": "Grace Hopper", "role": "editor", "active": True},
+    {"id": 1003, "name": "Alan Turing", "role": "viewer", "active": False},
+]
+
+text = jdogo.dumps(users)
+print(text)
+assert jdogo.loads(text) == users
+</tab>
+<tab name="TypeScript">
+import { stringify, parse } from "jdogo";
+
+const users = [
+  { id: 1001, name: "Ada Lovelace", role: "admin", active: true },
+  { id: 1002, name: "Grace Hopper", role: "editor", active: true },
+  { id: 1003, name: "Alan Turing", role: "viewer", active: false },
+];
+
+const text = stringify(users);
+console.log(text);
+const back = parse(text); // deep-equal to users
+</tab>
+<tab name="Java">
+import com.jdogo.core.doc.DocCodec;
+import java.util.List;
+
+record User(int id, String name, String role, boolean active) {}
+
+var users = List.of(
+    new User(1001, "Ada Lovelace", "admin", true),
+    new User(1002, "Grace Hopper", "editor", true),
+    new User(1003, "Alan Turing", "viewer", false));
+
+String text = DocCodec.encode(users);
+Object back = DocCodec.decode(text);   // List of Maps, same keys and values
+</tab>
+</codetabs>
+<p>Python prints this. Each SDK may pick slightly different column forms on a table this small; all three read each other's output exactly.</p>
+<codeblock>
+@id+,name,role,active
+1001,Ada Lovelace,admin,true
+1,Grace Hopper,editor,true
+1,Alan Turing,viewer,false
+</codeblock>
+<p><code>id+</code> stores each id as the step from the row above. The <a href="/docs/format">format guide</a> covers every symbol.</p>
+
+<h2>Send it to a model</h2>
+<p>The prompt builder writes the instruction, the data and the question in the layout that tested best across models. It keeps full key names and quoted values so the model can match your question to the data.</p>
+<codetabs>
+<tab name="Python">
+prompt = jdogo.format_query_prompt("Which users are editors?", users)
+reply = call_your_model(prompt)
+</tab>
+<tab name="TypeScript">
+import { formatQueryPrompt } from "jdogo";
+
+const prompt = formatQueryPrompt("Which users are editors?", users);
+</tab>
+<tab name="Java">
+import com.jdogo.ai.JDogoAI;
+
+String prompt = JDogoAI.formatQueryPrompt("Which users are editors?", users);
+</tab>
+</codetabs>
+
+<h2>Get exact numbers with ask()</h2>
+<p>For counts, totals and averages, let the model write a query instead of reading rows. You pass a function that calls your model; JDogo does the rest.</p>
+<codetabs>
+<tab name="Python">
+from jdogo import ask
+
+result = ask("How many active admins are there?", users, llm=call_your_model)
+print(result.answer, result.route, result.expression)
+# 1 compute count where role = "admin" and active = true
+</tab>
+<tab name="TypeScript">
+import { ask } from "jdogo";
+
+const r = await ask("How many active admins are there?", users, callYourModel);
+console.log(r.answer, r.route, r.expression);
+</tab>
+<tab name="Java">
+JDogoAI.AskResult r = JDogoAI.ask("How many active admins are there?", users, prompt -> callYourModel(prompt));
+</tab>
+</codetabs>
+<p>Read <a href="/docs/ai">AI prompts and ask()</a> for routing, fallbacks and what the model may write.</p>
+
+<h2>Next steps</h2>
+<div class="cards">
+  <a href="/docs/modes"><b>Choosing a mode</b><span>Compact, readable, typed, streaming.</span></a>
+  <a href="/playground"><b>Playground</b><span>Paste your own data and compare formats.</span></a>
+</div>

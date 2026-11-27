@@ -1,0 +1,109 @@
+<!-- title: Integrations -->
+<!-- description: JDogo with pandas, FastAPI, Flask, Express, Next.js, Vercel AI SDK, LangChain, Spring Boot, Spring AI, MCP and Jackson. -->
+<h1>Integrations</h1>
+<p class="lead">Drop JDogo into the stack you already run.</p>
+
+<h2>HTTP APIs</h2>
+<p>Clients send <code>Accept: application/jdogo</code> to get JDogo instead of JSON. Request bodies with <code>Content-Type: application/jdogo</code> are decoded for you. Everyone else keeps getting JSON.</p>
+<codetabs>
+<tab name="FastAPI">
+from fastapi import FastAPI
+from jdogo import JDogoFastAPIMiddleware
+
+app = FastAPI()
+app.add_middleware(JDogoFastAPIMiddleware)
+</tab>
+<tab name="Flask">
+from jdogo import jdogo_flask_response
+
+@app.get("/orders")
+def orders():
+    return jdogo_flask_response(load_orders())
+</tab>
+<tab name="Express">
+import express from "express";
+import { jdogoExpressMiddleware } from "jdogo";
+
+const app = express();
+app.use(jdogoExpressMiddleware());
+</tab>
+<tab name="Next.js">
+import { jdogoResponse } from "jdogo";
+
+export async function GET() {
+  return jdogoResponse(await db.users.findMany());
+}
+</tab>
+<tab name="Spring Boot">
+<!-- pom.xml -->
+<dependency>
+  <groupId>com.jdogo</groupId>
+  <artifactId>jdogo-spring-boot-starter</artifactId>
+  <version>2.0.0-SNAPSHOT</version>
+</dependency>
+</tab>
+</codetabs>
+<p>The Spring Boot starter registers a message converter and reads settings under <code>jdogo.*</code> in <code>application.yml</code>, such as <code>jdogo.max-depth</code> and <code>jdogo.max-payload-bytes</code>.</p>
+
+<h2>DataFrames</h2>
+<codeblock>
+import pandas as pd
+import jdogo
+jdogo.register_pandas_accessor()
+
+df = pd.DataFrame(rows)
+text = df.jdogo.encode()
+card = df.jdogo.schema_card()
+answer = df.jdogo.ask("How many orders are late?", llm=call_model)
+
+back = jdogo.to_dataframe(text)          # pandas, or library="polars"
+</codeblock>
+
+<h2>Agents and tools</h2>
+<codetabs>
+<tab name="LangChain (Python)">
+from jdogo import JDogoDocumentCompressor, JDogoOutputParser
+
+context = JDogoDocumentCompressor().compress_documents(docs)
+parser = JDogoOutputParser(fields=["id", "label"])
+</tab>
+<tab name="Vercel AI SDK">
+import { createJDogoTool, createJDogoStreamTransformer } from "jdogo";
+
+const tool = createJDogoTool({ name: "search", description: "Search products", execute: search });
+const rows = modelTextStream.pipeThrough(createJDogoStreamTransformer());
+</tab>
+<tab name="MCP (Java)">
+var optimizer = new McpToolOptimizer(new JDogoOptimizer());
+McpToolResponse res = optimizer.optimizeToolResult("search_products", products);
+</tab>
+<tab name="Spring AI">
+var prompts = new SpringAiPromptOptimizer(optimizer);
+String context = prompts.formatContext("TRANSACTIONS", transactions);
+</tab>
+</codetabs>
+
+<h2>Jackson</h2>
+<codeblock>
+ObjectMapper mapper = new ObjectMapper();
+mapper.registerModule(new JDogoJacksonModule());
+
+String text = JDogoTreeCodec.toJson(mapper.readTree(json), FormatMode.COMPACT);
+JsonNode node = JDogoTreeCodec.fromJson(text);
+</codeblock>
+
+<h2>Local models</h2>
+<p>Generate a GBNF grammar from sample data and pass it to llama.cpp, Ollama or vLLM. The model can then only emit rows with your columns.</p>
+<codeblock>
+jdogo gbnf sample.json -o rows.gbnf
+</codeblock>
+
+<h2>Media types</h2>
+<table>
+  <thead><tr><th>Type</th><th>Body</th></tr></thead>
+  <tbody>
+    <tr><td><code>application/jdogo</code></td><td>Compact document (the SDK middleware)</td></tr>
+    <tr><td><code>application/jdogo+typed</code></td><td>Typed document</td></tr>
+    <tr><td><code>application/x-jdogo</code></td><td>Name used by the specification and the Spring converter</td></tr>
+  </tbody>
+</table>

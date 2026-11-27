@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Smoke test for the JDogo studio: verifies all 3 pages (Overview, Try it, Evidence),
-checks that headline numbers match evidence.json, tests round-trips in Try it,
-and validates mobile 375px layout.
+"""Smoke test for the JDogo website and playground: serves every page, checks that the figures on the
+home and benchmarks pages match evidence.json, that the playground runs its first comparison, and that
+the pages render at 375px.
 
 Usage:
     python3 scripts/studio_smoke_test.py --url http://localhost:8095
@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 
 BROWSERS = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome"]
@@ -116,50 +117,77 @@ def main():
     ok, msg = test_try_it_round_trip(base)
     check(ok, f"Try it API round-trip: {msg}")
 
-    # 2. Test Browser DOM Rendering across all three pages
+    # 2. Every page is served
+    docs = ["", "install", "quickstart", "vs-toon", "release-notes", "format", "modes", "ai", "compute", "streaming", "cli", "api",
+            "integrations", "security", "migration", "playground"]
+    for slug in docs:
+        try:
+            with urllib.request.urlopen(f"{base}/docs/{slug}", timeout=10) as resp:
+                page = resp.read().decode("utf-8")
+            check(resp.status == 200 and 'aria-current="page"' in page, f"Docs: /docs/{slug} served with its sidebar")
+        except OSError as e:
+            check(False, f"Docs: /docs/{slug} served ({e})")
+
+    # 2b. 404 page, search index, no third-party resources in any page
+    try:
+        urllib.request.urlopen(f"{base}/no-such-page", timeout=10)
+        check(False, "404: unknown pages answer 404")
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8")
+        check(e.code == 404 and "Nothing here." in body, "404: unknown pages get the 404 page")
+    idx = fetch_json(base + "/docs/search.json")
+    check(len(idx) > 50 and any(e.get("heading") == "Header forms" for e in idx), f"Docs: search index has {len(idx)} sections")
+    for path in ("/", "/playground", "/benchmarks", "/docs/format"):
+        with urllib.request.urlopen(base + path, timeout=10) as resp:
+            page = resp.read().decode("utf-8")
+        ext = re.findall(r'(?:src|href)="(https?://[^"]+)"', page)
+        ext = [u for u in ext if "github.com" not in u]
+        check(not ext, f"No third-party resources on {path}" + (f": {ext[:2]}" if ext else ""))
+
+    # 3. Pages render in a browser with figures taken from evidence.json
+    jd_bench = b_tot.get("formats", {}).get("jdogo", {}).get("tokensCl100k")
+    all_tot = ev.get("totals", {}).get("all", {})
+    trips_all = f"{all_tot.get('formats', {}).get('jdogo', {}).get('exactRoundTrips')}/{all_tot.get('count')}"
     with tempfile.TemporaryDirectory(prefix="studio-smoke-") as profile:
-        # Page 1: Overview
-        html_ov = render(browser, f"{base}/#overview", profile)
-        check("JDogo Studio" in html_ov, "Overview: header title rendered")
-        check(tok_pct_str in html_ov, f"Overview: headline tokens matches evidence.json ({tok_pct_str})")
-        check(gz_pct_str in html_ov, f"Overview: headline gzip matches evidence.json ({gz_pct_str})")
-        check(corr_trips_str in html_ov, f"Overview: headline correctness round trips matches evidence.json ({corr_trips_str})")
-        check(built_date in html_ov, f"Overview: built date displayed next to metrics ({built_date})")
-        check("Side-by-side example" in html_ov and "trip-col jdogo" in html_ov, "Overview: side-by-side triptych rendered")
-        check("Format fit: Best for &amp; Not for" in html_ov or "Format fit: Best for & Not for" in html_ov, "Overview: Best for / Not for block rendered")
-        check("weak-list" not in html_ov, "Overview: old weakness list removed")
-        check("classic.html" not in html_ov, "Overview: classic.html link removed")
+        home = render(browser, f"{base}/", profile)
+        check("Half the tokens." in home, "Home: hero rendered")
+        check(tok_pct_str in home, f"Home: token cut matches evidence.json ({tok_pct_str})")
+        check(gz_pct_str in home, f"Home: gzip cut matches evidence.json ({gz_pct_str})")
+        check(trips_all in home, f"Home: round trips match evidence.json ({trips_all})")
+        check(jd_bench is not None and f"{jd_bench:,}" in home, f"Home: proof chart uses evidence.json ({jd_bench:,} tokens)")
+        check('id="cSave"' in home and "$0" not in home.split('id="cSave"')[1][:20], "Home: savings calculator computed")
+        check(built_date in home, f"Home: build date shown ({built_date})")
 
-        # Page 2: Try it
-        html_try = render(browser, f"{base}/#try", profile)
-        check("Compare JSON, TOON and JDogo" in html_try, "Try it: compare panel rendered")
-        check("trySampleSelect" in html_try, "Try it: sample picker exists")
-        check("tryInput" in html_try, "Try it: JSON textarea exists")
-        check("Ask: let the model write the query" in html_try, "Try it: ask panel rendered")
-        check('class="replay-row"' in html_try, "Try it: a recorded model reply is shown")
-        check("Wrote a query" in html_try or "Asked for the rows" in html_try, "Try it: the reply's route is shown from the recorded data")
-        check("Mock Engine" not in html_try and "Simulate ask()" not in html_try, "Try it: no keyword mock in the Ask tab")
-
-        # Page 3: Evidence
-        html_ev = render(browser, f"{base}/#evidence", profile)
-        check("Benchmark suite (60 production cases)" in html_ev, "Evidence: benchmark 60-case table section rendered")
-        check("Correctness &amp; torture suite (140 cases)" in html_ev or "Correctness & torture suite (140 cases)" in html_ev, "Evidence: correctness 140-case section rendered")
-        check("n_tree" in html_ev, "Evidence: TOON failing cases listed (n_tree)")
-        check("Throughput on a 2,000-row table" in html_ev, "Evidence: 2,000-row speed section rendered")
-        check("Model reading accuracy &amp; compute mode" in html_ev or "Model reading accuracy & compute mode" in html_ev, "Evidence: model reading accuracy section rendered")
-        check("System limits &amp; transparent disclosures" in html_ev or "System limits & transparent disclosures" in html_ev, "Evidence: limits block rendered")
-        check("How this was measured:" in html_ev, "Evidence: 'How this was measured' methodology notes present")
+        bench = render(browser, f"{base}/benchmarks", profile)
+        check(jd_bench is not None and f"{jd_bench:,}" in bench, "Benchmarks: totals table filled from evidence.json")
+        toon_fails = c_tot.get("failing", {}).get("toon", [])
+        if toon_fails:
+            check(toon_fails[0]["title"] in bench, f"Benchmarks: TOON failures listed ({toon_fails[0]['title']})")
         avro_fails = c_tot.get("failing", {}).get("avro", [])
         if avro_fails:
-            check(avro_fails[0]["id"] in html_ev, f"Evidence: Avro failing cases listed ({avro_fails[0]['id']})")
-        for el in ("limTiny", "limAvro", "limReading", "evRoutingLine"):
-            check(f'id="{el}">—<' not in html_ev, f"Evidence: '{el}' filled from evidence.json")
-        for claim in ("faster decoding than JSON", "96.7%", "McNemar paired p", "ClassCastException"):
-            check(claim not in html_ev and claim not in html_ov, f"No unsupported claim on the pages: '{claim}'")
+            check(avro_fails[0]["title"] in bench, f"Benchmarks: Avro failures listed ({avro_fails[0]['title']})")
+        check("Flat table, 100 rows" in bench, "Benchmarks: per-case table rendered")
+        check("Gemini 2.5 Flash" in bench, "Benchmarks: model accuracy table rendered")
 
-        # Mobile Width 375px check
-        html_mob = render(browser, f"{base}/#overview", profile, window_size="375,667")
-        check("JDogo Studio" in html_mob and "ovHeadlineGrid" in html_mob, "Mobile (375px): page renders (layout width is not checked by this test)")
+        # A share link carries the data itself as JDogo (base64url)
+        import base64
+        shared = base64.urlsafe_b64encode("@city,n\nSmokeville,1\nTestburg,2".encode()).decode().rstrip("=")
+        sh = render(browser, f"{base}/playground#compare&d={shared}", profile)
+        check("Smokeville" in sh and "Shared data" in sh, "Playground: a share link opens with its data")
+
+        play = render(browser, f"{base}/playground", profile)
+        check('id="compareOut"' in play and "JDogo GPT-4 tokens" in play, "Playground: first comparison rendered on load")
+        check("Exact" in play, "Playground: round trip shown")
+        check(play.count('role="tab"') >= 11, "Playground: all 11 tools present")
+
+        for claim in ("hardware-accelerated", "Hardware-Accelerated", "sub-microsecond", "Sub-microsecond", "up to 75%",
+                      "faster decoding than JSON", "McNemar paired p"):
+            check(claim not in home and claim not in bench and claim not in play, f"No unsupported claim on the pages: '{claim}'")
+
+        mob = render(browser, f"{base}/", profile, window_size="375,812")
+        check("Half the tokens." in mob, "Mobile (375px): home renders (layout width is not checked by this test)")
+        mob_play = render(browser, f"{base}/playground", profile, window_size="375,812")
+        check('id="input"' in mob_play, "Mobile (375px): playground renders")
 
     print(f"\nSmoke test summary: {checks_run - failures}/{checks_run} checks passed.")
     return 1 if failures else 0

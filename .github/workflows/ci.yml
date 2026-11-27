@@ -108,6 +108,8 @@ jobs:
           npm run build --prefix sdk/typescript
       - name: Script tests
         run: python -m unittest discover -s scripts/tests
+      - name: Docs pages match their sources
+        run: python scripts/build_docs_site.py --check
       # Fixed seeds, so a failure reproduces locally with the same command.
       - name: Fuzz the document codec (Java, Java bytes, Python, TypeScript)
         run: python scripts/fuzz_codecs.py --count 1500 --seed 1
