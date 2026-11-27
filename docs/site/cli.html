@@ -1,0 +1,57 @@
+<!-- title: Command line -->
+<!-- description: The jdogo command: convert, decode, measure, query and diff from your shell. -->
+<h1>Command line</h1>
+<p class="lead">The same <code>jdogo</code> command ships with the Python and Node packages. Every command reads a file or <code>-</code> for standard input.</p>
+
+<h2>Convert</h2>
+<codeblock>
+jdogo compact users.json                 # compact 2.x document
+jdogo compact --readable users.json      # full keys and values
+jdogo compact -m typed users.json        # with the !JDOGO/2 @doc line
+jdogo compact -m v1 users.json           # the old 1.x format
+curl -s https://api.example.com/items | jdogo compact - > items.jdogo
+</codeblock>
+
+<h2>Decode</h2>
+<codeblock>
+jdogo decode items.jdogo > items.json
+jdogo decode --indent 0 items.jdogo
+</codeblock>
+<p>Reads compact, readable, typed and 1.x documents, and plain JSON.</p>
+
+<h2>Measure</h2>
+<codeblock>
+jdogo stats items.json
+</codeblock>
+<p>Prints bytes and estimated tokens for JSON, compact and typed JDogo, with the savings.</p>
+
+<h2>Query</h2>
+<codeblock>
+jdogo schemacard orders.json
+jdogo eval 'sum(total) where status = "open"' orders.json
+</codeblock>
+<p><code>schemacard</code> prints what <code>ask()</code> sends to the model. <code>eval</code> runs a <a href="/docs/compute">compute expression</a> locally.</p>
+
+<h2>Compare and constrain</h2>
+<codeblock>
+jdogo diff before.json after.json
+jdogo gbnf items.json -o items.gbnf
+</codeblock>
+<p><code>gbnf</code> writes a llama.cpp grammar that holds a local model to valid rows for this table's columns.</p>
+
+<h2>Java CLI extras</h2>
+<p>The Java jar adds a few commands that need the JVM tokenizers:</p>
+<table>
+  <thead><tr><th>Command</th><th>Does</th></tr></thead>
+  <tbody>
+    <tr><td><code>tokens</code></td><td>Exact token counts and reduction against JSON</td></tr>
+    <tr><td><code>cost</code></td><td>Monthly bill, JSON against JDogo, at your prices</td></tr>
+    <tr><td><code>schema</code> / <code>validate</code></td><td>Infer column types; check a document's structure</td></tr>
+    <tr><td><code>benchmark</code></td><td>Encode and decode speed on your file</td></tr>
+    <tr><td><code>mcp start</code></td><td>Run JDogo as an MCP server over stdio</td></tr>
+  </tbody>
+</table>
+<codeblock>
+java -jar jdogo-cli.jar cost orders.json --model gpt-4o-mini \
+  --price-in 0.15 --price-out 0.60 --calls 1000000 --output-tokens 20
+</codeblock>

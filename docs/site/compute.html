@@ -1,0 +1,84 @@
+<!-- title: Compute expressions -->
+<!-- description: The query language models write for ask(), and how each expression is evaluated. -->
+<h1>Compute expressions</h1>
+<p class="lead">A tiny, safe query language. Models write it from a schema card; the SDK evaluates it with the same results in Python, TypeScript and Java.</p>
+
+<h2>Run one yourself</h2>
+<codetabs>
+<tab name="Python">
+from jdogo import run_compute
+
+run_compute('sum(qty) where city = "Cairo"', rows)
+# {'ok': True, 'value': 11, 'error': None}
+</tab>
+<tab name="TypeScript">
+import { runCompute } from "jdogo";
+
+runCompute('sum(qty) where city = "Cairo"', rows);
+</tab>
+<tab name="Java">JDogoAI.runCompute("sum(qty) where city = \"Cairo\"", rows);</tab>
+<tab name="CLI">jdogo eval 'sum(qty) where city = "Cairo"' rows.json</tab>
+</codetabs>
+<p>Every call returns <code>ok</code>, <code>value</code> and <code>error</code>. It never throws on a bad expression.</p>
+
+<h2>Aggregates</h2>
+<table>
+  <thead><tr><th>Expression</th><th>Returns</th></tr></thead>
+  <tbody>
+    <tr><td><code>count</code></td><td>Number of matching rows</td></tr>
+    <tr><td><code>count distinct(col)</code></td><td>Distinct non-null values</td></tr>
+    <tr><td><code>sum(col)</code></td><td>Sum, skipping nulls; 0 when nothing matches</td></tr>
+    <tr><td><code>avg(col)</code> <code>min(col)</code> <code>max(col)</code></td><td>Mean or extreme; <code>null</code> when nothing matches</td></tr>
+  </tbody>
+</table>
+
+<h2>Filters</h2>
+<p>Add <code>where</code> and a condition to any aggregate.</p>
+<codeblock>
+count where status = "SHIPPED"
+avg(total) where region in ["EU", "UK"] and total >= 100
+count where not (tier = "free" or email is null)
+</codeblock>
+<ul>
+  <li>Operators: <code>= != &lt; &lt;= &gt; &gt;=</code>, <code>in [..]</code>, <code>is null</code>, <code>is not null</code></li>
+  <li>Logic: <code>not</code> binds tightest, then <code>and</code>, then <code>or</code>. Parentheses group.</li>
+  <li>Strings in double or single quotes. Comparisons are exact and case-sensitive.</li>
+</ul>
+
+<h2>Nested data</h2>
+<ul>
+  <li><code>customer.address.city = "Berlin"</code> follows nested objects.</li>
+  <li><code>items.sku = "SKU-1"</code> matches a row when any list item matches.</li>
+  <li><code>items.sku = "X" and items.qty &gt; 4</code> must match the same item.</li>
+  <li><code>items.length &gt;= 3</code> counts list items.</li>
+</ul>
+
+<h2>Missing values</h2>
+<p>A key missing from a row counts as <code>null</code>: <code>is null</code> is true, comparisons are false, and <code>!=</code> is true. A column that appears in no row at all is an error, so a typo is never a silent zero.</p>
+
+<h2>Group-by and beyond</h2>
+<p>Implemented everywhere, off in <code>ask()</code> by default. See <a href="/docs/ai#group-by-rankings-and-percentages">how to turn them on</a>.</p>
+<table>
+  <thead><tr><th>Expression</th><th>Answers</th></tr></thead>
+  <tbody>
+    <tr><td><code>group by dept with count</code></td><td>The biggest department. A tie is an error.</td></tr>
+    <tr><td><code>bottom group by cat with avg(price)</code></td><td>The cheapest category on average</td></tr>
+    <tr><td><code>top 3 group by dept with sum(salary)</code></td><td>The three best groups, best first</td></tr>
+    <tr><td><code>rank group by cat with sum(qty)</code></td><td>Every group, best first</td></tr>
+    <tr><td><code>group by dept with count having &gt; 10</code></td><td>Groups that pass the test</td></tr>
+    <tr><td><code>percent(count where active = true)</code></td><td>Share of rows, 0 to 100</td></tr>
+    <tr><td><code>ratio(sum(a) where s = "OK", sum(a))</code></td><td>One aggregate divided by another</td></tr>
+    <tr><td><code>median(total)</code></td><td>The middle value</td></tr>
+  </tbody>
+</table>
+
+<h2>What it can't express</h2>
+<p>Arithmetic between columns (<code>price * qty</code>), comparisons with a computed value (<code>amount &gt; avg(amount)</code>), and anything that returns rows. For those, the model replies <code>NEED_ROWS</code> and <code>ask()</code> sends the data.</p>
+
+<h2>Errors</h2>
+<ul>
+  <li>Unknown column or path</li>
+  <li>Type mismatch: numeric comparison on text, or <code>sum</code> of a text column</li>
+  <li>Syntax errors and trailing text</li>
+  <li>Expressions over 2,000 characters or 32 levels deep</li>
+</ul>

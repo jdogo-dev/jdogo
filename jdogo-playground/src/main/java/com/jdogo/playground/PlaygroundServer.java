@@ -61,30 +61,37 @@ public class PlaygroundServer {
         return true;
     }
 
+    private void registerContext(String path, HttpHandler handler) {
+        com.sun.net.httpserver.HttpContext ctx = server.createContext(path, handler);
+        ctx.getFilters().add(new LoggingFilter());
+        ctx.getFilters().add(new RateLimitingFilter());
+    }
+
     public synchronized void start(int port) throws IOException {
         server = HttpServer.create(new InetSocketAddress(port), 0);
         server.setExecutor(Executors.newFixedThreadPool(Math.max(4, 2 * Runtime.getRuntime().availableProcessors())));
 
-        server.createContext("/", new StaticFileHandler());
-        server.createContext("/api/health", exchange -> sendResponse(exchange, 200, "{\"status\":\"UP\"}"));
-        server.createContext("/api/compact", new CompactHandler());
-        server.createContext("/api/decode", new DecodeHandler());
-        server.createContext("/api/diff", new DiffHandler());
-        server.createContext("/api/tokens", new TokensHandler());
-        server.createContext("/api/tokens/spans", new TokenSpansHandler());
-        server.createContext("/api/compare/cases", new CompareCasesHandler());
-        server.createContext("/api/compare", new CompareHandler());
-        server.createContext("/api/gbnf", new GbnfHandler());
-        server.createContext("/api/profile", new ProfileHandler());
-        server.createContext("/api/columnar", new ColumnarHandler());
-        server.createContext("/api/llm/compare", new LlmCompareHandler());
-        server.createContext("/api/stress/million", new MillionStressHandler());
-        server.createContext("/api/compute/eval", new ComputeEvalHandler());
-        server.createContext("/api/compute/schemacard", new ComputeSchemaCardHandler());
-        server.createContext("/api/compute/ask", new ComputeAskHandler());
-        server.createContext("/api/test/suite", new TestSuiteHandler());
-        server.createContext("/api/studio/live", new StudioLiveHandler());
-        server.createContext("/api/studio/prompt", new StudioPromptHandler());
+        registerContext("/", new StaticFileHandler());
+        registerContext("/api/health", exchange -> sendResponse(exchange, 200, "{\"status\":\"UP\"}"));
+        registerContext("/api/compact", new CompactHandler());
+        registerContext("/api/encode", new EncodeHandler());
+        registerContext("/api/decode", new DecodeHandler());
+        registerContext("/api/diff", new DiffHandler());
+        registerContext("/api/tokens", new TokensHandler());
+        registerContext("/api/tokens/spans", new TokenSpansHandler());
+        registerContext("/api/compare/cases", new CompareCasesHandler());
+        registerContext("/api/compare", new CompareHandler());
+        registerContext("/api/gbnf", new GbnfHandler());
+        registerContext("/api/profile", new ProfileHandler());
+        registerContext("/api/columnar", new ColumnarHandler());
+        registerContext("/api/llm/compare", new LlmCompareHandler());
+        registerContext("/api/stress/million", new MillionStressHandler());
+        registerContext("/api/compute/eval", new ComputeEvalHandler());
+        registerContext("/api/compute/schemacard", new ComputeSchemaCardHandler());
+        registerContext("/api/compute/ask", new ComputeAskHandler());
+        registerContext("/api/test/suite", new TestSuiteHandler());
+        registerContext("/api/studio/live", new StudioLiveHandler());
+        registerContext("/api/studio/prompt", new StudioPromptHandler());
 
         server.start();
     }
@@ -138,21 +145,59 @@ public class PlaygroundServer {
         }
     }
 
+    /** Pages get the site's 404 page; missing assets get a short text body. */
+    private void notFound(HttpExchange exchange, boolean page) throws IOException {
+        InputStream is = page ? getClass().getResourceAsStream("/static/404.html") : null;
+        if (is == null) {
+            sendResponse(exchange, 404, "404 Not Found");
+            return;
+        }
+        byte[] bytes;
+        try (is) { bytes = is.readAllBytes(); }
+        exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+        exchange.getResponseHeaders().set("Cache-Control", "no-cache");
+        exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+        exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
+        exchange.getResponseHeaders().set("Content-Security-Policy", PAGE_CSP);
+        exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
+        exchange.sendResponseHeaders(404, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+
+    static final String PAGE_CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; "
+            + "script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+
     private class StaticFileHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange exchange) throws IOException {
             String path = exchange.getRequestURI().normalize().getPath();
-            if (path.equals("/")) {
-                path = "/index.html";
-            }
             if (path.contains("..")) {
                 sendResponse(exchange, 400, "Bad Request");
                 return;
             }
-            String resourcePath = "/static" + path;
-            InputStream is = getClass().getResourceAsStream(resourcePath);
+            // Clean URLs: "/docs/" -> "/docs/index.html", "/playground" -> "/playground.html"
+            if (path.endsWith("/")) {
+                path = path + "index.html";
+            }
+            // A path without an extension is a page ("/playground" -> playground.html) or a folder ("/docs" -> "/docs/").
+            // Checked first: on the classpath a folder name can resolve to a stream of its own.
+            if (!path.substring(path.lastIndexOf('/') + 1).contains(".")) {
+                if (getClass().getResource("/static" + path + ".html") != null) {
+                    path = path + ".html";
+                } else if (getClass().getResource("/static" + path + "/index.html") != null) {
+                    exchange.getResponseHeaders().set("Location", path + "/");
+                    sendResponse(exchange, 301, "");
+                    return;
+                } else {
+                    notFound(exchange, true);
+                    return;
+                }
+            }
+            InputStream is = getClass().getResourceAsStream("/static" + path);
             if (is == null) {
-                sendResponse(exchange, 404, "404 Not Found");
+                notFound(exchange, path.endsWith(".html"));
                 return;
             }
             byte[] bytes = is.readAllBytes();
@@ -165,14 +210,155 @@ public class PlaygroundServer {
             else if (path.endsWith(".png")) contentType = "image/png";
             else if (path.endsWith(".svg")) contentType = "image/svg+xml";
             else if (path.endsWith(".ico")) contentType = "image/x-icon";
+            else if (path.endsWith(".txt")) contentType = "text/plain; charset=utf-8";
+            else if (path.endsWith(".woff2")) contentType = "font/woff2";
 
             exchange.getResponseHeaders().set("Content-Type", contentType);
+            // Revalidate on every load: pages and scripts change together on each deploy
+            exchange.getResponseHeaders().set("Cache-Control", "no-cache");
             exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
             exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
+            exchange.getResponseHeaders().set("Content-Security-Policy", PAGE_CSP);
+            exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
             exchange.sendResponseHeaders(200, bytes.length);
             try (OutputStream os = exchange.getResponseBody()) {
                 os.write(bytes);
             }
+        }
+    }
+
+    /**
+     * Which direct peers may tell us the real client address (X-Real-IP / X-Forwarded-For).
+     * Set with -Djdogo.trustedProxies or JDOGO_TRUSTED_PROXIES: a comma list of IP addresses, or "private"
+     * for loopback and private-network addresses (a reverse proxy in the same Docker network). Default: loopback only.
+     * Headers from anyone else are ignored, so a client cannot pick its own rate-limit bucket.
+     */
+    static boolean isTrustedProxy(java.net.InetAddress peer) {
+        if (peer == null) return false;
+        String conf = System.getProperty("jdogo.trustedProxies", System.getenv().getOrDefault("JDOGO_TRUSTED_PROXIES", ""));
+        if (peer.isLoopbackAddress()) return true;
+        for (String t : conf.split(",")) {
+            String v = t.trim();
+            if (v.isEmpty()) continue;
+            if ("private".equalsIgnoreCase(v) && (peer.isSiteLocalAddress() || peer.isLinkLocalAddress()
+                    || (peer instanceof java.net.Inet6Address && (peer.getAddress()[0] & 0xfe) == 0xfc))) return true;
+            if (v.equals(peer.getHostAddress())) return true;
+        }
+        return false;
+    }
+
+    public static String getClientIp(HttpExchange exchange) {
+        java.net.InetAddress peer = exchange.getRemoteAddress() != null ? exchange.getRemoteAddress().getAddress() : null;
+        String direct = peer != null ? peer.getHostAddress() : "unknown";
+        if (!isTrustedProxy(peer)) {
+            return direct;
+        }
+        // nginx sets X-Real-IP to the address it saw, replacing anything the client sent
+        String realIp = exchange.getRequestHeaders().getFirst("X-Real-IP");
+        if (realIp != null && !realIp.isBlank()) {
+            return realIp.trim();
+        }
+        // Otherwise the last X-Forwarded-For entry is the one our proxy appended; earlier entries are client-supplied
+        String xff = exchange.getRequestHeaders().getFirst("X-Forwarded-For");
+        if (xff != null && !xff.isBlank()) {
+            String[] parts = xff.split(",");
+            String last = parts[parts.length - 1].trim();
+            if (!last.isEmpty()) return last;
+        }
+        return direct;
+    }
+
+    public static class LoggingFilter extends com.sun.net.httpserver.Filter {
+        private static final java.time.format.DateTimeFormatter FMT =
+                java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+                        .withZone(java.time.ZoneOffset.UTC);
+
+        @Override
+        public void doFilter(HttpExchange exchange, Chain chain) throws IOException {
+            long start = System.currentTimeMillis();
+            String method = exchange.getRequestMethod();
+            String path = exchange.getRequestURI().getPath();
+            String clientIp = getClientIp(exchange);
+            try {
+                chain.doFilter(exchange);
+            } finally {
+                long duration = System.currentTimeMillis() - start;
+                int status = exchange.getResponseCode();
+                System.out.printf("[%s] %s %s %s -> %d (%d ms)%n",
+                        FMT.format(java.time.Instant.now()), clientIp, method, path, status, duration);
+            }
+        }
+
+        @Override
+        public String description() {
+            return "Request Logging Filter";
+        }
+    }
+
+    public static class RateLimitingFilter extends com.sun.net.httpserver.Filter {
+        private static final int MAX_BURST = 40;
+        private static final double REFILL_PER_SEC = 10.0;
+        /** A bucket idle this long has refilled completely, so forgetting it changes nothing. */
+        private static final long IDLE_MS = 60_000;
+        private static final int SWEEP_ABOVE = 10_000;
+        private static final java.util.concurrent.ConcurrentHashMap<String, TokenBucket> CLIENTS =
+                new java.util.concurrent.ConcurrentHashMap<>();
+        private static final java.util.concurrent.atomic.AtomicLong LAST_SWEEP = new java.util.concurrent.atomic.AtomicLong();
+
+        /** Drop idle clients so the table cannot grow without bound. Runs at most once per second. */
+        static void sweep(long now) {
+            long prev = LAST_SWEEP.get();
+            if (now - prev < 1000 || !LAST_SWEEP.compareAndSet(prev, now)) return;
+            CLIENTS.entrySet().removeIf(e -> now - e.getValue().lastRefill > IDLE_MS);
+            if (CLIENTS.size() > 4 * SWEEP_ABOVE) {
+                CLIENTS.clear(); // a flood of distinct addresses: start over rather than run out of memory
+            }
+        }
+
+        static int trackedClients() {
+            return CLIENTS.size();
+        }
+
+        private static class TokenBucket {
+            double tokens = MAX_BURST;
+            volatile long lastRefill = System.currentTimeMillis();
+
+            synchronized boolean tryAcquire() {
+                long now = System.currentTimeMillis();
+                double elapsedSec = (now - lastRefill) / 1000.0;
+                tokens = Math.min(MAX_BURST, tokens + elapsedSec * REFILL_PER_SEC);
+                lastRefill = now;
+                if (tokens >= 1.0) {
+                    tokens -= 1.0;
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        @Override
+        public void doFilter(HttpExchange exchange, Chain chain) throws IOException {
+            String path = exchange.getRequestURI().getPath();
+            // Health checks and every static page or asset bypass rate limiting; only the API is limited
+            if ("/api/health".equals(path) || !path.startsWith("/api/")) {
+                chain.doFilter(exchange);
+                return;
+            }
+
+            String clientIp = getClientIp(exchange);
+            if (CLIENTS.size() > SWEEP_ABOVE) sweep(System.currentTimeMillis());
+            TokenBucket bucket = CLIENTS.computeIfAbsent(clientIp, k -> new TokenBucket());
+            if (!bucket.tryAcquire()) {
+                exchange.getResponseHeaders().set("Retry-After", "2");
+                sendResponse(exchange, 429, "{\"error\":\"Too many requests in a short time. Try again in a few seconds.\"}");
+                return;
+            }
+            chain.doFilter(exchange);
+        }
+
+        @Override
+        public String description() {
+            return "Per-Client Rate Limiting Filter";
         }
     }
 
@@ -193,6 +379,57 @@ public class PlaygroundServer {
                 PlaygroundService.CompactResponse resp = service.compact(body, mode);
                 String json = service.getObjectMapper().writeValueAsString(resp);
                 sendResponse(exchange, 200, json);
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    /**
+     * POST {"data": any JSON value, "mode": "compact" | "readable" | "typed"}: the full text the SDKs write for
+     * that mode (DocCodec, not the optimizer), with token counts and sizes next to minified JSON's.
+     */
+    private class EncodeHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                com.fasterxml.jackson.databind.JsonNode req = service.getObjectMapper().readTree(readBody(exchange));
+                if (req == null || !req.has("data")) {
+                    sendResponse(exchange, 400, "{\"error\":\"data is required\"}");
+                    return;
+                }
+                String dataJson = req.get("data").toString();
+                Object data = service.getObjectMapper().readValue(dataJson, Object.class);
+                String mode = req.path("mode").asText("compact");
+                String text = switch (mode) {
+                    case "compact" -> com.jdogo.core.doc.DocCodec.encode(data);
+                    case "readable" -> com.jdogo.core.doc.DocCodec.encodeLegibleKeys(data);
+                    case "typed" -> data == null ? "!JDOGO/2 @mode TYPED\nnull"
+                            : "!JDOGO/2 @doc\n" + com.jdogo.core.doc.DocCodec.encode(data);
+                    default -> throw new IllegalArgumentException("mode must be compact, readable or typed");
+                };
+                byte[] textBytes = text.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                byte[] jsonBytes = dataJson.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                ComparisonService.Tokens t = comparison.tokens(text);
+                ComparisonService.Tokens j = comparison.tokens(dataJson);
+                Map<String, Object> resp = new java.util.LinkedHashMap<>();
+                resp.put("mode", mode);
+                resp.put("text", text);
+                resp.put("tokensCl100k", t.cl100k());
+                resp.put("tokensO200k", t.o200k());
+                resp.put("bytes", textBytes.length);
+                resp.put("gzipBytes", ComparisonService.gzipSize(textBytes));
+                resp.put("jsonTokensCl100k", j.cl100k());
+                resp.put("jsonTokensO200k", j.o200k());
+                resp.put("jsonBytes", jsonBytes.length);
+                resp.put("jsonGzipBytes", ComparisonService.gzipSize(jsonBytes));
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
             } catch (PayloadTooLargeException e) {
                 sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
             } catch (Exception e) {
@@ -421,9 +658,15 @@ public class PlaygroundServer {
             try {
                 String body = readBody(exchange);
                 Object parsed = service.getObjectMapper().readValue(body, Object.class);
-                String jdogoText = com.jdogo.core.doc.DocCodec.encode(parsed);
-                String gbnf = generateGbnf(jdogoText);
+                // The plain table form (no steps, prefixes, constants or dictionaries): every header name is one cell,
+                // which is what a row grammar can describe. Anything else gets the generic document grammar.
+                String jdogoText = com.jdogo.core.doc.DocCodec.encodeStandard(parsed);
+                java.util.List<String> cols = plainTableColumns(jdogoText);
+                String gbnf = cols != null
+                        ? com.jdogo.ai.optimizer.JDogoGbnfGenerator.generateTableGrammar(cols)
+                        : com.jdogo.ai.optimizer.JDogoGbnfGenerator.generateGenericGrammar();
                 java.util.Map<String, Object> resp = new java.util.LinkedHashMap<>();
+                resp.put("kind", cols != null ? "table" : "generic");
                 resp.put("jdogo", jdogoText);
                 resp.put("gbnf", gbnf);
                 ComparisonService.Tokens tok = comparison.tokens(jdogoText != null ? jdogoText : "");
@@ -833,14 +1076,14 @@ public class PlaygroundServer {
         }
     }
 
-    private static String generateGbnf(String jdogoText) {
-        if (jdogoText != null && jdogoText.startsWith("@")) {
-            int lineEnd = jdogoText.indexOf('\n');
-            String header = lineEnd > 0 ? jdogoText.substring(0, lineEnd) : jdogoText;
-            String[] cols = header.substring(1).split(",");
-            return com.jdogo.ai.optimizer.JDogoGbnfGenerator.generateTableGrammar(java.util.Arrays.asList(cols));
-        }
-        return com.jdogo.ai.optimizer.JDogoGbnfGenerator.generateGenericGrammar();
+    /** Column names when the text is a table whose header holds only plain names (one cell each), else null. */
+    static java.util.List<String> plainTableColumns(String jdogoText) {
+        if (jdogoText == null || !jdogoText.startsWith("@")) return null;
+        int lineEnd = jdogoText.indexOf('\n');
+        String names = (lineEnd > 0 ? jdogoText.substring(0, lineEnd) : jdogoText).substring(1);
+        // Nested objects, lists, constants, dictionaries, steps, affixes, quoted names, record lines: not one cell per name
+        if (names.isEmpty() || !names.matches("[^{}\\[\\]=@^$+?:\"]+")) return null;
+        return java.util.Arrays.asList(names.split(","));
     }
 
     private static String sanitizeError(String msg) {

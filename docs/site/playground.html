@@ -1,0 +1,43 @@
+<!-- title: Running the playground -->
+<!-- description: Run the JDogo website and playground locally, in Docker, or behind a reverse proxy. -->
+<h1>Running the playground</h1>
+<p class="lead">One Java server hosts this website, the docs and the interactive playground.</p>
+
+<h2>Locally</h2>
+<codeblock>
+mvn -q install -DskipTests
+java -jar jdogo-playground/target/jdogo-playground-2.0.0-SNAPSHOT.jar 8090
+</codeblock>
+<p>Open <code>http://localhost:8090</code>. The playground is at <code>/playground</code>.</p>
+
+<h2>Docker</h2>
+<codeblock>
+docker compose up --build
+</codeblock>
+<p>The compose file runs the playground behind nginx with per-client rate limits, gzip and security headers, and waits for the health check at <code>/api/health</code>.</p>
+
+<h2>Public mode and dev mode</h2>
+<p>By default the server is safe to expose:</p>
+<ul>
+  <li>Comparisons of pasted data use short timing runs. Full timings need dev mode.</li>
+  <li>At most seven comparisons run or wait at once. Others get <code>503</code> with <code>Retry-After</code>.</li>
+  <li>API calls are limited per client (a burst of 40, then 10 a second). Static pages are not. Idle clients are forgotten, so memory stays bounded.</li>
+  <li>The client address comes from the connection. <code>X-Real-IP</code> and <code>X-Forwarded-For</code> count only from a trusted proxy: loopback by default, or what <code>JDOGO_TRUSTED_PROXIES</code> lists (addresses, or <code>private</code> for a proxy in the same Docker network, as <code>docker-compose.yml</code> sets).</li>
+  <li>Pages carry a strict content-security policy and make no third-party requests: fonts are served from the site.</li>
+  <li>Request bodies over 1 MB are refused with <code>413</code>.</li>
+  <li>Live model calls, the million-row stress test and the evidence refresh are off.</li>
+</ul>
+<p>Start with <code>-Djdogo.dev=true</code> on a trusted machine to turn those on.</p>
+
+<h2>Rebuilding the figures</h2>
+<p>The site's numbers come from <code>studio/evidence.json</code>, built from the benchmark suite. To rebuild after a change:</p>
+<codeblock>
+java -Djdogo.dev=true -jar jdogo-playground/target/jdogo-playground-2.0.0-SNAPSHOT.jar 8095 &
+python3 scripts/build_studio_evidence.py --server http://localhost:8095
+</codeblock>
+
+<h2>Editing these docs</h2>
+<p>Doc pages are generated. Edit the sources in <code>docs/site/</code>, then run:</p>
+<codeblock>
+python3 scripts/build_docs_site.py
+</codeblock>

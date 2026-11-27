@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JDogo playground</title>
+  <meta name="description" content="Paste JSON and see JDogo against JSON, TOON, YAML, XML and Avro: tokens, bytes, gzip and exact round trips. Encode, decode, query, build prompts, diff and estimate cost.">
+  <meta property="og:title" content="JDogo playground">
+  <meta property="og:description" content="Paste JSON and see JDogo against JSON, TOON, YAML, XML and Avro: tokens, bytes, gzip and exact round trips. Encode, decode, query, build prompts, diff and estimate cost.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JDogo">
+  <meta property="og:image" content="/site/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/site/logo.svg">
+  <link rel="preload" href="/site/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site/site.css?v=4">
+  <link rel="stylesheet" href="/site/play.css?v=4">
+</head>
+<body class="app">
+  <a class="skip" href="#tool">Skip to tools</a>
+  <header class="topbar">
+    <div class="wrap wide">
+      <a class="brand" href="/" aria-label="JDogo home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5.5c-3 0-4.2 1.3-4.2 3.8v3.4c0 1.9-.8 3-2.3 3.3 1.5.4 2.3 1.5 2.3 3.4v3.4c0 2.5 1.2 3.8 4.2 3.8M22 5.5c3 0 4.2 1.3 4.2 3.8v3.4c0 1.9.8 3 2.3 3.3-1.5.4-2.3 1.5-2.3 3.4v3.4c0 2.5-1.2 3.8-4.2 3.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="11" y="10.4" width="10" height="2.8" rx="1.4" fill="#f5b700"/><rect x="11" y="14.7" width="10" height="2.8" rx="1.4" fill="currentColor"/><rect x="11" y="19" width="6.5" height="2.8" rx="1.4" fill="currentColor"/></svg>
+        JDogo <span class="brand-sub">Playground</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="/docs/">Docs</a>
+        <a href="/playground">Playground</a>
+        <a href="/benchmarks">Benchmarks</a>
+        <a href="https://github.com/khaledmos3ad/jdogo">GitHub</a>
+      </nav>
+      <div class="topbar-end">
+        <div class="seg tok-seg" role="group" aria-label="Tokenizer">
+          <button aria-pressed="true" data-tok="cl100k" title="cl100k: GPT-4, GPT-3.5">GPT-4</button>
+          <button aria-pressed="false" data-tok="o200k" title="o200k: GPT-4o, GPT-5 family">GPT-4o</button>
+        </div>
+        <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+        <button class="icon-btn menu-btn" data-menu aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pg">
+    <!-- ========== your data ========== -->
+    <section class="pane-in" aria-labelledby="inTitle">
+      <div class="bar">
+        <h1 id="inTitle">Your data</h1>
+        <div class="bar-tools">
+          <select class="field" id="sample" aria-label="Load a sample"><option value="">Load a sample…</option></select>
+          <button class="btn-q" id="openFile" type="button">Open file</button>
+          <input type="file" id="fileInput" accept=".json,.jdogo,.txt,application/json" hidden>
+          <button class="btn-q" id="prettify" type="button">Format</button>
+          <button class="btn-q" id="clear" type="button">Clear</button>
+          <button class="btn-q" id="share" type="button" title="Copy a link to this data and tool">Share</button>
+        </div>
+      </div>
+      <div class="editor" id="editor">
+        <div class="gutter" aria-hidden="true"><div id="gutter"></div></div>
+        <div class="ed-body">
+          <pre class="ed-hl" aria-hidden="true"><code id="edHl"></code></pre>
+          <textarea id="input" spellcheck="false" autocomplete="off" wrap="off" aria-label="JSON or JDogo input" aria-describedby="edHint" placeholder='Paste JSON or JDogo here, drop a file, or load a sample.
+
+[{"id": 1, "name": "Ada", "role": "admin"}]'></textarea>
+        </div>
+        <div class="ed-loading" id="edLoading" hidden><span></span></div>
+      </div>
+      <div class="status" id="inStatus" role="status" aria-live="polite">Empty</div>
+      <p class="visually-hidden" id="edHint">Tab indents. Press Escape, then Tab, to leave the editor.</p>
+    </section>
+
+    <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize the data and tools panes" tabindex="0" aria-valuemin="20" aria-valuemax="70" aria-valuenow="38"></div>
+
+    <!-- ========== tools ========== -->
+    <section class="pane-tool" id="tool" aria-label="Tools">
+      <div class="progress" id="progress" aria-hidden="true"><i></i></div>
+      <div class="tour" id="tour" hidden role="dialog" aria-labelledby="tourTitle">
+        <h2 id="tourTitle">Three steps</h2>
+        <ol>
+          <li><b>Bring data.</b> Paste JSON or JDogo on the left, drop a file, or load a sample.</li>
+          <li><b>Pick a tool.</b> Compare formats, encode, ask a question, estimate cost and more.</li>
+          <li><b>Run it.</b> Press the yellow button or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Share sends a link to the same view.</li>
+        </ol>
+        <button class="btn sm" id="tourDone" type="button">Start</button>
+      </div>
+      <div class="tool-tabs" role="tablist" aria-label="Tools">
+        <button role="tab" id="tab-compare" aria-controls="t-compare" data-tool="compare" aria-selected="true">Compare</button>
+        <button role="tab" id="tab-encode" aria-controls="t-encode" data-tool="encode" aria-selected="false">Encode</button>
+        <button role="tab" id="tab-decode" aria-controls="t-decode" data-tool="decode" aria-selected="false">Decode</button>
+        <button role="tab" id="tab-ask" aria-controls="t-ask" data-tool="ask" aria-selected="false">Ask</button>
+        <button role="tab" id="tab-query" aria-controls="t-query" data-tool="query" aria-selected="false">Query</button>
+        <button role="tab" id="tab-prompt" aria-controls="t-prompt" data-tool="prompt" aria-selected="false">Prompt</button>
+        <button role="tab" id="tab-diff" aria-controls="t-diff" data-tool="diff" aria-selected="false">Diff</button>
+        <button role="tab" id="tab-cost" aria-controls="t-cost" data-tool="cost" aria-selected="false">Cost</button>
+        <button role="tab" id="tab-grammar" aria-controls="t-grammar" data-tool="grammar" aria-selected="false">Grammar</button>
+        <button role="tab" id="tab-columns" aria-controls="t-columns" data-tool="columns" aria-selected="false">Columns</button>
+        <button role="tab" id="tab-tests" aria-controls="t-tests" data-tool="tests" aria-selected="false">Tests</button>
+      </div>
+
+      <!-- Compare -->
+      <div class="tool on" id="t-compare" role="tabpanel" aria-labelledby="tab-compare">
+        <div class="bar">
+          <p class="hint">Every format, same data. Exact round trips checked on the server.</p>
+          <button class="btn sm mark run" data-run="compare">Compare <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="out" id="compareOut"><div class="empty">Load a sample or paste JSON, then compare.</div></div>
+      </div>
+
+      <!-- Encode -->
+      <div class="tool" id="t-encode" role="tabpanel" aria-labelledby="tab-encode" hidden>
+        <div class="bar">
+          <div class="seg" role="group" aria-label="Mode" id="encMode">
+            <button aria-pressed="true" data-mode="compact">Compact</button>
+            <button aria-pressed="false" data-mode="readable">Readable</button>
+            <button aria-pressed="false" data-mode="typed">Typed</button>
+          </div>
+          <div class="seg" role="group" aria-label="View" id="encView">
+            <button aria-pressed="true" data-view="text">Text</button>
+            <button aria-pressed="false" data-view="tokens">Tokens</button>
+          </div>
+          <button class="btn sm mark run" data-run="encode">Encode <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="out" id="encodeOut"><div class="empty">Encode turns your JSON into JDogo, exactly as the SDKs write it.</div></div>
+      </div>
+
+      <!-- Decode -->
+      <div class="tool" id="t-decode" role="tabpanel" aria-labelledby="tab-decode" hidden>
+        <div class="bar">
+          <p class="hint">Paste any JDogo document. Typed, readable, 1.x and plain JSON all work.</p>
+          <button class="btn-q" id="decFromEnc" type="button">Use encoded output</button>
+          <button class="btn sm mark run" data-run="decode">Decode <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="split">
+          <textarea class="code-in" id="decIn" spellcheck="false" aria-label="JDogo text to decode" placeholder="@id,name&#10;1,Ada&#10;2,Grace"></textarea>
+          <div class="out" id="decodeOut"><div class="empty">The decoded JSON appears here.</div></div>
+        </div>
+      </div>
+
+      <!-- Ask -->
+      <div class="tool" id="t-ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+        <div class="bar">
+          <div class="seg" role="group" aria-label="Ask mode" id="askMode">
+            <button aria-pressed="true" data-mode="sim">Try a reply</button>
+            <button aria-pressed="false" data-mode="rec">Recorded model runs</button>
+          </div>
+          <button class="btn sm mark run" data-run="ask">Run ask() <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div id="askSim">
+          <div class="form-grid">
+            <label>Question<input class="field" id="askQ" value="How many rows are there?" spellcheck="false"></label>
+            <label>The model replies<input class="field mono" id="askReply" value="count" spellcheck="false"></label>
+          </div>
+          <div class="chips" id="replyChips" aria-label="Example replies"></div>
+          <label class="check"><input type="checkbox" id="askGroup"> Allow group-by and rankings</label>
+          <div class="out" id="askOut"><div class="empty">ask() sends the model a schema card, not your rows. Type what the model might reply and see how ask() routes it. No model is called.</div></div>
+        </div>
+        <div id="askRec" hidden>
+          <div class="form-grid three">
+            <label>Dataset<select class="field" id="recSet"></select></label>
+            <label>Question<select class="field" id="recQ"></select></label>
+            <label>Model<select class="field" id="recModel"></select></label>
+          </div>
+          <div class="out" id="recOut"><div class="empty">Real replies from paid model runs, recomputed now.</div></div>
+        </div>
+      </div>
+
+      <!-- Query -->
+      <div class="tool" id="t-query" role="tabpanel" aria-labelledby="tab-query" hidden>
+        <div class="bar">
+          <input class="field mono grow" id="expr" value="count" spellcheck="false" aria-label="Compute expression">
+          <button class="btn sm mark run" data-run="query">Run <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="chips" id="exprChips" aria-label="Insert"></div>
+        <div class="split">
+          <div class="out" id="queryOut"><div class="empty">Write a query: <code>sum(total) where status = "open"</code>. It runs locally on your data.</div></div>
+          <div class="out side"><h3>Schema card</h3><pre class="code-out" id="card">Run a query to see what the model would read.</pre></div>
+        </div>
+      </div>
+
+      <!-- Prompt -->
+      <div class="tool" id="t-prompt" role="tabpanel" aria-labelledby="tab-prompt" hidden>
+        <div class="bar">
+          <input class="field grow" id="pQ" value="Which records need attention?" aria-label="Question">
+          <button class="btn sm mark run" data-run="prompt">Build prompt <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="out" id="promptOut"><div class="empty">The exact prompt JDogo sends to a model for this question and data.</div></div>
+      </div>
+
+      <!-- Diff -->
+      <div class="tool" id="t-diff" role="tabpanel" aria-labelledby="tab-diff" hidden>
+        <div class="bar">
+          <p class="hint">Edit the copy on the right; get only what changed.</p>
+          <button class="btn-q" id="diffReset" type="button">Copy my data</button>
+          <button class="btn sm mark run" data-run="diff">Diff <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="split">
+          <textarea class="code-in" id="diffTarget" spellcheck="false" aria-label="Changed copy of your data"></textarea>
+          <div class="out" id="diffOut"><div class="empty">Diff works on JSON objects. The delta lists set, added and removed keys.</div></div>
+        </div>
+      </div>
+
+      <!-- Cost -->
+      <div class="tool" id="t-cost" role="tabpanel" aria-labelledby="tab-cost" hidden>
+        <div class="bar">
+          <label class="inline">$ per 1M input tokens<input class="field num" id="cPrice" type="number" min="0" step="0.05" value="2.50"></label>
+          <label class="inline">Requests per month<input class="field num" id="cCalls" type="number" min="1" step="10000" value="1000000"></label>
+          <button class="btn sm mark run" data-run="cost">Calculate <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="out" id="costOut"><div class="empty">Monthly input cost for this exact payload in each format.</div></div>
+      </div>
+
+      <!-- Grammar -->
+      <div class="tool" id="t-grammar" role="tabpanel" aria-labelledby="tab-grammar" hidden>
+        <div class="bar">
+          <p class="hint">A llama.cpp grammar that only allows rows with your columns.</p>
+          <button class="btn sm mark run" data-run="grammar">Generate <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="out" id="grammarOut"><div class="empty">Use it with llama.cpp, Ollama or vLLM to keep a local model's output valid.</div></div>
+      </div>
+
+      <!-- Columns -->
+      <div class="tool" id="t-columns" role="tabpanel" aria-labelledby="tab-columns" hidden>
+        <div class="bar">
+          <p class="hint">Your table as typed columns, read straight from JDogo.</p>
+          <button class="btn sm mark run" data-run="columns">Read columns <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="out" id="columnsOut"><div class="empty">Works on lists of objects.</div></div>
+      </div>
+
+      <!-- Tests -->
+      <div class="tool" id="t-tests" role="tabpanel" aria-labelledby="tab-tests" hidden>
+        <div class="bar">
+          <p class="hint">The conformance suites, run live on this server.</p>
+          <button class="btn sm mark run" data-run="tests">Run suites <kbd>Ctrl ↵</kbd></button>
+        </div>
+        <div class="out" id="testsOut"><div class="empty">Compute vectors, the 200-case fidelity matrix and more. Takes a few seconds.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="visually-hidden" id="announce" aria-live="polite"></div>
+  <script src="/site/site.js?v=4"></script>
+  <script src="/site/hl.js?v=4"></script>
+  <script src="/site/play.js?v=4"></script>
+</body>
+</html>

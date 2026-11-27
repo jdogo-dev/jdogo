@@ -54,8 +54,11 @@ class PlaygroundServerTest {
         HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
 
         assertThat(resp.statusCode()).isEqualTo(200);
-        assertThat(resp.body()).contains("JDogo Studio");
-        assertThat(resp.body()).contains("data format for transfer and AI");
+        assertThat(resp.body()).contains("Half the tokens.");
+        assertThat(resp.body()).contains("href=\"/playground\"");
+        assertThat(resp.headers().firstValue("Content-Security-Policy")).isPresent();
+        assertThat(resp.headers().firstValue("Content-Security-Policy").get()).contains("default-src 'self'");
+        assertThat(resp.headers().firstValue("Referrer-Policy")).contains("strict-origin-when-cross-origin");
     }
 
     @Test
@@ -355,16 +358,119 @@ class PlaygroundServerTest {
     }
 
     @Test
-    void testStudioPageAndAssetsAreServed() throws Exception {
+    void testSitePagesAndAssetsAreServed() throws Exception {
         assertThat(client.send(HttpRequest.newBuilder().uri(URI.create("http://localhost:" + port + "/")).GET().build(),
-                HttpResponse.BodyHandlers.ofString()).body()).contains("JDogo Studio").contains("/studio/studio.js");
-        for (String path : new String[] {"/studio/studio.js", "/studio/studio.css", "/studio/evidence.json"}) {
+                HttpResponse.BodyHandlers.ofString()).body()).contains("/site/site.js");
+        // Clean URLs: "/x" serves x.html, "/docs/" serves docs/index.html
+        String[][] pages = {
+                {"/playground", "JDogo playground"}, {"/benchmarks", "JDogo benchmarks"},
+                {"/docs/", "JDogo documentation"}, {"/docs/quickstart", "Quick start"}, {"/docs/format", "Format guide"},
+        };
+        for (String[] p : pages) {
+            HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:" + port + p[0])).GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(resp.statusCode()).as(p[0]).isEqualTo(200);
+            assertThat(resp.body()).as(p[0]).contains(p[1]);
+            assertThat(resp.headers().firstValue("Content-Type").orElse("")).as(p[0]).startsWith("text/html");
+        }
+        for (String path : new String[] {"/site/site.css", "/site/site.js", "/site/play.js", "/site/logo.svg", "/studio/evidence.json"}) {
             HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
                     .uri(URI.create("http://localhost:" + port + path)).GET().build(), HttpResponse.BodyHandlers.ofString());
             assertThat(resp.statusCode()).as(path).isEqualTo(200);
         }
+        HttpResponse<String> folder = client.send(HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/docs")).GET().build(), HttpResponse.BodyHandlers.ofString());
+        assertThat(folder.statusCode()).isEqualTo(301);
+        assertThat(folder.headers().firstValue("Location")).contains("/docs/");
+        HttpResponse<String> missing = client.send(HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/no-such-page")).GET().build(), HttpResponse.BodyHandlers.ofString());
+        assertThat(missing.statusCode()).isEqualTo(404);
         HttpResponse<String> ev = client.send(HttpRequest.newBuilder()
                 .uri(URI.create("http://localhost:" + port + "/studio/evidence.json")).GET().build(), HttpResponse.BodyHandlers.ofString());
         assertThat(ev.body()).contains("\"transfer\"").contains("\"reading\"").contains("\"experiments\"");
+    }
+
+    @Test
+    void testStaticPagesAreNotRateLimited() throws Exception {
+        // The per-client limit (burst 40) is for the API; browsing the site must never hit it.
+        for (int i = 0; i < 60; i++) {
+            HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:" + port + "/docs/format")).GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(resp.statusCode()).as("request " + i).isEqualTo(200);
+        }
+    }
+
+    @Test
+    void testEncodeReturnsTheSdkTextForEachMode() throws Exception {
+        String data = "[{\"id\":1,\"city\":\"Cairo\"},{\"id\":2,\"city\":\"Lima\"}]";
+        for (String mode : new String[] {"compact", "readable", "typed"}) {
+            HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:" + port + "/api/encode"))
+                    .POST(HttpRequest.BodyPublishers.ofString("{\"mode\":\"" + mode + "\",\"data\":" + data + "}")).build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertThat(resp.statusCode()).as(mode).isEqualTo(200);
+            com.fasterxml.jackson.databind.JsonNode json = new com.fasterxml.jackson.databind.ObjectMapper().readTree(resp.body());
+            String text = json.get("text").asText();
+            String expected = switch (mode) {
+                case "readable" -> com.jdogo.core.doc.DocCodec.encodeLegibleKeys(new com.fasterxml.jackson.databind.ObjectMapper().readValue(data, Object.class));
+                case "typed" -> "!JDOGO/2 @doc\n" + com.jdogo.core.doc.DocCodec.encode(new com.fasterxml.jackson.databind.ObjectMapper().readValue(data, Object.class));
+                default -> com.jdogo.core.doc.DocCodec.encode(new com.fasterxml.jackson.databind.ObjectMapper().readValue(data, Object.class));
+            };
+            assertThat(text).as(mode).isEqualTo(expected);
+            // typed adds a first line, so on a two-row table it can tie with JSON
+            assertThat(json.get("tokensCl100k").asInt()).isPositive().isLessThanOrEqualTo(json.get("jsonTokensCl100k").asInt());
+        }
+        HttpResponse<String> bad = client.send(HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/encode"))
+                .POST(HttpRequest.BodyPublishers.ofString("{\"mode\":\"nope\",\"data\":[1]}")).build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(bad.statusCode()).isEqualTo(400);
+        assertThat(bad.body()).contains("mode must be compact, readable or typed");
+    }
+
+    @Test
+    void testGrammarMatchesOneCellPerColumn() throws Exception {
+        assertThat(PlaygroundServer.plainTableColumns("@id,name,city\n1,a,b")).containsExactly("id", "name", "city");
+        // Forms that are not one cell per name fall back to the generic grammar
+        for (String header : new String[] {"@id+,n\n1,a", "@s=open,n\n1", "@c{n,m},id\na,b,1", "@city@Paris;Oslo\n0", "@:id\n1", "@=a,b\n1,2"}) {
+            assertThat(PlaygroundServer.plainTableColumns(header)).as(header).isNull();
+        }
+        HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/gbnf"))
+                .POST(HttpRequest.BodyPublishers.ofString("[{\"id\":1,\"s\":\"open\"},{\"id\":2,\"s\":\"open\"},{\"id\":3,\"s\":\"open\"}]")).build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(resp.body()).contains("\"kind\" : \"table\"").contains("header ::= \\\"@id,s\\\"");
+    }
+
+    @Test
+    void testForwardedAddressesAreTrustedOnlyFromProxies() throws Exception {
+        java.net.InetAddress loop = java.net.InetAddress.getByName("127.0.0.1");
+        java.net.InetAddress lan = java.net.InetAddress.getByName("172.18.0.5");
+        java.net.InetAddress internet = java.net.InetAddress.getByName("203.0.113.9");
+        String before = System.getProperty("jdogo.trustedProxies");
+        try {
+            System.clearProperty("jdogo.trustedProxies");
+            assertThat(PlaygroundServer.isTrustedProxy(loop)).isTrue();
+            assertThat(PlaygroundServer.isTrustedProxy(lan)).isFalse();
+            assertThat(PlaygroundServer.isTrustedProxy(internet)).isFalse();
+            System.setProperty("jdogo.trustedProxies", "private");
+            assertThat(PlaygroundServer.isTrustedProxy(lan)).isTrue();
+            assertThat(PlaygroundServer.isTrustedProxy(internet)).isFalse();
+            System.setProperty("jdogo.trustedProxies", "203.0.113.9");
+            assertThat(PlaygroundServer.isTrustedProxy(internet)).isTrue();
+            assertThat(PlaygroundServer.isTrustedProxy(null)).isFalse();
+        } finally {
+            if (before == null) System.clearProperty("jdogo.trustedProxies"); else System.setProperty("jdogo.trustedProxies", before);
+        }
+    }
+
+    @Test
+    void testIdleRateLimitBucketsAreForgotten() throws Exception {
+        client.send(HttpRequest.newBuilder().uri(URI.create("http://localhost:" + port + "/api/tokens"))
+                .POST(HttpRequest.BodyPublishers.ofString("x")).build(), HttpResponse.BodyHandlers.ofString());
+        assertThat(PlaygroundServer.RateLimitingFilter.trackedClients()).isPositive();
+        // A sweep far in the future finds every bucket idle
+        PlaygroundServer.RateLimitingFilter.sweep(System.currentTimeMillis() + 3_600_000L);
+        assertThat(PlaygroundServer.RateLimitingFilter.trackedClients()).isZero();
     }
 }

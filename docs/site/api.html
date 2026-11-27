@@ -1,0 +1,55 @@
+<!-- title: API reference -->
+<!-- description: The public JDogo API in Python, TypeScript and Java. -->
+<h1>API reference</h1>
+<p class="lead">The functions you'll use, by task, in all three languages.</p>
+
+<h2>Encode and decode</h2>
+<table>
+  <thead><tr><th>Task</th><th>Python</th><th>TypeScript</th><th>Java</th></tr></thead>
+  <tbody>
+    <tr><td>Encode, compact</td><td><code>dumps(v)</code></td><td><code>stringify(v)</code></td><td><code>DocCodec.encode(v)</code></td></tr>
+    <tr><td>Encode, readable</td><td><code>encode_readable(v)</code></td><td><code>encodeReadable(v)</code></td><td><code>DocCodec.encodeLegibleKeys(v)</code></td></tr>
+    <tr><td>Encode, typed</td><td><code>dumps(v, mode="typed")</code></td><td><code>stringify(v, "typed")</code></td><td><code>FormatMode.TYPED</code></td></tr>
+    <tr><td>Decode anything</td><td><code>loads(s)</code></td><td><code>parse(s)</code></td><td><code>DocCodec.decode(s)</code></td></tr>
+    <tr><td>Files</td><td><code>dump(v, fp)</code>, <code>load(fp)</code></td><td></td><td><code>encode(v, out)</code>, <code>decode(in)</code></td></tr>
+    <tr><td>Columns</td><td><code>to_columnar_dict(s)</code></td><td><code>toColumnar(s)</code></td><td><code>JDogoColumnarReader.read(s)</code></td></tr>
+    <tr><td>DataFrame</td><td><code>to_pandas(s)</code></td><td></td><td></td></tr>
+  </tbody>
+</table>
+<p><code>dumps</code> and <code>stringify</code> modes: <code>"compact"</code> (default), <code>"readable"</code>, <code>"typed"</code>, <code>"v1"</code>. <code>loads</code> and <code>parse</code> take <code>format="auto"</code>, <code>"doc"</code> or <code>"v1"</code>.</p>
+
+<h2>Streaming</h2>
+<table>
+  <thead><tr><th>Task</th><th>Python</th><th>TypeScript</th><th>Java</th></tr></thead>
+  <tbody>
+    <tr><td>Write rows</td><td><code>JDogoStreamWriter</code></td><td><code>DocStreamWriter</code></td><td><code>JDogoStreamWriter</code></td></tr>
+    <tr><td>Read rows</td><td><code>JDogoStreamReader</code></td><td><code>DocStreamReader</code>, <code>iterDocDecode</code></td><td><code>JDogoStreamReader</code></td></tr>
+  </tbody>
+</table>
+
+<h2>AI</h2>
+<table>
+  <thead><tr><th>Task</th><th>Python</th><th>TypeScript</th><th>Java</th></tr></thead>
+  <tbody>
+    <tr><td>Prompt for a question</td><td><code>format_query_prompt(q, data)</code></td><td><code>formatQueryPrompt(q, data)</code></td><td><code>JDogoAI.formatQueryPrompt(q, data)</code></td></tr>
+    <tr><td>Data only, prompt layout</td><td><code>encode_legible_keys(data)</code></td><td><code>encodeLegibleKeys(data)</code></td><td><code>DocCodec.encodeLegibleKeys(data)</code></td></tr>
+    <tr><td>Route and answer</td><td><code>ask(q, data, llm)</code></td><td><code>ask(q, data, llm)</code></td><td><code>JDogoAI.ask(q, data, llm)</code></td></tr>
+    <tr><td>Evaluate a query</td><td><code>run_compute(expr, data)</code></td><td><code>runCompute(expr, data)</code></td><td><code>JDogoAI.runCompute(expr, data)</code></td></tr>
+    <tr><td>Schema card</td><td><code>dataframe_to_schema_card(df)</code>, CLI <code>jdogo schemacard</code></td><td><code>generateSchemaCard(data)</code></td><td><code>JDogoCompute.generateSchemaCard(data)</code></td></tr>
+    <tr><td>Tool output</td><td><code>@jdogo_tool</code></td><td><code>createJDogoTool(opts)</code></td><td><code>McpToolOptimizer</code></td></tr>
+  </tbody>
+</table>
+
+<h2>ask() options</h2>
+<table>
+  <thead><tr><th>Option</th><th>Default</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td><code>fallback_enabled</code> / <code>fallbackEnabled</code></td><td>true</td><td>Send the rows when the model can't answer with a query</td></tr>
+    <tr><td><code>allow_group_by</code> / <code>allowGroupBy</code></td><td>false</td><td>Accept group-by, ranking, percent, ratio and median queries</td></tr>
+    <tr><td><code>grounded</code></td><td>false</td><td>Ask the model to cite row ids in row answers</td></tr>
+  </tbody>
+</table>
+<p>The result has <code>answer</code>, <code>route</code> (<code>"compute"</code> or <code>"rows"</code>), <code>expression</code>, <code>tokens</code>, <code>fallback_used</code>, <code>fallback_reason</code> and <code>raw_reply</code> (camelCase in TypeScript).</p>
+
+<h2>Errors</h2>
+<p>Decoders raise the language's normal parse error on bad input: <code>ValueError</code> in Python, <code>Error</code> in TypeScript, <code>IllegalArgumentException</code> in Java. Encoders refuse values nested deeper than 64 levels with the same error, so they never write text a decoder would reject.</p>

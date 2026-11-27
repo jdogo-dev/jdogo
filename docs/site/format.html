@@ -1,0 +1,107 @@
+<!-- title: Format guide -->
+<!-- description: Every symbol in the JDogo 2.0 document format, with examples. -->
+<h1>Format guide</h1>
+<p class="lead">A JDogo document is a JSON value written so the structure of a table appears once, in a header, and rows hold only values. This page covers everything a reader needs. The normative text is <a href="https://github.com/khaledmos3ad/jdogo/blob/master/spec/SPEC_2.0.md">spec/SPEC_2.0.md</a>.</p>
+
+<h2>Three guarantees</h2>
+<ul>
+  <li><strong>Lossless.</strong> Decoding returns the same JSON value: same keys in the same order, same strings, same numbers. Whole floats such as <code>5.0</code> are written <code>5</code>, as JSON allows.</li>
+  <li><strong>JSON is valid JDogo.</strong> Any JSON text decodes to the same value, so every JSON producer is already a JDogo producer.</li>
+  <li><strong>Line oriented.</strong> One header line, one line per row. <code>\n</code> or <code>\r\n</code>.</li>
+</ul>
+
+<h2>Document kinds</h2>
+<p>The first characters decide what follows.</p>
+<table>
+  <thead><tr><th>Starts with</th><th>Kind</th><th>Holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>@name,…</code></td><td>Table</td><td>A list of objects, one row per line</td></tr>
+    <tr><td><code>@=</code></td><td>Single object</td><td>One object, its values on the next line</td></tr>
+    <tr><td><code>@{}</code></td><td>Keyed map</td><td>An object of objects; each row starts with its key</td></tr>
+    <tr><td><code>@[]</code></td><td>Matrix</td><td>A list of lists of scalars</td></tr>
+    <tr><td><code>@:</code></td><td>Record lines</td><td>Sparse objects, written by the AI prompt builders</td></tr>
+    <tr><td>anything else</td><td>Inline value</td><td>One value written inline</td></tr>
+  </tbody>
+</table>
+<codeblock>
+@id,name,city            -> [{"id":1,"name":"Ana","city":"Paris"},
+1,Ana,Paris                   {"id":2,"name":"Bo","city":"Oslo"}]
+2,Bo,Oslo
+
+@=name,tags              -> {"name":"Ana","tags":["a","b"]}
+Ana,[a,b]
+
+@{}age,city              -> {"u1":{"age":31,"city":"Paris"},"u2":{"age":28,"city":"Oslo"}}
+u1,31,Paris
+u2,28,Oslo
+
+@[]                      -> [[1,2],[3,4]]
+1,2
+3,4
+</codeblock>
+
+<h2>Header forms</h2>
+<p>Each header field is a name, optionally followed by one form that says how its cells are written. Writers pick a form only when it fits every row exactly.</p>
+<table>
+  <thead><tr><th>Form</th><th>Example</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>none</td><td><code>city</code></td><td>Any value, written inline</td></tr>
+    <tr><td><code>+</code></td><td><code>id+</code></td><td>Whole numbers stored as the step from the row above</td></tr>
+    <tr><td><code>^prefix</code></td><td><code>sku^SKU-</code></td><td>Strings sharing a prefix; the cell holds the rest</td></tr>
+    <tr><td><code>$suffix</code></td><td><code>email$@acme.io</code></td><td>Strings sharing a suffix; the cell holds the start</td></tr>
+    <tr><td><code>^prefix+</code></td><td><code>id^ORD-+</code></td><td>Prefix, then a whole number stored as a step</td></tr>
+    <tr><td><code>=value</code></td><td><code>status=open</code></td><td>Same value in every row, no cell</td></tr>
+    <tr><td><code>@a;b;…</code></td><td><code>city@Paris;Oslo</code></td><td>A dictionary; the cell holds the entry's index</td></tr>
+    <tr><td><code>{…}</code></td><td><code>user{id,name}</code></td><td>A nested object whose fields are cells of this row</td></tr>
+    <tr><td><code>?{…}</code></td><td><code>user?{id,name}</code></td><td>A nested object that may be missing or null</td></tr>
+    <tr><td><code>[]{…}</code></td><td><code>items[]{sku,qty}</code></td><td>A list of objects: <code>[a,1;b,2]</code></td></tr>
+  </tbody>
+</table>
+<p>A real example, six orders:</p>
+<codeblock>
+@id+,sku^SKU-+,status=open,city,qty,note
+5001,8100,Cairo,3,~
+1,7,Lima,12,fragile
+1,7,Oslo,5,""
+1,7,Cairo,5,fragile
+1,7,Lima,40,"rush, cold chain"
+1,7,Cairo,7,~
+</codeblock>
+
+<h2>Cells</h2>
+<table>
+  <thead><tr><th>Cell</th><th>Means</th></tr></thead>
+  <tbody>
+    <tr><td>empty</td><td>The field is absent from this row's object</td></tr>
+    <tr><td><code>~</code></td><td><code>null</code></td></tr>
+    <tr><td><code>^</code></td><td>Same value as this column in the row above</td></tr>
+    <tr><td><code>true</code> <code>false</code></td><td>Booleans</td></tr>
+    <tr><td><code>42</code> <code>-0.5</code> <code>1e21</code></td><td>Numbers</td></tr>
+    <tr><td><code>"…"</code></td><td>A string, as a JSON string literal</td></tr>
+    <tr><td><code>[…]</code></td><td>An inline list</td></tr>
+    <tr><td><code>{k:v,…}</code></td><td>An inline object</td></tr>
+    <tr><td>other text</td><td>A string, read up to <code>, ] } ;</code> or the line end</td></tr>
+  </tbody>
+</table>
+<p>Every cell after the first keeps its comma, even when empty, so a row cut short is an error rather than silent data loss.</p>
+
+<h2>When strings are quoted</h2>
+<p>A string is written in quotes when it:</p>
+<ul>
+  <li>is empty, or contains a control character or one of <code>, [ ] { } " \ ;</code></li>
+  <li>is exactly <code>~</code>, <code>^</code>, <code>true</code>, <code>false</code> or <code>null</code></li>
+  <li>looks like a number, so <code>"007"</code> stays a string</li>
+  <li>starts the document with <code>@</code></li>
+</ul>
+<p>Quoted strings use JSON escapes only. Decoders reject anything else.</p>
+
+<h2>Rules readers enforce</h2>
+<ul>
+  <li>Every row has exactly the header's cells.</li>
+  <li>Dictionary indexes must exist.</li>
+  <li>Malformed input fails with the language's normal parse error: <code>IllegalArgumentException</code>, <code>ValueError</code> or <code>Error</code>. Never a crash, never an invented value.</li>
+  <li>Default limits: nesting depth 64, 100,000 items per collection. See <a href="/docs/security">Security and limits</a>.</li>
+</ul>
+
+<h2>How it's kept honest</h2>
+<p>203 reference encodings from the Java codec must decode identically in every SDK. A cross-language fuzzer encodes random values in each SDK and decodes them in all three. Another fuzzer feeds every decoder broken and hostile text.</p>

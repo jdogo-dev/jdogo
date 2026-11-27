@@ -1,0 +1,34 @@
+<!-- title: Security and limits -->
+<!-- description: How JDogo handles hostile input, model output, and the limits you can tune. -->
+<h1>Security and limits</h1>
+<p class="lead">Decoders assume input is hostile. Model output is data, never code.</p>
+
+<h2>Default limits</h2>
+<p>The same in every SDK, and all configurable.</p>
+<table>
+  <thead><tr><th>Limit</th><th>Default</th><th>When exceeded</th></tr></thead>
+  <tbody>
+    <tr><td>Nesting depth</td><td>64</td><td>Normal parse error, on decode and on encode</td></tr>
+    <tr><td>Items in one collection, rows in one table</td><td>100,000</td><td>Normal parse error</td></tr>
+    <tr><td>Payload size, Java mapper</td><td>50 MB</td><td><code>JDogoDeserializationException</code></td></tr>
+    <tr><td>Compute expression</td><td>2,000 characters, 32 levels</td><td><code>ok: false</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Malformed input</h2>
+<p>A decoder fails with its normal parse error on any bad text. It never overflows the stack, never throws an index or type error, and never invents a value. A fuzzer feeds every decoder thousands of broken and hostile documents to keep it that way.</p>
+
+<h2>Model output</h2>
+<p><code>ask()</code> parses the model's reply with a small dedicated parser and evaluates it with a tree walker. Nothing reaches <code>eval</code>, <code>exec</code>, a script engine, SQL or a shell. A reply that isn't a valid query falls back to sending rows.</p>
+
+<h2>Numbers</h2>
+<p>Integers of any length are read exactly in all three SDKs (TypeScript returns <code>BigInt</code> past 2<sup>53</sup>). Java reads numbers beyond a 64-bit float as <code>BigDecimal</code>; Python and TypeScript reject them rather than return infinity.</p>
+
+<h2>Encoders</h2>
+<p>Encoders refuse values nested deeper than the decoders accept, and quote any prefix or suffix that holds a marker character (<code>+ $ ^</code>), so every document they write decodes to the same value. Shared vectors, regression tests and cross-language fuzzing check round trips on every build.</p>
+
+<h2>Running the playground in public</h2>
+<p>See <a href="/docs/playground">Running the playground</a> for rate limits, the dev-only endpoints and the reverse-proxy setup.</p>
+
+<h2>Reporting a vulnerability</h2>
+<p>Follow <a href="https://github.com/khaledmos3ad/jdogo/blob/master/SECURITY.md">SECURITY.md</a>. Please don't open a public issue for security problems.</p>

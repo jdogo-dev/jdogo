@@ -447,13 +447,42 @@ def speed_run(server, case_id="t_flat_2000", repeats=3):
     return {"caseId": case_id, "repeats": repeats, "formats": out}
 
 
+SUMMARY = os.path.join(os.path.dirname(OUT), "summary.json")
+
+
+def write_summary(evidence):
+    """The few figures the home page shows, so it does not download the whole evidence file."""
+    t = evidence.get("totals", {})
+    keep = ("count", "vsJsonTokensPct", "vsToonTokensPct", "vsJsonGzipPct", "vsToonGzipPct", "vsAvroGzipPct")
+    fmt_keep = ("tokensCl100k", "tokensO200k", "bytes", "gzip", "exactRoundTrips", "totalCases")
+    summary = {
+        "builtAt": evidence.get("builtAt"),
+        "totals": {
+            name: {**{k: v for k, v in t.get(name, {}).items() if k in keep},
+                   "formats": {f: {k: v for k, v in x.items() if k in fmt_keep}
+                               for f, x in t.get(name, {}).get("formats", {}).items()}}
+            for name in ("benchmark", "all")
+        },
+        "experiments": {"E1": {"arms": evidence.get("experiments", {}).get("E1", {}).get("arms", [])}},
+    }
+    with open(SUMMARY, "w", encoding="utf-8") as f:
+        json.dump(summary, f, separators=(",", ":"))
+    return summary
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--server", default="http://localhost:8095",
                     help="Running playground used for the 200-case transfer run (default %(default)s)")
     ap.add_argument("--skip-transfer", action="store_true", help="Keep the transfer data from the existing file")
+    ap.add_argument("--summary-only", action="store_true", help="Only rewrite summary.json from the existing evidence.json")
     args = ap.parse_args()
+    if args.summary_only:
+        with open(OUT, encoding="utf-8") as f:
+            write_summary(json.load(f))
+        print(f"[OK] {os.path.relpath(SUMMARY, ROOT)} ({os.path.getsize(SUMMARY)} bytes)")
+        return
 
     prices = {}
     reading = reading_comparison(prices)
@@ -544,6 +573,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(evidence, f, separators=(",", ":"), default=str)
+    write_summary(json.loads(json.dumps(evidence, default=str)))
     print(f"[OK] {len(rp)} replays, {len(datasets)} datasets -> {os.path.relpath(OUT, ROOT)} ({os.path.getsize(OUT)//1024} KB)")
     for name, exp in (("E7", e7_sum), ("E8", e8_sum)):
         p = exp["pooled"]

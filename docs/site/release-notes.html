@@ -1,0 +1,30 @@
+<!-- title: Release notes -->
+<!-- description: What changed in each JDogo release. -->
+<h1>Release notes</h1>
+<p class="lead">The highlights. The full list is in <a href="https://github.com/khaledmos3ad/jdogo/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</p>
+
+<h2>2.1 (upcoming)</h2>
+<h3>One format everywhere</h3>
+<ul>
+  <li><code>dumps</code> and <code>stringify</code>, the <code>jdogo compact</code> command and the HTTP middleware now write the lossless 2.x document. Every reader still accepts 1.x, so nothing breaks. See <a href="/docs/migration">Migrating from 1.x</a>.</li>
+  <li>Encoders in all three SDKs refuse values nested deeper than 64 levels, so they never write text a decoder would reject.</li>
+  <li>The <code>jdogo gbnf</code> grammars describe 2.x rows. For nested data the playground falls back to a general grammar instead of a wrong one.</li>
+</ul>
+<h3>ask() and compute mode</h3>
+<ul>
+  <li>Group-by, top N, rank, percent, ratio and median in the evaluator for all three SDKs, opt-in through <code>allow_group_by</code>.</li>
+  <li><code>count distinct</code> in the default routing instruction.</li>
+</ul>
+<h3>Website and playground</h3>
+<ul>
+  <li>A new site with docs, benchmarks and a playground of eleven tools, served by one Java server.</li>
+  <li>The playground cancels stale requests, retries automatically when the server is busy, and can share a link to any view.</li>
+  <li>Public mode is safe to expose: per-client API limits that clients can't spoof, bounded memory, a strict content-security policy and no third-party requests.</li>
+</ul>
+
+<h2>2.0</h2>
+<ul>
+  <li>The document format: one header, rows of values, column forms for steps, prefixes, suffixes, constants, dictionaries and nested objects.</li>
+  <li>Typed documents, streaming readers and writers, the columnar reader and the prompt builder.</li>
+  <li>Shared conformance vectors and cross-language fuzzing for Java, Python and TypeScript.</li>
+</ul>
