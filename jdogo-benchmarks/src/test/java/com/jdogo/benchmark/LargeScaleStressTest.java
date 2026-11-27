@@ -54,9 +54,10 @@ class LargeScaleStressTest {
         System.out.printf("⚡ [100,000 Rows Encode]: %d ms (%.0f records/sec, %.2f MB payload)%n",
                 encodeDurationMs, encodeRecordsPerSec, payload.length() / (1024.0 * 1024.0));
 
-        assertThat(payload).startsWith("@id,device,temperature,humidity,battery,alert\n");
-        assertThat(payload).contains("1|sensor-1|20.1|40.2|99|false");
-        assertThat(payload).contains("100000|sensor-0|20.0|40.0|100|true");
+        // A 2.x document: the shared "sensor-" prefix is written once in the header
+        assertThat(payload).startsWith("@id,device^sensor-,temperature,humidity,battery,alert\n");
+        assertThat(payload).contains("\n1,1,20.1,40.2,99,false\n");
+        assertThat(payload).endsWith("\n100000,0,20.0,40.0,100,true");
 
         // Measure Deserialization Throughput
         long startDecode = System.currentTimeMillis();

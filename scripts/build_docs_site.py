@@ -27,8 +27,9 @@ NAV = [
                    ("use-analytics", "Questions about large tables"), ("use-transfer", "Service-to-service transfer")]),
     ("Guides", [("vs-toon", "JDogo vs TOON"), ("format", "Format guide"), ("modes", "Choosing a mode"), ("ai", "AI prompts and ask()"),
                 ("compute", "Compute expressions"), ("mcp", "MCP server for agents"), ("streaming", "Streaming"),
-                ("cli", "Command line")]),
-    ("Reference", [("api", "API reference"), ("languages", "Languages and compatibility"), ("integrations", "Integrations"), ("security", "Security and limits"),
+                ("cli", "Command line"), ("java", "Java guide"), ("context", "Context sync"),
+                ("schemas", "Schemas and Arrow")]),
+    ("Reference", [("api", "API reference"), ("http-api", "HTTP API"), ("languages", "Languages and compatibility"), ("integrations", "Integrations"), ("security", "Security and limits"),
                    ("migration", "Migrating from 1.x"), ("playground", "Running the playground"),
                    ("release-notes", "Release notes")]),
 ]

@@ -24,7 +24,7 @@ docker compose up --build
   <li>API calls are limited per client (a burst of 40, then 10 a second). Static pages are not. Idle clients are forgotten, so memory stays bounded.</li>
   <li>The client address comes from the connection. <code>X-Real-IP</code> and <code>X-Forwarded-For</code> count only from a trusted proxy: loopback by default, or what <code>JDOGO_TRUSTED_PROXIES</code> lists (addresses, or <code>private</code> for a proxy in the same Docker network, as <code>docker-compose.yml</code> sets).</li>
   <li>Pages carry a strict content-security policy and make no third-party requests: fonts are served from the site.</li>
-  <li>Request bodies over 1 MB are refused with <code>413</code>.</li>
+  <li>Request bodies over 10 MB are refused with <code>413</code>.</li>
   <li>Live model calls, the million-row stress test and the evidence refresh are off.</li>
 </ul>
 <p>Start with <code>-Djdogo.dev=true</code> on a trusted machine to turn those on.</p>

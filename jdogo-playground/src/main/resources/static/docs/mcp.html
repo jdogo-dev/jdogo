@@ -66,10 +66,14 @@
           <li><a href="/docs/mcp" aria-current="page">MCP server for agents</a></li>
           <li><a href="/docs/streaming">Streaming</a></li>
           <li><a href="/docs/cli">Command line</a></li>
+          <li><a href="/docs/java">Java guide</a></li>
+          <li><a href="/docs/context">Context sync</a></li>
+          <li><a href="/docs/schemas">Schemas and Arrow</a></li>
         </ul>
         <p class="side-group">Reference</p>
         <ul>
           <li><a href="/docs/api">API reference</a></li>
+          <li><a href="/docs/http-api">HTTP API</a></li>
           <li><a href="/docs/languages">Languages and compatibility</a></li>
           <li><a href="/docs/integrations">Integrations</a></li>
           <li><a href="/docs/security">Security and limits</a></li>
@@ -127,8 +131,9 @@
 
 <h2 id="in-your-own-mcp-server"><a class="anchor" href="#in-your-own-mcp-server" aria-hidden="true" tabindex="-1">#</a>In your own MCP server</h2>
 <p>Already run a Java MCP server? Compact any tool result before returning it:</p>
-<div class="code"><pre tabindex="0">var optimizer = new McpToolOptimizer(new JDogoOptimizer());
-McpToolResponse res = optimizer.optimizeToolResult("search_products", products);</pre></div>
+<div class="code"><pre tabindex="0">var optimizer = new McpToolOptimizer();      // or new McpToolOptimizer(JDogoOptimizer.builder().build(), true)
+McpToolResponse res = optimizer.optimize(products, Map.of("tool", "search_products"));
+// res.getContent() holds the JDogo text; the metadata adds jdogo_format and jdogo_token_count</pre></div>
 <p>In Python and TypeScript, wrap tool functions with <code>@jdogo_tool</code> or <code>createJDogoTool</code>; see <a href="/docs/integrations#agents-and-tools">Integrations</a>.</p>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/compute"><span>Previous</span>Compute expressions</a><a class="next" href="/docs/streaming"><span>Next</span>Streaming</a></nav>
     </article>
