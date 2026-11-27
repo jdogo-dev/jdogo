@@ -78,6 +78,7 @@ public class PlaygroundServer {
         registerContext("/api/decode", new DecodeHandler());
         registerContext("/api/diff", new DiffHandler());
         registerContext("/api/tokens", new TokensHandler());
+        registerContext("/api/tokens/batch", new TokensBatchHandler());
         registerContext("/api/tokens/spans", new TokenSpansHandler());
         registerContext("/api/compare/cases", new CompareCasesHandler());
         registerContext("/api/compare", new CompareHandler());
@@ -493,6 +494,40 @@ public class PlaygroundServer {
             try {
                 ComparisonService.Tokens t = comparison.tokens(readBody(exchange));
                 sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(t));
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
+            } catch (Exception e) {
+                sendResponse(exchange, 400, "{\"error\":\"Invalid request: " + sanitizeError(e.getMessage()) + "\"}");
+            }
+        }
+    }
+
+    /** POST {"texts": ["...", ...], "encoding": "cl100k" | "o200k"}: one token count per text, in order (at most 2,000 texts). */
+    private class TokensBatchHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "Method Not Allowed");
+                return;
+            }
+            try {
+                com.fasterxml.jackson.databind.JsonNode req = service.getObjectMapper().readTree(readBody(exchange));
+                com.fasterxml.jackson.databind.JsonNode texts = req == null ? null : req.get("texts");
+                if (texts == null || !texts.isArray()) {
+                    sendResponse(exchange, 400, "{\"error\":\"texts must be a list of strings\"}");
+                    return;
+                }
+                if (texts.size() > 2000) {
+                    sendResponse(exchange, 400, "{\"error\":\"At most 2,000 texts per request\"}");
+                    return;
+                }
+                boolean o200k = "o200k".equalsIgnoreCase(req.path("encoding").asText("cl100k"));
+                java.util.List<Integer> counts = new java.util.ArrayList<>(texts.size());
+                for (com.fasterxml.jackson.databind.JsonNode t : texts) {
+                    ComparisonService.Tokens tk = comparison.tokens(t.asText(""));
+                    counts.add(o200k ? tk.o200k() : tk.cl100k());
+                }
+                sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(Map.of("tokens", counts)));
             } catch (PayloadTooLargeException e) {
                 sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
             } catch (Exception e) {

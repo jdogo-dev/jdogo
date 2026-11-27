@@ -464,6 +464,9 @@ def write_summary(evidence):
             for name in ("benchmark", "all")
         },
         "experiments": {"E1": {"arms": evidence.get("experiments", {}).get("E1", {}).get("arms", [])}},
+        # List prices recorded for the paid model runs: the playground's Cost presets, with their dates
+        "prices": evidence.get("prices", {}),
+        "runDates": evidence.get("runDates", {}),
     }
     with open(SUMMARY, "w", encoding="utf-8") as f:
         json.dump(summary, f, separators=(",", ":"))

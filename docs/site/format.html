@@ -68,6 +68,19 @@ u2,28,Oslo
 1,7,Cairo,7,~
 </codeblock>
 
+<h2>Watch it build</h2>
+<p>The same six orders, one idea at a time. Every step is a valid JDogo document that decodes to the same orders.</p>
+<div class="stepper" data-stepper>
+  <div class="step-bar">
+    <button type="button" class="btn-step" data-prev>Previous</button>
+    <ol class="step-dots" aria-label="Steps"></ol>
+    <button type="button" class="btn-step" data-next>Next</button>
+  </div>
+  <p class="step-label" aria-live="polite"></p>
+  <div class="code step-code"><pre tabindex="0"></pre></div>
+  <script type="application/json" class="step-data">[{"name": "JSON", "tokens": 180, "text": "[{\"id\":5001,\"sku\":\"SKU-8100\",\"status\":\"open\",\"city\":\"Cairo\",\"qty\":3,\"note\":null},{\"id\":5002,\"sku\":\"SKU-8107\",\"status\":\"open\",\"city\":\"Lima\",\"qty\":12,\"note\":\"fragile\"},{\"id\":5003,\"sku\":\"SKU-8114\",\"status\":\"open\",\"city\":\"Oslo\",\"qty\":5,\"note\":\"\"},{\"id\":5004,\"sku\":\"SKU-8121\",\"status\":\"open\",\"city\":\"Cairo\",\"qty\":5,\"note\":\"fragile\"},{\"id\":5005,\"sku\":\"SKU-8128\",\"status\":\"open\",\"city\":\"Lima\",\"qty\":40,\"note\":\"rush, cold chain\"},{\"id\":5006,\"sku\":\"SKU-8135\",\"status\":\"open\",\"city\":\"Cairo\",\"qty\":7,\"note\":null}]", "why": "Every row repeats every key, quote and brace."}, {"name": "Header once", "tokens": 111, "text": "@id,sku,status,city,qty,note\n5001,SKU-8100,open,Cairo,3,~\n5002,SKU-8107,open,Lima,12,fragile\n5003,SKU-8114,open,Oslo,5,\"\"\n5004,SKU-8121,open,Cairo,5,fragile\n5005,SKU-8128,open,Lima,40,\"rush, cold chain\"\n5006,SKU-8135,open,Cairo,7,~", "why": "Keys move to one header line. Rows keep only their values."}, {"name": "Steps for ids", "tokens": 106, "text": "@id+,sku,status,city,qty,note\n5001,SKU-8100,open,Cairo,3,~\n1,SKU-8107,open,Lima,12,fragile\n1,SKU-8114,open,Oslo,5,\"\"\n1,SKU-8121,open,Cairo,5,fragile\n1,SKU-8128,open,Lima,40,\"rush, cold chain\"\n1,SKU-8135,open,Cairo,7,~", "why": "<code>id+<\/code> stores each id as the step from the row above."}, {"name": "Shared prefix", "tokens": 93, "text": "@id+,sku^SKU-+,status,city,qty,note\n5001,8100,open,Cairo,3,~\n1,7,open,Lima,12,fragile\n1,7,open,Oslo,5,\"\"\n1,7,open,Cairo,5,fragile\n1,7,open,Lima,40,\"rush, cold chain\"\n1,7,open,Cairo,7,~", "why": "<code>sku^SKU-+<\/code> lifts the shared prefix, then stores the rest as a step."}, {"name": "Constant column", "tokens": 82, "text": "@id+,sku^SKU-+,status=open,city,qty,note\n5001,8100,Cairo,3,~\n1,7,Lima,12,fragile\n1,7,Oslo,5,\"\"\n1,7,Cairo,5,fragile\n1,7,Lima,40,\"rush, cold chain\"\n1,7,Cairo,7,~", "why": "<code>status=open<\/code> is the same in every row, so it has no cell at all."}]</script>
+</div>
+
 <h2>Cells</h2>
 <table>
   <thead><tr><th>Cell</th><th>Means</th></tr></thead>

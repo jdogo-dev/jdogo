@@ -126,3 +126,5 @@ jobs:
           java -jar "$JAR" 8095 &
           for i in $(seq 60); do curl -sf localhost:8095/api/health && break; sleep 2; done
           python scripts/studio_smoke_test.py --url http://localhost:8095
+          # Accessibility (axe-core, light and dark), every playground tool end to end, page-weight budgets
+          python scripts/qa_site.py all --url http://localhost:8095

@@ -145,6 +145,58 @@
     if (r) r.addEventListener('click', play);
   }
 
+  // ---------- hero demo: edit the JSON, watch JDogo and the token counts follow ----------
+  const editBtn = $('[data-edit]');
+  if (hoist && editBtn) {
+    const pre = $('#hoistJson'), area = $('#hoistEdit'), jd = $('#hoistJd');
+    const jsonCount = $('[data-json-count]'), jdCount = $('[data-hoist-count]');
+    const jsonLabel = $('[data-json-label]'), jdLabel = $('[data-jd-label]');
+    const replayBtn = $('[data-replay]', hoist);
+    const cap = $('figcaption > span', hoist);
+    const nf = new Intl.NumberFormat('en-US');
+    let timer, seq = 0;
+    async function update() {
+      const my = ++seq;
+      let data;
+      try { data = JSON.parse(area.value); } catch (e) {
+        jdLabel.textContent = 'Waiting for valid JSON…';
+        return;
+      }
+      if (area.value.length > 20000) { jdLabel.textContent = 'Over 20 KB: open it in the playground'; return; }
+      jdLabel.textContent = 'Encoding…';
+      try {
+        const res = await fetch('/api/encode', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data, mode: 'compact' }) });
+        const r = await res.json();
+        if (my !== seq) return;
+        if (!res.ok) { jdLabel.textContent = res.status === 429 ? 'Typing fast: pausing a moment…' : (r.error || 'Could not encode this'); if (res.status === 429) { clearTimeout(timer); timer = setTimeout(update, 2000); } return; }
+        jd.innerHTML = window.JDogoHL ? window.JDogoHL.jdogo(r.text) : r.text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        const j = r.jsonTokensCl100k, d = r.tokensCl100k;
+        jsonCount.textContent = nf.format(j);
+        jdCount.textContent = nf.format(d);
+        jsonLabel.textContent = `${nf.format(j)} tokens`;
+        const saved = j ? Math.round((1 - d / j) * 100) : 0;
+        jdLabel.textContent = `${nf.format(d)} tokens, ${saved >= 0 ? `${saved}% fewer` : `${-saved}% more`}`;
+        $('.meter.jd', hoist).style.setProperty('--w', `${Math.min(100, (d / Math.max(j, 1)) * 100).toFixed(1)}%`);
+      } catch {
+        if (my === seq) jdLabel.textContent = 'The server is not reachable';
+      }
+    }
+    editBtn.addEventListener('click', () => {
+      const on = editBtn.getAttribute('aria-pressed') !== 'true';
+      editBtn.setAttribute('aria-pressed', String(on));
+      editBtn.textContent = on ? 'Done editing' : 'Edit the data';
+      if (on && !area.value) area.value = pre.textContent;
+      pre.hidden = on;
+      area.hidden = !on;
+      replayBtn.hidden = on;
+      hoist.classList.remove('armed');
+      hoist.classList.add('struck');
+      cap.textContent = on ? 'Change any value, add a row or a key. Counts use the GPT-4 tokenizer (cl100k).' : 'Counted with the GPT-4 tokenizer (cl100k).';
+      if (on) { area.focus(); update(); }
+    });
+    area.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 450); });
+  }
+
   // ---------- savings calculator ----------
   const calc = $('#calc');
   function runCalc() {

@@ -30,9 +30,9 @@
   --mark-ink: #3d2c00;
   --cobalt: #2e44d6;
   --cobalt-soft: #dfe4ff;
-  --waste: #c93b35;
+  --waste: #a8302b;  /* 5.2:1 even on --waste-soft */
   --waste-soft: #fbdcda;
-  --ok: #17784f;
+  --ok: #136a45;  /* 5.2:1 on the highlighted rows too */
   --tok-a: #ffe48a;
   --tok-b: #d3d9ff;
   --code-bg: #fbfcfe;
@@ -184,6 +184,7 @@ p { margin: 0; text-wrap: pretty; }
 .footer h4 { font-size: 15px; font-weight: 600; margin-bottom: 10px; color: var(--ink); }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .footer a { color: var(--ink-2); text-decoration: none; }
+.footer p a, .footer .fine a { text-decoration: underline; }
 .footer a:hover { color: var(--ink); text-decoration: underline; }
 .footer .fine { max-width: 34ch; margin-top: 10px; }
 @media (max-width: 760px) { .footer .wrap { grid-template-columns: 1fr 1fr; } .footer .wrap > :first-child { grid-column: 1 / -1; } }

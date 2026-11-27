@@ -1,0 +1,38 @@
+<!-- title: Questions about large tables -->
+<!-- description: Exact answers about big tables with ask(): the model writes a query, your code computes it. -->
+<h1>Questions about large tables</h1>
+<p class="lead">Ask a model "how many orders were late last month?" over 2,000 rows and it will often be wrong, whatever the format. With <code>ask()</code> it doesn't read the rows. It writes a one-line query, and your code computes the exact answer.</p>
+
+<h2>Measured</h2>
+<table>
+  <thead><tr><th>Approach</th><th>Counting questions right</th><th>Prompt size</th></tr></thead>
+  <tbody>
+    <tr><td>Model reads the rows (JDogo)</td><td>74 of 150</td><td>the whole table</td></tr>
+    <tr><td>Model reads the rows (TOON)</td><td>72 of 150</td><td>the whole table</td></tr>
+    <tr><td><strong>Model writes a query from the schema card</strong></td><td><strong>150 of 150</strong></td><td>a few hundred tokens</td></tr>
+  </tbody>
+</table>
+<p>50 counting and totals questions on three models (E1). In the routing runs the schema-card prompt averaged 430 tokens against 3,611 with the rows.</p>
+<p>When the model does read rows, the table itself is smaller in JDogo: the 2,000-row benchmark table is 98,810 tokens in JSON and 50,078 in JDogo.</p>
+
+<h2>How</h2>
+<codetabs>
+<tab name="Python">
+from jdogo import ask
+
+r = ask("How many orders shipped late?", orders, llm=call_model)
+r.answer, r.route, r.expression
+</tab>
+<tab name="TypeScript">
+import { ask } from "jdogo";
+
+const r = await ask("How many orders shipped late?", orders, callModel);
+</tab>
+<tab name="pandas">
+import jdogo
+jdogo.register_pandas_accessor()
+
+df.jdogo.ask("How many orders shipped late?", llm=call_model)
+</tab>
+</codetabs>
+<p>Questions that need the rows (find, list, explain) fall back to sending them in the prompt layout. Read <a href="/docs/ai">AI prompts and ask()</a> for the rules, and <a href="/docs/compute">Compute expressions</a> for what a query can say.</p>

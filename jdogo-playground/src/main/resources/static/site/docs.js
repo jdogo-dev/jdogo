@@ -25,12 +25,24 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // Highlight blocks whose text is a JDogo document or JSON (code in other languages is left alone)
+  // Data samples also get a link that opens them in the playground (the share-link format: base64url text)
+  const b64u = (txt) => btoa(String.fromCharCode(...new TextEncoder().encode(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const addTry = (pre, text) => {
+    if (text.length > 4000) return;
+    const a = document.createElement('a');
+    a.className = 'code-try';
+    a.href = `/playground#compare&d=${b64u(text)}`;
+    a.textContent = 'Open in playground';
+    pre.parentElement.appendChild(a);
+  };
   if (HL) {
     document.querySelectorAll('.prose .code pre').forEach((pre) => {
       const t = pre.textContent;
-      if (/^(@|!JDOGO)/.test(t)) pre.innerHTML = HL.jdogo(t);
-      else if (/^\s*[[{]\s*["{[\n]/.test(t) && !/=>|function|import /.test(t)) {
-        try { JSON.parse(t); pre.innerHTML = HL.json(t); } catch { /* not plain JSON */ }
+      if (/^(@|!JDOGO)/.test(t)) {
+        pre.innerHTML = HL.jdogo(t);
+        if (!/->|→/.test(t)) addTry(pre, t); // annotated examples are not documents
+      } else if (/^\s*[[{]\s*["{[\n]/.test(t) && !/=>|function|import /.test(t)) {
+        try { JSON.parse(t); pre.innerHTML = HL.json(t); addTry(pre, t); } catch { /* not plain JSON */ }
       }
     });
   }
@@ -115,4 +127,87 @@
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
     if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); open(); }
   });
+})();
+
+/* Docs: the format step-through, and "Copy as Markdown" for the page. */
+(() => {
+  'use strict';
+  const HL = window.JDogoHL;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  document.querySelectorAll('[data-stepper]').forEach((box) => {
+    const steps = JSON.parse(box.querySelector('.step-data').textContent);
+    const pre = box.querySelector('pre');
+    const label = box.querySelector('.step-label');
+    const dots = box.querySelector('.step-dots');
+    const prev = box.querySelector('[data-prev]');
+    const next = box.querySelector('[data-next]');
+    let i = 0;
+    dots.innerHTML = steps.map((s, k) => `<li><button type="button" data-k="${k}" aria-label="Step ${k + 1}: ${esc(s.name)}">${k + 1}</button></li>`).join('');
+    const show = (k) => {
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      const s = steps[i];
+      const first = steps[0].tokens;
+      pre.innerHTML = s.name === 'JSON' ? (HL ? HL.json(JSON.stringify(JSON.parse(s.text), null, 0).replace(/\},\{/g, '},\n{')) : esc(s.text)) : (HL ? HL.jdogo(s.text) : esc(s.text));
+      const saved = Math.round((1 - s.tokens / first) * 100);
+      label.innerHTML = `<b>${i + 1}. ${esc(s.name)}</b>: ${s.why} <span class="step-tok">${s.tokens} tokens${i ? `, ${saved}% fewer than JSON` : ''}</span>`;
+      prev.disabled = i === 0;
+      next.disabled = i === steps.length - 1;
+      dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    };
+    prev.addEventListener('click', () => show(i - 1));
+    next.addEventListener('click', () => show(i + 1));
+    dots.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) show(+b.dataset.k); });
+    show(0);
+  });
+
+  // ---------- copy the page as Markdown ----------
+  const article = document.querySelector('.prose');
+  if (!article) return;
+  function md(node) {
+    if (node.nodeType === 3) {
+      // whitespace between block elements is layout, not text
+      if (!node.textContent.trim() && /^(ARTICLE|DIV|UL|OL|TABLE|THEAD|TBODY|TR|NAV)$/.test(node.parentNode?.tagName || '')) return '';
+      return node.textContent.replace(/\s+/g, ' ');
+    }
+    if (node.nodeType !== 1) return '';
+    const el = node;
+    if (el.matches('.anchor, .code-copy, .code-try, .pager, .copy-md, script, .step-bar, .tabs')) return '';
+    const kids = () => [...el.childNodes].map(md).join('');
+    switch (el.tagName) {
+      case 'H1': return `# ${kids().trim()}\n\n`;
+      case 'H2': return `## ${kids().trim()}\n\n`;
+      case 'H3': return `### ${kids().trim()}\n\n`;
+      case 'P': return `${kids().trim()}\n\n`;
+      case 'STRONG': case 'B': return `**${kids().trim()}**`;
+      case 'CODE': return el.closest('pre') ? el.textContent : `\`${el.textContent}\``;
+      case 'A': return `[${kids().trim()}](${new URL(el.getAttribute('href'), location.href).href})`;
+      case 'PRE': return `\`\`\`\n${el.textContent.replace(/\n$/, '')}\n\`\`\`\n\n`;
+      case 'UL': return [...el.children].map((li) => `- ${md(li).trim()}`).join('\n') + '\n\n';
+      case 'OL': return [...el.children].map((li, k) => `${k + 1}. ${md(li).trim()}`).join('\n') + '\n\n';
+      case 'TABLE': {
+        const rows = [...el.querySelectorAll('tr')].map((tr) => [...tr.children].map((c) => md(c).trim().replace(/\|/g, '\\|')));
+        if (!rows.length) return '';
+        return `| ${rows[0].join(' | ')} |\n|${rows[0].map(() => '---').join('|')}|\n${rows.slice(1).map((r) => `| ${r.join(' | ')} |`).join('\n')}\n\n`;
+      }
+      case 'DIV':
+        if (el.getAttribute('role') === 'tabpanel') {
+          const name = document.getElementById(el.getAttribute('aria-labelledby'))?.textContent || '';
+          return `${name}:\n\n${kids()}`;
+        }
+        return kids();
+      default: return kids();
+    }
+  }
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-md';
+  btn.textContent = 'Copy as Markdown';
+  btn.addEventListener('click', async () => {
+    const text = md(article).replace(/\n{3,}/g, '\n\n').trim() + '\n';
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch { btn.textContent = 'Copy blocked by the browser'; }
+    setTimeout(() => { btn.textContent = 'Copy as Markdown'; }, 1600);
+  });
+  const h1 = article.querySelector('h1');
+  if (h1) h1.insertAdjacentElement('beforebegin', btn);
 })();

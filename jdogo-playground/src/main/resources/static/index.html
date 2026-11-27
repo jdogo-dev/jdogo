@@ -15,8 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/site/logo.svg">
   <link rel="preload" href="/site/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site/site.css?v=5">
-  <link rel="stylesheet" href="/site/home.css?v=5">
+  <link rel="stylesheet" href="/site/site.css?v=6">
+  <link rel="stylesheet" href="/site/home.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -66,21 +66,22 @@
 
         <figure class="hoist" id="hoist" aria-label="The same five users in JSON and in JDogo">
           <div class="hoist-meter" aria-hidden="true">
-            <div class="meter-row"><span>JSON</span><i class="meter json" style="--w:100%"></i><b>121</b></div>
+            <div class="meter-row"><span>JSON</span><i class="meter json" style="--w:100%"></i><b data-json-count>121</b></div>
             <div class="meter-row"><span>JDogo</span><i class="meter jd" style="--w:57%"></i><b data-hoist-count>69</b></div>
           </div>
           <div class="hoist-panes">
             <div class="pane pane-json">
-              <div class="pane-head"><b>JSON</b><span>121 tokens</span></div>
-<pre id="hoistJson">[{<span class="hk">"id":</span>1001,<span class="hk">"name":</span>"Ada Lovelace",<span class="hk">"role":</span>"admin",<span class="hk">"city":</span>"London",<span class="hk">"active":</span>true},
+              <div class="pane-head"><b>JSON</b><span data-json-label>121 tokens</span></div>
+              <textarea class="hoist-edit" id="hoistEdit" spellcheck="false" aria-label="Edit the JSON" hidden></textarea>
+<pre id="hoistJson" tabindex="0">[{<span class="hk">"id":</span>1001,<span class="hk">"name":</span>"Ada Lovelace",<span class="hk">"role":</span>"admin",<span class="hk">"city":</span>"London",<span class="hk">"active":</span>true},
  {<span class="hk">"id":</span>1002,<span class="hk">"name":</span>"Grace Hopper",<span class="hk">"role":</span>"editor",<span class="hk">"city":</span>"New York",<span class="hk">"active":</span>true},
  {<span class="hk">"id":</span>1003,<span class="hk">"name":</span>"Alan Turing",<span class="hk">"role":</span>"viewer",<span class="hk">"city":</span>"London",<span class="hk">"active":</span>false},
  {<span class="hk">"id":</span>1004,<span class="hk">"name":</span>"Katherine Johnson",<span class="hk">"role":</span>"editor",<span class="hk">"city":</span>"Hampton",<span class="hk">"active":</span>true},
  {<span class="hk">"id":</span>1005,<span class="hk">"name":</span>"Edsger Dijkstra",<span class="hk">"role":</span>"viewer",<span class="hk">"city":</span>"Austin",<span class="hk">"active":</span>false}]</pre>
             </div>
             <div class="pane pane-jd">
-              <div class="pane-head"><b>JDogo</b><span>69 tokens, 43% fewer</span></div>
-<pre id="hoistJd"><span class="hl hdr">@id+,name,role,city,active</span>
+              <div class="pane-head"><b>JDogo</b><span data-jd-label>69 tokens, 43% fewer</span></div>
+<pre id="hoistJd" tabindex="0"><span class="hl hdr">@id+,name,role,city,active</span>
 <span class="hl">1001,Ada Lovelace,admin,London,true</span>
 <span class="hl">1,Grace Hopper,editor,New York,true</span>
 <span class="hl">1,Alan Turing,viewer,London,false</span>
@@ -90,7 +91,7 @@
           </div>
           <figcaption>
             <span>Counted with the GPT-4 tokenizer (cl100k). <code>id+</code> stores each id as the step from the row above.</span>
-            <button class="replay" data-replay>Replay</button>
+            <span class="hoist-actions"><button class="replay" data-edit aria-pressed="false">Edit the data</button><button class="replay" data-replay>Replay</button></span>
           </figcaption>
         </figure>
       </div>
@@ -160,7 +161,7 @@
         </div>
         <div class="specimen">
           <div class="pane-head"><b>Six orders</b><span>180 tokens in JSON, 82 in JDogo</span></div>
-<pre><span class="sp-h">@<span class="sp-a" data-n="1">id+</span>,sku<span class="sp-a" data-n="2">^SKU-+</span>,status<span class="sp-a" data-n="3">=open</span>,city,qty,note</span>
+<pre tabindex="0"><span class="sp-h">@<span class="sp-a" data-n="1">id+</span>,sku<span class="sp-a" data-n="2">^SKU-+</span>,status<span class="sp-a" data-n="3">=open</span>,city,qty,note</span>
 5001,8100,Cairo,3,<span class="sp-a" data-n="4">~</span>
 1,7,Lima,12,fragile
 1,7,Oslo,5,<span class="sp-a" data-n="4">""</span>
@@ -217,7 +218,7 @@
         </div>
         <div class="mcp-card">
           <div class="pane-head"><b>claude_desktop_config.json</b><span>one entry</span></div>
-<pre>{
+<pre tabindex="0">{
   "mcpServers": {
     "jdogo": {
       "command": "java",
@@ -262,19 +263,19 @@
             <button role="tab" aria-selected="false" aria-controls="c-ts" id="t-ts">TypeScript</button>
             <button role="tab" aria-selected="false" aria-controls="c-java" id="t-java">Java</button>
           </div>
-          <div role="tabpanel" id="c-py" aria-labelledby="t-py"><div class="code"><pre><span class="n">import</span> jdogo
+          <div role="tabpanel" id="c-py" aria-labelledby="t-py"><div class="code"><pre tabindex="0"><span class="n">import</span> jdogo
 
 text = jdogo.dumps(rows)          <span class="c"># JSON value in, JDogo text out</span>
 rows = jdogo.loads(text)          <span class="c"># exactly the same value back</span>
 
 prompt = jdogo.format_query_prompt(<span class="s">"Who is in London?"</span>, rows)</pre></div></div>
-          <div role="tabpanel" id="c-ts" aria-labelledby="t-ts" hidden><div class="code"><pre><span class="n">import</span> { stringify, parse, ask } <span class="n">from</span> <span class="s">"jdogo"</span>;
+          <div role="tabpanel" id="c-ts" aria-labelledby="t-ts" hidden><div class="code"><pre tabindex="0"><span class="n">import</span> { stringify, parse, ask } <span class="n">from</span> <span class="s">"jdogo"</span>;
 
 <span class="n">const</span> text = stringify(rows);      <span class="c">// JDogo text</span>
 <span class="n">const</span> back = parse(text);         <span class="c">// identical value</span>
 
 <span class="n">const</span> r = <span class="n">await</span> ask(<span class="s">"How many are active?"</span>, rows, callModel);</pre></div></div>
-          <div role="tabpanel" id="c-java" aria-labelledby="t-java" hidden><div class="code"><pre><span class="n">import</span> com.jdogo.core.doc.DocCodec;
+          <div role="tabpanel" id="c-java" aria-labelledby="t-java" hidden><div class="code"><pre tabindex="0"><span class="n">import</span> com.jdogo.core.doc.DocCodec;
 <span class="n">import</span> com.jdogo.ai.JDogoAI;
 
 String text = DocCodec.encode(orders);   <span class="c">// records, maps, lists</span>
@@ -340,6 +341,7 @@ var r = JDogoAI.ask(<span class="s">"Total revenue?"</span>, orders, llm);</pre>
     </div>
   </footer>
 
-  <script src="/site/site.js?v=5"></script>
+  <script src="/site/site.js?v=6"></script>
+  <script src="/site/hl.js?v=6"></script>
 </body>
 </html>

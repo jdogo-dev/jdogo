@@ -74,7 +74,7 @@ java -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8090
 ```
 
 - `http://localhost:8090/`: overview
-- `/playground`: paste JSON, compare ten formats, encode, decode, try `ask()`, run queries, build prompts, diff, estimate cost, generate llama.cpp grammars
+- `/playground`: paste JSON, CSV or JDogo, compare ten formats, see each column's cost linked cell by cell (Explain), encode, decode, try `ask()`, run queries, build prompts, diff, estimate cost, generate llama.cpp grammars
 - `/docs/`: install, quick start, format guide, modes, AI and `ask()`, compute expressions, streaming, CLI, API reference, integrations, security, migration
 - `/benchmarks`: every case and format, and how each was measured
 

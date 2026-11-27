@@ -1,0 +1,36 @@
+<!-- title: Service-to-service transfer -->
+<!-- description: Smaller payloads between services, lossless, with no schema to agree in advance. -->
+<h1>Service-to-service transfer</h1>
+<p class="lead">For APIs, queues and files, JDogo is the smallest format once compressed, round-trips every value exactly, and needs no schema agreed in advance.</p>
+
+<h2>Measured</h2>
+<table>
+  <thead><tr><th>Gzipped</th><th>JSON</th><th>Avro (binary)</th><th>JDogo</th><th>vs JSON</th></tr></thead>
+  <tbody>
+    <tr><td>Flat table, 2,000 rows</td><td>37.5 KB</td><td>32.7 KB</td><td><strong>25.4 KB</strong></td><td>−32%</td></tr>
+    <tr><td>Time series, 500 points</td><td>2.6 KB</td><td>2.6 KB</td><td><strong>1.1 KB</strong></td><td>−59%</td></tr>
+    <tr><td>Kafka message batch</td><td>774 B</td><td>757 B</td><td><strong>385 B</strong></td><td>−50%</td></tr>
+    <tr><td>All 200 test cases</td><td>480 KB</td><td>417 KB</td><td><strong>332 KB</strong></td><td>−31%</td></tr>
+  </tbody>
+</table>
+<p>Exact round trips over all 200 cases: JDogo 200, Avro 161, TOON 192. Avro needs one schema for every row, so data whose shape changes from row to row does not come back exactly.</p>
+
+<h2>How</h2>
+<codetabs>
+<tab name="FastAPI">
+from jdogo import JDogoFastAPIMiddleware
+app.add_middleware(JDogoFastAPIMiddleware)   # Accept: application/jdogo gets JDogo
+</tab>
+<tab name="Express">
+import { jdogoExpressMiddleware } from "jdogo";
+app.use(jdogoExpressMiddleware());
+</tab>
+<tab name="Spring Boot">
+<!-- add jdogo-spring-boot-starter; application/x-jdogo is negotiated -->
+</tab>
+<tab name="Files and queues">
+text = jdogo.dumps(rows)          # write
+rows = jdogo.loads(text)          # read, in any of the three languages
+</tab>
+</codetabs>
+<p>Compress as you would JSON (<code>Content-Encoding: gzip</code> or <code>br</code>). Clients that don't send <code>Accept: application/jdogo</code> keep getting JSON, so you can switch one consumer at a time. For very large tables, use the <a href="/docs/streaming">streaming</a> reader and writer.</p>
