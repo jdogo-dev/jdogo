@@ -199,6 +199,8 @@ u2,28,Oslo
   <li>Dictionary indexes must exist.</li>
   <li>Bytes must be valid UTF-8; invalid sequences are an error, never replaced. Numbers too large for a 64-bit float, such as <code>1e999</code>, are an error.</li>
   <li>Malformed input fails with the language's normal parse error: <code>IllegalArgumentException</code>, <code>ValueError</code> or <code>Error</code>. Never a crash, never an invented value.</li>
+  <li>A leading byte-order mark (U+FEFF) is ignored, and text that is only whitespace reads as null.</li>
+  <li>Text written by JDogo 1.x still loads, but only when it carries a 1.x marker (a <code>@</code> header with <code>|</code>-separated rows). Anything else that is not a valid document is an error; it is never read as 1.x to get some value out of it.</li>
   <li>Default limits: nesting depth 64, 100,000 items per collection. See <a href="/docs/security">Security and limits</a>.</li>
 </ul>
 

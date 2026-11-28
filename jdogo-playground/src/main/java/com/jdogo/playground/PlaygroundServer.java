@@ -25,6 +25,7 @@ public class PlaygroundServer {
     static final int MAX_QUEUED_COMPARES = 6;
     private final java.util.concurrent.Semaphore compareAdmission = new java.util.concurrent.Semaphore(1 + MAX_QUEUED_COMPARES);
     private final StudioLiveService studioLive = new StudioLiveService(comparison, comparisonLock);
+    private final com.jdogo.ai.optimizer.JDogoOptimizer optimizer = com.jdogo.ai.optimizer.JDogoOptimizer.create();
     private HttpServer server;
 
     public static void main(String[] args) throws Exception {
@@ -430,6 +431,10 @@ public class PlaygroundServer {
                 resp.put("jsonTokensO200k", j.o200k());
                 resp.put("jsonBytes", jsonBytes.length);
                 resp.put("jsonGzipBytes", ComparisonService.gzipSize(jsonBytes));
+                try {
+                    com.jdogo.ai.optimizer.OptimizedPayload opt = optimizer.optimize(data);
+                    resp.put("receipt", opt.receipt());
+                } catch (Exception ignored) {}
                 sendResponse(exchange, 200, service.getObjectMapper().writeValueAsString(resp));
             } catch (PayloadTooLargeException e) {
                 sendResponse(exchange, 413, "{\"error\":\"" + e.getMessage() + "\"}");
