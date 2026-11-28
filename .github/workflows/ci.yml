@@ -112,6 +112,8 @@ jobs:
         run: python scripts/build_docs_site.py --check
       - name: Docs code samples call APIs that exist
         run: python scripts/check_doc_snippets.py
+      - name: Check spec vector references
+        run: python scripts/check_spec_refs.py
       # Fixed seeds, so a failure reproduces locally with the same command.
       - name: Fuzz the document codec (Java, Java bytes, Python, TypeScript)
         run: python scripts/fuzz_codecs.py --count 1500 --seed 1

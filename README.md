@@ -85,6 +85,7 @@ Docs sources live in `docs/site/`; rebuild the pages with `python3 scripts/build
 | Path | What |
 |---|---|
 | `spec/SPEC_2.0.md` | The format, normative |
+| `spec/SPEC_2.1.md` | 2.1 wire addendum (typed marker, context wire, standalone values) |
 | `jdogo-core` | Java codec (`DocCodec`), streaming, columnar reader |
 | `jdogo-ai` | Prompt builder, `ask()`, compute evaluator, tokenizers |
 | `jdogo-integrations` | Spring Boot, Spring AI, MCP, Jackson, Kotlin |
