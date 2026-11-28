@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Reader audit (2026-11-28)
+- **Malformed input could come back as data.** When text was not a valid document, the default readers (Python `loads`, TypeScript `parse`, the Java mapper, both middlewares and the Spring converter) fell back to the 1.x reader, which turned `@a,b\n1` into `{a: 1, b: null}` and `{"a":1,}` into garbage. They now fall back only when the text carries a 1.x marker, and raise the normal parse error otherwise.
+- A leading byte-order mark is ignored everywhere (it gave silent garbage); whitespace-only text reads as null; keyed-map keys ignore spaces before them; the Java mapper reads `@empty[]` as an empty list, as Python does; Python exports `verify_result` at the top level.
+- New shared `read_vectors.json` (12 cases) and spec section 10 (Reading), run in all three languages. README, API reference and the languages page now cover context sync, grounded compute and the provider helpers.
+
 ### Spec 2.1 and two cross-language fixes (2026-11-28)
 - **Formatted JSON was misread by every decoder.** `{"a": "x"}` decoded to `' "x"'`, `[ 1, 2 ]` to strings, and indented JSON failed, breaking "any JSON is valid JDogo". Whitespace between values, around cells and header names, and line breaks inside brackets are now ignored in all three SDKs; strings, keys and affixes with leading or trailing spaces are always quoted, so nothing is lost. Six of the 203 encode vectors changed (only strings with edge spaces). The codec fuzzer now also decodes every value as indented and spaced JSON.
 - **Numbers**: Java wrote NaN and Infinity as `NaN`/`Infinity` (read back as strings elsewhere) or as the string `"null"`; all three SDKs and prompt layouts now write `null`, as `JSON.stringify` and pandas do. Java rejects out-of-range numbers (`1e999`) like Python and TypeScript.

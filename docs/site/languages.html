@@ -13,9 +13,12 @@
     <tr><td>Prompt builder, byte-identical prompts</td><td>✓</td><td>✓</td><td>✓</td></tr>
     <tr><td><code>ask()</code> and the compute language</td><td>✓</td><td>✓</td><td>✓</td></tr>
     <tr><td><code>jdogo</code> command</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Context sync (snapshots, deltas, signed envelopes), byte-identical</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Grounded compute: row references and an independent check</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>OpenAI and Anthropic tool-call helpers</td><td></td><td>✓</td><td>✓</td></tr>
     <tr><td>MCP server</td><td>✓</td><td></td><td></td></tr>
     <tr><td>Framework integrations</td><td>Spring Boot, Spring AI, Jackson</td><td>pandas, FastAPI, Flask, LangChain</td><td>Express, Next.js, Vercel AI SDK</td></tr>
-    <tr><td>Runtime dependencies</td><td>Jackson</td><td>none</td><td>none</td></tr>
+    <tr><td>Runtime dependencies</td><td><code>slf4j-api</code> for the core; <code>jtokkit</code> for token counting; Jackson only for the Jackson and Spring integrations</td><td>none</td><td>none</td></tr>
   </tbody>
 </table>
 

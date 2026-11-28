@@ -809,12 +809,69 @@
     const jk = tok === 'cl100k' ? 'jsonTokensCl100k' : 'jsonTokensO200k';
     const view = segVal('#encView', 'view');
     const out = $('#encodeOut');
+
+    let receiptHtml = '';
+    if (r.receipt) {
+      const rec = r.receipt;
+      const chosen = (rec.chosen || 'jdogo').toUpperCase();
+      const badgeColor = chosen === 'JDOGO' ? '#10b981' : (chosen === 'TOON' ? '#38bdf8' : '#94a3b8');
+      const badgeBg = chosen === 'JDOGO' ? '#064e3b' : (chosen === 'TOON' ? '#0c4a6e' : '#1e293b');
+
+      const candidateRows = (rec.candidates || []).map(c => {
+        const isWinner = c.format.toLowerCase() === rec.chosen.toLowerCase();
+        const diff = c.format.toLowerCase() === 'json' ? 'baseline' : (rec.savedPercent > 0 && isWinner ? `-${rec.savedPercent}%` : '');
+        return `
+          <tr class="${isWinner ? 'why-winner' : ''}">
+            <td class="why-cand-name">
+              ${isWinner ? '<span class="why-dot"></span>' : ''}
+              <b>${esc(c.format.toUpperCase())}</b>
+              ${isWinner ? '<span class="why-win-tag">CHOSEN</span>' : ''}
+            </td>
+            <td class="why-cand-tokens">${n(c.tokens)}</td>
+            <td class="why-cand-diff ${isWinner ? 'good' : ''}">${diff}</td>
+          </tr>
+        `;
+      }).join('');
+
+      receiptHtml = `
+        <div class="why-card">
+          <div class="why-head">
+            <div class="why-title-wrap">
+              <span class="why-label">WHY THIS FORMAT</span>
+              <span class="why-badge" style="background:${badgeBg}; color:${badgeColor}; border-color:${badgeColor};">${esc(chosen)}</span>
+              <span class="why-reason">${esc(rec.reason)}</span>
+            </div>
+            <div class="why-meta">
+              <span class="why-metric"><b>${rec.savedPercent > 0 ? `${rec.savedPercent}% net savings` : 'Baseline'}</b> vs JSON</span>
+              <span class="why-metric">Overhead: <b>+${rec.instructionTokens} tokens</b></span>
+              <span class="why-metric">Tokenizer: <code>${esc(rec.tokenizer)}</code></span>
+              <span class="why-metric">Latency: <b>${rec.encodeMs} ms</b></span>
+            </div>
+          </div>
+          <div class="why-body">
+            <table class="why-table">
+              <thead>
+                <tr>
+                  <th>Candidate Format</th>
+                  <th>Tokens</th>
+                  <th>Net vs JSON</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${candidateRows}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     out.innerHTML = `<div class="stats">
         <span><b class="big">${n(r[k])}</b> ${tokName()}</span>
         <span><b class="${pct(r[k], r[jk]) <= 0 ? 'good' : 'bad'}">${signed(pct(r[k], r[jk]))}</b> vs JSON's ${n(r[jk])}</span>
         <span><b>${size(r.bytes)}</b>, ${size(r.gzipBytes)} gzipped</span>
         <span class="act"><button class="btn-q" data-c>Copy</button><button class="btn-q" data-d>Download</button><button class="btn-q" data-dec>Decode it</button></span>
-      </div>${codeBlock(r.text, 'jdogo')}<p class="note" id="encNote"></p>`;
+      </div>${receiptHtml}${codeBlock(r.text, 'jdogo')}<p class="note" id="encNote"></p>`;
     $('[data-c]', out).addEventListener('click', () => copyText(r.text));
     $('[data-d]', out).addEventListener('click', () => download(r.text, `data${r.mode === 'typed' ? '.typed' : ''}.jdogo`));
     $('[data-dec]', out).addEventListener('click', () => { $('#decIn').value = r.text; showTool('decode'); runTool('decode'); });

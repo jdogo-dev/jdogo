@@ -55,7 +55,7 @@ String text = DocCodec.encode(orders);
 Object back = DocCodec.decode(text);
 ```
 
-Plain JSON is valid JDogo, so every reader accepts both and you can switch one service at a time. Java, Python and TypeScript read each other's output; shared vectors and cross-language fuzzing check every pair on every build.
+Plain JSON, compact or indented, is valid JDogo, so every reader accepts both and you can switch one service at a time. Java, Python and TypeScript read each other's output; shared vectors and cross-language fuzzing check every pair on every build.
 
 ## Agents (MCP)
 
@@ -64,6 +64,12 @@ java -jar jdogo-cli/target/jdogo-cli-2.1.0.jar mcp start
 ```
 
 Add that command to Claude Desktop, Cursor or any MCP client to give agents eight tools, including `jdogo_compute` (exact counts and totals computed locally), `jdogo_schema_card` and `jdogo_prompt`.
+
+Also in all three languages:
+
+- **Grounded compute**: `ask()` answers counts and totals by running an expression locally, returns the rows it used (`row_refs`) and a `check` from a second, independent evaluator.
+- **Context sync**: versioned snapshots and deltas of agent state, with a state hash and optional HMAC-SHA256 signatures; every SDK writes the same bytes.
+- **Tool results for the OpenAI and Anthropic SDKs** (Python and TypeScript): `providers` runs a model's tool calls and returns the exact SDK messages, with results as JDogo.
 
 ## Website, docs and playground
 
@@ -85,7 +91,7 @@ Docs sources live in `docs/site/`; rebuild the pages with `python3 scripts/build
 | Path | What |
 |---|---|
 | `spec/SPEC_2.0.md` | The format, normative |
-| `spec/SPEC_2.1.md` | 2.1 wire addendum (typed marker, context wire, standalone values) |
+| `spec/SPEC_2.1.md` | 2.1 rules (typed marker, context wire, standalone values, whitespace, numbers, reading), each citing its test |
 | `jdogo-core` | Java codec (`DocCodec`), streaming, columnar reader |
 | `jdogo-ai` | Prompt builder, `ask()`, compute evaluator, tokenizers |
 | `jdogo-integrations` | Spring Boot, Spring AI, MCP, Jackson, Kotlin |

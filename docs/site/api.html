@@ -10,7 +10,7 @@
     <tr><td>Encode, compact</td><td><code>dumps(v)</code></td><td><code>stringify(v)</code></td><td><code>DocCodec.encode(v)</code></td></tr>
     <tr><td>Encode, readable</td><td><code>encode_readable(v)</code></td><td><code>encodeReadable(v)</code></td><td><code>DocCodec.encodeLegibleKeys(v)</code></td></tr>
     <tr><td>Encode, typed</td><td><code>dumps(v, mode="typed")</code></td><td><code>stringify(v, "typed")</code></td><td><code>FormatMode.TYPED</code></td></tr>
-    <tr><td>Decode anything</td><td><code>loads(s)</code></td><td><code>parse(s)</code></td><td><code>DocCodec.decode(s)</code></td></tr>
+    <tr><td>Decode anything</td><td><code>loads(s)</code></td><td><code>parse(s)</code></td><td><code>mapper.decode(s, Object.class)</code>, <code>DocCodec.decode(s)</code></td></tr>
     <tr><td>Files</td><td><code>dump(v, fp)</code>, <code>load(fp)</code></td><td></td><td><code>encode(v, out)</code>, <code>decode(in)</code></td></tr>
     <tr><td>Columns</td><td><code>to_columnar_dict(s)</code></td><td><code>toColumnar(s)</code></td><td><code>JDogoColumnarReader.read(s)</code></td></tr>
     <tr><td>DataFrame</td><td><code>to_pandas(s)</code></td><td></td><td></td></tr>
@@ -35,8 +35,26 @@
     <tr><td>Data only, prompt layout</td><td><code>encode_legible_keys(data)</code></td><td><code>encodeLegibleKeys(data)</code></td><td><code>DocCodec.encodeLegibleKeys(data)</code></td></tr>
     <tr><td>Route and answer</td><td><code>ask(q, data, llm)</code></td><td><code>ask(q, data, llm)</code></td><td><code>JDogoAI.ask(q, data, llm)</code></td></tr>
     <tr><td>Evaluate a query</td><td><code>run_compute(expr, data)</code></td><td><code>runCompute(expr, data)</code></td><td><code>JDogoAI.runCompute(expr, data)</code></td></tr>
+    <tr><td>Name the rows used</td><td><code>run_compute(expr, data, with_refs=True)</code></td><td><code>runCompute(expr, data, { withRefs: true })</code></td><td><code>JDogoCompute.runCompute(expr, data, true)</code></td></tr>
+    <tr><td>Check an answer independently</td><td><code>verify_result(expr, data, value)</code></td><td><code>verifyResult(expr, data, value)</code></td><td><code>JDogoCompute.verifyResult(expr, data, value)</code></td></tr>
     <tr><td>Schema card</td><td><code>dataframe_to_schema_card(df)</code>, CLI <code>jdogo schemacard</code></td><td><code>generateSchemaCard(data)</code></td><td><code>JDogoCompute.generateSchemaCard(data)</code></td></tr>
     <tr><td>Tool output</td><td><code>@jdogo_tool</code></td><td><code>createJDogoTool(opts)</code></td><td><code>McpToolOptimizer</code></td></tr>
+    <tr><td>Run OpenAI tool calls</td><td><code>providers.run_openai_tool_calls(msg, tools)</code></td><td><code>providers.runOpenAIToolCalls(msg, tools)</code></td><td></td></tr>
+    <tr><td>Run Anthropic tool uses</td><td><code>providers.run_anthropic_tool_uses(content, tools)</code></td><td><code>providers.runAnthropicToolUses(content, tools)</code></td><td></td></tr>
+  </tbody>
+</table>
+
+<h2>Context sync</h2>
+<p>Same text in all three languages; see <a href="/docs/context">Context sync</a>.</p>
+<table>
+  <thead><tr><th>Task</th><th>Python (<code>jdogo.context</code>)</th><th>TypeScript (<code>context</code>)</th><th>Java</th></tr></thead>
+  <tbody>
+    <tr><td>Snapshot</td><td><code>create_snapshot(tenant, id, state)</code></td><td><code>createSnapshot(tenant, id, state)</code></td><td><code>engine.createSnapshot(tenant, id, state)</code></td></tr>
+    <tr><td>What changed</td><td><code>diff(snapshot, new_state)</code></td><td><code>diff(snapshot, newState)</code></td><td><code>engine.diff(snapshot, newState)</code></td></tr>
+    <tr><td>Apply a delta</td><td><code>apply(snapshot, delta)</code></td><td><code>apply(snapshot, delta)</code></td><td><code>engine.apply(snapshot, delta)</code></td></tr>
+    <tr><td>To and from text</td><td><code>to_wire()</code>, <code>ContextSnapshot.from_wire(t)</code></td><td><code>snapshotToWire(s)</code>, <code>snapshotFromWire(t)</code></td><td><code>toWireFormat()</code>, <code>fromWireFormat(t)</code></td></tr>
+    <tr><td>Sign and verify</td><td><code>encode_envelope(item, issuer, key)</code>, <code>verify_signature(env, key)</code></td><td><code>encodeEnvelope(item, issuer, key)</code>, <code>verifySignature(env, key)</code></td><td><code>ContextEnvelopeCodec.encodeHmac</code>, <code>verifySignature</code></td></tr>
+    <tr><td>Server-sent event</td><td><code>sse_event(item)</code></td><td><code>sseEvent(item)</code></td><td><code>SseEventFormatter.format(event)</code></td></tr>
   </tbody>
 </table>
 
@@ -52,4 +70,4 @@
 <p>The result has <code>answer</code>, <code>route</code> (<code>"compute"</code> or <code>"rows"</code>), <code>expression</code>, <code>tokens</code>, <code>fallback_used</code>, <code>fallback_reason</code> and <code>raw_reply</code> (camelCase in TypeScript).</p>
 
 <h2>Errors</h2>
-<p>Decoders raise the language's normal parse error on bad input: <code>ValueError</code> in Python, <code>Error</code> in TypeScript, <code>IllegalArgumentException</code> in Java. Encoders refuse values nested deeper than 64 levels with the same error, so they never write text a decoder would reject.</p>
+<p>Decoders raise the language's normal parse error on bad input: <code>ValueError</code> in Python, <code>Error</code> in TypeScript, <code>IllegalArgumentException</code> in Java (the mapper wraps it in <code>JDogoDeserializationException</code>). The default readers fall back to the 1.x reader only for text that carries 1.x markers, so malformed input is always an error, never made-up values. Encoders refuse values nested deeper than 64 levels with the same error, so they never write text a decoder would reject.</p>

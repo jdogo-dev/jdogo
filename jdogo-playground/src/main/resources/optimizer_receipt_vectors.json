@@ -1,0 +1,466 @@
+{
+  "note": "Cross-language conformance vectors for optimization receipts. Verifies chosen format, reason, and receipt structure across Java, Python, and TypeScript.",
+  "cases": [
+    {
+      "name": "standard_table_large",
+      "description": "Tabular data with 50 rows where JDogo achieves substantial token reduction over JSON and TOON.",
+      "data": [
+        {
+          "id": "USR-100",
+          "name": "Person_0",
+          "role": "Admin",
+          "active": true,
+          "score": 70.5
+        },
+        {
+          "id": "USR-101",
+          "name": "Person_1",
+          "role": "Member",
+          "active": false,
+          "score": 71.0
+        },
+        {
+          "id": "USR-102",
+          "name": "Person_2",
+          "role": "Member",
+          "active": true,
+          "score": 71.5
+        },
+        {
+          "id": "USR-103",
+          "name": "Person_3",
+          "role": "Admin",
+          "active": false,
+          "score": 72.0
+        },
+        {
+          "id": "USR-104",
+          "name": "Person_4",
+          "role": "Member",
+          "active": true,
+          "score": 72.5
+        },
+        {
+          "id": "USR-105",
+          "name": "Person_5",
+          "role": "Member",
+          "active": false,
+          "score": 73.0
+        },
+        {
+          "id": "USR-106",
+          "name": "Person_6",
+          "role": "Admin",
+          "active": true,
+          "score": 73.5
+        },
+        {
+          "id": "USR-107",
+          "name": "Person_7",
+          "role": "Member",
+          "active": false,
+          "score": 74.0
+        },
+        {
+          "id": "USR-108",
+          "name": "Person_8",
+          "role": "Member",
+          "active": true,
+          "score": 74.5
+        },
+        {
+          "id": "USR-109",
+          "name": "Person_9",
+          "role": "Admin",
+          "active": false,
+          "score": 75.0
+        },
+        {
+          "id": "USR-110",
+          "name": "Person_10",
+          "role": "Member",
+          "active": true,
+          "score": 75.5
+        },
+        {
+          "id": "USR-111",
+          "name": "Person_11",
+          "role": "Member",
+          "active": false,
+          "score": 76.0
+        },
+        {
+          "id": "USR-112",
+          "name": "Person_12",
+          "role": "Admin",
+          "active": true,
+          "score": 76.5
+        },
+        {
+          "id": "USR-113",
+          "name": "Person_13",
+          "role": "Member",
+          "active": false,
+          "score": 77.0
+        },
+        {
+          "id": "USR-114",
+          "name": "Person_14",
+          "role": "Member",
+          "active": true,
+          "score": 77.5
+        },
+        {
+          "id": "USR-115",
+          "name": "Person_15",
+          "role": "Admin",
+          "active": false,
+          "score": 78.0
+        },
+        {
+          "id": "USR-116",
+          "name": "Person_16",
+          "role": "Member",
+          "active": true,
+          "score": 78.5
+        },
+        {
+          "id": "USR-117",
+          "name": "Person_17",
+          "role": "Member",
+          "active": false,
+          "score": 79.0
+        },
+        {
+          "id": "USR-118",
+          "name": "Person_18",
+          "role": "Admin",
+          "active": true,
+          "score": 79.5
+        },
+        {
+          "id": "USR-119",
+          "name": "Person_19",
+          "role": "Member",
+          "active": false,
+          "score": 80.0
+        },
+        {
+          "id": "USR-120",
+          "name": "Person_20",
+          "role": "Member",
+          "active": true,
+          "score": 80.5
+        },
+        {
+          "id": "USR-121",
+          "name": "Person_21",
+          "role": "Admin",
+          "active": false,
+          "score": 81.0
+        },
+        {
+          "id": "USR-122",
+          "name": "Person_22",
+          "role": "Member",
+          "active": true,
+          "score": 81.5
+        },
+        {
+          "id": "USR-123",
+          "name": "Person_23",
+          "role": "Member",
+          "active": false,
+          "score": 82.0
+        },
+        {
+          "id": "USR-124",
+          "name": "Person_24",
+          "role": "Admin",
+          "active": true,
+          "score": 82.5
+        },
+        {
+          "id": "USR-125",
+          "name": "Person_25",
+          "role": "Member",
+          "active": false,
+          "score": 83.0
+        },
+        {
+          "id": "USR-126",
+          "name": "Person_26",
+          "role": "Member",
+          "active": true,
+          "score": 83.5
+        },
+        {
+          "id": "USR-127",
+          "name": "Person_27",
+          "role": "Admin",
+          "active": false,
+          "score": 84.0
+        },
+        {
+          "id": "USR-128",
+          "name": "Person_28",
+          "role": "Member",
+          "active": true,
+          "score": 84.5
+        },
+        {
+          "id": "USR-129",
+          "name": "Person_29",
+          "role": "Member",
+          "active": false,
+          "score": 85.0
+        },
+        {
+          "id": "USR-130",
+          "name": "Person_30",
+          "role": "Admin",
+          "active": true,
+          "score": 85.5
+        },
+        {
+          "id": "USR-131",
+          "name": "Person_31",
+          "role": "Member",
+          "active": false,
+          "score": 86.0
+        },
+        {
+          "id": "USR-132",
+          "name": "Person_32",
+          "role": "Member",
+          "active": true,
+          "score": 86.5
+        },
+        {
+          "id": "USR-133",
+          "name": "Person_33",
+          "role": "Admin",
+          "active": false,
+          "score": 87.0
+        },
+        {
+          "id": "USR-134",
+          "name": "Person_34",
+          "role": "Member",
+          "active": true,
+          "score": 87.5
+        },
+        {
+          "id": "USR-135",
+          "name": "Person_35",
+          "role": "Member",
+          "active": false,
+          "score": 88.0
+        },
+        {
+          "id": "USR-136",
+          "name": "Person_36",
+          "role": "Admin",
+          "active": true,
+          "score": 88.5
+        },
+        {
+          "id": "USR-137",
+          "name": "Person_37",
+          "role": "Member",
+          "active": false,
+          "score": 89.0
+        },
+        {
+          "id": "USR-138",
+          "name": "Person_38",
+          "role": "Member",
+          "active": true,
+          "score": 89.5
+        },
+        {
+          "id": "USR-139",
+          "name": "Person_39",
+          "role": "Admin",
+          "active": false,
+          "score": 90.0
+        },
+        {
+          "id": "USR-140",
+          "name": "Person_40",
+          "role": "Member",
+          "active": true,
+          "score": 90.5
+        },
+        {
+          "id": "USR-141",
+          "name": "Person_41",
+          "role": "Member",
+          "active": false,
+          "score": 91.0
+        },
+        {
+          "id": "USR-142",
+          "name": "Person_42",
+          "role": "Admin",
+          "active": true,
+          "score": 91.5
+        },
+        {
+          "id": "USR-143",
+          "name": "Person_43",
+          "role": "Member",
+          "active": false,
+          "score": 92.0
+        },
+        {
+          "id": "USR-144",
+          "name": "Person_44",
+          "role": "Member",
+          "active": true,
+          "score": 92.5
+        },
+        {
+          "id": "USR-145",
+          "name": "Person_45",
+          "role": "Admin",
+          "active": false,
+          "score": 93.0
+        },
+        {
+          "id": "USR-146",
+          "name": "Person_46",
+          "role": "Member",
+          "active": true,
+          "score": 93.5
+        },
+        {
+          "id": "USR-147",
+          "name": "Person_47",
+          "role": "Member",
+          "active": false,
+          "score": 94.0
+        },
+        {
+          "id": "USR-148",
+          "name": "Person_48",
+          "role": "Admin",
+          "active": true,
+          "score": 94.5
+        },
+        {
+          "id": "USR-149",
+          "name": "Person_49",
+          "role": "Member",
+          "active": false,
+          "score": 95.0
+        }
+      ],
+      "expected_chosen": "jdogo",
+      "expected_reason": "fewest tokens"
+    },
+    {
+      "name": "standard_table_medium",
+      "description": "10 rows of ecommerce orders where column headers amortize well.",
+      "data": [
+        {
+          "order_id": "ORD-1000",
+          "customer": "Customer_0",
+          "status": "DELIVERED",
+          "amount": 50.0
+        },
+        {
+          "order_id": "ORD-1001",
+          "customer": "Customer_1",
+          "status": "PENDING",
+          "amount": 62.5
+        },
+        {
+          "order_id": "ORD-1002",
+          "customer": "Customer_2",
+          "status": "DELIVERED",
+          "amount": 75.0
+        },
+        {
+          "order_id": "ORD-1003",
+          "customer": "Customer_3",
+          "status": "PENDING",
+          "amount": 87.5
+        },
+        {
+          "order_id": "ORD-1004",
+          "customer": "Customer_4",
+          "status": "DELIVERED",
+          "amount": 100.0
+        },
+        {
+          "order_id": "ORD-1005",
+          "customer": "Customer_5",
+          "status": "PENDING",
+          "amount": 112.5
+        },
+        {
+          "order_id": "ORD-1006",
+          "customer": "Customer_6",
+          "status": "DELIVERED",
+          "amount": 125.0
+        },
+        {
+          "order_id": "ORD-1007",
+          "customer": "Customer_7",
+          "status": "PENDING",
+          "amount": 137.5
+        },
+        {
+          "order_id": "ORD-1008",
+          "customer": "Customer_8",
+          "status": "DELIVERED",
+          "amount": 150.0
+        },
+        {
+          "order_id": "ORD-1009",
+          "customer": "Customer_9",
+          "status": "PENDING",
+          "amount": 162.5
+        }
+      ],
+      "expected_chosen": "jdogo",
+      "expected_reason": "fewest tokens"
+    },
+    {
+      "name": "tiny_single_scalar",
+      "description": "Single key-value pair where tabular header overhead exceeds data savings.",
+      "data": {
+        "id": 1
+      },
+      "expected_chosen": "json",
+      "expected_reason": "tiny payload (overhead exceeds data savings)"
+    },
+    {
+      "name": "tiny_single_record",
+      "description": "Single row object where table header overhead does not justify JDogo over compact JSON.",
+      "data": [
+        {
+          "id": 1,
+          "ok": true
+        }
+      ],
+      "expected_chosen": "json",
+      "expected_reason": "tiny payload (overhead exceeds data savings)"
+    },
+    {
+      "name": "empty_list",
+      "description": "Empty array where JSON [] has fewer tokens than JDogo header syntax.",
+      "data": [],
+      "expected_chosen": "json",
+      "expected_reason": "tiny payload (overhead exceeds data savings)"
+    },
+    {
+      "name": "empty_object",
+      "description": "Empty dictionary where JSON {} is smaller than any schema header.",
+      "data": {},
+      "expected_chosen": "json",
+      "expected_reason": "tiny payload (overhead exceeds data savings)"
+    }
+  ]
+}
