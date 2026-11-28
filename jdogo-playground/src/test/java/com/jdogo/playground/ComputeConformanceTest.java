@@ -47,6 +47,15 @@ public class ComputeConformanceTest {
                     } else {
                         assertThat(res.value()).as("value on " + name).isEqualTo(exp.get("value"));
                     }
+                    if (exp.containsKey("matched_rows")) {
+                        assertThat(res.matchedRows()).as("matched_rows on " + name).isEqualTo(((Number) exp.get("matched_rows")).intValue());
+                    }
+                    if (exp.containsKey("row_refs")) {
+                        assertThat(res.rowRefs()).as("row_refs on " + name).isEqualTo(exp.get("row_refs"));
+                    }
+                    if (exp.containsKey("row_refs_capped")) {
+                        assertThat(res.rowRefsCapped()).as("row_refs_capped on " + name).isEqualTo(exp.get("row_refs_capped"));
+                    }
                 } else {
                     assertThat(res.error()).as("error on " + name).isNotNull();
                     if (exp.get("error_contains") != null) {

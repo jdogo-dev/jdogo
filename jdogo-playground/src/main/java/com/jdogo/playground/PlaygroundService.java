@@ -134,8 +134,33 @@ public class PlaygroundService {
             String fallbackReason,
             long executionMicroseconds,
             String explanation,
+            int matchedRows,
+            List<Object> rowRefs,
+            String check,
             String error
-    ) {}
+    ) {
+        public AskSimulationResponse(
+                boolean ok,
+                String question,
+                String schemaCard,
+                String routingPrompt,
+                int routingPromptTokens,
+                int fullDataTokens,
+                double tokenReductionPct,
+                String routeChosen,
+                String expression,
+                Object result,
+                boolean fallbackUsed,
+                String fallbackReason,
+                long executionMicroseconds,
+                String explanation,
+                String error
+        ) {
+            this(ok, question, schemaCard, routingPrompt, routingPromptTokens, fullDataTokens, tokenReductionPct,
+                    routeChosen, expression, result, fallbackUsed, fallbackReason, executionMicroseconds, explanation,
+                    0, List.of(), null, error);
+        }
+    }
 
     public AskSimulationResponse simulateAsk(String question, Object data, String mockResponse, boolean allowGroupBy) {
         long startNs = System.nanoTime();
@@ -226,6 +251,9 @@ public class PlaygroundService {
                     askResult.fallbackReason(),
                     elapsedUs,
                     explanation,
+                    askResult.matchedRows(),
+                    askResult.rowRefs(),
+                    askResult.check(),
                     null
             );
         } catch (Exception e) {
