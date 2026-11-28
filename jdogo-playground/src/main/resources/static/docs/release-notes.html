@@ -88,6 +88,13 @@
 <p class="lead">The highlights. The full list is in <a href="https://github.com/khaledmos3ad/jdogo/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</p>
 
 <h2 id="2-1-upcoming"><a class="anchor" href="#2-1-upcoming" aria-hidden="true" tabindex="-1">#</a>2.1 (upcoming)</h2>
+<h3 id="every-language-every-module"><a class="anchor" href="#every-language-every-module" aria-hidden="true" tabindex="-1">#</a>Every language, every module</h3>
+<ul>
+  <li>The Java mapper, the Spring Boot starter, the Jackson codec and the Arrow bridge write the same 2.x documents as Python and TypeScript, and read them back exactly. See the <a href="/docs/java">Java guide</a>.</li>
+  <li><a href="/docs/context">Context sync</a> in Python and TypeScript, byte for byte with Java: snapshots, deltas, signed envelopes and server-sent events. Values keep their types, any key works, and altered or cut-off snapshots are rejected.</li>
+  <li><strong>Security fix:</strong> a context envelope with its signature removed passed <code>verifySignature</code>. It now fails. Upgrade before you rely on signed context.</li>
+  <li>Tool results for the OpenAI and Anthropic SDKs: run a model's tool calls and get the exact messages back. See <a href="/docs/integrations#agents-and-tools">Integrations</a>.</li>
+</ul>
 <h3 id="one-format-everywhere"><a class="anchor" href="#one-format-everywhere" aria-hidden="true" tabindex="-1">#</a>One format everywhere</h3>
 <ul>
   <li><code>dumps</code> and <code>stringify</code>, the <code>jdogo compact</code> command and the HTTP middleware now write the lossless 2.x document. Every reader still accepts 1.x, so nothing breaks. See <a href="/docs/migration">Migrating from 1.x</a>.</li>

@@ -60,6 +60,32 @@ back = jdogo.to_dataframe(text)          # pandas, or library="polars"
 </codeblock>
 
 <h2>Agents and tools</h2>
+<p>Run the tools a model asked for and get back the exact messages the OpenAI or Anthropic SDK expects, with every result written as JDogo. A tool that throws returns its error to the model instead of crashing the loop. Add <code>TOOL_FORMAT_NOTE</code> to the system prompt once.</p>
+<codetabs>
+<tab name="Python">
+from jdogo import providers
+
+# OpenAI Chat Completions
+msg = reply.choices[0].message
+messages += [msg, *providers.run_openai_tool_calls(msg, {"search_orders": search_orders})]
+
+# Anthropic Messages
+messages.append({"role": "assistant", "content": reply.content})
+messages.append(providers.run_anthropic_tool_uses(reply.content, {"search_orders": search_orders}))
+</tab>
+<tab name="TypeScript">
+import { providers } from "jdogo";
+
+// OpenAI Chat Completions
+const msg = reply.choices[0].message;
+messages.push(msg, ...(await providers.runOpenAIToolCalls(msg, { search_orders })));
+
+// Anthropic Messages
+messages.push({ role: "assistant", content: reply.content });
+messages.push(await providers.runAnthropicToolUses(reply.content, { search_orders }));
+</tab>
+</codetabs>
+<p>For one result at a time: <code>openai_tool_message(id, result)</code>, <code>anthropic_tool_result(id, result)</code> and <code>compact_result(result)</code> (<code>openAIToolMessage</code>, <code>anthropicToolResult</code>, <code>compactResult</code> in TypeScript). Small results that are shorter as JSON stay JSON.</p>
 <codetabs>
 <tab name="LangChain (Python)">
 from jdogo import JDogoDocumentCompressor, JDogoOutputParser

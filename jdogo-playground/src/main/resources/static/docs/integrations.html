@@ -126,15 +126,34 @@ answer = df.jdogo.ask("How many orders are late?", llm=call_model)
 back = jdogo.to_dataframe(text)          # pandas, or library="polars"</pre></div>
 
 <h2 id="agents-and-tools"><a class="anchor" href="#agents-and-tools" aria-hidden="true" tabindex="-1">#</a>Agents and tools</h2>
-<div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="integrations-t2-langchain-python" id="integrations-t2-langchain-python-tab">LangChain (Python)</button><button role="tab" aria-selected="false" aria-controls="integrations-t2-vercel-ai-sdk" id="integrations-t2-vercel-ai-sdk-tab">Vercel AI SDK</button><button role="tab" aria-selected="false" aria-controls="integrations-t2-mcp-server" id="integrations-t2-mcp-server-tab">MCP server</button><button role="tab" aria-selected="false" aria-controls="integrations-t2-mcp-java" id="integrations-t2-mcp-java-tab">MCP (Java)</button><button role="tab" aria-selected="false" aria-controls="integrations-t2-spring-ai" id="integrations-t2-spring-ai-tab">Spring AI</button></div><div role="tabpanel" id="integrations-t2-langchain-python" aria-labelledby="integrations-t2-langchain-python-tab"><div class="code"><pre tabindex="0">from jdogo import JDogoDocumentCompressor, JDogoOutputParser
+<p>Run the tools a model asked for and get back the exact messages the OpenAI or Anthropic SDK expects, with every result written as JDogo. A tool that throws returns its error to the model instead of crashing the loop. Add <code>TOOL_FORMAT_NOTE</code> to the system prompt once.</p>
+<div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="integrations-t2-python" id="integrations-t2-python-tab">Python</button><button role="tab" aria-selected="false" aria-controls="integrations-t2-typescript" id="integrations-t2-typescript-tab">TypeScript</button></div><div role="tabpanel" id="integrations-t2-python" aria-labelledby="integrations-t2-python-tab"><div class="code"><pre tabindex="0">from jdogo import providers
+
+# OpenAI Chat Completions
+msg = reply.choices[0].message
+messages += [msg, *providers.run_openai_tool_calls(msg, {"search_orders": search_orders})]
+
+# Anthropic Messages
+messages.append({"role": "assistant", "content": reply.content})
+messages.append(providers.run_anthropic_tool_uses(reply.content, {"search_orders": search_orders}))</pre></div></div><div role="tabpanel" id="integrations-t2-typescript" aria-labelledby="integrations-t2-typescript-tab" hidden><div class="code"><pre tabindex="0">import { providers } from "jdogo";
+
+// OpenAI Chat Completions
+const msg = reply.choices[0].message;
+messages.push(msg, ...(await providers.runOpenAIToolCalls(msg, { search_orders })));
+
+// Anthropic Messages
+messages.push({ role: "assistant", content: reply.content });
+messages.push(await providers.runAnthropicToolUses(reply.content, { search_orders }));</pre></div></div></div>
+<p>For one result at a time: <code>openai_tool_message(id, result)</code>, <code>anthropic_tool_result(id, result)</code> and <code>compact_result(result)</code> (<code>openAIToolMessage</code>, <code>anthropicToolResult</code>, <code>compactResult</code> in TypeScript). Small results that are shorter as JSON stay JSON.</p>
+<div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="integrations-t3-langchain-python" id="integrations-t3-langchain-python-tab">LangChain (Python)</button><button role="tab" aria-selected="false" aria-controls="integrations-t3-vercel-ai-sdk" id="integrations-t3-vercel-ai-sdk-tab">Vercel AI SDK</button><button role="tab" aria-selected="false" aria-controls="integrations-t3-mcp-server" id="integrations-t3-mcp-server-tab">MCP server</button><button role="tab" aria-selected="false" aria-controls="integrations-t3-mcp-java" id="integrations-t3-mcp-java-tab">MCP (Java)</button><button role="tab" aria-selected="false" aria-controls="integrations-t3-spring-ai" id="integrations-t3-spring-ai-tab">Spring AI</button></div><div role="tabpanel" id="integrations-t3-langchain-python" aria-labelledby="integrations-t3-langchain-python-tab"><div class="code"><pre tabindex="0">from jdogo import JDogoDocumentCompressor, JDogoOutputParser
 
 context = JDogoDocumentCompressor().compress_documents(docs)
-parser = JDogoOutputParser(fields=["id", "label"])</pre></div></div><div role="tabpanel" id="integrations-t2-vercel-ai-sdk" aria-labelledby="integrations-t2-vercel-ai-sdk-tab" hidden><div class="code"><pre tabindex="0">import { createJDogoTool, createJDogoStreamTransformer } from "jdogo";
+parser = JDogoOutputParser(fields=["id", "label"])</pre></div></div><div role="tabpanel" id="integrations-t3-vercel-ai-sdk" aria-labelledby="integrations-t3-vercel-ai-sdk-tab" hidden><div class="code"><pre tabindex="0">import { createJDogoTool, createJDogoStreamTransformer } from "jdogo";
 
 const tool = createJDogoTool({ name: "search", description: "Search products", execute: search });
-const rows = modelTextStream.pipeThrough(createJDogoStreamTransformer());</pre></div></div><div role="tabpanel" id="integrations-t2-mcp-server" aria-labelledby="integrations-t2-mcp-server-tab" hidden><div class="code"><pre tabindex="0">java -jar jdogo-cli-2.1.0.jar mcp start   # eight tools for Claude Desktop, Cursor and other MCP clients</pre></div></div><div role="tabpanel" id="integrations-t2-mcp-java" aria-labelledby="integrations-t2-mcp-java-tab" hidden><div class="code"><pre tabindex="0">var optimizer = new McpToolOptimizer();      // or new McpToolOptimizer(JDogoOptimizer.builder().build(), true)
+const rows = modelTextStream.pipeThrough(createJDogoStreamTransformer());</pre></div></div><div role="tabpanel" id="integrations-t3-mcp-server" aria-labelledby="integrations-t3-mcp-server-tab" hidden><div class="code"><pre tabindex="0">java -jar jdogo-cli-2.1.0.jar mcp start   # eight tools for Claude Desktop, Cursor and other MCP clients</pre></div></div><div role="tabpanel" id="integrations-t3-mcp-java" aria-labelledby="integrations-t3-mcp-java-tab" hidden><div class="code"><pre tabindex="0">var optimizer = new McpToolOptimizer();      // or new McpToolOptimizer(JDogoOptimizer.builder().build(), true)
 McpToolResponse res = optimizer.optimize(products, Map.of("tool", "search_products"));
-// res.getContent() holds the JDogo text; the metadata adds jdogo_format and jdogo_token_count</pre></div></div><div role="tabpanel" id="integrations-t2-spring-ai" aria-labelledby="integrations-t2-spring-ai-tab" hidden><div class="code"><pre tabindex="0">var prompts = new SpringAiPromptOptimizer();          // no Spring AI dependency: returns plain strings
+// res.getContent() holds the JDogo text; the metadata adds jdogo_format and jdogo_token_count</pre></div></div><div role="tabpanel" id="integrations-t3-spring-ai" aria-labelledby="integrations-t3-spring-ai-tab" hidden><div class="code"><pre tabindex="0">var prompts = new SpringAiPromptOptimizer();          // no Spring AI dependency: returns plain strings
 String context = prompts.optimizeContextForPrompt(transactions);
 String reply = chatClient.prompt().system(context).user(question).call().content();
 
