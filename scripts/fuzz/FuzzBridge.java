@@ -61,6 +61,33 @@ public class FuzzBridge {
                     List<Object> rows = new ArrayList<>();
                     for (Map<String, Object> row : new JDogoStreamReader(new java.io.StringReader((String) item))) rows.add(row);
                     r.put("json", om.writeValueAsString(rows));
+                } else if (args[0].equals("context")) {
+                    Map<String, Object> spec = om.readValue((String) item, Map.class);
+                    Map<String, Object> s1 = (Map<String, Object>) spec.get("state");
+                    Map<String, Object> s2 = (Map<String, Object>) spec.get("next");
+                    String tenant = (String) spec.getOrDefault("tenant", "t1");
+                    String ctxId = (String) spec.getOrDefault("contextId", "c1");
+                    long version = ((Number) spec.getOrDefault("version", 1)).longValue();
+                    long time = ((Number) spec.getOrDefault("timestamp", 1000)).longValue();
+
+                    com.jdogo.context.core.ContextSnapshot snap = new com.jdogo.context.core.ContextSnapshot(ctxId, tenant, version, time, s1);
+                    String snapWire = snap.toWireFormat();
+                    com.jdogo.context.core.ContextSnapshot parsedSnap = com.jdogo.context.core.ContextSnapshot.fromWireFormat(snapWire);
+
+                    com.jdogo.context.core.ContextEngine engine = new com.jdogo.context.core.ContextEngine();
+                    com.jdogo.context.core.ContextDelta delta = engine.diff(snap, s2);
+                    String deltaWire = delta.toWireFormat();
+                    com.jdogo.context.core.ContextDelta parsedDelta = com.jdogo.context.core.ContextDelta.fromWireFormat(deltaWire);
+                    com.jdogo.context.core.ContextSnapshot applied = engine.apply(snap, parsedDelta);
+
+                    r.put("snapWire", snapWire);
+                    r.put("deltaWire", deltaWire);
+                    r.put("parsedState", om.writeValueAsString(parsedSnap.getState()));
+                    r.put("appliedState", om.writeValueAsString(applied.getState()));
+                } else if (args[0].equals("context_decode")) {
+                    if (item == null) throw new IllegalArgumentException("no input");
+                    com.jdogo.context.core.ContextSnapshot snap = com.jdogo.context.core.ContextSnapshot.fromWireFormat((String) item);
+                    r.put("json", om.writeValueAsString(snap.getState()));
                 } else {
                     if (item == null) throw new IllegalArgumentException("no input");
                     Object value = DocCodec.decode((String) item);

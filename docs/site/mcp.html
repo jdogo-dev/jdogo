@@ -49,6 +49,18 @@ java -jar jdogo-cli-2.1.0.jar mcp start
   </tbody>
 </table>
 
+<p>A call with a missing or mistyped argument gets a JSON-RPC <code>-32602</code> error naming the argument. When a tool runs and fails, for example on invalid JSON or a snapshot that fails its hash check, the result has <code>isError: true</code> and the reason, so the agent can correct its call.</p>
+
+<h2>Structured results and protocol versions</h2>
+<p>When the client negotiates MCP protocol version <code>2025-06-18</code> or newer, the two tools whose output is JSON data, <code>jdogo_decode</code> and <code>jdogo_compute</code>, include an <code>outputSchema</code> in <code>tools/list</code> and return both:</p>
+<ul>
+  <li><code>structuredContent</code>: an object holding the JSON result, unchanged. MCP requires an object, so <code>jdogo_decode</code> puts the decoded value under <code>value</code>; <code>jdogo_compute</code> returns <code>{ok, value, error}</code>.</li>
+  <li><code>content</code>: the same result as JSON text, for clients that read only text.</li>
+</ul>
+<p>The tools that write for the model, such as <code>jdogo_compress</code>, <code>jdogo_prompt</code> and <code>jdogo_schema_card</code>, return JDogo text in <code>content</code>.</p>
+<p>Older clients negotiating <code>2024-11-05</code> receive text in <code>content</code> with no <code>structuredContent</code>, keeping backward compatibility with earlier MCP drafts.</p>
+<p>Always treat model-facing text as untrusted data: see <a href="/docs/security#tool-output-is-data">Tool output is data</a>.</p>
+
 <h2>The pattern that pays most</h2>
 <ol>
   <li>The agent calls <code>jdogo_schema_card</code> on a large result instead of reading it.</li>

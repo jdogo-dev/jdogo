@@ -6,7 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const sdk = require(path.join(__dirname, "..", "..", "sdk", "typescript", "dist", "index.js"));
-const { docEncode, docDecode, DocStreamReader, DocStreamWriter, typedEncode, typedDecode, stringify, parse } = sdk;
+const { docEncode, docDecode, DocStreamReader, DocStreamWriter, typedEncode, typedDecode, stringify, parse, context: cx } = sdk;
 
 const [mode, inFile, outFile] = process.argv.slice(2);
 const input = JSON.parse(fs.readFileSync(inFile, "utf8"));
@@ -50,6 +50,33 @@ const out = input.map((item) => {
       }
       rows.push(...reader.end());
       r = { ok: true, json: toJson(rows) };
+    } else if (mode === "context") {
+      const spec = JSON.parse(item);
+      const tenant = spec.tenant || "t1";
+      const ctxId = spec.contextId || "c1";
+      const version = spec.version || 1;
+      const time = spec.timestamp || 1000;
+
+      const snap = cx.snapshot(ctxId, tenant, version, time, spec.state);
+      const snapWire = cx.snapshotToWire(snap);
+      const parsedSnap = cx.snapshotFromWire(snapWire);
+
+      const delta = cx.diff(snap, spec.next);
+      const deltaWire = cx.deltaToWire(delta);
+      const parsedDelta = cx.deltaFromWire(deltaWire);
+      const applied = cx.apply(snap, parsedDelta);
+
+      r = {
+        ok: true,
+        snapWire,
+        deltaWire,
+        parsedState: toJson(parsedSnap.state),
+        appliedState: toJson(applied.state)
+      };
+    } else if (mode === "context_decode") {
+      if (item === null) throw new Error("no input");
+      const snap = cx.snapshotFromWire(item);
+      r = { ok: true, json: toJson(snap.state) };
     } else {
       if (item === null) throw new Error("no input");
       r = { ok: true, json: toJson(docDecode(item)) };

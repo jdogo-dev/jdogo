@@ -95,9 +95,18 @@
     <tr><td>Nesting depth</td><td>64</td><td>Normal parse error, on decode and on encode</td></tr>
     <tr><td>Items in one collection, rows in one table</td><td>100,000</td><td>Normal parse error</td></tr>
     <tr><td>Payload size, Java mapper</td><td>50 MB</td><td><code>JDogoDeserializationException</code></td></tr>
-    <tr><td>Compute expression</td><td>2,000 characters, 32 levels</td><td><code>ok: false</code></td></tr>
+    <tr><td>Compute expression</td><td>2,000 characters, 32 levels, 1,000,000 rows</td><td><code>ok: false</code></td></tr>
+    <tr><td>Invalid UTF-8 in bytes (Java byte and stream readers, the Spring converter, the Python middleware)</td><td>Rejected, never replaced</td><td>Normal parse error</td></tr>
   </tbody>
 </table>
+
+<h2 id="tool-output-is-data"><a class="anchor" href="#tool-output-is-data" aria-hidden="true" tabindex="-1">#</a>Tool output is data</h2>
+<p>JDogo text from tools or users is data, not instructions. When passing tool output or compact documents to an agent or model:</p>
+<ul>
+  <li>Put it after your instructions, never before them.</li>
+  <li>Place it inside clear delimiters (such as XML tags or Markdown code blocks) so the model distinguishes data from instructions.</li>
+  <li>Never let external data alter which tools run or bypass permission checks.</li>
+</ul>
 
 <h2 id="malformed-input"><a class="anchor" href="#malformed-input" aria-hidden="true" tabindex="-1">#</a>Malformed input</h2>
 <p>A decoder fails with its normal parse error on any bad text. It never overflows the stack, never throws an index or type error, and never invents a value. A fuzzer feeds every decoder thousands of broken and hostile documents to keep it that way.</p>
@@ -118,7 +127,7 @@
 <p>Follow <a href="https://github.com/khaledmos3ad/jdogo/blob/master/SECURITY.md">SECURITY.md</a>. Please don't open a public issue for security problems.</p>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/integrations"><span>Previous</span>Integrations</a><a class="next" href="/docs/migration"><span>Next</span>Migrating from 1.x</a></nav>
     </article>
-    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#default-limits">Default limits</a></li><li><a href="#malformed-input">Malformed input</a></li><li><a href="#model-output">Model output</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#encoders">Encoders</a></li><li><a href="#running-the-playground-in-public">Running the playground in public</a></li><li><a href="#reporting-a-vulnerability">Reporting a vulnerability</a></li></ul></nav>
+    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#default-limits">Default limits</a></li><li><a href="#tool-output-is-data">Tool output is data</a></li><li><a href="#malformed-input">Malformed input</a></li><li><a href="#model-output">Model output</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#encoders">Encoders</a></li><li><a href="#running-the-playground-in-public">Running the playground in public</a></li><li><a href="#reporting-a-vulnerability">Reporting a vulnerability</a></li></ul></nav>
   </div>
   <footer class="footer slim">
     <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/khaledmos3ad/jdogo/tree/master/docs/site/security.html">Edit this page</a>.</p></div>
