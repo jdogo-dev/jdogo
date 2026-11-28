@@ -36,7 +36,7 @@ QA = os.path.join(ROOT, "review", "qa")
 AXE_URL = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js"
 AXE_SHA256 = "b511cd9dec01c76f4b2ad1723b66b6db37d4c2eb4ed199076e1829d9ee7b75e3"
 PAGES = ["/", "/playground", "/benchmarks", "/docs/", "/docs/quickstart", "/docs/format", "/docs/ai", "/docs/mcp",
-         "/docs/use-analytics", "/docs/api", "/nope-404"]
+         "/docs/grounded-compute", "/docs/use-analytics", "/docs/api", "/nope-404"]
 # Gzipped bytes a first visit needs before the page is usable (HTML, CSS, scripts, the preloaded font, its data)
 BUDGET = {"/": 150_000, "/docs/format": 150_000, "/playground": 200_000, "/benchmarks": 260_000}
 RUNTIME_DATA = {"/": ["/studio/summary.json"], "/benchmarks": ["/studio/evidence.json"],

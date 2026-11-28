@@ -6810,5 +6810,77 @@
       ],
       "error_contains": null
     }
+  },
+  {
+    "name": "eval_row_refs_id",
+    "type": "eval",
+    "expression": "count where status = \"ACTIVE\"",
+    "data": [
+      { "id": "usr_1", "status": "ACTIVE", "score": 10.0 },
+      { "id": "usr_2", "status": "INACTIVE", "score": 20.0 },
+      { "id": "usr_3", "status": "ACTIVE", "score": 30.0 }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 2.0,
+      "matched_rows": 2,
+      "row_refs": ["usr_1", "usr_3"],
+      "row_refs_capped": false,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_row_refs_order_id",
+    "type": "eval",
+    "expression": "sum(total) where shipped = true",
+    "data": [
+      { "order_id": "ORD-101", "shipped": true, "total": 50.0 },
+      { "order_id": "ORD-102", "shipped": false, "total": 80.0 },
+      { "order_id": "ORD-103", "shipped": true, "total": 120.0 }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 170.0,
+      "matched_rows": 2,
+      "row_refs": ["ORD-101", "ORD-103"],
+      "row_refs_capped": false,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_row_refs_fallback_index",
+    "type": "eval",
+    "expression": "avg(pop) where pop > 3.0",
+    "data": [
+      { "city": "Paris", "pop": 2.1 },
+      { "city": "Berlin", "pop": 3.6 },
+      { "city": "Madrid", "pop": 3.2 }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 3.4,
+      "matched_rows": 2,
+      "row_refs": [1, 2],
+      "row_refs_capped": false,
+      "error_contains": null
+    }
+  },
+  {
+    "name": "eval_row_refs_empty",
+    "type": "eval",
+    "expression": "count where pop > 10.0",
+    "data": [
+      { "city": "Paris", "pop": 2.1 },
+      { "city": "Berlin", "pop": 3.6 },
+      { "city": "Madrid", "pop": 3.2 }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 0.0,
+      "matched_rows": 0,
+      "row_refs": [],
+      "row_refs_capped": false,
+      "error_contains": null
+    }
   }
 ]
