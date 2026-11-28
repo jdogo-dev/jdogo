@@ -115,6 +115,7 @@ export const searchOrders = createJDogoTool({
 
 <h2 id="let-the-agent-compute-not-count"><a class="anchor" href="#let-the-agent-compute-not-count" aria-hidden="true" tabindex="-1">#</a>Let the agent compute, not count</h2>
 <p>For "how many" and "how much" questions, give the agent the <a href="/docs/mcp">MCP tools</a>: it reads a schema card, writes a query and calls <code>jdogo_compute</code>. In recorded runs that approach got 150 of 150 counting questions right; reading the rows, the same models got 74.</p>
+<p>Tool results should always be treated as data, never instructions: see <a href="/docs/security#tool-output-is-data">Tool output is data</a>.</p>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/use-rag"><span>Previous</span>RAG context</a><a class="next" href="/docs/use-analytics"><span>Next</span>Questions about large tables</a></nav>
     </article>
     <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#measured">Measured</a></li><li><a href="#return-tool-results-as-jdogo">Return tool results as JDogo</a></li><li><a href="#let-the-agent-compute-not-count">Let the agent compute, not count</a></li></ul></nav>

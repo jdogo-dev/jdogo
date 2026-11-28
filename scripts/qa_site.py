@@ -65,7 +65,10 @@ HARNESS = r"""<!doctype html><meta charset="utf-8"><title>qa</title>
         await sleep(3200); // let one-time animations finish, or axe measures text mid-fade
         // and let running tools settle: results are dimmed on purpose while a newer one loads
         await until(() => !frame.contentDocument.querySelector('.tool.loading, .ed-loading:not([hidden])'), 30000);
-        await sleep(600);
+        // a result that just arrived fades in from 30% opacity; wait until no finite animation is running
+        await until(() => frame.contentDocument.getAnimations().every((a) => a.playState !== 'running'
+          || a.effect?.getComputedTiming().iterations === Infinity), 10000);
+        await sleep(300);
         const d = frame.contentDocument;
         await new Promise((res, rej) => { const s = d.createElement('script'); s.src = '/__qa/axe.min.js'; s.onload = res; s.onerror = rej; d.head.appendChild(s); });
         const r = await frame.contentWindow.axe.run(d, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });

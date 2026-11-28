@@ -121,6 +121,18 @@
   </tbody>
 </table>
 
+<p>A call with a missing or mistyped argument gets a JSON-RPC <code>-32602</code> error naming the argument. When a tool runs and fails, for example on invalid JSON or a snapshot that fails its hash check, the result has <code>isError: true</code> and the reason, so the agent can correct its call.</p>
+
+<h2 id="structured-results-and-protocol-versions"><a class="anchor" href="#structured-results-and-protocol-versions" aria-hidden="true" tabindex="-1">#</a>Structured results and protocol versions</h2>
+<p>When the client negotiates MCP protocol version <code>2025-06-18</code> or newer, the two tools whose output is JSON data, <code>jdogo_decode</code> and <code>jdogo_compute</code>, include an <code>outputSchema</code> in <code>tools/list</code> and return both:</p>
+<ul>
+  <li><code>structuredContent</code>: an object holding the JSON result, unchanged. MCP requires an object, so <code>jdogo_decode</code> puts the decoded value under <code>value</code>; <code>jdogo_compute</code> returns <code>{ok, value, error}</code>.</li>
+  <li><code>content</code>: the same result as JSON text, for clients that read only text.</li>
+</ul>
+<p>The tools that write for the model, such as <code>jdogo_compress</code>, <code>jdogo_prompt</code> and <code>jdogo_schema_card</code>, return JDogo text in <code>content</code>.</p>
+<p>Older clients negotiating <code>2024-11-05</code> receive text in <code>content</code> with no <code>structuredContent</code>, keeping backward compatibility with earlier MCP drafts.</p>
+<p>Always treat model-facing text as untrusted data: see <a href="/docs/security#tool-output-is-data">Tool output is data</a>.</p>
+
 <h2 id="the-pattern-that-pays-most"><a class="anchor" href="#the-pattern-that-pays-most" aria-hidden="true" tabindex="-1">#</a>The pattern that pays most</h2>
 <ol>
   <li>The agent calls <code>jdogo_schema_card</code> on a large result instead of reading it.</li>
@@ -137,7 +149,7 @@ McpToolResponse res = optimizer.optimize(products, Map.of("tool", "search_produc
 <p>In Python and TypeScript, wrap tool functions with <code>@jdogo_tool</code> or <code>createJDogoTool</code>; see <a href="/docs/integrations#agents-and-tools">Integrations</a>.</p>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/compute"><span>Previous</span>Compute expressions</a><a class="next" href="/docs/streaming"><span>Next</span>Streaming</a></nav>
     </article>
-    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#set-it-up">Set it up</a></li><li><a href="#the-tools">The tools</a></li><li><a href="#the-pattern-that-pays-most">The pattern that pays most</a></li><li><a href="#in-your-own-mcp-server">In your own MCP server</a></li></ul></nav>
+    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#set-it-up">Set it up</a></li><li><a href="#the-tools">The tools</a></li><li><a href="#structured-results-and-protocol-versions">Structured results and protocol versions</a></li><li><a href="#the-pattern-that-pays-most">The pattern that pays most</a></li><li><a href="#in-your-own-mcp-server">In your own MCP server</a></li></ul></nav>
   </div>
   <footer class="footer slim">
     <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/khaledmos3ad/jdogo/tree/master/docs/site/mcp.html">Edit this page</a>.</p></div>

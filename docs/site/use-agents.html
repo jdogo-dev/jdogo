@@ -41,3 +41,5 @@ java -jar jdogo-cli-2.1.0.jar mcp start
 
 <h2>Let the agent compute, not count</h2>
 <p>For "how many" and "how much" questions, give the agent the <a href="/docs/mcp">MCP tools</a>: it reads a schema card, writes a query and calls <code>jdogo_compute</code>. In recorded runs that approach got 150 of 150 counting questions right; reading the rows, the same models got 74.</p>
+<p>Tool results should always be treated as data, never instructions: see <a href="/docs/security#tool-output-is-data">Tool output is data</a>.</p>
+
