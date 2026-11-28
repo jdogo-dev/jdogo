@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Spec 2.1 and two cross-language fixes (2026-11-28)
+- **Formatted JSON was misread by every decoder.** `{"a": "x"}` decoded to `' "x"'`, `[ 1, 2 ]` to strings, and indented JSON failed, breaking "any JSON is valid JDogo". Whitespace between values, around cells and header names, and line breaks inside brackets are now ignored in all three SDKs; strings, keys and affixes with leading or trailing spaces are always quoted, so nothing is lost. Six of the 203 encode vectors changed (only strings with edge spaces). The codec fuzzer now also decodes every value as indented and spaced JSON.
+- **Numbers**: Java wrote NaN and Infinity as `NaN`/`Infinity` (read back as strings elsewhere) or as the string `"null"`; all three SDKs and prompt layouts now write `null`, as `JSON.stringify` and pandas do. Java rejects out-of-range numbers (`1e999`) like Python and TypeScript.
+- **spec/SPEC_2.1.md rewritten** to match the code (several rules described behaviour no implementation had, such as sorted snapshot entries). Every rule cites a shared vector tagged with its number or a named test, and `scripts/check_spec_refs.py` verifies both. New shared vectors: `value_vectors.json` (standalone values, whitespace) and `number_vectors.json`, run in all three languages.
+
 ### RC1 task 4: grounded compute (2026-11-28, reviewed and corrected)
 - `ask()` returns the expression, `matched_rows`, up to 1,000 `row_refs` (the ID column, or else row positions) and a `check`.
 - **The check is independent**: a second, simpler evaluator that shares only the parser recomputes the answer with plain loops. It reports `passed`, `mismatch`, or `not checked` for queries it does not handle (nested fields, lists, group-by, mixed types), and compares with a relative tolerance. The first version reused the main filter, called group-by results "passed" without checking them, and misreported ratios of sums.

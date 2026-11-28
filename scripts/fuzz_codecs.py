@@ -101,10 +101,10 @@ def column(r, nrows):
         # Shared prefixes and suffixes, including the header's own marker characters (+ $ ^ @ = , ;):
         # a '$' inside an unquoted prefix once decoded to different text in Python and TypeScript.
         pre = r.choice(["", "", "$US-PAY-", "PAY+X-", "a^b-", "@at:", "x$y^z+-", "#tag_", 'q"x-', "c,d-", "e;f-",
-                        "g=h/", "tenant_", "ORD-"])
+                        "g=h/", "tenant_", "ORD-", "Mr ", " x-"])
         suf = r.choice(["", "@company.internal", "$x/END", "^x/END", "/a+b", ".io$", "-v1^", ":8080", "_tmp",
-                        "@x,y", "/a;b"])
-        mids = [r.choice(["alpha", "beta", "gamma", "delta", "0", "007", "12", "x y", "~", "^", "true", "1e5"])
+                        "@x,y", "/a;b", " Inc", "-y "])
+        mids = [r.choice(["alpha", "beta", "gamma", "delta", "0", "007", "12", "x y", "~", "^", "true", "1e5", " pad", "pad ", "  "])
                 + (str(i) if r.random() < 0.5 else "") for i in range(nrows)]
         return [pre + m + suf for m in mids]
     if style == "constobj":
@@ -297,11 +297,25 @@ def main():
                     bad.append((i, "changed: " + y["json"][:160], x["text"]))
             findings[(e, d)] = bad
 
+    # Any JSON text is a JDogo document: formatted JSON (indentation, spaces after ',' and ':') must decode to
+    # the same value in every SDK, as compact JSON does.
+    for label, fmt in (("indented", {"indent": 2}), ("spaced", {"separators": (", ", ": ")})):
+        items = [json.dumps(v, ensure_ascii=False, **fmt) for v in values]
+        for d in SDKS:
+            dec = run_bridge(d, "decode", items, work, cp)
+            bad = []
+            for i, (v, y) in enumerate(zip(values, dec)):
+                if not y["ok"]:
+                    bad.append((i, "decode failed: " + y["error"], items[i]))
+                elif not same(v, json.loads(y["json"]), js_exact(v) or d != "ts"):
+                    bad.append((i, "changed: " + y["json"][:160], items[i]))
+            findings[(label, d)] = bad
+
     total = 0
     print(f"{args.count} values, seed {args.seed}\n")
     for (e, d), bad in findings.items():
         total += len(bad)
-        print(f"{e:>4} -> {d:<4} {'OK' if not bad else f'{len(bad)} problem(s)'}")
+        print(f"{e:>8} -> {d:<5} {'OK' if not bad else f'{len(bad)} problem(s)'}")
         for i, msg, text in sorted(bad, key=lambda b: len(texts[b[0]]))[: args.show]:
             print(f"      input: {texts[i][:200]}")
             if text is not None:
