@@ -5,6 +5,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### RC1 task 4: grounded compute (2026-11-28, reviewed and corrected)
+- `ask()` returns the expression, `matched_rows`, up to 1,000 `row_refs` (the ID column, or else row positions) and a `check`.
+- **The check is independent**: a second, simpler evaluator that shares only the parser recomputes the answer with plain loops. It reports `passed`, `mismatch`, or `not checked` for queries it does not handle (nested fields, lists, group-by, mixed types), and compares with a relative tolerance. The first version reused the main filter, called group-by results "passed" without checking them, and misreported ratios of sums.
+- **Row references are opt-in for direct calls** (`with_refs=True`, `{ withRefs: true }`, `runCompute(expr, data, true)`), so plain compute keeps its speed; the first version made a plain `count` over 1M rows 9 to 15 times slower.
+- `percent(sum(x) where …)` without a denominator is now an error that shows the two-argument form; before, it silently divided a sum by the row count.
+- Shared vectors for the reference cap, duplicate IDs, references off by default, and the check's statuses in all three languages.
+
 ### Pre-release review (2026-11-27, fourth round)
 - **Java speaks the same documents as Python and TypeScript.** `JDogoMapper` wrote records and beans in the 1.x pipe form and could not bind 2.x text into them; other SDKs read `"007"` back as `7`, and some 2.x input bound to rows of zeros and nulls without an error. New `DocBinder` converts objects to and from the document tree; the mapper writes 2.x and still reads 1.x.
 - **Spring Boot starter is real**: a Boot 3 auto-configuration with `jdogo.*` properties and a converter placed after Jackson that binds through the app's `ObjectMapper`. Before, it had no Spring dependency at all.

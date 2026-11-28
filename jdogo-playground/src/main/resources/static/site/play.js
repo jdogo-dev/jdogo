@@ -920,14 +920,15 @@
     const reasons = { need_rows: 'The model asked for the rows', unparseable: 'The reply is not a valid query', execution_error: 'The query failed on this data', group_by_disabled: 'Group-by is off unless allowed' };
     const refsCount = r.matchedRows != null ? r.matchedRows : (r.rowRefs?.length || 0);
     const rowRefsList = Array.isArray(r.rowRefs) ? r.rowRefs : [];
-    const checkBadge = r.check ? (r.check === 'passed' ? '<span class="pill ok">check: passed</span>' : `<span class="pill no">check: ${esc(r.check)}</span>`) : '';
+    const checkKind = !r.check ? '' : r.check === 'passed' ? 'ok' : r.check.startsWith('not checked') ? 'neutral' : 'no';
+    const checkBadge = r.check ? `<span class="pill ${checkKind}" title="Recomputed with a separate, simpler evaluator">check: ${esc(r.check)}</span>` : '';
     const refsDetails = rowRefsList.length > 0 ? `
       <div class="route-row">
         <span>Grounded rows</span>
         <span>
           <b>${n(refsCount)}</b> row${refsCount === 1 ? '' : 's'} evaluated ${checkBadge}
-          <details style="margin-top:6px"><summary style="cursor:pointer;color:var(--azure)">Show row references (${n(rowRefsList.length)}${refsCount > rowRefsList.length ? ' capped' : ''})</summary>
-            <div style="font-family:var(--font-mono);font-size:0.85em;max-height:120px;overflow-y:auto;background:var(--card);padding:6px 8px;border:1px solid var(--border);border-radius:4px;margin-top:6px;word-break:break-all">${esc(rowRefsList.join(', '))}</div>
+          <details class="more refs"><summary>Show the ${n(rowRefsList.length)} row reference${rowRefsList.length === 1 ? '' : 's'}${refsCount > rowRefsList.length ? ` (first ${n(rowRefsList.length)} of ${n(refsCount)})` : ''}</summary>
+            <div class="refs-list">${esc(rowRefsList.join(', '))}</div>
           </details>
         </span>
       </div>` : (compute && refsCount === 0 ? `<div class="route-row"><span>Grounded rows</span><span>0 matching rows ${checkBadge}</span></div>` : '');
