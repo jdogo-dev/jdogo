@@ -5,8 +5,8 @@
 
 <h2>Three guarantees</h2>
 <ul>
-  <li><strong>Lossless.</strong> Decoding returns the same JSON value: same keys in the same order, same strings, same numbers. Whole floats such as <code>5.0</code> are written <code>5</code>, as JSON allows.</li>
-  <li><strong>JSON is valid JDogo.</strong> Any JSON text decodes to the same value, so every JSON producer is already a JDogo producer.</li>
+  <li><strong>Lossless.</strong> Decoding returns the same JSON value: same keys in the same order, same strings, same numbers. A whole float may be written <code>5</code> or <code>5.0</code>; both are the same JSON number. NaN and Infinity, which JSON has no form for, are written <code>null</code>, as <code>JSON.stringify</code> does.</li>
+  <li><strong>JSON is valid JDogo.</strong> Any JSON text decodes to the same value, compact or indented, so every JSON producer is already a JDogo producer.</li>
   <li><strong>Line oriented.</strong> One header line, one line per row. <code>\n</code> or <code>\r\n</code>.</li>
 </ul>
 
@@ -102,19 +102,24 @@ u2,28,Oslo
 <p>A string is written in quotes when it:</p>
 <ul>
   <li>is empty, or contains a control character or one of <code>, [ ] { } " \ ;</code></li>
+  <li>starts or ends with a space or tab</li>
   <li>is exactly <code>~</code>, <code>^</code>, <code>true</code>, <code>false</code> or <code>null</code></li>
   <li>looks like a number, so <code>"007"</code> stays a string</li>
   <li>starts the document with <code>@</code></li>
 </ul>
 <p>Quoted strings use JSON escapes only. Decoders reject anything else.</p>
 
+<h2>Whitespace</h2>
+<p>As in JSON, whitespace between values means nothing: spaces around <code>, : [ ] { }</code>, around table cells and header names, and line breaks inside brackets are ignored. So <code>{"a": [1, 2]}</code>, indented JSON and a hand-written <code>@id, name</code> header all read as expected. Whitespace inside unquoted text, and anything in quotes, is kept; that is why strings with leading or trailing spaces are always quoted.</p>
+
 <h2>Rules readers enforce</h2>
 <ul>
   <li>Every row has exactly the header's cells.</li>
   <li>Dictionary indexes must exist.</li>
+  <li>Bytes must be valid UTF-8; invalid sequences are an error, never replaced. Numbers too large for a 64-bit float, such as <code>1e999</code>, are an error.</li>
   <li>Malformed input fails with the language's normal parse error: <code>IllegalArgumentException</code>, <code>ValueError</code> or <code>Error</code>. Never a crash, never an invented value.</li>
   <li>Default limits: nesting depth 64, 100,000 items per collection. See <a href="/docs/security">Security and limits</a>.</li>
 </ul>
 
 <h2>How it's kept honest</h2>
-<p>203 reference encodings from the Java codec must decode identically in every SDK. A cross-language fuzzer encodes random values in each SDK and decodes them in all three. Another fuzzer feeds every decoder broken and hostile text.</p>
+<p>The normative rules are in <a href="https://github.com/khaledmos3ad/jdogo/blob/master/spec/SPEC_2.1.md">spec/SPEC_2.1.md</a>, and each one cites the shared test that checks it. 203 reference encodings from the Java codec must decode identically in every SDK. A cross-language fuzzer encodes random values in each SDK and decodes them in all three. Another fuzzer feeds every decoder broken and hostile text.</p>

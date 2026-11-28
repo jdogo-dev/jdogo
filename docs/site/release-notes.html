@@ -9,6 +9,8 @@
   <li>The Java mapper, the Spring Boot starter, the Jackson codec and the Arrow bridge write the same 2.x documents as Python and TypeScript, and read them back exactly. See the <a href="/docs/java">Java guide</a>.</li>
   <li><a href="/docs/context">Context sync</a> in Python and TypeScript, byte for byte with Java: snapshots, deltas, signed envelopes and server-sent events. Values keep their types, any key works, and altered or cut-off snapshots are rejected.</li>
   <li><strong>Security fix:</strong> a context envelope with its signature removed passed <code>verifySignature</code>. It now fails. Upgrade before you rely on signed context.</li>
+  <li><strong>Formatted JSON reads correctly.</strong> Every decoder used to keep the spaces in <code>{"a": "x"}</code> as part of the value and rejected indented JSON. Whitespace between values is now ignored, as in JSON, and strings with leading or trailing spaces are always quoted.</li>
+  <li><strong>Numbers agree across languages.</strong> Java wrote NaN and Infinity as text the other SDKs read back as strings; all three now write <code>null</code>. Java rejects numbers like <code>1e999</code>, as Python and TypeScript do.</li>
   <li>Tool results for the OpenAI and Anthropic SDKs: run a model's tool calls and get the exact messages back. See <a href="/docs/integrations#agents-and-tools">Integrations</a>.</li>
 </ul>
 <h3>One format everywhere</h3>
