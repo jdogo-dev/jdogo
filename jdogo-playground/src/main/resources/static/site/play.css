@@ -172,6 +172,8 @@ label.inline { display: inline-flex; align-items: center; gap: 8px; font-size: 1
 .pill.neutral { background: var(--sunk); color: var(--ink-2); }
 details.more { margin-top: 12px; }
 details.more summary { cursor: pointer; color: var(--cobalt); font-size: 14px; }
+details.refs { margin-top: 6px; }
+.refs-list { font-family: var(--mono); font-size: 13px; max-height: 120px; overflow-y: auto; background: var(--sunk); padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-sm); margin-top: 6px; word-break: break-all; }
 details.more .code-out { margin-top: 8px; }
 
 /* columns, tests */

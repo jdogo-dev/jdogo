@@ -47,7 +47,7 @@ def main():
 
     results = []
     for q, expr in questions:
-        res = run_compute(expr, data)
+        res = run_compute(expr, data, with_refs=True)
         val = res["value"]
         chk = _verify_compute_result(expr, data, val)
         results.append({
@@ -60,60 +60,43 @@ def main():
             "check": chk
         })
 
-    # Build HTML table rows
+    # Build HTML table rows (existing docs styles only: no inline styles, no new classes)
     table_rows = []
     for r in results:
-        val_str = f"{r['value']:.2f}" if isinstance(r["value"], float) else str(r["value"])
-        if r["row_refs_capped"]:
-            rows_str = f"{r['matched_rows']:,} rows (capped at 1,000 refs cited)"
-        else:
-            rows_str = f"{r['matched_rows']:,} rows cited"
-        
-        sample_refs = ", ".join(str(x) for x in r["row_refs"][:3])
-        if len(r["row_refs"]) > 3:
-            sample_refs += ", …"
-
-        badge_class = "success" if r["check"] == "passed" else "danger"
-
+        val_str = f"{r['value']:,.2f}" if isinstance(r["value"], float) else f"{r['value']:,}"
+        shown = len(r["row_refs"])
+        first = ", ".join(str(x) for x in r["row_refs"][:3]) + (", …" if shown > 3 else "")
         table_rows.append(f"""    <tr>
-      <td><strong>{html.escape(r['question'])}</strong></td>
-      <td><code>{html.escape(r['expression'])}</code></td>
-      <td class="num"><code>{html.escape(val_str)}</code></td>
-      <td>
-        <div>{html.escape(rows_str)}</div>
-        <div style="font-size:0.8em;color:var(--dim)">e.g. {html.escape(sample_refs)}</div>
-      </td>
-      <td><span class="badge {badge_class}">{html.escape(r['check'])}</span></td>
+      <td>{html.escape(r['question'])}<br><code>{html.escape(r['expression'])}</code></td>
+      <td>{html.escape(val_str)}</td>
+      <td>{r['matched_rows']:,} rows, starting {html.escape(first)}<br>Check: {html.escape(r['check'])}</td>
     </tr>""")
 
     rendered_table = "\n".join(table_rows)
 
     doc_content = f"""<!-- title: Grounded compute -->
-<!-- description: Flagship grounded compute: deterministic expressions with row-level provenance references and recount verification. -->
+<!-- description: Exact answers over tables: the model writes a query, JDogo computes it locally, names the rows it used and recomputes the result as a check. -->
 <h1>Grounded compute</h1>
-<p class="lead">JDogo's flagship capability for eliminating LLM hallucinations over tabular data. Models generate structured queries over schema cards; JDogo evaluates them locally, cites the exact row references used, and independently verifies the result with an automated recount check.</p>
+<p class="lead">For counts, totals and averages, the model writes a one-line query and JDogo computes the answer in your process. Every answer comes with the rows it used and a second, independent computation of the same result.</p>
 
-<h2>The arithmetic hallucination problem</h2>
-<p>Standard language models struggle with precise mathematical operations and large aggregations over multi-row tabular payloads. Even when fed full tables, counting rows or summing floats often yields subtle, undetectable errors.</p>
-<p><strong>Grounded compute</strong> solves this by dividing responsibility:</p>
+<h2>Why</h2>
+<p>Models reading rows miscount. In our recorded runs, models answering counting and totals questions by reading the rows got 74 of 150 right; writing a query that JDogo ran, they got 150 of 150. See <a href="/docs/use-analytics">Questions about large tables</a>.</p>
 <ul>
-  <li><strong>The LLM acts as the planner</strong>: It reads a compact schema card (~150 tokens) and writes a single-line query expression.</li>
-  <li><strong>JDogo executes locally</strong>: The SDK parses and computes the aggregation deterministically with zero code execution.</li>
-  <li><strong>Provenance citation</strong>: Every compute result returns <code>matched_rows</code> and <code>row_refs</code> (the primary keys of the rows evaluated).</li>
-  <li><strong>Independent verification</strong>: <code>AskResult.check</code> performs an automatic, independent iteration recount over the underlying dataset to ensure mathematical exactness before returning to your application.</li>
+  <li><strong>The model plans.</strong> It reads a short schema card instead of the table and writes an expression such as <code>sum(fee) where status = "COMPLETED"</code>.</li>
+  <li><strong>JDogo computes.</strong> The expression is parsed and evaluated by the SDK. It can only filter and aggregate; it cannot run code.</li>
+  <li><strong>You can see which rows.</strong> <code>matched_rows</code> is the number of rows that passed the filter, and <code>row_refs</code> names up to 1,000 of them.</li>
+  <li><strong>You get a check.</strong> <code>check</code> recomputes the answer with a second, simpler evaluator that shares only the parser. It reports <code>passed</code>, <code>mismatch</code>, or <code>not checked</code> when the query goes beyond what it handles (nested fields, lists, group-by, mixed types).</li>
 </ul>
 
-<h2>Live demo: 2,000-row ledger dataset</h2>
-<p>The following live answers are computed deterministically over <a href="https://github.com/khaledmos3ad/jdogo/blob/main/examples/data/ledger.json"><code>examples/data/ledger.json</code></a> (2,000 simulated orders and payment events generated with seed 42):</p>
+<h2>Example: a 2,000-row ledger</h2>
+<p>Five questions over <a href="https://github.com/khaledmos3ad/jdogo/blob/master/examples/data/ledger.json"><code>examples/data/ledger.json</code></a>, 2,000 generated orders and payments (seed 42). The expressions are the kind a model writes; this page runs them directly, and <code>scripts/generate_grounded_compute_docs.py</code> rebuilds it from the data.</p>
 
 <table>
   <thead>
     <tr>
-      <th>Question</th>
-      <th>Model-written expression</th>
-      <th class="num">Answer</th>
-      <th>Provenance (rows used)</th>
-      <th>Recount check</th>
+      <th>Question and expression</th>
+      <th>Answer</th>
+      <th>Rows used and check</th>
     </tr>
   </thead>
   <tbody>
@@ -121,8 +104,8 @@ def main():
   </tbody>
 </table>
 
-<h2>SDK usage and provenance API</h2>
-<p>When you call <code>ask()</code>, the returned <code>AskResult</code> object provides complete auditability:</p>
+<h2>In code</h2>
+<p><code>ask()</code> returns the answer with everything needed to audit it:</p>
 
 <codetabs>
 <tab name="Python">
@@ -159,11 +142,12 @@ System.out.println(result.check());        // "passed"
 </tab>
 </codetabs>
 
-<h2>Row reference resolution rules</h2>
+<h2>Which rows are named</h2>
 <ol>
-  <li><strong>ID column auto-detection</strong>: The engine inspects columns named <code>id</code>, <code>*_id</code>, or <code>*Id</code> containing non-empty, non-null, unique values across rows.</li>
-  <li><strong>Index fallback</strong>: If no valid ID column is found, the zero-based array index (e.g. <code>[0, 1, 2, ...]</code>) is returned.</li>
-  <li><strong>Safety cap</strong>: <code>row_refs</code> is capped at 1,000 items to prevent unbounded memory growth on massive tables, setting <code>row_refs_capped = True</code>. <code>matched_rows</code> always reports the exact total count.</li>
+  <li><strong>ID column.</strong> The first column named <code>id</code>, <code>*_id</code> or <code>*Id</code> whose values are all present and unique.</li>
+  <li><strong>Otherwise, row positions.</strong> Zero-based indexes, for example <code>[0, 2]</code>, including when an ID column has duplicates.</li>
+  <li><strong>At most 1,000.</strong> Beyond that, <code>row_refs_capped</code> is true; <code>matched_rows</code> is always the full count.</li>
+  <li><strong>Only when asked for.</strong> <code>ask()</code> always includes them. For a direct call, pass <code>with_refs=True</code> (<code>{{ withRefs: true }}</code> in TypeScript, <code>runCompute(expr, data, true)</code> in Java); without it, compute skips the extra pass over the data.</li>
 </ol>
 """
 

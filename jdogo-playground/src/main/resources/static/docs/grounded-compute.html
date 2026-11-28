@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grounded compute | JDogo docs</title>
-  <meta name="description" content="Flagship grounded compute: deterministic expressions with row-level provenance references and recount verification.">
+  <meta name="description" content="Exact answers over tables: the model writes a query, JDogo computes it locally, names the rows it used and recomputes the result as a check.">
   <meta property="og:title" content="Grounded compute | JDogo docs">
-  <meta property="og:description" content="Flagship grounded compute: deterministic expressions with row-level provenance references and recount verification.">
+  <meta property="og:description" content="Exact answers over tables: the model writes a query, JDogo computes it locally, names the rows it used and recomputes the result as a check.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JDogo">
   <meta property="og:image" content="/docs/og/grounded-compute.png">
@@ -86,87 +86,59 @@
     </aside>
     <article class="prose" id="doc">
 <h1>Grounded compute</h1>
-<p class="lead">JDogo's flagship capability for eliminating LLM hallucinations over tabular data. Models generate structured queries over schema cards; JDogo evaluates them locally, cites the exact row references used, and independently verifies the result with an automated recount check.</p>
+<p class="lead">For counts, totals and averages, the model writes a one-line query and JDogo computes the answer in your process. Every answer comes with the rows it used and a second, independent computation of the same result.</p>
 
-<h2 id="the-arithmetic-hallucination-problem"><a class="anchor" href="#the-arithmetic-hallucination-problem" aria-hidden="true" tabindex="-1">#</a>The arithmetic hallucination problem</h2>
-<p>Standard language models struggle with precise mathematical operations and large aggregations over multi-row tabular payloads. Even when fed full tables, counting rows or summing floats often yields subtle, undetectable errors.</p>
-<p><strong>Grounded compute</strong> solves this by dividing responsibility:</p>
+<h2 id="why"><a class="anchor" href="#why" aria-hidden="true" tabindex="-1">#</a>Why</h2>
+<p>Models reading rows miscount. In our recorded runs, models answering counting and totals questions by reading the rows got 74 of 150 right; writing a query that JDogo ran, they got 150 of 150. See <a href="/docs/use-analytics">Questions about large tables</a>.</p>
 <ul>
-  <li><strong>The LLM acts as the planner</strong>: It reads a compact schema card (~150 tokens) and writes a single-line query expression.</li>
-  <li><strong>JDogo executes locally</strong>: The SDK parses and computes the aggregation deterministically with zero code execution.</li>
-  <li><strong>Provenance citation</strong>: Every compute result returns <code>matched_rows</code> and <code>row_refs</code> (the primary keys of the rows evaluated).</li>
-  <li><strong>Independent verification</strong>: <code>AskResult.check</code> performs an automatic, independent iteration recount over the underlying dataset to ensure mathematical exactness before returning to your application.</li>
+  <li><strong>The model plans.</strong> It reads a short schema card instead of the table and writes an expression such as <code>sum(fee) where status = "COMPLETED"</code>.</li>
+  <li><strong>JDogo computes.</strong> The expression is parsed and evaluated by the SDK. It can only filter and aggregate; it cannot run code.</li>
+  <li><strong>You can see which rows.</strong> <code>matched_rows</code> is the number of rows that passed the filter, and <code>row_refs</code> names up to 1,000 of them.</li>
+  <li><strong>You get a check.</strong> <code>check</code> recomputes the answer with a second, simpler evaluator that shares only the parser. It reports <code>passed</code>, <code>mismatch</code>, or <code>not checked</code> when the query goes beyond what it handles (nested fields, lists, group-by, mixed types).</li>
 </ul>
 
-<h2 id="live-demo-2-000-row-ledger-dataset"><a class="anchor" href="#live-demo-2-000-row-ledger-dataset" aria-hidden="true" tabindex="-1">#</a>Live demo: 2,000-row ledger dataset</h2>
-<p>The following live answers are computed deterministically over <a href="https://github.com/khaledmos3ad/jdogo/blob/main/examples/data/ledger.json"><code>examples/data/ledger.json</code></a> (2,000 simulated orders and payment events generated with seed 42):</p>
+<h2 id="example-a-2-000-row-ledger"><a class="anchor" href="#example-a-2-000-row-ledger" aria-hidden="true" tabindex="-1">#</a>Example: a 2,000-row ledger</h2>
+<p>Five questions over <a href="https://github.com/khaledmos3ad/jdogo/blob/master/examples/data/ledger.json"><code>examples/data/ledger.json</code></a>, 2,000 generated orders and payments (seed 42). The expressions are the kind a model writes; this page runs them directly, and <code>scripts/generate_grounded_compute_docs.py</code> rebuilds it from the data.</p>
 
 <table tabindex="0">
   <thead>
     <tr>
-      <th>Question</th>
-      <th>Model-written expression</th>
-      <th class="num">Answer</th>
-      <th>Provenance (rows used)</th>
-      <th>Recount check</th>
+      <th>Question and expression</th>
+      <th>Answer</th>
+      <th>Rows used and check</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>How many completed transactions are there?</strong></td>
-      <td><code>count where status = &quot;COMPLETED&quot;</code></td>
-      <td class="num"><code>1518</code></td>
-      <td>
-        <div>1,518 rows (capped at 1,000 refs cited)</div>
-        <div style="font-size:0.8em;color:var(--dim)">e.g. ORD-1001, ORD-1003, ORD-1004, …</div>
-      </td>
-      <td><span class="badge success">passed</span></td>
+      <td>How many completed transactions are there?<br><code>count where status = &quot;COMPLETED&quot;</code></td>
+      <td>1,518</td>
+      <td>1,518 rows, starting ORD-1001, ORD-1003, ORD-1004, …<br>Check: passed</td>
     </tr>
     <tr>
-      <td><strong>What is the total fee collected from completed credit card transactions?</strong></td>
-      <td><code>sum(fee) where status = &quot;COMPLETED&quot; and method = &quot;credit_card&quot;</code></td>
-      <td class="num"><code>8896.69</code></td>
-      <td>
-        <div>374 rows cited</div>
-        <div style="font-size:0.8em;color:var(--dim)">e.g. ORD-1004, ORD-1006, ORD-1008, …</div>
-      </td>
-      <td><span class="badge success">passed</span></td>
+      <td>What is the total fee collected from completed credit card transactions?<br><code>sum(fee) where status = &quot;COMPLETED&quot; and method = &quot;credit_card&quot;</code></td>
+      <td>8,896.69</td>
+      <td>374 rows, starting ORD-1004, ORD-1006, ORD-1008, …<br>Check: passed</td>
     </tr>
     <tr>
-      <td><strong>What is the average transaction amount for USD orders?</strong></td>
-      <td><code>avg(amount) where currency = &quot;USD&quot; and type = &quot;ORDER&quot;</code></td>
-      <td class="num"><code>897.63</code></td>
-      <td>
-        <div>420 rows cited</div>
-        <div style="font-size:0.8em;color:var(--dim)">e.g. ORD-1005, ORD-1009, ORD-1017, …</div>
-      </td>
-      <td><span class="badge success">passed</span></td>
+      <td>What is the average transaction amount for USD orders?<br><code>avg(amount) where currency = &quot;USD&quot; and type = &quot;ORDER&quot;</code></td>
+      <td>897.63</td>
+      <td>420 rows, starting ORD-1005, ORD-1009, ORD-1017, …<br>Check: passed</td>
     </tr>
     <tr>
-      <td><strong>How many distinct customers had pending transactions?</strong></td>
-      <td><code>count distinct(customer_id) where status = &quot;PENDING&quot;</code></td>
-      <td class="num"><code>177</code></td>
-      <td>
-        <div>296 rows cited</div>
-        <div style="font-size:0.8em;color:var(--dim)">e.g. ORD-1002, ORD-1021, ORD-1022, …</div>
-      </td>
-      <td><span class="badge success">passed</span></td>
+      <td>How many distinct customers had pending transactions?<br><code>count distinct(customer_id) where status = &quot;PENDING&quot;</code></td>
+      <td>177</td>
+      <td>296 rows, starting ORD-1002, ORD-1021, ORD-1022, …<br>Check: passed</td>
     </tr>
     <tr>
-      <td><strong>What is the maximum transaction amount among crypto payments?</strong></td>
-      <td><code>max(amount) where method = &quot;crypto&quot;</code></td>
-      <td class="num"><code>1848.61</code></td>
-      <td>
-        <div>506 rows cited</div>
-        <div style="font-size:0.8em;color:var(--dim)">e.g. ORD-1002, ORD-1016, ORD-1018, …</div>
-      </td>
-      <td><span class="badge success">passed</span></td>
+      <td>What is the maximum transaction amount among crypto payments?<br><code>max(amount) where method = &quot;crypto&quot;</code></td>
+      <td>1,848.61</td>
+      <td>506 rows, starting ORD-1002, ORD-1016, ORD-1018, …<br>Check: passed</td>
     </tr>
   </tbody>
 </table>
 
-<h2 id="sdk-usage-and-provenance-api"><a class="anchor" href="#sdk-usage-and-provenance-api" aria-hidden="true" tabindex="-1">#</a>SDK usage and provenance API</h2>
-<p>When you call <code>ask()</code>, the returned <code>AskResult</code> object provides complete auditability:</p>
+<h2 id="in-code"><a class="anchor" href="#in-code" aria-hidden="true" tabindex="-1">#</a>In code</h2>
+<p><code>ask()</code> returns the answer with everything needed to audit it:</p>
 
 <div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="grounded-compute-t1-python" id="grounded-compute-t1-python-tab">Python</button><button role="tab" aria-selected="false" aria-controls="grounded-compute-t1-typescript" id="grounded-compute-t1-typescript-tab">TypeScript</button><button role="tab" aria-selected="false" aria-controls="grounded-compute-t1-java" id="grounded-compute-t1-java-tab">Java</button></div><div role="tabpanel" id="grounded-compute-t1-python" aria-labelledby="grounded-compute-t1-python-tab"><div class="code"><pre tabindex="0">from jdogo import ask
 
@@ -193,15 +165,16 @@ System.out.println(result.matchedRows());  // 1518
 System.out.println(result.rowRefs());      // ["ORD-1001", "ORD-1003", "ORD-1004", ...]
 System.out.println(result.check());        // "passed"</pre></div></div></div>
 
-<h2 id="row-reference-resolution-rules"><a class="anchor" href="#row-reference-resolution-rules" aria-hidden="true" tabindex="-1">#</a>Row reference resolution rules</h2>
+<h2 id="which-rows-are-named"><a class="anchor" href="#which-rows-are-named" aria-hidden="true" tabindex="-1">#</a>Which rows are named</h2>
 <ol>
-  <li><strong>ID column auto-detection</strong>: The engine inspects columns named <code>id</code>, <code>*_id</code>, or <code>*Id</code> containing non-empty, non-null, unique values across rows.</li>
-  <li><strong>Index fallback</strong>: If no valid ID column is found, the zero-based array index (e.g. <code>[0, 1, 2, ...]</code>) is returned.</li>
-  <li><strong>Safety cap</strong>: <code>row_refs</code> is capped at 1,000 items to prevent unbounded memory growth on massive tables, setting <code>row_refs_capped = True</code>. <code>matched_rows</code> always reports the exact total count.</li>
+  <li><strong>ID column.</strong> The first column named <code>id</code>, <code>*_id</code> or <code>*Id</code> whose values are all present and unique.</li>
+  <li><strong>Otherwise, row positions.</strong> Zero-based indexes, for example <code>[0, 2]</code>, including when an ID column has duplicates.</li>
+  <li><strong>At most 1,000.</strong> Beyond that, <code>row_refs_capped</code> is true; <code>matched_rows</code> is always the full count.</li>
+  <li><strong>Only when asked for.</strong> <code>ask()</code> always includes them. For a direct call, pass <code>with_refs=True</code> (<code>{ withRefs: true }</code> in TypeScript, <code>runCompute(expr, data, true)</code> in Java); without it, compute skips the extra pass over the data.</li>
 </ol>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/compute"><span>Previous</span>Compute expressions</a><a class="next" href="/docs/mcp"><span>Next</span>MCP server for agents</a></nav>
     </article>
-    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-arithmetic-hallucination-problem">The arithmetic hallucination problem</a></li><li><a href="#live-demo-2-000-row-ledger-dataset">Live demo: 2,000-row ledger dataset</a></li><li><a href="#sdk-usage-and-provenance-api">SDK usage and provenance API</a></li><li><a href="#row-reference-resolution-rules">Row reference resolution rules</a></li></ul></nav>
+    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#why">Why</a></li><li><a href="#example-a-2-000-row-ledger">Example: a 2,000-row ledger</a></li><li><a href="#in-code">In code</a></li><li><a href="#which-rows-are-named">Which rows are named</a></li></ul></nav>
   </div>
   <footer class="footer slim">
     <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/khaledmos3ad/jdogo/tree/master/docs/site/grounded-compute.html">Edit this page</a>.</p></div>

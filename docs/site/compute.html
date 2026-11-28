@@ -67,6 +67,7 @@ count where not (tier = "free" or email is null)
     <tr><td><code>rank group by cat with sum(qty)</code></td><td>Every group, best first</td></tr>
     <tr><td><code>group by dept with count having &gt; 10</code></td><td>Groups that pass the test</td></tr>
     <tr><td><code>percent(count where active = true)</code></td><td>Share of rows, 0 to 100</td></tr>
+    <tr><td><code>percent(sum(total) where region = "EU", sum(total))</code></td><td>Share of a total, 0 to 100. A sum or average needs the second argument; on its own it is an error</td></tr>
     <tr><td><code>ratio(sum(a) where s = "OK", sum(a))</code></td><td>One aggregate divided by another</td></tr>
     <tr><td><code>median(total)</code></td><td>The middle value</td></tr>
   </tbody>

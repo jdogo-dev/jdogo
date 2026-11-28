@@ -33,7 +33,7 @@ public class ComputeConformanceTest {
                 String expr = (String) v.get("expression");
                 Object data = v.get("data");
                 Map<String, Object> exp = (Map<String, Object>) v.get("expected");
-                JDogoCompute.ComputeResult res = JDogoCompute.runCompute(expr, data);
+                JDogoCompute.ComputeResult res = JDogoCompute.runCompute(expr, data, Boolean.TRUE.equals(v.get("with_refs")));
 
                 boolean expOk = (Boolean) exp.get("ok");
                 assertThat(res.ok()).as("ok on " + name + ": " + expr).isEqualTo(expOk);
@@ -63,6 +63,10 @@ public class ComputeConformanceTest {
                         assertThat(res.error().toLowerCase()).contains(contains);
                     }
                 }
+            } else if ("check".equals(type)) {
+                String status = JDogoCompute.verifyResult((String) v.get("expression"), v.get("data"), v.get("value"));
+                String want = (String) ((Map<String, Object>) v.get("expected")).get("check_status");
+                assertThat(status).as("check on " + name).startsWith(want);
             } else if ("schema_card".equals(type)) {
                 Object data = v.get("data");
                 String expCard = (String) v.get("expected_card");
