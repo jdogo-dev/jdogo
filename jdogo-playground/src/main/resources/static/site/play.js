@@ -384,7 +384,13 @@
       showTool(nb.dataset.tool);
     });
   });
-  addEventListener('hashchange', () => showTool(location.hash.slice(1).split('&')[0], true));
+  // A link changed in place (pasted into this tab, or Back) carries its data too, not only the tool
+  addEventListener('hashchange', async () => {
+    const { tool, sampleId, hasData } = await applyHash();
+    showTool(tool, true);
+    if (sampleId && sample.value !== sampleId) { sample.value = sampleId; loadSample(sampleId); }
+    else if (hasData) runTool();
+  });
 
   // ---------- jobs: loading state, cancellation, retry ----------
   const runners = {};

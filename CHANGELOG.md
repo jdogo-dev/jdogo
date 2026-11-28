@@ -5,6 +5,18 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Pre-release review (2026-11-27, fourth round)
+- **Java speaks the same documents as Python and TypeScript.** `JDogoMapper` wrote records and beans in the 1.x pipe form and could not bind 2.x text into them; other SDKs read `"007"` back as `7`, and some 2.x input bound to rows of zeros and nulls without an error. New `DocBinder` converts objects to and from the document tree; the mapper writes 2.x and still reads 1.x.
+- **Spring Boot starter is real**: a Boot 3 auto-configuration with `jdogo.*` properties and a converter placed after Jackson that binds through the app's `ObjectMapper`. Before, it had no Spring dependency at all.
+- **Context sync, fixed and in all three languages.**
+  - Values were written with Java `toString()` and read back as strings (`1` became `"1"`, maps became `"{a=1}"`, a newline broke the format). Values are now JDogo inline values; keys and path parts that are not simple names are quoted; reading checks the state hash and the closing `@end`; IDs are validated.
+  - **Security:** `verifySignature` returned true for an unsigned envelope, so removing the `@signature` line bypassed it. It now requires a valid HMAC-SHA256 signature whose header matches the payload, and digests other than SHA-256 or SHA-512 are rejected.
+  - Python `jdogo.context` and TypeScript `context` write the same bytes as Java, checked by `context_vectors.json`.
+- **Tool results for the OpenAI and Anthropic SDKs**: `jdogo.providers` and `providers` run a model's tool calls and return the exact SDK messages, with results as JDogo and errors returned to the model.
+- **Also fixed**: `RedisContextStore.clear()` ran `FLUSHALL` on the whole database; `delete()` left old versions; Redis AUTH; the Jackson `JDogoTreeCodec` and the Arrow bridge were lossy and wrote 1.x; a string value `@end` read back as an empty table (`DocCodec.encodeValue` quotes it).
+- **RC1 tasks 1 and 2** (implemented with Gemini, reviewed here): MCP protocol negotiation with `structuredContent` and `outputSchema` for 2025-06-18 clients (always an object, as MCP requires); a cross-language context fuzzer in CI that also checks each language reads the others' snapshots; compute capped at 1,000,000 rows with a timed 1M-row test; invalid UTF-8 is rejected instead of silently replaced; "Tool output is data" security guidance.
+- **Docs**: Java guide, context sync, schemas and Arrow, and HTTP API pages; ten Java samples that called methods that do not exist; `scripts/check_doc_snippets.py` checks every sample against the real APIs in CI.
+
 ### UI plan, phases 1 to 4 (2026-11-27, third round)
 - **Explain** (new playground tool): JDogo and JSON side by side and linked. Point at a cell to see the value it stands for, or at a column to see what it saves; per-column token costs for the whole table. `POST /api/tokens/batch` counts many texts in one request.
 - **Editable home-page demo**, **Open in playground** on every docs data sample, **CSV, TSV and NDJSON** input (paste from a spreadsheet), **recent inputs**, **Copy as Markdown** and **Download PNG** for comparisons, **model price presets** (the list prices recorded for our runs, with dates), **focus mode** (F) and a **shortcut sheet** (?).

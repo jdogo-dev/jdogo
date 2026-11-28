@@ -85,11 +85,27 @@
     </aside>
     <article class="prose" id="doc">
 <h1>Context sync</h1>
-<p class="lead">Long agent sessions resend the same state on every turn. Send it once as a snapshot, then only what changed as a delta. Versions are checked, envelopes can be signed, and stores keep every version.</p>
-<p>Java modules: <code>jdogo-context-core</code>, <code>jdogo-context-store</code>, <code>jdogo-context-store-redis</code> and <code>jdogo-context-store-sqlite</code>. Agents in any language get the same operations through the <a href="/docs/mcp">MCP server</a> tools <code>jdogo_diff</code> and <code>jdogo_patch</code>.</p>
+<p class="lead">Long agent sessions resend the same state on every turn. Send it once as a snapshot, then only what changed as a delta. Versions are checked, snapshots carry a hash, envelopes are signed, and Java, Python and TypeScript write the same bytes.</p>
+<p>In Python <code>jdogo.context</code>, in TypeScript <code>context</code> from <code>"jdogo"</code>, in Java <code>jdogo-context-core</code> plus the store modules. Agents get the same operations through the <a href="/docs/mcp">MCP server</a> tools <code>jdogo_diff</code> and <code>jdogo_patch</code>. Shared vectors in <code>context_vectors.json</code> check all three languages byte for byte on every build.</p>
 
 <h2 id="snapshot-diff-apply"><a class="anchor" href="#snapshot-diff-apply" aria-hidden="true" tabindex="-1">#</a>Snapshot, diff, apply</h2>
-<div class="code"><pre tabindex="0">import com.jdogo.context.core.*;
+<div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="context-t1-python" id="context-t1-python-tab">Python</button><button role="tab" aria-selected="false" aria-controls="context-t1-typescript" id="context-t1-typescript-tab">TypeScript</button><button role="tab" aria-selected="false" aria-controls="context-t1-java" id="context-t1-java-tab">Java</button></div><div role="tabpanel" id="context-t1-python" aria-labelledby="context-t1-python-tab"><div class="code"><pre tabindex="0">from jdogo import context
+
+v1 = context.create_snapshot("acme", "session-42", {"user": "ana", "step": 1})
+delta = context.diff(v1, {"user": "ana", "step": 2, "cart": ["sku-1"]})
+v2 = context.apply(v1, delta)
+
+context.resolve(v2, "cart")             # ["sku-1"]
+text = delta.to_wire()                  # send this
+same = context.ContextDelta.from_wire(text)</pre></div></div><div role="tabpanel" id="context-t1-typescript" aria-labelledby="context-t1-typescript-tab" hidden><div class="code"><pre tabindex="0">import { context } from "jdogo";
+
+const v1 = context.createSnapshot("acme", "session-42", { user: "ana", step: 1 });
+const delta = context.diff(v1, { user: "ana", step: 2, cart: ["sku-1"] });
+const v2 = context.apply(v1, delta);
+
+context.resolve(v2, "cart");            // ["sku-1"]
+const text = context.deltaToWire(delta);
+const same = context.deltaFromWire(text);</pre></div></div><div role="tabpanel" id="context-t1-java" aria-labelledby="context-t1-java-tab" hidden><div class="code"><pre tabindex="0">import com.jdogo.context.core.*;
 
 var engine = new ContextEngine();
 ContextSnapshot v1 = engine.createSnapshot("acme", "session-42", Map.of("user", "ana", "step", 1));
@@ -97,7 +113,8 @@ ContextSnapshot v1 = engine.createSnapshot("acme", "session-42", Map.of("user", 
 ContextDelta delta = engine.diff(v1, Map.of("user", "ana", "step", 2, "cart", List.of("sku-1")));
 ContextSnapshot v2 = engine.apply(v1, delta);       // version 2, same state on both sides
 
-Object cart = engine.resolveReference(v2, "cart");</pre></div>
+Object cart = engine.resolveReference(v2, "cart");
+String text = delta.toWireFormat();</pre></div></div></div>
 <p>On the wire, a snapshot carries its version and a SHA-256 hash of its state; a delta names the version it applies to:</p>
 <div class="code"><pre tabindex="0">!JDOGO/2 @mode SNAPSHOT @context session-42 @tenant acme @version 1 @time 1795788793538 @hash c76d70…
 user=ana
@@ -116,22 +133,42 @@ step=1
     <tr><td><code>-path</code></td><td>Remove a value</td></tr>
   </tbody>
 </table>
-<p><code>toWireFormat()</code> and <code>fromWireFormat(text)</code> exist on both <code>ContextSnapshot</code> and <code>ContextDelta</code>. Applying a delta to the wrong base version fails rather than producing mixed state.</p>
+<ul>
+  <li><strong>Values keep their types.</strong> Each value is one JDogo inline value, so <code>1</code> and <code>"1"</code>, lists, objects and multi-line strings come back exactly.</li>
+  <li><strong>Any key works.</strong> Keys and path parts that are not simple names are quoted: <code>~nested."k.1".v=2</code> changes <code>v</code> inside the key <code>k.1</code>.</li>
+  <li><strong>Nothing silently wrong.</strong> Reading a snapshot checks its <code>@hash</code> and its closing <code>@end</code>, so an altered or cut-off snapshot is rejected. A delta applied to the wrong version or context fails.</li>
+  <li><strong>Safe IDs.</strong> Tenant and context IDs are 1–128 letters, digits or <code>. _ @ -</code>, so they can't inject header fields.</li>
+</ul>
 
 <h2 id="signed-envelopes"><a class="anchor" href="#signed-envelopes" aria-hidden="true" tabindex="-1">#</a>Signed envelopes</h2>
 <p>Wrap a snapshot or delta with a digest and an HMAC-SHA256 signature, so a receiver can tell who sent it and that nothing changed on the way.</p>
-<div class="code"><pre tabindex="0">byte[] key = secrets.get("context-hmac-key");        // 32 random bytes, shared by sender and receiver
+<div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="context-t2-python" id="context-t2-python-tab">Python</button><button role="tab" aria-selected="false" aria-controls="context-t2-typescript" id="context-t2-typescript-tab">TypeScript</button><button role="tab" aria-selected="false" aria-controls="context-t2-java" id="context-t2-java-tab">Java</button></div><div role="tabpanel" id="context-t2-python" aria-labelledby="context-t2-python-tab"><div class="code"><pre tabindex="0">wire = context.encode_envelope(delta, "billing-svc", key)
+
+env = context.decode_envelope(wire)
+if not context.verify_signature(env, key):
+    raise PermissionError("rejected context")
+received = context.ContextDelta.from_wire(env.payload)</pre></div></div><div role="tabpanel" id="context-t2-typescript" aria-labelledby="context-t2-typescript-tab" hidden><div class="code"><pre tabindex="0">const wire = context.encodeEnvelope(delta, "billing-svc", key);
+
+const env = context.decodeEnvelope(wire);
+if (!context.verifySignature(env, key)) throw new Error("rejected context");
+const received = context.deltaFromWire(env.payload);</pre></div></div><div role="tabpanel" id="context-t2-java" aria-labelledby="context-t2-java-tab" hidden><div class="code"><pre tabindex="0">byte[] key = secrets.get("context-hmac-key");        // 32 random bytes, shared by sender and receiver
 
 String wire = ContextEnvelopeCodec.encodeHmac(delta, "billing-svc", key);
 
 ContextEnvelope env = ContextEnvelopeCodec.decode(wire);
-boolean ok = ContextEnvelopeCodec.verifyDigest(env)
-          &amp;&amp; ContextEnvelopeCodec.verifySignature(env, key);
-if (!ok) throw new SecurityException("rejected context from " + env.getIssuerId());
-ContextDelta received = ContextDelta.fromWireFormat(env.getPayload());</pre></div>
+if (!ContextEnvelopeCodec.verifySignature(env, key)) {
+    throw new SecurityException("rejected context from " + env.getIssuerId());
+}
+ContextDelta received = ContextDelta.fromWireFormat(env.getPayload());</pre></div></div></div>
+<ul>
+  <li><code>verifySignature</code> is true only for a valid signature under your key. An envelope whose signature line was removed, signed with another key, re-addressed to another context or version, or using an unknown algorithm returns false.</li>
+  <li><code>verifyDigest</code> alone proves the payload wasn't damaged, not who sent it. Only SHA-256 and SHA-512 digests are accepted.</li>
+  <li>The issuer name is a label. The key identifies the sender, so give each sender its own key.</li>
+</ul>
 <p>Verify before you apply. Keep keys out of code and rotate them like any other secret.</p>
 
 <h2 id="live-updates-with-server-sent-events"><a class="anchor" href="#live-updates-with-server-sent-events" aria-hidden="true" tabindex="-1">#</a>Live updates with server-sent events</h2>
+<p>In Python <code>context.sse_event(delta)</code> and in TypeScript <code>context.sseEvent(delta)</code> write the same frame as Java.</p>
 <div class="code"><pre tabindex="0">import com.jdogo.context.transport.*;
 
 var bus = new InMemoryEventTransport();
