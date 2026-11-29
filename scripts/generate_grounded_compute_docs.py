@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import sys
 """
 Generate docs/site/grounded-compute.html by dynamically evaluating 5 grounded compute
 questions against examples/data/ledger.json.
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "examples" / "data" / "ledger.json"
 OUT_FILE = ROOT / "docs" / "site" / "grounded-compute.html"
 
-def main():
+def main(check=False):
     if not DATA_FILE.exists():
         import subprocess
         subprocess.check_call(["python3", str(ROOT / "scripts" / "generate_ledger.py")])
@@ -151,10 +152,22 @@ System.out.println(result.check());        // "passed"
 </ol>
 """
 
+    if check:
+        with open(OUT_FILE, encoding="utf-8") as f:
+            if f.read() != doc_content:
+                print(f"{OUT_FILE} does not match examples/data/ledger.json: run scripts/generate_grounded_compute_docs.py")
+                return 1
+        print("grounded-compute.html matches the ledger data")
+        return 0
+
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         f.write(doc_content)
 
     print(f"Generated {OUT_FILE}")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser(description="Build docs/site/grounded-compute.html from examples/data/ledger.json.")
+    ap.add_argument("--check", action="store_true", help="fail if the page is out of date instead of rewriting it")
+    sys.exit(main(ap.parse_args().check))
