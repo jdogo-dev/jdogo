@@ -4,13 +4,8 @@
 <p class="lead">One package per language. Python and TypeScript have no runtime dependencies.</p>
 
 <div class="callout">
-  <p><strong>Before the 2.1.0 release:</strong> until the packages are on PyPI, npm and Maven Central, install them from GitHub: <code>pip install git+https://github.com/khaledmos3ad/jdogo-python</code>, <code>npm install github:khaledmos3ad/jdogo-js</code>, and build the Java modules from a clone as shown below.</p>
+  <p><strong>Before the 2.1.0 release:</strong> until the packages are on PyPI, npm and Maven Central, install them from GitHub: <code>pip install git+https://github.com/jdogo-dev/jdogo-python</code>, <code>npm install github:jdogo-dev/jdogo-js</code>, and build the Java modules from a clone of jdogo-java as shown below.</p>
 </div>
-
-<codeblock>
-git clone https://github.com/khaledmos3ad/jdogo.git
-cd jdogo
-</codeblock>
 
 <h2>Python</h2>
 <p>Needs Python 3.9 or newer. pandas is optional and only used by the DataFrame helpers.</p>
@@ -29,8 +24,10 @@ import { stringify, parse } from "jdogo";
 </codeblock>
 
 <h2>Java</h2>
-<p>Needs Java 17 or newer and Maven. Build once to put the modules in your local Maven repository.</p>
+<p>Needs Java 17 or newer. Until the release is on Maven Central, build the modules once into your local Maven repository:</p>
 <codeblock>
+git clone --recurse-submodules https://github.com/jdogo-dev/jdogo-java.git
+cd jdogo-java
 mvn -q install -DskipTests
 </codeblock>
 <codeblock>
@@ -45,6 +42,7 @@ mvn -q install -DskipTests
 <h2>Command line</h2>
 <p>Installing the Python or Node package also installs a <code>jdogo</code> command. The Java CLI is a single jar:</p>
 <codeblock>
+# in the jdogo-java clone
 mvn -q package -pl jdogo-cli -am -DskipTests
 java -jar jdogo-cli/target/jdogo-cli-2.1.0.jar help
 </codeblock>

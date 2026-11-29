@@ -25,7 +25,7 @@ JDOGO_TLS_CERT_DIR=/etc/letsencrypt/live/example.com \
 <p>For Let's Encrypt, run certbot with the webroot plugin and <code>-w docker/certbot/www</code>: nginx serves the challenge files from there on port 80. After a renewal, reload nginx with <code>docker compose exec proxy nginx -s reload</code>.</p>
 
 <h2>Kubernetes</h2>
-<p><code>deploy/k8s</code> runs two replicas of the image the release workflow publishes, <code>ghcr.io/khaledmos3ad/jdogo-studio</code>, with Redis and a network policy: <code>kubectl create namespace jdogo-system</code>, then <code>kubectl apply -k deploy/k8s</code>. A new package on ghcr.io is private, so make it public once (package settings on GitHub) or give the cluster an image pull secret. Terminate TLS at your ingress or load balancer. The base images are pinned by digest, and Dependabot proposes updates weekly.</p>
+<p><code>deploy/k8s</code> runs two replicas of the image the release workflow publishes, <code>ghcr.io/jdogo-dev/jdogo-studio</code>, with Redis and a network policy: <code>kubectl create namespace jdogo-system</code>, then <code>kubectl apply -k deploy/k8s</code>. A new package on ghcr.io is private, so make it public once (package settings on GitHub) or give the cluster an image pull secret. Terminate TLS at your ingress or load balancer. The base images are pinned by digest, and Dependabot proposes updates weekly.</p>
 
 <h2>Public mode and dev mode</h2>
 <p>By default the server is safe to expose:</p>

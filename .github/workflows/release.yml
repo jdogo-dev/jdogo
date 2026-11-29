@@ -51,7 +51,7 @@ jobs:
           mvn -B -q org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DschemaVersion=1.5 -DoutputFormat=json -DoutputName=jdogo-java-bom -DincludeTestScope=false
           mkdir -p release-assets
           cp target/jdogo-java-bom.json release-assets/
-          cp jdogo-playground/target/jdogo-playground-[0-9]*[0-9].jar jdogo-cli/target/jdogo-cli-[0-9]*[0-9].jar release-assets/
+          cp jdogo-playground/target/jdogo-playground-[0-9]*[0-9].jar sdk/java/jdogo-cli/target/jdogo-cli-[0-9]*[0-9].jar release-assets/
 
       - name: Build the container image
         env:

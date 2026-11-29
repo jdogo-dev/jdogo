@@ -23,7 +23,7 @@ WORKDIR /app
 
 # Copy executable uber-jars
 COPY jdogo-playground/target/jdogo-playground-2.1.0.jar /app/jdogo-playground.jar
-COPY jdogo-cli/target/jdogo-cli-2.1.0.jar /app/jdogo-cli.jar
+COPY sdk/java/jdogo-cli/target/jdogo-cli-2.1.0.jar /app/jdogo-cli.jar
 
 # Setup permissions
 RUN chown -R jdogo:jdogo /app
