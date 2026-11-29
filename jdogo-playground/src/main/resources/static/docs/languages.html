@@ -123,7 +123,7 @@
   <li><strong>Very large numbers.</strong> Java reads numbers beyond a 64-bit float exactly, as <code>BigDecimal</code>. Python and TypeScript reject them rather than return infinity.</li>
   <li><strong>JavaScript numbers.</strong> <code>JSON.parse</code> rounds integers past 2<sup>53</sup> and cannot tell <code>5.0</code> from <code>5</code>. The TypeScript decoder itself reads large integers exactly, as <code>BigInt</code>.</li>
 </ul>
-<p>The full list is in section 9 of <a href="https://github.com/khaledmos3ad/jdogo/blob/master/spec/SPEC_2.0.md">the specification</a>.</p>
+<p>The full list is in section 9 of <a href="https://github.com/khaledmos3ad/jdogo-spec/blob/main/SPEC_2.0.md">the specification</a>.</p>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/http-api"><span>Previous</span>HTTP API</a><a class="next" href="/docs/integrations"><span>Next</span>Integrations</a></nav>
     </article>
     <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what-each-sdk-does">What each SDK does</a></li><li><a href="#how-compatibility-is-checked">How compatibility is checked</a></li><li><a href="#same-data-same-text">Same data, same text?</a></li><li><a href="#known-differences">Known differences</a></li></ul></nav>

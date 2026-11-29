@@ -16,8 +16,8 @@ public class ComputeConformanceTest {
 
     @Test
     public void testComputeConformanceVectors() throws Exception {
-        File f = new File("../compute_vectors.json");
-        if (!f.exists()) f = new File("compute_vectors.json");
+        File f = new File("../spec/fixtures/compute_vectors.json");
+        if (!f.exists()) f = new File("spec/fixtures/compute_vectors.json");
         assertThat(f.exists()).isTrue();
 
         ObjectMapper mapper = new ObjectMapper();

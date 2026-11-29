@@ -1,0 +1,55 @@
+# jdogo.dev on the kernel-gate Coolify server: the website, docs and playground (one Java server).
+# Deployed by the Jenkinsfile, which substitutes ${JDOGO_IMAGE} (an immutable digest) and
+# ${JDOGO_RELEASE_ID} (the image tag), then checks https://jdogo.dev/api/health reports that release.
+# TLS: Traefik with Let's Encrypt; HTTP redirects to HTTPS; www.jdogo.dev redirects to jdogo.dev.
+name: jdogo-website
+
+services:
+  jdogo-website:
+    image: ${JDOGO_IMAGE}
+    pull_policy: always
+    restart: unless-stopped
+    mem_limit: 768m
+    mem_reservation: 256m
+    environment:
+      PORT: "8090"
+      JDOGO_RELEASE_ID: ${JDOGO_RELEASE_ID}
+      # Client IPs for the per-client API limits come from Traefik on the private Coolify network
+      JDOGO_TRUSTED_PROXIES: private
+      JVM_OPTS: "-Xms128m -Xmx512m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
+    expose:
+      - "8090"
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: "coolify"
+      traefik.http.middlewares.jdogo-gzip.compress: "true"
+      traefik.http.middlewares.jdogo-https.redirectscheme.scheme: "https"
+      traefik.http.middlewares.jdogo-https.redirectscheme.permanent: "true"
+      traefik.http.middlewares.jdogo-www.redirectregex.regex: "^https?://www\\.jdogo\\.dev/(.*)"
+      traefik.http.middlewares.jdogo-www.redirectregex.replacement: "https://jdogo.dev/$${1}"
+      traefik.http.middlewares.jdogo-www.redirectregex.permanent: "true"
+      traefik.http.middlewares.jdogo-hsts.headers.stsSeconds: "31536000"
+      traefik.http.routers.jdogo-http.entryPoints: "http"
+      traefik.http.routers.jdogo-http.middlewares: "jdogo-https"
+      traefik.http.routers.jdogo-http.rule: "Host(`jdogo.dev`) || Host(`www.jdogo.dev`)"
+      traefik.http.routers.jdogo-https.entryPoints: "https"
+      traefik.http.routers.jdogo-https.middlewares: "jdogo-www,jdogo-hsts,jdogo-gzip"
+      traefik.http.routers.jdogo-https.rule: "Host(`jdogo.dev`) || Host(`www.jdogo.dev`)"
+      traefik.http.routers.jdogo-https.tls: "true"
+      traefik.http.routers.jdogo-https.tls.certresolver: "letsencrypt"
+      traefik.http.routers.jdogo-https.service: "jdogo-website"
+      traefik.http.services.jdogo-website.loadbalancer.server.port: "8090"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8090/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      coolify:
+        aliases:
+          - jdogo-website
+
+networks:
+  coolify:
+    external: true

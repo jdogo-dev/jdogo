@@ -1,27 +1,28 @@
-# Contributing to JDogo
+# Contributing to jdogo
 
-We welcome contributions to the JDogo ecosystem!
+Thanks for helping. This repository holds the Java reference implementation, the jdogo.dev server and the cross-language checks. General guidelines, the code of conduct and the security policy are in [khaledmos3ad/.github](https://github.com/khaledmos3ad/.github).
 
-## Development Workflow
+## Set up
 
-1. Fork and clone the repository.
-2. Ensure you have **JDK 17+**, **Python 3.9+**, and **Node.js 18+** installed.
-3. Build the full reactor:
-   ```bash
-   mvn clean test
-   ```
-4. Run Python SDK tests:
-   ```bash
-   python -m unittest discover -s sdk/python/tests
-   ```
-5. Run TypeScript SDK tests:
-   ```bash
-   npm test --prefix sdk/typescript
-   ```
+```bash
+git clone --recurse-submodules https://github.com/khaledmos3ad/jdogo
+cd jdogo
+mvn -q install
+npm ci --prefix sdk/typescript && npm run build --prefix sdk/typescript
+```
 
-## Pull Request Guidelines
+Java 17+, Python 3.9+ and Node 18+.
 
-- All tests must pass cleanly.
-- Maintain **100% lossless fidelity**: ensure `Comparison100CasesTest` passes with 100/100 cases.
-- Follow existing formatting conventions for Java, Python, and TypeScript.
-- Provide descriptive commit messages following the Conventional Commits specification.
+## Before you open a pull request
+
+| Change | Run |
+|---|---|
+| Java code | `mvn -q verify` |
+| Anything the encoders or decoders touch | `python3 scripts/fuzz_codecs.py --count 500 --seed 1`, plus `fuzz_streams.py`, `fuzz_typed.py`, `fuzz_malformed.py`, `fuzz_context.py` |
+| Docs pages (`docs/site/`) | `python3 scripts/build_docs_site.py`, then `python3 scripts/check_doc_snippets.py` |
+| Website or playground | `python3 scripts/studio_smoke_test.py --url http://localhost:8090` and `python3 scripts/qa_site.py all --url http://localhost:8090` |
+| Spec rules or fixtures | Open the pull request in [jdogo-spec](https://github.com/khaledmos3ad/jdogo-spec) first, then update the `spec` submodule here |
+
+A change in how a value is written must land in all three implementations ([jdogo-python](https://github.com/khaledmos3ad/jdogo-python), [jdogo-js](https://github.com/khaledmos3ad/jdogo-js) and here) with the spec fixtures that test it. CI checks that the three SDK pins agree on the spec version.
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) for pull-request titles (`fix(core): …`, `feat(mcp): …`). By contributing you agree that your contribution is licensed under the Apache License 2.0.

@@ -75,7 +75,7 @@ def measure_jdogo_mcp_server():
     print("=================================================================")
 
     # Load vectors from optimizer_receipt_vectors.json
-    vectors_file = os.path.join(REPO_ROOT, "optimizer_receipt_vectors.json")
+    vectors_file = os.path.join(REPO_ROOT, "spec", "fixtures", "optimizer_receipt_vectors.json")
     with open(vectors_file, "r", encoding="utf-8") as f:
         data = json.load(f)
 

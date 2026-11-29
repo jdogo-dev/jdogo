@@ -2,9 +2,16 @@ name: CI Suite
 
 on:
   push:
-    branches: [ master, main, 'feature/**' ]
+    branches: [ main ]
   pull_request:
-    branches: [ master, main ]
+    branches: [ main ]
+  # Nightly: the latest main of jdogo-spec, jdogo-python and jdogo-js against this repository,
+  # so a change in one language that breaks byte-identity shows up within a day.
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: read
 
 jobs:
   java-build-test:
@@ -17,6 +24,8 @@ jobs:
         java: [17, 21]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: recursive
       - name: Set up JDK ${{ matrix.java }}
         uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
         with:
@@ -28,72 +37,14 @@ jobs:
       - name: Run 200-Case Fidelity Audit
         run: mvn test -pl jdogo-playground -Dtest=Comparison200CasesTest
 
-  python-sdk-test:
-    name: Python SDK (${{ matrix.python-version }})
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12']
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: Install Dependencies
-        run: |
-          python -m pip install --upgrade pip pytest
-          pip install -e sdk/python
-      - name: Run Python SDK Tests
-        run: PYTHONPATH=sdk/python:sdk/python/tests python -m unittest discover -s sdk/python/tests
-      - name: Optimizer receipts with measured tokens (tiktoken)
-        run: |
-          pip install tiktoken
-          PYTHONPATH=sdk/python:sdk/python/tests python -m unittest discover -s sdk/python/tests -p "test_optimizer_receipt.py"
-      - name: Test Python CLI
-        run: |
-          jdogo --version
-          jdogo --help
-      - name: Run Python Examples
-        run: |
-          python sdk/python/examples/demo.py
-          python sdk/python/examples/agent_demo.py
-          python sdk/python/examples/langchain_rag_demo.py
-
-  typescript-sdk-test:
-    name: TypeScript SDK (${{ matrix.node-version }})
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [18, 20, 22]
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Set up Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
-        with:
-          node-version: ${{ matrix.node-version }}
-      - name: Install & Build
-        run: |
-          npm ci --prefix sdk/typescript
-          npm run build --prefix sdk/typescript
-      - name: Run Tests
-        run: npm test --prefix sdk/typescript
-      - name: Test TypeScript CLI
-        run: |
-          node sdk/typescript/bin/jdogo.js --version
-          node sdk/typescript/bin/jdogo.js --help
-      - name: Run Examples
-        run: |
-          node sdk/typescript/examples/demo.js
-          node sdk/typescript/examples/agent_demo.js
-          node sdk/typescript/examples/vercel_streaming_demo.js
-
   cross-sdk:
     name: Cross-SDK fuzzing, scripts and playground smoke test
     runs-on: ubuntu-latest
-    needs: [java-build-test, typescript-sdk-test]
+    needs: [java-build-test]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: recursive
       - uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
         with:
           java-version: 17
@@ -105,6 +56,17 @@ jobs:
       - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
         with:
           node-version: 20
+      - name: Use the latest main of every repository (nightly only)
+        if: github.event_name == 'schedule'
+        run: git submodule update --remote --recursive
+      - name: The SDKs pin the same spec version as this repository
+        if: github.event_name != 'schedule'
+        run: |
+          want="$(git -C spec rev-parse HEAD)"
+          for s in sdk/python sdk/typescript; do
+            got="$(git -C $s/spec rev-parse HEAD)"
+            [ "$got" = "$want" ] || { echo "$s pins spec $got, this repository pins $want"; exit 1; }
+          done
       - name: Install Java modules and build the TypeScript SDK
         run: |
           mvn -B -q install -DskipTests
@@ -124,8 +86,8 @@ jobs:
         run: python scripts/generate_grounded_compute_docs.py --check
       - name: Docs code samples call APIs that exist
         run: python scripts/check_doc_snippets.py
-      - name: Check spec vector references
-        run: python scripts/check_spec_refs.py
+      - name: Every spec rule cites a fixture or test that exists
+        run: python spec/scripts/check_spec_refs.py --root .
       # Fixed seeds, so a failure reproduces locally with the same command.
       - name: Fuzz the document codec (Java, Java bytes, Python, TypeScript)
         run: python scripts/fuzz_codecs.py --count 1500 --seed 1
@@ -155,9 +117,11 @@ jobs:
   package:
     name: Build release artifacts
     runs-on: ubuntu-latest
-    needs: [java-build-test, python-sdk-test, typescript-sdk-test]
+    needs: [java-build-test]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: recursive
       - uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
         with:
           java-version: 17
@@ -213,6 +177,8 @@ jobs:
     needs: [package]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: recursive
       - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version: '3.12'

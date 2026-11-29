@@ -34,6 +34,14 @@ class PlaygroundServerTest {
     }
 
     @Test
+    void healthReportsTheReleaseOnlyWhenItIsSafe() {
+        org.assertj.core.api.Assertions.assertThat(PlaygroundServer.healthBody("a1b2c3d4e5f6-42"))
+                .isEqualTo("{\"status\":\"UP\",\"release\":\"a1b2c3d4e5f6-42\"}");
+        org.assertj.core.api.Assertions.assertThat(PlaygroundServer.healthBody(null)).isEqualTo("{\"status\":\"UP\"}");
+        org.assertj.core.api.Assertions.assertThat(PlaygroundServer.healthBody("x\",\"evil\":\"1")).isEqualTo("{\"status\":\"UP\"}");
+    }
+
+    @Test
     void testHealthEndpoint() throws Exception {
         HttpRequest req = HttpRequest.newBuilder()
                 .uri(URI.create("http://localhost:" + port + "/api/health"))
@@ -330,7 +338,7 @@ class PlaygroundServerTest {
         try (java.io.InputStream is = getClass().getResourceAsStream("/compute_vectors.json")) {
             bundled = is.readAllBytes();
         }
-        byte[] shared = java.nio.file.Files.readAllBytes(java.nio.file.Path.of("../compute_vectors.json"));
+        byte[] shared = java.nio.file.Files.readAllBytes(java.nio.file.Path.of("../spec/fixtures/compute_vectors.json"));
         assertThat(new String(bundled, java.nio.charset.StandardCharsets.UTF_8))
                 .as("copy compute_vectors.json into jdogo-playground/src/main/resources")
                 .isEqualTo(new String(shared, java.nio.charset.StandardCharsets.UTF_8));

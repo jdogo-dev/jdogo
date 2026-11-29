@@ -61,6 +61,19 @@ public class PlaygroundServer {
         return true;
     }
 
+    /**
+     * The health response. JDOGO_RELEASE_ID (set by the deployment, for example the image tag) is included
+     * so a deploy can confirm the new release is the one serving traffic.
+     */
+    static final String HEALTH_BODY = healthBody(System.getenv("JDOGO_RELEASE_ID"));
+
+    static String healthBody(String release) {
+        if (release == null || release.isBlank() || !release.matches("[A-Za-z0-9._:+-]{1,128}")) {
+            return "{\"status\":\"UP\"}";
+        }
+        return "{\"status\":\"UP\",\"release\":\"" + release + "\"}";
+    }
+
     private void registerContext(String path, HttpHandler handler) {
         com.sun.net.httpserver.HttpContext ctx = server.createContext(path, handler);
         ctx.getFilters().add(new LoggingFilter());
@@ -72,7 +85,7 @@ public class PlaygroundServer {
         server.setExecutor(Executors.newFixedThreadPool(Math.max(4, 2 * Runtime.getRuntime().availableProcessors())));
 
         registerContext("/", new StaticFileHandler());
-        registerContext("/api/health", exchange -> sendResponse(exchange, 200, "{\"status\":\"UP\"}"));
+        registerContext("/api/health", exchange -> sendResponse(exchange, 200, HEALTH_BODY));
         registerContext("/api/compact", new CompactHandler());
         registerContext("/api/encode", new EncodeHandler());
         registerContext("/api/decode", new DecodeHandler());
