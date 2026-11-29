@@ -10,10 +10,14 @@ Token counts are measured with tiktoken when it is installed, otherwise estimate
 import os
 import sys
 
-repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(repo_root, "sdk", "python"))
-
-import jdogo  # noqa: E402
+try:
+    import jdogo
+    pkg_source = "installed package"
+except ImportError:
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    sys.path.insert(0, os.path.join(repo_root, "sdk", "python"))
+    import jdogo  # noqa: E402
+    pkg_source = "repository"
 
 # A tool response: health of 50 servers
 servers = [
@@ -24,7 +28,7 @@ servers = [
     for i in range(50)
 ]
 
-print("JDogo AI context demo: 50 server records from a tool call\n")
+print(f"JDogo AI context demo: 50 server records from a tool call (source: {pkg_source})\n")
 
 # 1. What each format costs, with the instruction JDogo needs counted in
 text, receipt = jdogo.optimize(servers)

@@ -9,7 +9,17 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { context } = require(path.resolve(__dirname, "../../sdk/typescript/dist/index.js"));
+
+let context;
+let pkgSource;
+try {
+  ({ context } = require("jdogo"));
+  pkgSource = "installed package";
+} catch (e) {
+  ({ context } = require(path.resolve(__dirname, "../../sdk/typescript/dist/index.js")));
+  pkgSource = "repository";
+}
+console.log(`[ts] source: ${pkgSource}`);
 
 const key = process.env.JDOGO_SYNC_KEY;
 if (!key) {

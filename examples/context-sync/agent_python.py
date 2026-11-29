@@ -14,10 +14,14 @@ import json
 import os
 import sys
 
-repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(repo_root, "sdk", "python"))
-
-from jdogo import context  # noqa: E402
+try:
+    from jdogo import context
+    pkg_source = "installed package"
+except ImportError:
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    sys.path.insert(0, os.path.join(repo_root, "sdk", "python"))
+    from jdogo import context  # noqa: E402
+    pkg_source = "repository"
 
 TENANT = "demo-tenant"
 SESSION = "review-42"
@@ -44,6 +48,7 @@ def read_verified(path: str) -> context.ContextEnvelope:
 
 
 def start(d: str) -> None:
+    print(f"[python] source: {pkg_source}")
     state = {"workflow": "code-review", "step": 1, "agent": "planner",
              "tasks": ["lint", "unit_test", "security_scan"], "completed": [], "summary": "plan ready"}
     snap = context.create_snapshot(TENANT, SESSION, state)

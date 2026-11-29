@@ -5,6 +5,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Demos from installed packages (2026-11-29)
+- **Examples load installed packages first (`import jdogo`, `require("jdogo")`)**, falling back to the repository SDK only when the package is not installed, and print the package source used.
+- **CI job `demos-from-packages`** downloads `release-artifacts`, installs the built Python wheel and npm tarball into clean temporary environments, runs `ai-context` and `context-sync`, and asserts both run from the installed package.
+
 ### MCP optimisation proxy (2026-11-29)
 - **Transparent MCP tool result proxy (`jdogo mcp proxy -- <cmd...>`)**. Intercepts stdio JSON-RPC messages between an MCP client and any third-party MCP server.
   - Relays requests and server notifications untouched byte for byte.
