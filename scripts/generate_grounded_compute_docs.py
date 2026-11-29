@@ -8,10 +8,13 @@ questions against examples/data/ledger.json.
 import json
 import html
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "sdk" / "python"))
+
 from jdogo.compute import run_compute
 from jdogo.ai import _verify_compute_result
 
-ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "examples" / "data" / "ledger.json"
 OUT_FILE = ROOT / "docs" / "site" / "grounded-compute.html"
 

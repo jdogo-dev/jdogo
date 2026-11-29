@@ -71,11 +71,12 @@ jobs:
             got="$(git -C $s/spec rev-parse HEAD)"
             [ "$got" = "$want" ] || { echo "$s pins spec $got, this repository pins $want"; exit 1; }
           done
-      - name: Install Java modules and build the TypeScript SDK
+      - name: Install Java modules, build the TypeScript SDK and install Python SDK
         run: |
           mvn -B -q install -DskipTests
           npm ci --prefix sdk/typescript
           npm run build --prefix sdk/typescript
+          pip install -e sdk/python
       - name: Script tests
         run: python -m unittest discover -s scripts/tests
       - name: Optimizer vectors match what the SDK measures
