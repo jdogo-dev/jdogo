@@ -7,7 +7,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Demos from installed packages (2026-11-29)
 - **Examples load installed packages first (`import jdogo`, `require("jdogo")`)**, falling back to the repository SDK only when the package is not installed, and print the package source used.
-- **CI job `demos-from-packages`** downloads `release-artifacts`, installs the built Python wheel and npm tarball into clean temporary environments, runs `ai-context` and `context-sync`, and asserts both run from the installed package.
+- **CI job `demos-from-packages`** downloads `release-artifacts`, installs the built wheel into a fresh venv and the npm tarball into a fresh `node_modules`, runs `ai-context` and `context-sync`, and requires every agent (Python and TypeScript separately) to report the installed package. The first version passed when either agent did. Each demo prints the version and path of the SDK it loaded, so an old installed version is never mistaken for the checkout.
 
 ### MCP optimisation proxy (2026-11-29)
 - **Transparent MCP tool result proxy (`jdogo mcp proxy -- <cmd...>`)**. Intercepts stdio JSON-RPC messages between an MCP client and any third-party MCP server.
@@ -15,7 +15,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   - Rewrites model-facing text blocks in `tools/call` results into JDogo only when JDogo tokens plus instruction tokens (`instructionFor`) cost fewer tokens than the original JSON, verified lossless by decode before sending.
   - Leaves `structuredContent`, error responses, `isError: true` results, excluded tools (`--exclude`), and small texts (`--min-chars`, default 400) untouched byte for byte.
   - Adds per-block token accounting under `_meta.jdogo` (`jsonTokens`, `jdogoTokens`, `instructionTokens`, `savedTokens`, `tokenizer`).
-  - Measures savings with `--dry-run` and prints summary tables with `--report`: on test runs (`scripts/measure_mcp_proxy.py`), saved 46.5% on decoding tables (2,098 JSON tokens down to 1,123 JDogo+instruction tokens) and 38.5% across generic tool call arrays (3,381 JSON tokens down to 2,079).
+  - Measures savings with `--dry-run` and prints summary tables with `--report`: on test runs (`scripts/measure_mcp_proxy.py`), the rewritten blocks took 46.5% fewer tokens on decoding tables (2,098 JSON tokens down to 1,123 JDogo+instruction tokens) and 38.5% fewer across generic tool call arrays (3,381 down to 2,079).
+  - **Reviewed and corrected** (`docs/plans/RC1_REVIEW_TASKS_8_9.md`): the first version changed long decimals (`1.2345678901234567891` reached the model as `1.2345678901234567`) because JSON was read as doubles before the lossless check; decimals are now read exactly and the decoded JDogo is compared value by value with the original. The relay used `readLine()`, so a bare `\r` (legal JSON whitespace) split one message into two, CRLF became LF and invalid UTF-8 was replaced; it now splits on `\n` bytes only and forwards untouched messages as the original bytes. A server request reusing a pending id no longer makes the proxy skip the real response, and a block that already has `_meta.jdogo` is left alone. Eight new tests cover these, including a byte-for-byte process test.
 
 ### RC1 tasks 5 to 7, reviewed and corrected (2026-11-29)
 - **Optimisation receipts (`optimize()` in all three SDKs, the playground's "Why this format").** The first version could return text with columns missing: it compared against a hand-written TOON encoder that kept only the first row's keys, and Java's `strictLossless` was never checked. It also chose JDogo when the 41-token instruction cost more than JDogo saved, and sent small payloads to JSON by a rule it never measured. Now:

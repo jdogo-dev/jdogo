@@ -19,6 +19,11 @@ try {
   ({ context } = require(path.resolve(__dirname, "../../sdk/typescript/dist/index.js")));
   pkgSource = "repository";
 }
+// Say exactly which SDK ran, so an old installed version is never mistaken for this checkout.
+const pkgDir = pkgSource === "installed package"
+  ? path.dirname(require.resolve("jdogo/package.json"))
+  : path.resolve(__dirname, "../../sdk/typescript");
+pkgSource += ` jdogo ${require(path.join(pkgDir, "package.json")).version} (${pkgDir})`;
 console.log(`[ts] source: ${pkgSource}`);
 
 const key = process.env.JDOGO_SYNC_KEY;

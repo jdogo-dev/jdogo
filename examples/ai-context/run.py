@@ -19,6 +19,9 @@ except ImportError:
     import jdogo  # noqa: E402
     pkg_source = "repository"
 
+# Say exactly which SDK ran, so an old installed version is never mistaken for this checkout.
+pkg_source += f" jdogo {jdogo.__version__} ({os.path.dirname(jdogo.__file__)})"
+
 # A tool response: health of 50 servers
 servers = [
     {"id": f"srv-{1000 + i}", "zone": f"us-east-{1 + (i % 3)}", "role": "api" if i % 2 == 0 else "db",

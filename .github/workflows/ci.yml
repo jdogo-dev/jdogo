@@ -223,20 +223,24 @@ jobs:
         with:
           name: release-artifacts
           path: release-artifacts
-      - name: Install artifacts in temporary environment
+      - name: Install the artifacts into a fresh venv and a fresh node_modules
         run: |
-          pip install --no-index --find-links=release-artifacts jdogo
+          python -m venv /tmp/demo-env
+          /tmp/demo-env/bin/pip install --no-index --find-links=release-artifacts jdogo
+          echo "/tmp/demo-env/bin" >> "$GITHUB_PATH"
           mkdir -p /tmp/node_pkg
-          cd /tmp/node_pkg && npm install "$GITHUB_WORKSPACE"/release-artifacts/jdogo-*.tgz
+          cd /tmp/node_pkg && npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/release-artifacts/jdogo-*.tgz
       - name: Run ai-context demo from installed package
         run: |
           OUT=$(python3 examples/ai-context/run.py)
           echo "$OUT"
-          echo "$OUT" | grep "installed package"
+          echo "$OUT" | grep -q "(source: installed package jdogo .*/tmp/demo-env/"
       - name: Run context-sync demo from installed package
         env:
           NODE_PATH: /tmp/node_pkg/node_modules
         run: |
           OUT=$(./examples/context-sync/run.sh)
           echo "$OUT"
-          echo "$OUT" | grep "installed package"
+          # Both agents must use the installed packages; one falling back to the repository fails the job.
+          echo "$OUT" | grep -q "^\[python\] source: installed package jdogo .*/tmp/demo-env/"
+          echo "$OUT" | grep -q "^\[ts\] source: installed package jdogo .*/tmp/node_pkg/"
