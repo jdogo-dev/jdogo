@@ -34,7 +34,7 @@ Every case and format, and how each was measured, is on [jdogo.dev/benchmarks](h
 
 | Language | Package | Repository |
 |---|---|---|
-| Java 17+ | `com.jdogo:jdogo-core:2.1.0` (this repository) | [jdogo](https://github.com/khaledmos3ad/jdogo) |
+| Java 17+ | `dev.jdogo:jdogo-core:2.1.0` (this repository) | [jdogo](https://github.com/khaledmos3ad/jdogo) |
 | Python 3.9+ | `pip install jdogo` | [jdogo-python](https://github.com/khaledmos3ad/jdogo-python) |
 | TypeScript / JavaScript | `npm install jdogo` | [jdogo-js](https://github.com/khaledmos3ad/jdogo-js) |
 
