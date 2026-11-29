@@ -13,15 +13,15 @@ import subprocess
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CLI_JAR = os.path.join(REPO_ROOT, "jdogo-cli", "target", "jdogo-cli-2.1.0.jar")
+CLI_JAR = os.path.join(REPO_ROOT, "sdk", "java", "jdogo-cli", "target", "jdogo-cli-2.1.0.jar")
 
 
 def get_classpath():
     # Build classpath for test classes including FakeMcpServer
     cp_parts = [
         CLI_JAR,
-        os.path.join(REPO_ROOT, "jdogo-integrations", "jdogo-mcp", "target", "test-classes"),
-        os.path.join(REPO_ROOT, "jdogo-integrations", "jdogo-mcp", "target", "classes"),
+        os.path.join(REPO_ROOT, "sdk", "java", "jdogo-integrations", "jdogo-mcp", "target", "test-classes"),
+        os.path.join(REPO_ROOT, "sdk", "java", "jdogo-integrations", "jdogo-mcp", "target", "classes"),
     ]
     # Add dependency jars if needed
     for f in glob.glob(os.path.join(os.path.expanduser("~"), ".m2", "repository", "**", "*.jar"), recursive=True):
@@ -32,7 +32,7 @@ def get_classpath():
 
 def run_proxy_session(target_cmd, tool_calls, min_chars=100):
     if not os.path.exists(CLI_JAR):
-        raise FileNotFoundError(f"CLI jar not found at {CLI_JAR}. Run 'mvn -B package -pl jdogo-cli -DskipTests' first.")
+        raise FileNotFoundError(f"CLI jar not found at {CLI_JAR}. Run 'mvn -B install -DskipTests' first.")
 
     proxy_cmd = [
         "java", "-jar", CLI_JAR,

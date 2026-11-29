@@ -28,7 +28,7 @@
         <a href="/docs/" aria-current="page">Docs</a>
         <a href="/playground">Playground</a>
         <a href="/benchmarks">Benchmarks</a>
-        <a href="https://github.com/khaledmos3ad/jdogo">GitHub</a>
+        <a href="https://github.com/jdogo-dev/jdogo">GitHub</a>
       </nav>
       <div class="topbar-end">
         <button class="search-btn" data-search aria-label="Search the docs" aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
@@ -89,11 +89,8 @@
 <p class="lead">One package per language. Python and TypeScript have no runtime dependencies.</p>
 
 <div class="callout">
-  <p><strong>Before the 2.1.0 release:</strong> until the packages are on PyPI, npm and Maven Central, install them from GitHub: <code>pip install git+https://github.com/khaledmos3ad/jdogo-python</code>, <code>npm install github:khaledmos3ad/jdogo-js</code>, and build the Java modules from a clone as shown below.</p>
+  <p><strong>Before the 2.1.0 release:</strong> until the packages are on PyPI, npm and Maven Central, install them from GitHub: <code>pip install git+https://github.com/jdogo-dev/jdogo-python</code>, <code>npm install github:jdogo-dev/jdogo-js</code>, and build the Java modules from a clone of jdogo-java as shown below.</p>
 </div>
-
-<div class="code"><pre tabindex="0">git clone https://github.com/khaledmos3ad/jdogo.git
-cd jdogo</pre></div>
 
 <h2 id="python"><a class="anchor" href="#python" aria-hidden="true" tabindex="-1">#</a>Python</h2>
 <p>Needs Python 3.9 or newer. pandas is optional and only used by the DataFrame helpers.</p>
@@ -106,8 +103,10 @@ python -c "import jdogo; print(jdogo.__version__)"</pre></div>
 <div class="code"><pre tabindex="0">import { stringify, parse } from "jdogo";</pre></div>
 
 <h2 id="java"><a class="anchor" href="#java" aria-hidden="true" tabindex="-1">#</a>Java</h2>
-<p>Needs Java 17 or newer and Maven. Build once to put the modules in your local Maven repository.</p>
-<div class="code"><pre tabindex="0">mvn -q install -DskipTests</pre></div>
+<p>Needs Java 17 or newer. Until the release is on Maven Central, build the modules once into your local Maven repository:</p>
+<div class="code"><pre tabindex="0">git clone --recurse-submodules https://github.com/jdogo-dev/jdogo-java.git
+cd jdogo-java
+mvn -q install -DskipTests</pre></div>
 <div class="code"><pre tabindex="0">&lt;dependency&gt;
   &lt;groupId&gt;dev.jdogo&lt;/groupId&gt;
   &lt;artifactId&gt;jdogo-core&lt;/artifactId&gt;
@@ -117,7 +116,8 @@ python -c "import jdogo; print(jdogo.__version__)"</pre></div>
 
 <h2 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>Command line</h2>
 <p>Installing the Python or Node package also installs a <code>jdogo</code> command. The Java CLI is a single jar:</p>
-<div class="code"><pre tabindex="0">mvn -q package -pl jdogo-cli -am -DskipTests
+<div class="code"><pre tabindex="0"># in the jdogo-java clone
+mvn -q package -pl jdogo-cli -am -DskipTests
 java -jar jdogo-cli/target/jdogo-cli-2.1.0.jar help</pre></div>
 <p>Next: <a href="/docs/quickstart">Quick start</a>.</p>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/"><span>Previous</span>Overview</a><a class="next" href="/docs/quickstart"><span>Next</span>Quick start</a></nav>
@@ -125,7 +125,7 @@ java -jar jdogo-cli/target/jdogo-cli-2.1.0.jar help</pre></div>
     <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#python">Python</a></li><li><a href="#typescript-and-node">TypeScript and Node</a></li><li><a href="#java">Java</a></li><li><a href="#command-line">Command line</a></li></ul></nav>
   </div>
   <footer class="footer slim">
-    <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/khaledmos3ad/jdogo/tree/master/docs/site/install.html">Edit this page</a>.</p></div>
+    <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/jdogo-dev/jdogo/tree/master/docs/site/install.html">Edit this page</a>.</p></div>
   </footer>
   <script src="/site/site.js?v=6"></script>
   <script src="/site/hl.js?v=6"></script>

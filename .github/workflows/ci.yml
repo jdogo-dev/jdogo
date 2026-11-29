@@ -63,7 +63,7 @@ jobs:
         if: github.event_name != 'schedule'
         run: |
           want="$(git -C spec rev-parse HEAD)"
-          for s in sdk/python sdk/typescript; do
+          for s in sdk/java sdk/python sdk/typescript; do
             got="$(git -C $s/spec rev-parse HEAD)"
             [ "$got" = "$want" ] || { echo "$s pins spec $got, this repository pins $want"; exit 1; }
           done

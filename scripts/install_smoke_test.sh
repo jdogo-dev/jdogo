@@ -30,7 +30,7 @@ case "$TARGET" in
     npm ci --prefix sdk/typescript
     npm run build --prefix sdk/typescript
     (cd sdk/typescript && npm pack --pack-destination "$DIR")
-    cp "$(one "jdogo-cli/target/jdogo-cli-[0-9]*[0-9].jar")" "$DIR/"
+    cp "$(one "sdk/java/jdogo-cli/target/jdogo-cli-[0-9]*[0-9].jar")" "$DIR/"
     ls -l "$DIR"
     ;;
 

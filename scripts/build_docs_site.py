@@ -70,7 +70,7 @@ PAGE = """<!doctype html>
         <a href="/docs/" aria-current="page">Docs</a>
         <a href="/playground">Playground</a>
         <a href="/benchmarks">Benchmarks</a>
-        <a href="https://github.com/khaledmos3ad/jdogo">GitHub</a>
+        <a href="https://github.com/jdogo-dev/jdogo">GitHub</a>
       </nav>
       <div class="topbar-end">
         <button class="search-btn" data-search aria-label="Search the docs" aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
@@ -95,7 +95,7 @@ PAGE = """<!doctype html>
     <nav class="docs-toc" aria-label="On this page">{toc}</nav>
   </div>
   <footer class="footer slim">
-    <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/khaledmos3ad/jdogo/tree/master/docs/site/{slug}.html">Edit this page</a>.</p></div>
+    <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/jdogo-dev/jdogo/tree/master/docs/site/{slug}.html">Edit this page</a>.</p></div>
   </footer>
   <script src="/site/site.js?v=6"></script>
   <script src="/site/hl.js?v=6"></script>

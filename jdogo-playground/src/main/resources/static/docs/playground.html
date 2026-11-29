@@ -28,7 +28,7 @@
         <a href="/docs/" aria-current="page">Docs</a>
         <a href="/playground">Playground</a>
         <a href="/benchmarks">Benchmarks</a>
-        <a href="https://github.com/khaledmos3ad/jdogo">GitHub</a>
+        <a href="https://github.com/jdogo-dev/jdogo">GitHub</a>
       </nav>
       <div class="topbar-end">
         <button class="search-btn" data-search aria-label="Search the docs" aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
@@ -104,7 +104,7 @@ java -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8090</pre></div>
 <p>For Let's Encrypt, run certbot with the webroot plugin and <code>-w docker/certbot/www</code>: nginx serves the challenge files from there on port 80. After a renewal, reload nginx with <code>docker compose exec proxy nginx -s reload</code>.</p>
 
 <h2 id="kubernetes"><a class="anchor" href="#kubernetes" aria-hidden="true" tabindex="-1">#</a>Kubernetes</h2>
-<p><code>deploy/k8s</code> runs two replicas of the image the release workflow publishes, <code>ghcr.io/khaledmos3ad/jdogo-studio</code>, with Redis and a network policy: <code>kubectl create namespace jdogo-system</code>, then <code>kubectl apply -k deploy/k8s</code>. A new package on ghcr.io is private, so make it public once (package settings on GitHub) or give the cluster an image pull secret. Terminate TLS at your ingress or load balancer. The base images are pinned by digest, and Dependabot proposes updates weekly.</p>
+<p><code>deploy/k8s</code> runs two replicas of the image the release workflow publishes, <code>ghcr.io/jdogo-dev/jdogo-studio</code>, with Redis and a network policy: <code>kubectl create namespace jdogo-system</code>, then <code>kubectl apply -k deploy/k8s</code>. A new package on ghcr.io is private, so make it public once (package settings on GitHub) or give the cluster an image pull secret. Terminate TLS at your ingress or load balancer. The base images are pinned by digest, and Dependabot proposes updates weekly.</p>
 
 <h2 id="public-mode-and-dev-mode"><a class="anchor" href="#public-mode-and-dev-mode" aria-hidden="true" tabindex="-1">#</a>Public mode and dev mode</h2>
 <p>By default the server is safe to expose:</p>
@@ -132,7 +132,7 @@ python3 scripts/build_studio_evidence.py --server http://localhost:8095</pre></d
     <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#locally">Locally</a></li><li><a href="#docker">Docker</a></li><li><a href="#https">HTTPS</a></li><li><a href="#kubernetes">Kubernetes</a></li><li><a href="#public-mode-and-dev-mode">Public mode and dev mode</a></li><li><a href="#rebuilding-the-figures">Rebuilding the figures</a></li><li><a href="#editing-these-docs">Editing these docs</a></li></ul></nav>
   </div>
   <footer class="footer slim">
-    <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/khaledmos3ad/jdogo/tree/master/docs/site/playground.html">Edit this page</a>.</p></div>
+    <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/jdogo-dev/jdogo/tree/master/docs/site/playground.html">Edit this page</a>.</p></div>
   </footer>
   <script src="/site/site.js?v=6"></script>
   <script src="/site/hl.js?v=6"></script>

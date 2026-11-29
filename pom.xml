@@ -1,248 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The jdogo hub: builds the Java implementation (the sdk/java submodule, jdogo-java) together with
+  the jdogo.dev server, the benchmark harness and the examples, so `mvn install` here builds and tests
+  everything the website and the cross-language fuzzers need.
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>dev.jdogo</groupId>
-    <artifactId>jdogo-parent</artifactId>
+    <artifactId>jdogo-hub</artifactId>
     <version>2.1.0</version>
     <packaging>pom</packaging>
 
-    <name>JDogo Parent</name>
-    <description>JDogo 2.0 - Schema-aware serialization and AI context exchange ecosystem</description>
-    <url>https://github.com/khaledmos3ad/jdogo</url>
+    <name>JDogo hub</name>
+    <description>The jdogo.dev website and playground, benchmarks and examples, built with the Java implementation</description>
+    <url>https://jdogo.dev</url>
 
     <licenses>
         <license>
             <name>The Apache Software License, Version 2.0</name>
             <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
-            <distribution>repo</distribution>
         </license>
     </licenses>
 
-    <developers>
-        <developer>
-            <id>khaledmos3ad</id>
-            <name>Khaled Mosad</name>
-            <email>khaled.mos3ad.mohamed@gmail.com</email>
-            <roles>
-                <role>Author</role>
-                <role>Lead Architect</role>
-            </roles>
-        </developer>
-    </developers>
-
     <scm>
-        <connection>scm:git:git://github.com/khaledmos3ad/jdogo.git</connection>
-        <developerConnection>scm:git:ssh://github.com:khaledmos3ad/jdogo.git</developerConnection>
-        <url>https://github.com/khaledmos3ad/jdogo</url>
-        <tag>HEAD</tag>
+        <connection>scm:git:https://github.com/jdogo-dev/jdogo.git</connection>
+        <url>https://github.com/jdogo-dev/jdogo</url>
     </scm>
 
-    <issueManagement>
-        <system>GitHub Issues</system>
-        <url>https://github.com/khaledmos3ad/jdogo/issues</url>
-    </issueManagement>
-
     <modules>
-        <module>jdogo-api</module>
-        <module>jdogo-core</module>
-        <module>jdogo-schema</module>
-        <module>jdogo-schema-jdbc</module>
-        <module>jdogo-formats</module>
-        <module>jdogo-ai</module>
-        <module>jdogo-context</module>
-        <module>jdogo-integrations</module>
-        <module>jdogo-legacy</module>
+        <module>sdk/java</module>
+        <module>jdogo-playground</module>
         <module>jdogo-benchmarks</module>
         <module>jdogo-examples</module>
-        <module>jdogo-cli</module>
-        <module>jdogo-playground</module>
     </modules>
-
-    <properties>
-        <java.version>17</java.version>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <junit.jupiter.version>5.10.2</junit.jupiter.version>
-        <assertj.version>3.25.3</assertj.version>
-        <lombok.version>1.18.30</lombok.version>
-        <slf4j.version>2.0.12</slf4j.version>
-        <jmh.version>1.37</jmh.version>
-        <jackson.version>2.16.1</jackson.version>
-    </properties>
-
-    <dependencyManagement>
-        <dependencies>
-            <!-- Submodules -->
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-api</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-core</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-schema</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-schema-jdbc</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-compact</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-typed</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-json</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-toon-adapter</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-tokenizer</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-optimizer</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-context-core</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-context-store</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-context-store-redis</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-jackson</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-cli</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-playground</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-legacy</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>dev.jdogo</groupId>
-                <artifactId>jdogo-kotlin</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-
-            <!-- Logging -->
-            <dependency>
-                <groupId>org.slf4j</groupId>
-                <artifactId>slf4j-api</artifactId>
-                <version>${slf4j.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.slf4j</groupId>
-                <artifactId>slf4j-simple</artifactId>
-                <version>${slf4j.version}</version>
-                <scope>test</scope>
-            </dependency>
-
-            <!-- Test Dependencies -->
-            <dependency>
-                <groupId>org.junit.jupiter</groupId>
-                <artifactId>junit-jupiter</artifactId>
-                <version>${junit.jupiter.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.assertj</groupId>
-                <artifactId>assertj-core</artifactId>
-                <version>${assertj.version}</version>
-                <scope>test</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <build>
         <plugins>
+            <!-- The hub itself is never published -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <version>3.1.4</version>
                 <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
-                    <parameters>true</parameters>
+                    <skip>true</skip>
                 </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-source-plugin</artifactId>
-                <version>3.3.0</version>
-                <executions>
-                    <execution>
-                        <id>attach-sources</id>
-                        <goals>
-                            <goal>jar-no-fork</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.6.3</version>
-                <configuration>
-                    <doclint>none</doclint>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>attach-javadocs</id>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>
