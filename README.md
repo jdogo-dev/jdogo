@@ -84,7 +84,7 @@ The CLI jar is in each [jdogo-java release](https://github.com/jdogo-dev/jdogo-j
 | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) | The Python implementation |
 | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) | The TypeScript / JavaScript implementation |
 
-This repository includes the other four as git submodules (`spec/`, `sdk/java`, `sdk/python`, `sdk/typescript`), pinned to the versions it is tested with, so the fuzzers can check all three languages together. CI checks that every implementation pins the same spec, and runs nightly against the latest main of each.
+This repository includes the other four as git submodules (`spec/`, `sdk/java`, `sdk/python`, `sdk/typescript`), pinned to the versions it is tested with, so the fuzzers can check all three languages together. CI checks that every implementation pins the same spec, and runs weekly against the latest main of each.
 
 ## This repository
 
