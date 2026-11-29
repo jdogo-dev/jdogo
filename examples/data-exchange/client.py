@@ -6,9 +6,15 @@ import os
 import sys
 import urllib.request
 
-repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(repo_root, "sdk", "python"))
-import jdogo  # noqa: E402
+try:
+    import jdogo
+    pkg_source = "installed package"
+except ImportError:
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    sys.path.insert(0, os.path.join(repo_root, "sdk", "python"))
+    import jdogo  # noqa: E402
+    pkg_source = "repository"
+
 
 
 def fetch(url, accept):
@@ -18,6 +24,7 @@ def fetch(url, accept):
 
 
 def main(base):
+    print(f"[client] source: {pkg_source}")
     json_type, json_bytes = fetch(f"{base}/orders", "application/json")
     jdogo_type, jdogo_bytes = fetch(f"{base}/orders", "application/jdogo")
     assert json_type.startswith("application/json"), json_type
