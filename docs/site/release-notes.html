@@ -4,10 +4,31 @@
 <p class="lead">The highlights. The full list is in <a href="https://github.com/khaledmos3ad/jdogo/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</p>
 
 <h2>2.1 (upcoming)</h2>
+<h3>Agents and MCP</h3>
+<ul>
+  <li><strong>Proxy any MCP server.</strong> <code>jdogo mcp proxy -- &lt;server command&gt;</code> sits between an MCP client and any stdio server and rewrites only the text of large JSON tool results into JDogo, when that costs fewer tokens with the instruction included. <code>structuredContent</code>, errors and every message it does not rewrite pass through byte for byte, and numbers keep every digit. See <a href="/docs/mcp">MCP server for agents</a>.</li>
+  <li>Our MCP server negotiates the protocol version and returns <code>structuredContent</code> with an <code>outputSchema</code> to current clients; older clients get the same responses as before.</li>
+  <li><code>jdogo_compress</code> always returns JDogo, as it says, and reports its tokens against JSON, instruction included.</li>
+</ul>
+<h3>Answers you can check</h3>
+<ul>
+  <li><code>ask()</code> returns the expression it ran, the rows it used (<code>row_refs</code>) and a <code>check</code> from a second, independent evaluator. See <a href="/docs/grounded-compute">Grounded compute</a>.</li>
+  <li><code>optimize()</code> sends JDogo or JSON, whichever costs fewer tokens once the model's instruction is counted, never a lossy format, and returns a receipt with the measurements. The playground's Encode tool shows the same calculation.</li>
+</ul>
+<h3>A spec you can test against</h3>
+<ul>
+  <li><code>spec/SPEC_2.1.md</code>: the typed marker, standalone values, whitespace, numbers, media types, the context wire format and the reading rules. Every rule cites the shared vector or test that checks it, in Java, Python and TypeScript.</li>
+  <li>Readers no longer turn malformed text into made-up values: text is read as 1.x only when it carries a 1.x marker, and anything else that does not parse is an error. A leading byte-order mark is ignored.</li>
+</ul>
+<h3>Releases you can verify</h3>
+<ul>
+  <li>Each release ships CycloneDX SBOMs for the Java, Python and npm packages, <code>SHA256SUMS</code>, and GitHub build-provenance attestations; every GitHub Action is pinned to a checked commit.</li>
+  <li>CI installs the built wheel, npm package and CLI jar in clean containers and uses them, and runs three demos from the installed packages: a Spring Boot service exchanging orders with a Python client, an AI-context walkthrough, and two agents syncing a session through signed deltas.</li>
+</ul>
 <h3>Every language, every module</h3>
 <ul>
   <li>The Java mapper, the Spring Boot starter, the Jackson codec and the Arrow bridge write the same 2.x documents as Python and TypeScript, and read them back exactly. See the <a href="/docs/java">Java guide</a>.</li>
-  <li><a href="/docs/context">Context sync</a> in Python and TypeScript, byte for byte with Java: snapshots, deltas, signed envelopes and server-sent events. Values keep their types, any key works, and altered or cut-off snapshots are rejected.</li>
+  <li><a href="/docs/context">Context sync</a> (experimental) in Python and TypeScript, byte for byte with Java: snapshots, deltas, signed envelopes and server-sent events. Values keep their types, any key works, and altered or cut-off snapshots are rejected.</li>
   <li><strong>Security fix:</strong> a context envelope with its signature removed passed <code>verifySignature</code>. It now fails. Upgrade before you rely on signed context.</li>
   <li><strong>Formatted JSON reads correctly.</strong> Every decoder used to keep the spaces in <code>{"a": "x"}</code> as part of the value and rejected indented JSON. Whitespace between values is now ignored, as in JSON, and strings with leading or trailing spaces are always quoted.</li>
   <li><strong>Numbers agree across languages.</strong> Java wrote NaN and Infinity as text the other SDKs read back as strings; all three now write <code>null</code>. Java rejects numbers like <code>1e999</code>, as Python and TypeScript do.</li>

@@ -9,6 +9,12 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **Examples load installed packages first (`import jdogo`, `require("jdogo")`)**, falling back to the repository SDK only when the package is not installed, and print the package source used.
 - **CI job `demos-from-packages`** downloads `release-artifacts`, installs the built wheel into a fresh venv and the npm tarball into a fresh `node_modules`, runs `ai-context` and `context-sync`, and requires every agent (Python and TypeScript separately) to report the installed package. The first version passed when either agent did. Each demo prints the version and path of the SDK it loaded, so an old installed version is never mistaken for the checkout.
 
+### Production readiness (2026-11-29)
+- **Container image in the release.** The release workflow builds `ghcr.io/<owner>/jdogo-studio:<version>`, checks that it serves the site and `/api/health`, and on tag pushes publishes it with a build-provenance attestation; its digest is listed in the release assets and `SHA256SUMS`. The Kubernetes deployment uses that image (it referred to `jdogo/studio:2.1.0`, which nothing built).
+- **Pinned base images.** The Dockerfile, compose file and Redis StatefulSet pin `eclipse-temurin`, `nginx` and `redis` by digest; `.github/dependabot.yml` proposes updates to those digests, the pinned GitHub Actions, Maven and npm weekly.
+- **HTTPS.** `docker-compose.tls.yml` and `docker/nginx/nginx-tls.conf` serve the site on 443 with HTTP/2 and HSTS, redirect HTTP to HTTPS and keep `/api/health` on port 80; checked with `nginx -t` and end to end with a test certificate. Documented on the deployment page, with Let's Encrypt and Kubernetes notes.
+- **Release notes** cover the RC1 work (MCP proxy, receipts, grounded compute, spec 2.1, verifiable releases, demos). The internal 2.1.0-RC1 changelog entry no longer claims "competitive dominance" and points to the current measurements.
+
 ### MCP optimisation proxy (2026-11-29)
 - **Transparent MCP tool result proxy (`jdogo mcp proxy -- <cmd...>`)**. Intercepts stdio JSON-RPC messages between an MCP client and any third-party MCP server.
   - Relays requests and server notifications untouched byte for byte.
@@ -136,7 +142,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [2.1.0-RC1] - 2026-11-21
 
 ### Summary
-Developer Preview release establishing full competitive dominance over official TOON 2.0.9, an adaptive token optimizer with comprehension risk mitigation (`ACCURACY_FIRST`), a paired statistical non-inferiority framework (Newcombe Method 10), and empirical commercial model cross-evaluations across Google, Anthropic, and OpenAI endpoints.
+Internal developer preview (never tagged or published): head-to-head benchmarks against TOON 2.0.9, an adaptive token optimizer with an accuracy-first policy (`ACCURACY_FIRST`), a paired non-inferiority framework (Newcombe Method 10), and first live runs against Google, Anthropic and OpenAI models.
+
+> The figures below were measured on the benchmark suite as it stood on 2026-11-21. The current measurements, on 60 production payloads and TOON's own published dataset, are in the README and on the website's Benchmarks page, and replace these.
 
 ### Added
 - **Official TOON 2.0.9 Head-to-Head Benchmarks**:

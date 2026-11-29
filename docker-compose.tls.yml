@@ -1,0 +1,15 @@
+# HTTPS for the JDogo website and playground. Use together with docker-compose.yml:
+#
+#   JDOGO_TLS_CERT_DIR=/etc/letsencrypt/live/example.com \
+#     docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d
+#
+# The certificate directory must hold fullchain.pem and privkey.pem. For Let's Encrypt, certbot's
+# webroot plugin can write challenges to ./docker/certbot/www, which nginx serves on port 80.
+services:
+  proxy:
+    ports:
+      - "${JDOGO_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./docker/nginx/nginx-tls.conf:/etc/nginx/nginx.conf:ro
+      - ${JDOGO_TLS_CERT_DIR:?set JDOGO_TLS_CERT_DIR to the folder with fullchain.pem and privkey.pem}:/etc/nginx/certs:ro
+      - ./docker/certbot/www:/var/www/certbot:ro

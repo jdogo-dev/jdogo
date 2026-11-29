@@ -1,9 +1,10 @@
 # =========================================================================
-# JDogo 2.0 Web Playground & CLI - Production Container Image
-# Multi-stage lightweight Alpine-based container
+# JDogo 2.1 website, docs and playground server, plus the jdogo CLI
+# Single stage: copies the jars built by `mvn -q install -DskipTests` (the release workflow builds
+# them first). The base image is pinned by digest; Dependabot proposes updates.
 # =========================================================================
 
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289fa1128f2f0a3
 
 LABEL org.opencontainers.image.title="JDogo Playground & Context Studio" \
       org.opencontainers.image.description="Efficient Structured Data Serialization & Versioned AI Context Studio" \
