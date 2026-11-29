@@ -74,6 +74,7 @@ jobs:
       - name: Install Java modules, build the TypeScript SDK and install Python SDK
         run: |
           mvn -B -q install -DskipTests
+          mvn -B -q -pl jdogo-playground dependency:build-classpath
           npm ci --prefix sdk/typescript
           npm run build --prefix sdk/typescript
           pip install -e sdk/python
