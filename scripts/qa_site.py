@@ -67,8 +67,19 @@ HARNESS = r"""<!doctype html><meta charset="utf-8"><title>qa</title>
         // and let running tools settle: results are dimmed on purpose while a newer one loads
         await until(() => !frame.contentDocument.querySelector('.tool.loading, .ed-loading:not([hidden])'), 30000);
         // a result that just arrived fades in from 30% opacity; wait until no finite animation is running
-        await until(() => frame.contentDocument.getAnimations().every((a) => a.playState !== 'running'
-          || a.effect?.getComputedTiming().iterations === Infinity), 10000);
+        // and until result/stats elements have completed fade-in (computed opacity is 1)
+        await until(() => {
+          const d = frame.contentDocument;
+          const win = frame.contentWindow;
+          const anims = d.getAnimations();
+          const done = anims.every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity);
+          if (!done) return false;
+          const els = d.querySelectorAll('.stats, .stats > *, .out, .out > *');
+          for (const el of els) {
+            if (win.getComputedStyle && parseFloat(win.getComputedStyle(el).opacity) < 0.99) return false;
+          }
+          return true;
+        }, 15000);
         await sleep(300);
         const d = frame.contentDocument;
         await new Promise((res, rej) => { const s = d.createElement('script'); s.src = '/__qa/axe.min.js'; s.onload = res; s.onerror = rej; d.head.appendChild(s); });
