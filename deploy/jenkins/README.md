@@ -1,0 +1,48 @@
+# Jenkins Job DSL for JDogo Repositories
+
+This directory contains the Jenkins Job DSL script (`jobs.groovy`) that creates and manages the four Multibranch Pipeline jobs for the repositories under the `jdogo-dev` organization.
+
+## Managed Pipelines
+
+| Pipeline Name | Repository | Purpose | Release Behavior |
+|---|---|---|---|
+| `jdogo-website` | `jdogo-dev/jdogo` | Builds reactor, runs tests, builds container, scans with Trivy/SBOM, deploys to Coolify (`https://jdogo.dev`) | Auto-deploys on `main` |
+| `jdogo-java` | `jdogo-dev/jdogo-java` | Builds SDK, runs test matrix | Signs with GPG and publishes `dev.jdogo:*` to Maven Central when `PUBLISH=true` on release tag `v*` |
+| `jdogo-python` | `jdogo-dev/jdogo-python` | Builds wheel & sdist, runs tests | Publishes to PyPI when `PUBLISH=true` on release tag `v*` |
+| `jdogo-js` | `jdogo-dev/jdogo-js` | Builds TypeScript, runs tests across Node versions | Publishes to npm when `PUBLISH=true` on release tag `v*` |
+
+## Required Jenkins Plugins
+
+Ensure the following plugins are installed on the Jenkins controller:
+- **Job DSL Plugin** (`job-dsl`)
+- **Branch API Plugin** (`branch-api`)
+- **GitHub Branch Source Plugin** (`github-branch-source`)
+- **Pipeline: Multibranch** (`workflow-multibranch`)
+- **Docker Pipeline** (`docker-workflow`)
+
+## Required Credentials
+
+Before running the seed job, ensure the following credentials are configured in Jenkins (**Manage Jenkins** > **Credentials** > **System** > **Global credentials**):
+
+| Credential ID | Type | Used By | Description |
+|---|---|---|---|
+| `docker-registry-cred` | Username with password | `jdogo-website` | Credentials for pushing to `registry.kernel-gate.cloud` |
+| `coolify-api-token` | Secret text | `jdogo-website` | Coolify API token for triggering deployments |
+| `maven-central-token` | Username with password | `jdogo-java` | Central Portal user token (Sonatype) |
+| `gpg-signing-key` | Secret file | `jdogo-java` | ASCII-armoured private key for signing Maven artifacts |
+| `gpg-passphrase` | Secret text | `jdogo-java` | Passphrase for the GPG signing key |
+| `pypi-api-token` | Secret text | `jdogo-python` | PyPI API token for package `jdogo` |
+| `npm-publish-token` | Secret text | `jdogo-js` | npm granular token with publish permissions for `jdogo` |
+
+## How to Load and Execute
+
+1. In Jenkins, create a **Freestyle project** named `jdogo-seed`.
+2. Under **Source Code Management**, select **Git**:
+   - Repository URL: `https://github.com/jdogo-dev/jdogo.git`
+   - Branch: `main`
+3. Under **Build Steps**, add **Process Job DSLs**:
+   - Select **Look on Filesystem**.
+   - DSL Scripts: `deploy/jenkins/jobs.groovy`
+   - Action for removed jobs: **Delete** (or Ignore)
+4. Click **Save** and click **Build Now**.
+5. Once executed, the four multibranch jobs (`jdogo-website`, `jdogo-java`, `jdogo-python`, `jdogo-js`) will be created and trigger automatic branch and tag indexing.
