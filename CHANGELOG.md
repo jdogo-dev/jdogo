@@ -5,6 +5,16 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### RC1 tasks 5 to 7, reviewed and corrected (2026-11-29)
+- **Optimisation receipts (`optimize()` in all three SDKs, the playground's "Why this format").** The first version could return text with columns missing: it compared against a hand-written TOON encoder that kept only the first row's keys, and Java's `strictLossless` was never checked. It also chose JDogo when the 41-token instruction cost more than JDogo saved, and sent small payloads to JSON by a rule it never measured. Now:
+  - JDogo is charged its text plus the instruction for the features it uses (`instructionFor`), and is chosen only when that total is smaller than JSON. `savedTokens` is the saving after the instruction.
+  - A format is offered only if it decodes back to the data. TOON is no longer a default candidate (Java can still compare it on request, and drops it when it loses data).
+  - Reasons and receipt fields are identical in Java, Python and TypeScript; 13 shared vectors (`scripts/build_optimizer_vectors.py`) check them, with exact o200k counts in Java and Python.
+  - TypeScript's `estimateTokens` now stays within about 15% of o200k on JSON and JDogo (it was off by up to 3x on JDogo text), and `optimize()` accepts a real tokenizer. Python picks o200k for GPT-4.1 and later.
+  - The playground panel describes the text it shows, with the tokenizer you picked, in the site's colours; the extra optimizer run that made Encode about 60% slower is gone.
+- **Supply chain.** Three pinned action SHAs did not exist (setup-node, attest-build-provenance, action-gh-release) and would have stopped CI and the release; `scripts/check_action_pins.py` now checks every pin against its tag in CI. The install test builds the wheel, npm tarball and CLI jar once and installs only those files in clean `python`, `node` and `temurin` containers (it failed in both Node and Java containers before). `npm ci` works again (the lockfile was out of date and CI hid it with `|| npm install`). The Python SBOM lists what the wheel installs, not the build runner. A manual release run takes the version as input and keeps the files as an artifact instead of failing.
+- **Demos.** `data-exchange` is now a real Spring Boot `@RestController` with the starter doing content negotiation both ways (it was a plain JDK HTTP server). `ai-context` prints measured numbers only and no longer compares against the lossy TOON. `context-sync` is two-way, rejects a tampered delta, and takes the HMAC key from the environment instead of sending it with the messages.
+
 ### Reader audit (2026-11-28)
 - **Malformed input could come back as data.** When text was not a valid document, the default readers (Python `loads`, TypeScript `parse`, the Java mapper, both middlewares and the Spring converter) fell back to the 1.x reader, which turned `@a,b\n1` into `{a: 1, b: null}` and `{"a":1,}` into garbage. They now fall back only when the text carries a 1.x marker, and raise the normal parse error otherwise.
 - A leading byte-order mark is ignored everywhere (it gave silent garbage); whitespace-only text reads as null; keyed-map keys ignore spaces before them; the Java mapper reads `@empty[]` as an empty list, as Python does; Python exports `verify_result` at the top level.

@@ -37,6 +37,7 @@
     <tr><td>Evaluate a query</td><td><code>run_compute(expr, data)</code></td><td><code>runCompute(expr, data)</code></td><td><code>JDogoAI.runCompute(expr, data)</code></td></tr>
     <tr><td>Name the rows used</td><td><code>run_compute(expr, data, with_refs=True)</code></td><td><code>runCompute(expr, data, { withRefs: true })</code></td><td><code>JDogoCompute.runCompute(expr, data, true)</code></td></tr>
     <tr><td>Check an answer independently</td><td><code>verify_result(expr, data, value)</code></td><td><code>verifyResult(expr, data, value)</code></td><td><code>JDogoCompute.verifyResult(expr, data, value)</code></td></tr>
+    <tr><td>Send JDogo or JSON, whichever is cheaper, with a receipt</td><td><code>optimize(data)</code></td><td><code>optimize(data)</code></td><td><code>JDogoOptimizer.create().optimize(data).receipt()</code></td></tr>
     <tr><td>Schema card</td><td><code>dataframe_to_schema_card(df)</code>, CLI <code>jdogo schemacard</code></td><td><code>generateSchemaCard(data)</code></td><td><code>JDogoCompute.generateSchemaCard(data)</code></td></tr>
     <tr><td>Tool output</td><td><code>@jdogo_tool</code></td><td><code>createJDogoTool(opts)</code></td><td><code>McpToolOptimizer</code></td></tr>
     <tr><td>Run OpenAI tool calls</td><td><code>providers.run_openai_tool_calls(msg, tools)</code></td><td><code>providers.runOpenAIToolCalls(msg, tools)</code></td><td></td></tr>

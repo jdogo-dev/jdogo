@@ -1,16 +1,21 @@
-# JDogo Data Exchange Demo
+# Data exchange demo
 
-This demo demonstrates cross-language HTTP content negotiation between a **Java Spring Boot service** (using `jdogo-spring-boot-starter`) and a **Python client**.
+A Spring Boot service and a Python client exchange orders over HTTP.
 
-## How It Works
+The service (`jdogo-examples/src/main/java/com/jdogo/example/DataExchangeServer.java`) is an ordinary `@RestController` that never mentions JDogo. Because `jdogo-spring-boot-starter` is on its classpath, Spring's content negotiation:
 
-1. The Spring Boot backend exposes `/orders` with standard Spring content negotiation.
-2. When called with `Accept: application/json`, the service returns standard JSON (2,873 bytes).
-3. When called with `Accept: application/jdogo`, the `JDogoHttpMessageConverter` automatically serializes the order list in compact JDogo format (913 bytes, **68.2% payload reduction**).
-4. The Python client decodes both payloads and verifies that they are 100% identical.
+- answers `Accept: application/jdogo` with JDogo and anything else with JSON;
+- reads request bodies sent as `Content-Type: application/jdogo` into the controller's `List<Order>`.
 
-## Run with One Command
+The client (`client.py`):
+
+1. Fetches `/orders` twice, once as JSON and once as JDogo, and prints both sizes.
+2. Checks that both responses decode to the same orders.
+3. Posts the orders back as JDogo and checks that the service read all of them.
+
+## Run
 
 ```bash
-./run.sh
+mvn -q install -DskipTests          # once, to build the Java modules
+./examples/data-exchange/run.sh
 ```

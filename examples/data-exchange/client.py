@@ -1,45 +1,49 @@
+#!/usr/bin/env python3
+"""Python client for the data-exchange demo: fetches the same orders as JSON and as JDogo from
+the Spring Boot service, checks they are equal, then sends them back as JDogo."""
+import json
 import os
 import sys
-import json
 import urllib.request
 
-# Ensure repo sdk/python is importable
 repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(repo_root, "sdk", "python"))
-import jdogo
+import jdogo  # noqa: E402
 
-def test_exchange(base_url="http://localhost:8089"):
-    orders_url = f"{base_url}/orders"
 
-    # 1. Fetch standard JSON
-    req_json = urllib.request.Request(orders_url, headers={"Accept": "application/json"})
-    with urllib.request.urlopen(req_json) as resp:
-        json_bytes = resp.read()
-        json_data = json.loads(json_bytes.decode("utf-8"))
+def fetch(url, accept):
+    req = urllib.request.Request(url, headers={"Accept": accept})
+    with urllib.request.urlopen(req) as resp:
+        return resp.headers.get("Content-Type", ""), resp.read()
 
-    # 2. Fetch compact JDogo with Accept: application/jdogo
-    req_jdogo = urllib.request.Request(orders_url, headers={"Accept": "application/jdogo"})
-    with urllib.request.urlopen(req_jdogo) as resp:
-        jdogo_bytes = resp.read()
-        jdogo_text = jdogo_bytes.decode("utf-8")
-        jdogo_data = jdogo.decode(jdogo_text)
 
-    # 3. Assert exact lossless equivalence
-    assert json_data == jdogo_data, "Data mismatch between JSON and JDogo decoded responses!"
+def main(base):
+    json_type, json_bytes = fetch(f"{base}/orders", "application/json")
+    jdogo_type, jdogo_bytes = fetch(f"{base}/orders", "application/jdogo")
+    assert json_type.startswith("application/json"), json_type
+    assert jdogo_type.startswith("application/jdogo"), jdogo_type
+
+    from_json = json.loads(json_bytes)
+    from_jdogo = jdogo.loads(jdogo_bytes.decode("utf-8"))
+    assert from_json == from_jdogo, "JSON and JDogo responses decode to different values"
 
     saved = len(json_bytes) - len(jdogo_bytes)
-    pct = (saved / max(1, len(json_bytes))) * 100.0
+    print(f"GET /orders, {len(from_json)} orders")
+    print(f"  Accept: application/json   {len(json_bytes):>6,} bytes  ({json_type})")
+    print(f"  Accept: application/jdogo  {len(jdogo_bytes):>6,} bytes  ({jdogo_type})")
+    print(f"  {saved:,} bytes saved ({saved * 100 / len(json_bytes):.1f}%), and both decode to the same orders")
 
-    print("===============================================================")
-    print("  JDOGO DATA EXCHANGE SHOWCASE: Spring Boot <-> Python")
-    print("===============================================================")
-    print(f"Total Orders Exchanged: {len(json_data)}")
-    print(f"JSON Payload Size:      {len(json_bytes):,} bytes")
-    print(f"JDogo Payload Size:     {len(jdogo_bytes):,} bytes")
-    print(f"Network Savings:        {saved:,} bytes ({pct:.1f}% reduction)")
-    print(f"Data Fidelity:          100% IDENTICAL (verified byte-for-value)")
-    print("===============================================================\n")
+    # Send the orders back as JDogo; Spring binds them to List<Order> through the starter.
+    body = jdogo.dumps(from_jdogo).encode("utf-8")
+    req = urllib.request.Request(f"{base}/orders/summary", data=body, method="POST",
+                                 headers={"Content-Type": "application/jdogo", "Accept": "application/json"})
+    with urllib.request.urlopen(req) as resp:
+        summary = json.loads(resp.read())
+    expected = round(sum(o["amount"] for o in from_json), 2)
+    assert summary["orders"] == len(from_json) and round(summary["total"], 2) == expected, summary
+    print(f"POST /orders/summary with a JDogo body: the service read {summary['orders']} orders, "
+          f"total {summary['total']:.2f}")
+
 
 if __name__ == "__main__":
-    url = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8089"
-    test_exchange(url)
+    main(sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8089")

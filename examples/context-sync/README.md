@@ -1,16 +1,19 @@
-# JDogo Context Sync Demo
+# Context sync demo (experimental)
 
-This demo demonstrates cross-language multi-agent state synchronization between a **Python agent** and a **TypeScript/Node.js agent**:
+A Python agent and a TypeScript agent keep one session in sync by exchanging signed snapshots and deltas:
 
-1. **Snapshots**: The Python agent initializes a code-review session and emits a signed snapshot envelope.
-2. **Atomic Deltas**: As subagents perform work (`PlannerAgent`, `LinterAgent`, `TestRunnerAgent`), the Python agent emits minimal mutation deltas (`SET step`, `SET completed`, etc.) wrapped in signed envelopes with HMAC-SHA256 signatures.
-3. **Cross-Language Verification**: The TypeScript agent decodes the wire stream, verifies cryptographic HMAC signatures, applies each delta, and asserts that its in-memory state is 100% identical to the Python agent's state.
+1. Python writes the session's first snapshot and a delta, each in an envelope signed with HMAC-SHA256.
+2. TypeScript verifies both, applies the delta, shows that a copy edited in transit is rejected, and sends back its own signed delta.
+3. Python verifies and applies everything and checks that both agents hold the same state, version and state hash.
 
-> [!NOTE]
-> Context sync is marked **Experimental** in JDogo 2.1. Wire format and session APIs are subject to stabilization in 2.2.
+The signing key comes from `JDOGO_SYNC_KEY`, shared out of band. It never travels with the envelopes: a signature only proves something if the key is kept apart from the message. `run.sh` makes a fresh key for each run.
 
-## Run with One Command
+Context sync is experimental in JDogo 2.1: its wire format and APIs may change in 2.2.
+
+## Run
 
 ```bash
-./run.sh
+./examples/context-sync/run.sh
 ```
+
+Needs Python 3.9+ and Node 18+, with the TypeScript SDK built (`npm run build --prefix sdk/typescript`).

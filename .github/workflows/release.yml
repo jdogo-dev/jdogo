@@ -4,13 +4,15 @@ on:
   push:
     tags:
       - 'v*.*.*'
+  # A manual run builds, checks and attests everything but creates no GitHub release:
+  # the files are kept as a workflow artifact. Registry publishing (PyPI, npm, Maven
+  # Central) is not automated yet; it needs the project's registry accounts.
   workflow_dispatch:
     inputs:
-      publish_remote:
-        description: 'Publish packages to remote registries (PyPI, npm, Maven Central)'
-        required: false
-        default: false
-        type: boolean
+      version:
+        description: 'Version the SDKs must carry, e.g. 2.1.0'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -34,49 +36,51 @@ jobs:
       - name: Test and package Java reactor
         run: mvn -B clean verify
 
-      - name: Generate Java CycloneDX SBOM
+      - name: Check the version matches every SDK
+        env:
+          VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
         run: |
-          mvn -B org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom -DschemaVersion=1.5 -DoutputFormat=json -DoutputName=jdogo-java-bom
+          V="${VERSION#v}"
+          grep -q "version = \"$V\"" sdk/python/pyproject.toml || { echo "pyproject.toml is not $V"; exit 1; }
+          grep -q "\"version\": \"$V\"" sdk/typescript/package.json || { echo "package.json is not $V"; exit 1; }
+          test "$(mvn -q -B help:evaluate -Dexpression=project.version -DforceStdout)" = "$V" || { echo "pom.xml is not $V"; exit 1; }
+
+      - name: Java SBOM and jars
+        run: |
+          mvn -B -q org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DschemaVersion=1.5 -DoutputFormat=json -DoutputName=jdogo-java-bom -DincludeTestScope=false
           mkdir -p release-assets
           cp target/jdogo-java-bom.json release-assets/
-          cp jdogo-playground/target/jdogo-playground-*.jar release-assets/
-
-      - name: Check the tag matches the SDK versions
-        run: |
-          TAG="${GITHUB_REF_NAME#v}"
-          grep -q "version = \"$TAG\"" sdk/python/pyproject.toml || { echo "pyproject.toml is not $TAG"; exit 1; }
-          grep -q "\"version\": \"$TAG\"" sdk/typescript/package.json || { echo "package.json is not $TAG"; exit 1; }
-          test "$(mvn -q -B help:evaluate -Dexpression=project.version -DforceStdout)" = "$TAG" || { echo "pom.xml is not $TAG"; exit 1; }
+          cp jdogo-playground/target/jdogo-playground-[0-9]*[0-9].jar jdogo-cli/target/jdogo-cli-[0-9]*[0-9].jar release-assets/
 
       - name: Set up Python
         uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version: '3.11'
       
-      - name: Build Python Distribution & SBOM
+      - name: Python wheel, sdist and SBOM
         run: |
-          python -m pip install --upgrade build twine cyclonedx-bom
-          cd sdk/python && python -m build && twine check dist/*
-          cyclonedx-py environment --output-format json --outfile dist/jdogo-python-bom.json
-          cp dist/* ../../release-assets/
-          cd ../..
+          python -m pip install --upgrade build twine "cyclonedx-bom>=5,<6"
+          python -m build sdk/python --outdir sdk/python/dist
+          twine check sdk/python/dist/*
+          # The SBOM lists what installing the wheel brings in, from a venv holding only the wheel.
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install --no-index sdk/python/dist/*.whl
+          cyclonedx-py environment /tmp/wheel-env/bin/python --output-format JSON --outfile release-assets/jdogo-python-bom.json
+          cp sdk/python/dist/* release-assets/
 
       - name: Set up Node.js
-        uses: actions/setup-node@1e60f63dd83d8c40d231e3ff298b9840473ab49a # v4.2.0
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
         with:
           node-version: '20'
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Build TypeScript Package & SBOM
+      - name: npm tarball and SBOM
         run: |
-          npm ci --prefix sdk/typescript || npm install --prefix sdk/typescript
+          npm ci --prefix sdk/typescript
           npm run build --prefix sdk/typescript
-          cd sdk/typescript
-          npm pack
-          npx -y @cyclonedx/cyclonedx-npm --output-file dist/jdogo-typescript-bom.json
-          cp jdogo-*.tgz ../../release-assets/
-          cp dist/jdogo-typescript-bom.json ../../release-assets/
-          cd ../..
+          (cd sdk/typescript && npm pack --pack-destination ../../release-assets)
+          # Runtime dependencies only; the tool runs from npx so it is not a project dependency.
+          (cd sdk/typescript && npx -y @cyclonedx/cyclonedx-npm@1 --omit dev --output-format JSON --output-file ../../release-assets/jdogo-typescript-bom.json)
 
       - name: Generate SHA256SUMS
         run: |
@@ -86,19 +90,22 @@ jobs:
           cd ..
 
       - name: Attest Build Provenance
-        uses: actions/attest-build-provenance@c074443f1a5fb4aee83934743061236a44c44040 # v2.2.3
+        uses: actions/attest-build-provenance@c074443f1aee8d4aeeae555aebba3282517141b2 # v2.2.3
         with:
           subject-path: 'release-assets/*'
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@c062e4968875ea87f54c935418939c36c6460f64 # v2.2.1
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@c95fe1489396fe8a9eb87c0abf8aa5b2ef267fda # v2.2.1
         with:
           generate_release_notes: true
           files: release-assets/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Remote Publish (Optional Manual Trigger Only)
-        if: ${{ inputs.publish_remote == true }}
-        run: |
-          echo "Manual remote publishing enabled. Proceeding with PyPI, npm, and Central publish..."
+      - name: Keep the files of a manual run
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-assets-${{ inputs.version }}
+          path: release-assets/
