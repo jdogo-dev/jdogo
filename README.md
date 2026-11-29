@@ -61,9 +61,10 @@ Plain JSON, compact or indented, is valid JDogo, so every reader accepts both an
 
 ```bash
 java -jar jdogo-cli/target/jdogo-cli-2.1.0.jar mcp start
+java -jar jdogo-cli/target/jdogo-cli-2.1.0.jar mcp proxy [options] -- <server-cmd> [args...]
 ```
 
-Add that command to Claude Desktop, Cursor or any MCP client to give agents eight tools, including `jdogo_compute` (exact counts and totals computed locally), `jdogo_schema_card` and `jdogo_prompt`.
+Add that command to Claude Desktop, Cursor or any MCP client to give agents eight tools, including `jdogo_compute` (exact counts and totals computed locally), `jdogo_schema_card` and `jdogo_prompt`. Use `mcp proxy` to transparently intercept and optimize tool results from any third-party stdio MCP server.
 
 Also in all three languages:
 
