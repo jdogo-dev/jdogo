@@ -68,7 +68,7 @@ Add that command to Claude Desktop, Cursor or any MCP client to give agents eigh
 Also in all three languages:
 
 - **Grounded compute**: `ask()` answers counts and totals by running an expression locally, returns the rows it used (`row_refs`) and a `check` from a second, independent evaluator.
-- **Context sync**: versioned snapshots and deltas of agent state, with a state hash and optional HMAC-SHA256 signatures; every SDK writes the same bytes.
+- **Context sync (experimental)**: versioned snapshots and deltas of agent state, with a state hash and optional HMAC-SHA256 signatures; every SDK writes the same bytes.
 - **Tool results for the OpenAI and Anthropic SDKs** (Python and TypeScript): `providers` runs a model's tool calls and returns the exact SDK messages, with results as JDogo.
 
 ## Website, docs and playground
