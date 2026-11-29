@@ -15,6 +15,9 @@ except ImportError:
     import jdogo  # noqa: E402
     pkg_source = "repository"
 
+# Say exactly which SDK ran, so an old installed version is never mistaken for this checkout.
+pkg_source += f" jdogo {jdogo.__version__} ({os.path.dirname(jdogo.__file__)})"
+
 
 
 def fetch(url, accept):

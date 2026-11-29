@@ -96,14 +96,14 @@ java -jar jdogo-cli-2.1.0.jar mcp proxy [options] -- &lt;server-command&gt; [arg
 
 <p>What is and is not changed:</p>
 <ul>
-  <li><strong>Unchanged byte for byte:</strong> <code>structuredContent</code> and <code>_meta</code> fields already present are never touched. Tool results with <code>isError: true</code> and error responses pass through untouched. Non-JSON text and responses to methods other than <code>tools/call</code> are never modified.</li>
-  <li><strong>The net-cost rule:</strong> A block is rewritten only when JDogo tokens plus the instruction tokens (<code>instructionFor</code>) are strictly fewer than the original JSON tokens. When rewritten, the text decodes back to the exact input data, and token counts are recorded in per-block <code>_meta.jdogo</code>.</li>
+  <li><strong>Unchanged byte for byte:</strong> every message the proxy does not rewrite reaches the other side exactly as sent, line endings included. <code>structuredContent</code>, error responses, results with <code>isError: true</code>, non-JSON text and anything other than a <code>tools/call</code> result are never modified. A block that already has <code>_meta.jdogo</code> is left alone; when the proxy adds <code>_meta.jdogo</code>, other <code>_meta</code> fields are kept.</li>
+  <li><strong>The net-cost rule:</strong> A block is rewritten only when JDogo tokens plus the instruction tokens (<code>instructionFor</code>) are strictly fewer than the original JSON tokens. A rewritten block decodes back to exactly the values of the original JSON, every digit of every number included, and token counts are recorded in per-block <code>_meta.jdogo</code>.</li>
 </ul>
 
 <p>Options for measuring and tuning:</p>
 <ul>
   <li><code>--dry-run</code>: Measures and reports savings without altering any outgoing messages.</li>
-  <li><code>--report</code>: On exit, prints an intercepted token savings summary table to stderr. In test runs measured by <code>scripts/measure_mcp_proxy.py</code>, the proxy saved 46.5% on decoding tables and 38.5% across generic records.</li>
+  <li><code>--report</code>: On exit, prints an intercepted token savings summary table to stderr. Its token columns cover the blocks it rewrote. In test runs with <code>scripts/measure_mcp_proxy.py</code>, those blocks took 46.5% fewer tokens (tables returned by our own server) and 38.5% fewer (generic records from a test server), instruction included.</li>
   <li><code>--exclude a,b</code>: Tool names that are never rewritten.</li>
   <li><code>--min-chars N</code>: Smallest JSON text to consider (default: 400).</li>
   <li><code>--encoding o200k_base|cl100k_base</code>: Target tokenizer encoding (default: o200k_base).</li>

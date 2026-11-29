@@ -23,6 +23,11 @@ except ImportError:
     from jdogo import context  # noqa: E402
     pkg_source = "repository"
 
+import jdogo as _jdogo  # noqa: E402
+
+# Say exactly which SDK ran, so an old installed version is never mistaken for this checkout.
+pkg_source += f" jdogo {_jdogo.__version__} ({os.path.dirname(_jdogo.__file__)})"
+
 TENANT = "demo-tenant"
 SESSION = "review-42"
 
