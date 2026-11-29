@@ -33,9 +33,9 @@ jobs:
           distribution: 'temurin'
           cache: maven
       - name: Build & Test Reactor
-        run: mvn clean verify -B
+        run: mvn clean install -B
       - name: Run 200-Case Fidelity Audit
-        run: mvn test -pl jdogo-playground -Dtest=Comparison200CasesTest
+        run: mvn test -pl jdogo-playground -am -Dtest=Comparison200CasesTest
 
   cross-sdk:
     name: Cross-SDK fuzzing, scripts and playground smoke test
