@@ -21,12 +21,12 @@ public class ConformanceCrossLanguageTest {
 
     @Test
     public void testCrossLanguageConformanceSuite() throws Exception {
-        File specFile = new File("../conformance_tests.json");
+        File specFile = new File("../spec/fixtures/conformance_tests.json");
         if (!specFile.exists()) {
-            specFile = new File("conformance_tests.json");
+            specFile = new File("spec/fixtures/conformance_tests.json");
         }
         if (!specFile.exists()) {
-            specFile = new File("../../conformance_tests.json");
+            specFile = new File("../../spec/fixtures/conformance_tests.json");
         }
         assertThat(specFile.exists()).isTrue();
 
@@ -50,8 +50,8 @@ public class ConformanceCrossLanguageTest {
     /** The shared wire vectors must match what the Java encoder writes today and decode back to their data. */
     @Test
     public void testJavaWireVectorsMatchEncoderAndDecode() throws Exception {
-        File f = new File("../conformance_wire_vectors.json");
-        if (!f.exists()) f = new File("conformance_wire_vectors.json");
+        File f = new File("../spec/fixtures/conformance_wire_vectors.json");
+        if (!f.exists()) f = new File("spec/fixtures/conformance_wire_vectors.json");
         assertThat(f.exists()).isTrue();
         List<Map<String, Object>> vectors = mapper.readValue(f, List.class);
         assertThat(vectors).hasSizeGreaterThanOrEqualTo(5);
@@ -75,7 +75,7 @@ public class ConformanceCrossLanguageTest {
     @Test
     @SuppressWarnings("unchecked")
     public void testEncodeVectorsMatchEncoder() throws Exception {
-        File f = new File("../conformance_encode_vectors.json");
+        File f = new File("../spec/fixtures/conformance_encode_vectors.json");
         if (Boolean.getBoolean("jdogo.regenEncodeVectors")) {
             mapper.writeValue(f, buildEncodeVectors());
         }
@@ -168,11 +168,11 @@ public class ConformanceCrossLanguageTest {
     @Test
     @SuppressWarnings("unchecked")
     public void testGroundingVectors() throws Exception {
-        File f = new File("../grounding_vectors.json");
+        File f = new File("../spec/fixtures/grounding_vectors.json");
         if (Boolean.getBoolean("jdogo.regenGroundingVectors")) {
             mapper.writerWithDefaultPrettyPrinter().writeValue(f, buildGroundingVectors());
         }
-        if (!f.exists()) f = new File("grounding_vectors.json");
+        if (!f.exists()) f = new File("spec/fixtures/grounding_vectors.json");
         assertThat(f.exists()).as("missing " + f + "; run with -Djdogo.regenGroundingVectors=true").isTrue();
         List<Map<String, Object>> vectors = mapper.readValue(f, List.class);
         assertThat(vectors).isNotEmpty();

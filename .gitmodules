@@ -1,0 +1,12 @@
+[submodule "spec"]
+	path = spec
+	url = https://github.com/khaledmos3ad/jdogo-spec.git
+	branch = main
+[submodule "sdk/python"]
+	path = sdk/python
+	url = https://github.com/khaledmos3ad/jdogo-python.git
+	branch = main
+[submodule "sdk/typescript"]
+	path = sdk/typescript
+	url = https://github.com/khaledmos3ad/jdogo-js.git
+	branch = main

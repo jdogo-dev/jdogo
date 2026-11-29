@@ -21,7 +21,7 @@ import jdogo  # noqa: E402
 from jdogo.legible import instruction_for  # noqa: E402
 from jdogo.optimizer import count_tokens, get_bpe_encoding  # noqa: E402
 
-OUT = os.path.join(ROOT, "optimizer_receipt_vectors.json")
+OUT = os.path.join(ROOT, "spec", "fixtures", "optimizer_receipt_vectors.json")
 NEAR = 0.15
 
 # Integers and short decimals only, so every SDK writes the same numbers.

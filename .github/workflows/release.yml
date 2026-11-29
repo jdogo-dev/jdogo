@@ -6,7 +6,7 @@ on:
       - 'v*.*.*'
   # A manual run builds, checks and attests everything but creates no GitHub release:
   # the files are kept as a workflow artifact. Registry publishing (PyPI, npm, Maven
-  # Central) is not automated yet; it needs the project's registry accounts.
+  # Central) is done by the Jenkins pipelines; the Python and npm packages release from their own repositories.
   workflow_dispatch:
     inputs:
       version:
@@ -26,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: recursive
       
       - name: Set up JDK 17
         uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
@@ -37,13 +39,11 @@ jobs:
       - name: Test and package Java reactor
         run: mvn -B clean verify
 
-      - name: Check the version matches every SDK
+      - name: Check the version matches the pom
         env:
           VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
         run: |
           V="${VERSION#v}"
-          grep -q "version = \"$V\"" sdk/python/pyproject.toml || { echo "pyproject.toml is not $V"; exit 1; }
-          grep -q "\"version\": \"$V\"" sdk/typescript/package.json || { echo "package.json is not $V"; exit 1; }
           test "$(mvn -q -B help:evaluate -Dexpression=project.version -DforceStdout)" = "$V" || { echo "pom.xml is not $V"; exit 1; }
 
       - name: Java SBOM and jars
@@ -52,36 +52,6 @@ jobs:
           mkdir -p release-assets
           cp target/jdogo-java-bom.json release-assets/
           cp jdogo-playground/target/jdogo-playground-[0-9]*[0-9].jar jdogo-cli/target/jdogo-cli-[0-9]*[0-9].jar release-assets/
-
-      - name: Set up Python
-        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
-        with:
-          python-version: '3.11'
-      
-      - name: Python wheel, sdist and SBOM
-        run: |
-          python -m pip install --upgrade build twine "cyclonedx-bom>=5,<6"
-          python -m build sdk/python --outdir sdk/python/dist
-          twine check sdk/python/dist/*
-          # The SBOM lists what installing the wheel brings in, from a venv holding only the wheel.
-          python -m venv /tmp/wheel-env
-          /tmp/wheel-env/bin/pip install --no-index sdk/python/dist/*.whl
-          cyclonedx-py environment /tmp/wheel-env/bin/python --output-format JSON --outfile release-assets/jdogo-python-bom.json
-          cp sdk/python/dist/* release-assets/
-
-      - name: Set up Node.js
-        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
-        with:
-          node-version: '20'
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: npm tarball and SBOM
-        run: |
-          npm ci --prefix sdk/typescript
-          npm run build --prefix sdk/typescript
-          (cd sdk/typescript && npm pack --pack-destination ../../release-assets)
-          # Runtime dependencies only; the tool runs from npx so it is not a project dependency.
-          (cd sdk/typescript && npx -y @cyclonedx/cyclonedx-npm@1 --omit dev --output-format JSON --output-file ../../release-assets/jdogo-typescript-bom.json)
 
       - name: Build the container image
         env:

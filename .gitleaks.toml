@@ -1,0 +1,14 @@
+title = "jdogo secret scanning policy"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Build output, dependencies, local research data and spec fixtures (test data, no credentials)"
+paths = [
+  '''(^|/)target/''',
+  '''(^|/)node_modules/''',
+  '''(^|/)\.idea/''',
+  '''^review/''',
+  '''(^|/)spec/fixtures/''',
+]

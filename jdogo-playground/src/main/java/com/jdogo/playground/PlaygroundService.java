@@ -303,8 +303,8 @@ public class PlaygroundService {
             try {
                 java.io.InputStream is = getClass().getResourceAsStream("/compute_vectors.json");
                 if (is == null) {
-                    java.io.File f = new java.io.File("compute_vectors.json");
-                    if (!f.exists()) f = new java.io.File("../compute_vectors.json");
+                    java.io.File f = new java.io.File("spec/fixtures/compute_vectors.json");
+                    if (!f.exists()) f = new java.io.File("../spec/fixtures/compute_vectors.json");
                     if (f.exists()) is = new java.io.FileInputStream(f);
                 }
                 if (is == null) {

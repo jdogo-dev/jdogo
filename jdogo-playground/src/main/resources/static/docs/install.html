@@ -89,7 +89,7 @@
 <p class="lead">One package per language. Python and TypeScript have no runtime dependencies.</p>
 
 <div class="callout">
-  <p><strong>Before the 2.1.0 release:</strong> the packages are not on PyPI, npm or Maven Central yet. Install from a clone of the repository as shown below.</p>
+  <p><strong>Before the 2.1.0 release:</strong> until the packages are on PyPI, npm and Maven Central, install them from GitHub: <code>pip install git+https://github.com/khaledmos3ad/jdogo-python</code>, <code>npm install github:khaledmos3ad/jdogo-js</code>, and build the Java modules from a clone as shown below.</p>
 </div>
 
 <div class="code"><pre tabindex="0">git clone https://github.com/khaledmos3ad/jdogo.git
@@ -97,12 +97,12 @@ cd jdogo</pre></div>
 
 <h2 id="python"><a class="anchor" href="#python" aria-hidden="true" tabindex="-1">#</a>Python</h2>
 <p>Needs Python 3.9 or newer. pandas is optional and only used by the DataFrame helpers.</p>
-<div class="code"><pre tabindex="0">pip install ./sdk/python
+<div class="code"><pre tabindex="0">pip install jdogo
 python -c "import jdogo; print(jdogo.__version__)"</pre></div>
 
 <h2 id="typescript-and-node"><a class="anchor" href="#typescript-and-node" aria-hidden="true" tabindex="-1">#</a>TypeScript and Node</h2>
 <p>Works in Node and in bundlers. Ships with type definitions.</p>
-<div class="code"><pre tabindex="0">npm install ./sdk/typescript</pre></div>
+<div class="code"><pre tabindex="0">npm install jdogo</pre></div>
 <div class="code"><pre tabindex="0">import { stringify, parse } from "jdogo";</pre></div>
 
 <h2 id="java"><a class="anchor" href="#java" aria-hidden="true" tabindex="-1">#</a>Java</h2>
