@@ -16,9 +16,9 @@ jobs:
         os: [ubuntu-latest, macos-latest]
         java: [17, 21]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Set up JDK ${{ matrix.java }}
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
@@ -35,9 +35,9 @@ jobs:
       matrix:
         python-version: ['3.9', '3.10', '3.11', '3.12']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install Dependencies
@@ -63,9 +63,9 @@ jobs:
       matrix:
         node-version: [18, 20, 22]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Set up Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@1e60f63dd83d8c40d231e3ff298b9840473ab49a # v4.2.0
         with:
           node-version: ${{ matrix.node-version }}
       - name: Install & Build
@@ -89,16 +89,16 @@ jobs:
     runs-on: ubuntu-latest
     needs: [java-build-test, typescript-sdk-test]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
         with:
           java-version: 17
           distribution: 'temurin'
           cache: maven
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@1e60f63dd83d8c40d231e3ff298b9840473ab49a # v4.2.0
         with:
           node-version: 20
       - name: Install Java modules and build the TypeScript SDK
@@ -125,6 +125,11 @@ jobs:
         run: python scripts/fuzz_malformed.py --count 3000 --seed 1
       - name: Fuzz context sync (snapshots, deltas, cross-language identity, tamper safety)
         run: python scripts/fuzz_context.py --count 500 --seed 1
+      - name: Run standalone demo showcases (data-exchange, ai-context, context-sync)
+        run: |
+          python3 examples/ai-context/run.py
+          ./examples/context-sync/run.sh
+          ./examples/data-exchange/run.sh
       - name: Playground smoke test
         run: |
           mvn -B -q -pl jdogo-playground package -DskipTests
@@ -134,3 +139,25 @@ jobs:
           python scripts/studio_smoke_test.py --url http://localhost:8095
           # Accessibility (axe-core, light and dark), every playground tool end to end, page-weight budgets
           python scripts/qa_site.py all --url http://localhost:8095
+
+  install-test:
+    name: Clean Install & Artifact Smoke (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    needs: [cross-sdk]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: python
+            container: python:3.12-slim
+          - target: node
+            container: node:20-slim
+          - target: java
+            container: eclipse-temurin:17-jdk-jammy
+    container: ${{ matrix.container }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run clean install smoke test
+        run: |
+          bash scripts/install_smoke_test.sh ${{ matrix.target }}
+

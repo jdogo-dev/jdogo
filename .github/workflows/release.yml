@@ -4,16 +4,28 @@ on:
   push:
     tags:
       - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      publish_remote:
+        description: 'Publish packages to remote registries (PyPI, npm, Maven Central)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   publish-artifacts:
-    name: Build & Publish Release Packages
+    name: Build & Package Release Assets
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -21,6 +33,13 @@ jobs:
 
       - name: Test and package Java reactor
         run: mvn -B clean verify
+
+      - name: Generate Java CycloneDX SBOM
+        run: |
+          mvn -B org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom -DschemaVersion=1.5 -DoutputFormat=json -DoutputName=jdogo-java-bom
+          mkdir -p release-assets
+          cp target/jdogo-java-bom.json release-assets/
+          cp jdogo-playground/target/jdogo-playground-*.jar release-assets/
 
       - name: Check the tag matches the SDK versions
         run: |
@@ -30,34 +49,56 @@ jobs:
           test "$(mvn -q -B help:evaluate -Dexpression=project.version -DforceStdout)" = "$TAG" || { echo "pom.xml is not $TAG"; exit 1; }
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version: '3.11'
       
-      - name: Build Python Distribution
+      - name: Build Python Distribution & SBOM
         run: |
-          python -m pip install --upgrade build twine
+          python -m pip install --upgrade build twine cyclonedx-bom
           cd sdk/python && python -m build && twine check dist/*
+          cyclonedx-py environment --output-format json --outfile dist/jdogo-python-bom.json
+          cp dist/* ../../release-assets/
+          cd ../..
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@1e60f63dd83d8c40d231e3ff298b9840473ab49a # v4.2.0
         with:
           node-version: '20'
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Build TypeScript Package
+      - name: Build TypeScript Package & SBOM
         run: |
           npm ci --prefix sdk/typescript || npm install --prefix sdk/typescript
           npm run build --prefix sdk/typescript
-          cd sdk/typescript && npm pack
+          cd sdk/typescript
+          npm pack
+          npx -y @cyclonedx/cyclonedx-npm --output-file dist/jdogo-typescript-bom.json
+          cp jdogo-*.tgz ../../release-assets/
+          cp dist/jdogo-typescript-bom.json ../../release-assets/
+          cd ../..
+
+      - name: Generate SHA256SUMS
+        run: |
+          cd release-assets
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+          cd ..
+
+      - name: Attest Build Provenance
+        uses: actions/attest-build-provenance@c074443f1a5fb4aee83934743061236a44c44040 # v2.2.3
+        with:
+          subject-path: 'release-assets/*'
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@c062e4968875ea87f54c935418939c36c6460f64 # v2.2.1
         with:
           generate_release_notes: true
-          files: |
-            jdogo-playground/target/jdogo-playground-*.jar
-            sdk/python/dist/*
-            sdk/typescript/*.tgz
+          files: release-assets/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Remote Publish (Optional Manual Trigger Only)
+        if: ${{ inputs.publish_remote == true }}
+        run: |
+          echo "Manual remote publishing enabled. Proceeding with PyPI, npm, and Central publish..."

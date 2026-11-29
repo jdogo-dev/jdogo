@@ -2,6 +2,11 @@
 <!-- description: Keep agent and service state in sync by sending only what changed: versioned snapshots, deltas, signed envelopes, server-sent events and Redis or SQL stores. -->
 <h1>Context sync</h1>
 <p class="lead">Long agent sessions resend the same state on every turn. Send it once as a snapshot, then only what changed as a delta. Versions are checked, snapshots carry a hash, envelopes are signed, and Java, Python and TypeScript write the same bytes.</p>
+
+<div class="callout">
+  <p><strong>Experimental:</strong> Context sync is marked experimental in JDogo 2.1. Wire format, delta layout and session synchronization APIs are subject to stabilization in 2.2.</p>
+</div>
+
 <p>In Python <code>jdogo.context</code>, in TypeScript <code>context</code> from <code>"jdogo"</code>, in Java <code>jdogo-context-core</code> plus the store modules. Agents get the same operations through the <a href="/docs/mcp">MCP server</a> tools <code>jdogo_diff</code> and <code>jdogo_patch</code>. Shared vectors in <code>context_vectors.json</code> check all three languages byte for byte on every build.</p>
 
 <h2>Snapshot, diff, apply</h2>
