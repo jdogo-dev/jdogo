@@ -88,6 +88,35 @@ Columns:
 </codetabs>
 <p>The full query language is on <a href="/docs/compute">Compute expressions</a>.</p>
 
+<h2>Is JDogo worth it for this data?</h2>
+<p>A model needs a short instruction to read JDogo, so for a row or two plain JSON can be cheaper. <code>optimize()</code> measures both and returns the cheaper text, together with a receipt that shows the numbers behind the choice:</p>
+<codetabs>
+<tab name="Python">
+import jdogo
+
+text, receipt = jdogo.optimize(rows)
+print(receipt["chosen"], receipt["reason"], receipt["savedTokens"])
+</tab>
+<tab name="TypeScript">
+import { optimize } from "jdogo";
+
+const { text, receipt } = optimize(rows);
+console.log(receipt.chosen, receipt.reason, receipt.savedTokens);
+</tab>
+<tab name="Java">
+OptimizedPayload result = JDogoOptimizer.create().optimize(rows);
+String text = result.content();
+Map&lt;String, Object&gt; receipt = result.receipt();
+</tab>
+</codetabs>
+<ul>
+  <li><strong>Net, not gross.</strong> JDogo is charged its text plus the instruction for the features it uses, and is chosen only when that total is smaller than JSON. <code>savedTokens</code> is the saving after the instruction.</li>
+  <li><strong>Never lossy.</strong> A format is only offered if decoding it gives back the data. The result is JDogo or compact JSON, and every JDogo reader accepts both.</li>
+  <li><strong>Reasons</strong> are the same in all three SDKs: <code>fewest tokens</code>, <code>instruction costs more than it saves</code>, <code>json has fewer tokens</code>, or <code>no other format round-trips</code>.</li>
+  <li><strong>Tokens</strong> are measured with o200k (or cl100k for GPT-4) in Java and in Python with <code>tiktoken</code> installed; the receipt's <code>tokenizer</code> field says which. TypeScript estimates them (within about 15%) unless you pass <code>{ countTokens }</code>.</li>
+  <li>The playground's Encode tool shows the same calculation for the text it produces.</li>
+</ul>
+
 <h2>Tool results and agents</h2>
 <p>Return tool output as JDogo to keep agent context small:</p>
 <codetabs>

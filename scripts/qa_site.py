@@ -36,7 +36,8 @@ QA = os.path.join(ROOT, "review", "qa")
 AXE_URL = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js"
 AXE_SHA256 = "b511cd9dec01c76f4b2ad1723b66b6db37d4c2eb4ed199076e1829d9ee7b75e3"
 PAGES = ["/", "/playground", "/benchmarks", "/docs/", "/docs/quickstart", "/docs/format", "/docs/ai", "/docs/mcp",
-         "/docs/grounded-compute", "/docs/use-analytics", "/docs/api", "/nope-404"]
+         "/docs/grounded-compute", "/docs/use-analytics", "/docs/api", "/nope-404",
+         "/playground#encode&s=case:t_flat_100"]  # the Encode result, with its "Why this format" panel
 # Gzipped bytes a first visit needs before the page is usable (HTML, CSS, scripts, the preloaded font, its data)
 BUDGET = {"/": 150_000, "/docs/format": 150_000, "/playground": 200_000, "/benchmarks": 260_000}
 RUNTIME_DATA = {"/": ["/studio/summary.json"], "/benchmarks": ["/studio/evidence.json"],
@@ -92,7 +93,8 @@ HARNESS = r"""<!doctype html><meta charset="utf-8"><title>qa</title>
         const outEl = pane.querySelector('.out');
         const done = await until(() => !pane.classList.contains('loading') && outEl && !outEl.querySelector('.skel'), t === 'tests' ? 90000 : 30000);
         const err = outEl?.querySelector('.err-box')?.innerText || null;
-        out.tools[t] = { done, error: err, text: (outEl?.innerText || '').replace(/\s+/g, ' ').slice(0, 90) };
+        out.tools[t] = { done, error: err, text: (outEl?.innerText || '').replace(/\s+/g, ' ').slice(0, 90),
+          why: t === 'encode' ? (outEl?.querySelector('.why h3')?.innerText || null) : undefined };
       }
     }
   } catch (e) { out.harnessError = String(e && e.stack || e); }
@@ -232,6 +234,11 @@ def e2e(base):
         ok = r["done"] and (r["error"] is None or (tool in expected_error and expected_error[tool] in r["error"]))
         fails += not ok
         print(f"{'PASS' if ok else 'FAIL'}  e2e {tool:8} {r['error'] or r['text']}")
+        if tool == "encode":
+            # The "Why this format" panel must explain the cost of the text shown
+            ok = bool(r.get("why"))
+            fails += not ok
+            print(f"{'PASS' if ok else 'FAIL'}  e2e encode panel: {r.get('why') or 'missing'}")
     return 1 if fails else 0
 
 

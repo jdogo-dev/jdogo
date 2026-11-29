@@ -73,6 +73,12 @@
             <artifactId>spring-boot-autoconfigure</artifactId>
             <version>3.3.1</version>
         </dependency>
+        <!-- A real Spring Boot web app for examples/data-exchange (embedded Tomcat) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <version>3.3.1</version>
+        </dependency>
         <dependency>
             <groupId>com.jdogo</groupId>
             <artifactId>jdogo-json</artifactId>

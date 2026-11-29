@@ -151,13 +151,32 @@ Columns:
 <div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="ai-t3-python" id="ai-t3-python-tab">Python</button><button role="tab" aria-selected="false" aria-controls="ai-t3-typescript" id="ai-t3-typescript-tab">TypeScript</button><button role="tab" aria-selected="false" aria-controls="ai-t3-java" id="ai-t3-java-tab">Java</button></div><div role="tabpanel" id="ai-t3-python" aria-labelledby="ai-t3-python-tab"><div class="code"><pre tabindex="0">ask(question, data, llm=call_model, allow_group_by=True)</pre></div></div><div role="tabpanel" id="ai-t3-typescript" aria-labelledby="ai-t3-typescript-tab" hidden><div class="code"><pre tabindex="0">await ask(question, data, callModel, { allowGroupBy: true })</pre></div></div><div role="tabpanel" id="ai-t3-java" aria-labelledby="ai-t3-java-tab" hidden><div class="code"><pre tabindex="0">JDogoAI.ask(question, data, llm, true, true)   // fallbackEnabled, allowGroupBy</pre></div></div></div>
 <p>The full query language is on <a href="/docs/compute">Compute expressions</a>.</p>
 
+<h2 id="is-jdogo-worth-it-for-this-data"><a class="anchor" href="#is-jdogo-worth-it-for-this-data" aria-hidden="true" tabindex="-1">#</a>Is JDogo worth it for this data?</h2>
+<p>A model needs a short instruction to read JDogo, so for a row or two plain JSON can be cheaper. <code>optimize()</code> measures both and returns the cheaper text, together with a receipt that shows the numbers behind the choice:</p>
+<div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="ai-t4-python" id="ai-t4-python-tab">Python</button><button role="tab" aria-selected="false" aria-controls="ai-t4-typescript" id="ai-t4-typescript-tab">TypeScript</button><button role="tab" aria-selected="false" aria-controls="ai-t4-java" id="ai-t4-java-tab">Java</button></div><div role="tabpanel" id="ai-t4-python" aria-labelledby="ai-t4-python-tab"><div class="code"><pre tabindex="0">import jdogo
+
+text, receipt = jdogo.optimize(rows)
+print(receipt["chosen"], receipt["reason"], receipt["savedTokens"])</pre></div></div><div role="tabpanel" id="ai-t4-typescript" aria-labelledby="ai-t4-typescript-tab" hidden><div class="code"><pre tabindex="0">import { optimize } from "jdogo";
+
+const { text, receipt } = optimize(rows);
+console.log(receipt.chosen, receipt.reason, receipt.savedTokens);</pre></div></div><div role="tabpanel" id="ai-t4-java" aria-labelledby="ai-t4-java-tab" hidden><div class="code"><pre tabindex="0">OptimizedPayload result = JDogoOptimizer.create().optimize(rows);
+String text = result.content();
+Map&amp;lt;String, Object&amp;gt; receipt = result.receipt();</pre></div></div></div>
+<ul>
+  <li><strong>Net, not gross.</strong> JDogo is charged its text plus the instruction for the features it uses, and is chosen only when that total is smaller than JSON. <code>savedTokens</code> is the saving after the instruction.</li>
+  <li><strong>Never lossy.</strong> A format is only offered if decoding it gives back the data. The result is JDogo or compact JSON, and every JDogo reader accepts both.</li>
+  <li><strong>Reasons</strong> are the same in all three SDKs: <code>fewest tokens</code>, <code>instruction costs more than it saves</code>, <code>json has fewer tokens</code>, or <code>no other format round-trips</code>.</li>
+  <li><strong>Tokens</strong> are measured with o200k (or cl100k for GPT-4) in Java and in Python with <code>tiktoken</code> installed; the receipt's <code>tokenizer</code> field says which. TypeScript estimates them (within about 15%) unless you pass <code>{ countTokens }</code>.</li>
+  <li>The playground's Encode tool shows the same calculation for the text it produces.</li>
+</ul>
+
 <h2 id="tool-results-and-agents"><a class="anchor" href="#tool-results-and-agents" aria-hidden="true" tabindex="-1">#</a>Tool results and agents</h2>
 <p>Return tool output as JDogo to keep agent context small:</p>
-<div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="ai-t4-python" id="ai-t4-python-tab">Python</button><button role="tab" aria-selected="false" aria-controls="ai-t4-typescript" id="ai-t4-typescript-tab">TypeScript</button></div><div role="tabpanel" id="ai-t4-python" aria-labelledby="ai-t4-python-tab"><div class="code"><pre tabindex="0">from jdogo import jdogo_tool
+<div class="tabbed" data-tabs><div class="tabs" role="tablist" aria-label="Language"><button role="tab" aria-selected="true" aria-controls="ai-t5-python" id="ai-t5-python-tab">Python</button><button role="tab" aria-selected="false" aria-controls="ai-t5-typescript" id="ai-t5-typescript-tab">TypeScript</button></div><div role="tabpanel" id="ai-t5-python" aria-labelledby="ai-t5-python-tab"><div class="code"><pre tabindex="0">from jdogo import jdogo_tool
 
 @jdogo_tool
 def list_orders(customer_id: str):
-    return db.orders(customer_id)   # returned to the model as JDogo</pre></div></div><div role="tabpanel" id="ai-t4-typescript" aria-labelledby="ai-t4-typescript-tab" hidden><div class="code"><pre tabindex="0">import { createJDogoTool } from "jdogo";
+    return db.orders(customer_id)   # returned to the model as JDogo</pre></div></div><div role="tabpanel" id="ai-t5-typescript" aria-labelledby="ai-t5-typescript-tab" hidden><div class="code"><pre tabindex="0">import { createJDogoTool } from "jdogo";
 
 export const listOrders = createJDogoTool({
   name: "listOrders",
@@ -168,7 +187,7 @@ export const listOrders = createJDogoTool({
 <p>For local models, <code>jdogo gbnf</code> writes a llama.cpp grammar that forces output into valid JDogo rows.</p>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/modes"><span>Previous</span>Choosing a mode</a><a class="next" href="/docs/compute"><span>Next</span>Compute expressions</a></nav>
     </article>
-    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-prompt-builder">The prompt builder</a></li><li><a href="#ask-the-model-writes-the-query-you-compute-the-answer">ask(): the model writes the query, you compute the answer</a></li><li><a href="#measured-results">Measured results</a></li><li><a href="#group-by-rankings-and-percentages">Group-by, rankings and percentages</a></li><li><a href="#tool-results-and-agents">Tool results and agents</a></li></ul></nav>
+    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-prompt-builder">The prompt builder</a></li><li><a href="#ask-the-model-writes-the-query-you-compute-the-answer">ask(): the model writes the query, you compute the answer</a></li><li><a href="#measured-results">Measured results</a></li><li><a href="#group-by-rankings-and-percentages">Group-by, rankings and percentages</a></li><li><a href="#is-jdogo-worth-it-for-this-data">Is JDogo worth it for this data?</a></li><li><a href="#tool-results-and-agents">Tool results and agents</a></li></ul></nav>
   </div>
   <footer class="footer slim">
     <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/khaledmos3ad/jdogo/tree/master/docs/site/ai.html">Edit this page</a>.</p></div>

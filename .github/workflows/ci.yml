@@ -46,6 +46,10 @@ jobs:
           pip install -e sdk/python
       - name: Run Python SDK Tests
         run: PYTHONPATH=sdk/python:sdk/python/tests python -m unittest discover -s sdk/python/tests
+      - name: Optimizer receipts with measured tokens (tiktoken)
+        run: |
+          pip install tiktoken
+          PYTHONPATH=sdk/python:sdk/python/tests python -m unittest discover -s sdk/python/tests -p "test_optimizer_receipt.py"
       - name: Test Python CLI
         run: |
           jdogo --version
@@ -65,12 +69,12 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Set up Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@1e60f63dd83d8c40d231e3ff298b9840473ab49a # v4.2.0
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
         with:
           node-version: ${{ matrix.node-version }}
       - name: Install & Build
         run: |
-          npm ci --prefix sdk/typescript || npm install --prefix sdk/typescript
+          npm ci --prefix sdk/typescript
           npm run build --prefix sdk/typescript
       - name: Run Tests
         run: npm test --prefix sdk/typescript
@@ -98,16 +102,22 @@ jobs:
       - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@1e60f63dd83d8c40d231e3ff298b9840473ab49a # v4.2.0
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
         with:
           node-version: 20
       - name: Install Java modules and build the TypeScript SDK
         run: |
           mvn -B -q install -DskipTests
-          npm ci --prefix sdk/typescript || npm install --prefix sdk/typescript
+          npm ci --prefix sdk/typescript
           npm run build --prefix sdk/typescript
       - name: Script tests
         run: python -m unittest discover -s scripts/tests
+      - name: Optimizer vectors match what the SDK measures
+        run: |
+          pip install tiktoken
+          python scripts/build_optimizer_vectors.py --check
+      - name: Every pinned action points to its tag's commit
+        run: python scripts/check_action_pins.py
       - name: Docs pages match their sources
         run: python scripts/build_docs_site.py --check
       - name: Docs code samples call APIs that exist
@@ -140,10 +150,37 @@ jobs:
           # Accessibility (axe-core, light and dark), every playground tool end to end, page-weight budgets
           python scripts/qa_site.py all --url http://localhost:8095
 
-  install-test:
-    name: Clean Install & Artifact Smoke (${{ matrix.target }})
+  package:
+    name: Build release artifacts
     runs-on: ubuntu-latest
-    needs: [cross-sdk]
+    needs: [java-build-test, python-sdk-test, typescript-sdk-test]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-java@3a4f6e1af504cf6a31855fa899c6aa5355ba6c12 # v4.7.0
+        with:
+          java-version: 17
+          distribution: 'temurin'
+          cache: maven
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        with:
+          node-version: 20
+      - name: Build the wheel, npm tarball and CLI jar
+        run: |
+          mvn -B -q install -DskipTests
+          bash scripts/install_smoke_test.sh build release-artifacts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-artifacts
+          path: release-artifacts/
+          retention-days: 7
+
+  install-test:
+    name: Install from artifacts only (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    needs: [package]
     strategy:
       fail-fast: false
       matrix:
@@ -153,11 +190,17 @@ jobs:
           - target: node
             container: node:20-slim
           - target: java
-            container: eclipse-temurin:17-jdk-jammy
+            container: eclipse-temurin:17-jre-jammy
     container: ${{ matrix.container }}
     steps:
+      # Only the script comes from the repository; the package under test comes from the artifact.
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Run clean install smoke test
-        run: |
-          bash scripts/install_smoke_test.sh ${{ matrix.target }}
-
+        with:
+          sparse-checkout: scripts/install_smoke_test.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-artifacts
+          path: release-artifacts
+      - name: Install and use the ${{ matrix.target }} artifact
+        run: bash scripts/install_smoke_test.sh ${{ matrix.target }} release-artifacts

@@ -68,6 +68,7 @@ Add that command to Claude Desktop, Cursor or any MCP client to give agents eigh
 Also in all three languages:
 
 - **Grounded compute**: `ask()` answers counts and totals by running an expression locally, returns the rows it used (`row_refs`) and a `check` from a second, independent evaluator.
+- **`optimize()`**: sends JDogo or JSON, whichever costs fewer tokens once the instruction a model needs is counted, never a lossy format, and returns a receipt with the measurements.
 - **Context sync (experimental)**: versioned snapshots and deltas of agent state, with a state hash and optional HMAC-SHA256 signatures; every SDK writes the same bytes.
 - **Tool results for the OpenAI and Anthropic SDKs** (Python and TypeScript): `providers` runs a model's tool calls and returns the exact SDK messages, with results as JDogo.
 
@@ -83,6 +84,8 @@ java -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8090
 - `/playground`: paste JSON, CSV or JDogo, compare ten formats, see each column's cost linked cell by cell (Explain), encode, decode, try `ask()`, run queries, build prompts, diff, estimate cost, generate llama.cpp grammars
 - `/docs/`: install, quick start, format guide, modes, AI and `ask()`, compute expressions, streaming, CLI, API reference, integrations, security, migration
 - `/benchmarks`: every case and format, and how each was measured
+
+Runnable demos are in `examples/`: a Spring Boot service and a Python client exchanging orders as JDogo (`data-exchange`), one tool response measured and answered with `ask()` (`ai-context`), and a Python and a TypeScript agent syncing one session through signed deltas (`context-sync`).
 
 Docs sources live in `docs/site/`; rebuild the pages with `python3 scripts/build_docs_site.py`. Deployment: `docs/site/playground.html` and `docker compose up --build`.
 

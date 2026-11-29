@@ -1,82 +1,52 @@
 #!/usr/bin/env node
 /**
- * TypeScript / Node.js Agent in Context Sync Demo:
- * Receives signed snapshot and delta envelopes from Python Agent,
- * verifies HMAC signatures, applies deltas, and asserts identical state.
+ * TypeScript agent in the context sync demo.
+ *
+ *   agent_ts.js <dir>   verify and apply the Python agent's snapshot and delta, show that a
+ *                       tampered copy is rejected, then write this agent's own signed delta
+ *
+ * Envelopes are signed with HMAC-SHA256 using the key in JDOGO_SYNC_KEY, shared out of band.
  */
+const fs = require("fs");
+const path = require("path");
+const { context } = require(path.resolve(__dirname, "../../sdk/typescript/dist/index.js"));
 
-const fs = require('fs');
-const path = require('path');
+const key = process.env.JDOGO_SYNC_KEY;
+if (!key) {
+  console.error("set JDOGO_SYNC_KEY to the key both agents share (run.sh does this)");
+  process.exit(1);
+}
+const dir = process.argv[2];
 
-// Ensure local TypeScript SDK is loaded
-const repoRoot = path.resolve(__dirname, '../..');
-const { context } = require(path.join(repoRoot, 'sdk/typescript/dist/index.js'));
-
-function main() {
-  const input = fs.readFileSync(0, 'utf-8');
-  if (!input.trim()) {
-    console.error('No input received from stdin');
+function readVerified(name) {
+  const env = context.decodeEnvelope(fs.readFileSync(path.join(dir, name), "utf8"));
+  if (!context.verifySignature(env, key)) {
+    console.error(`${name}: signature check failed, refusing it`);
     process.exit(1);
   }
-
-  const payload = JSON.parse(input);
-  const secret = payload.secret;
-
-  console.log('======================================================================');
-  console.log('  JDOGO CONTEXT SYNC SHOWCASE: Python Agent <-> TypeScript Agent');
-  console.log('======================================================================\n');
-
-  let currentSnapshot = null;
-
-  for (const envItem of payload.envelopes) {
-    const env = context.decodeEnvelope(envItem.wire);
-
-    // 1. Verify HMAC Signature
-    const verified = context.verifySignature(env, secret);
-    if (!verified) {
-      console.error(`Signature verification failed for envelope from ${envItem.sender}!`);
-      process.exit(1);
-    }
-
-    if (envItem.type === 'snapshot') {
-      currentSnapshot = context.snapshotFromWire(env.payload);
-      console.log(`[Python -> TS] Received Snapshot v${currentSnapshot.version} from ${env.issuerId}`);
-      console.log(`               Tenant: "${env.tenantId}", Session: "${env.contextId}"`);
-      console.log(`               State Hash: ${currentSnapshot.stateHash.slice(0, 16)}...`);
-      console.log(`               Verified HMAC: VALID\n`);
-    } else if (envItem.type === 'delta') {
-      const delta = context.deltaFromWire(env.payload);
-      console.log(`[Python -> TS] Received Delta v${delta.baseVersion} -> v${delta.targetVersion} from ${env.issuerId}`);
-      console.log(`               Mutations count: ${delta.mutations.length}`);
-      for (const m of delta.mutations) {
-        console.log(`                 • ${m.op.toUpperCase()} ${m.path}`);
-      }
-
-      // 2. Apply Delta
-      currentSnapshot = context.apply(currentSnapshot, delta);
-      console.log(`               Applied state successfully (new version: v${currentSnapshot.version})`);
-      console.log(`               Verified HMAC: VALID\n`);
-    }
-  }
-
-  // 3. Verify final state equality with Python agent
-  const finalState = currentSnapshot.state;
-  const expected = payload.expected_final_state;
-
-  const equal = JSON.stringify(finalState) === JSON.stringify(expected);
-  if (!equal) {
-    console.error('Final state mismatch between Python and TypeScript!');
-    console.error('Expected:', expected);
-    console.error('Actual:', finalState);
-    process.exit(1);
-  }
-
-  console.log('----------------------------------------------------------------------');
-  console.log('Final Synchronized State (TypeScript Agent):');
-  console.log(JSON.stringify(finalState, null, 2));
-  console.log('----------------------------------------------------------------------');
-  console.log('✓ Multi-agent state synchronization: 100% MATCH across Python & TypeScript');
-  console.log('======================================================================\n');
+  return env;
 }
 
-main();
+let snap = context.snapshotFromWire(readVerified("1_snapshot.env").payload);
+console.log(`[ts] verified snapshot v${snap.version} from python-agent`);
+
+const deltaText = fs.readFileSync(path.join(dir, "2_delta.env"), "utf8");
+const delta = context.deltaFromWire(readVerified("2_delta.env").payload);
+snap = context.apply(snap, delta);
+console.log(`[ts] verified and applied delta to v${snap.version}`);
+
+// Someone edits the delta in transit: the signature no longer matches, so it is refused.
+const tampered = context.decodeEnvelope(deltaText.replace("lint passed", "lint skipped"));
+if (tampered.payload === context.decodeEnvelope(deltaText).payload) throw new Error("tamper step changed nothing");
+if (context.verifySignature(tampered, key)) throw new Error("a tampered delta passed the signature check");
+console.log("[ts] a tampered copy of the delta is rejected (signature mismatch)");
+
+// This agent's own change, signed and sent back.
+const next = { ...snap.state, step: 3, agent: "test-runner", completed: ["lint", "unit_test"], summary: "tests passed" };
+const mine = context.diff(snap, next);
+fs.writeFileSync(path.join(dir, "3_delta.env"), context.encodeEnvelope(mine, "ts-agent", key));
+snap = context.apply(snap, mine);
+fs.writeFileSync(path.join(dir, "ts_state.json"),
+  JSON.stringify({ version: snap.version, stateHash: snap.stateHash, state: snap.state }));
+console.log(`[ts] wrote delta v${mine.baseVersion} -> v${mine.targetVersion}: `
+  + mine.mutations.map((m) => `${m.op} ${m.path}`).join(", "));
