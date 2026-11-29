@@ -5,6 +5,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### MCP optimisation proxy (2026-11-29)
+- **Transparent MCP tool result proxy (`jdogo mcp proxy -- <cmd...>`)**. Intercepts stdio JSON-RPC messages between an MCP client and any third-party MCP server.
+  - Relays requests and server notifications untouched byte for byte.
+  - Rewrites model-facing text blocks in `tools/call` results into JDogo only when JDogo tokens plus instruction tokens (`instructionFor`) cost fewer tokens than the original JSON, verified lossless by decode before sending.
+  - Leaves `structuredContent`, error responses, `isError: true` results, excluded tools (`--exclude`), and small texts (`--min-chars`, default 400) untouched byte for byte.
+  - Adds per-block token accounting under `_meta.jdogo` (`jsonTokens`, `jdogoTokens`, `instructionTokens`, `savedTokens`, `tokenizer`).
+  - Measures savings with `--dry-run` and prints summary tables with `--report`: on test runs (`scripts/measure_mcp_proxy.py`), saved 46.5% on decoding tables (2,098 JSON tokens down to 1,123 JDogo+instruction tokens) and 38.5% across generic tool call arrays (3,381 JSON tokens down to 2,079).
+
 ### RC1 tasks 5 to 7, reviewed and corrected (2026-11-29)
 - **Optimisation receipts (`optimize()` in all three SDKs, the playground's "Why this format").** The first version could return text with columns missing: it compared against a hand-written TOON encoder that kept only the first row's keys, and Java's `strictLossless` was never checked. It also chose JDogo when the 41-token instruction cost more than JDogo saved, and sent small payloads to JSON by a rule it never measured. Now:
   - JDogo is charged its text plus the instruction for the features it uses (`instructionFor`), and is chosen only when that total is smaller than JSON. `savedTokens` is the saving after the instruction.

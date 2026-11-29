@@ -142,6 +142,42 @@
 </ol>
 <p>That is the <code>ask()</code> flow, run by the agent. In recorded runs, models that wrote queries got 150 of 150 counting questions right; reading the rows, the same models got 74.</p>
 
+<h2 id="proxy-any-mcp-server"><a class="anchor" href="#proxy-any-mcp-server" aria-hidden="true" tabindex="-1">#</a>Proxy any MCP server</h2>
+<p>You can optimize tool responses from any third-party MCP server without modifying it. The proxy sits between an MCP client and any stdio MCP server, runs the target server as a child process, and relays messages both ways. It rewrites only the model-facing text of large JSON tool results into JDogo when it strictly saves tokens.</p>
+
+<div class="code"><pre tabindex="0">java -jar jdogo-cli-2.1.0.jar mcp proxy [options] -- &amp;lt;server-command&amp;gt; [args...]</pre></div>
+
+<p>To use it in Claude Desktop, point the client at the proxy command:</p>
+
+<div class="code"><pre tabindex="0">{
+  "mcpServers": {
+    "filesystem": {
+      "command": "java",
+      "args": [
+        "-jar", "/path/to/jdogo-cli-2.1.0.jar",
+        "mcp", "proxy",
+        "--",
+        "npx", "-y", "@modelcontextprotocol/server-filesystem", "/workspace"
+      ]
+    }
+  }
+}</pre></div>
+
+<p>What is and is not changed:</p>
+<ul>
+  <li><strong>Unchanged byte for byte:</strong> <code>structuredContent</code> and <code>_meta</code> fields already present are never touched. Tool results with <code>isError: true</code> and error responses pass through untouched. Non-JSON text and responses to methods other than <code>tools/call</code> are never modified.</li>
+  <li><strong>The net-cost rule:</strong> A block is rewritten only when JDogo tokens plus the instruction tokens (<code>instructionFor</code>) are strictly fewer than the original JSON tokens. When rewritten, the text decodes back to the exact input data, and token counts are recorded in per-block <code>_meta.jdogo</code>.</li>
+</ul>
+
+<p>Options for measuring and tuning:</p>
+<ul>
+  <li><code>--dry-run</code>: Measures and reports savings without altering any outgoing messages.</li>
+  <li><code>--report</code>: On exit, prints an intercepted token savings summary table to stderr. In test runs measured by <code>scripts/measure_mcp_proxy.py</code>, the proxy saved 46.5% on decoding tables and 38.5% across generic records.</li>
+  <li><code>--exclude a,b</code>: Tool names that are never rewritten.</li>
+  <li><code>--min-chars N</code>: Smallest JSON text to consider (default: 400).</li>
+  <li><code>--encoding o200k_base|cl100k_base</code>: Target tokenizer encoding (default: o200k_base).</li>
+</ul>
+
 <h2 id="in-your-own-mcp-server"><a class="anchor" href="#in-your-own-mcp-server" aria-hidden="true" tabindex="-1">#</a>In your own MCP server</h2>
 <p>Already run a Java MCP server? Compact any tool result before returning it:</p>
 <div class="code"><pre tabindex="0">var optimizer = new McpToolOptimizer();      // or new McpToolOptimizer(JDogoOptimizer.builder().build(), true)
@@ -150,7 +186,7 @@ McpToolResponse res = optimizer.optimize(products, Map.of("tool", "search_produc
 <p>In Python and TypeScript, wrap tool functions with <code>@jdogo_tool</code> or <code>createJDogoTool</code>; see <a href="/docs/integrations#agents-and-tools">Integrations</a>.</p>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/grounded-compute"><span>Previous</span>Grounded compute</a><a class="next" href="/docs/streaming"><span>Next</span>Streaming</a></nav>
     </article>
-    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#set-it-up">Set it up</a></li><li><a href="#the-tools">The tools</a></li><li><a href="#structured-results-and-protocol-versions">Structured results and protocol versions</a></li><li><a href="#the-pattern-that-pays-most">The pattern that pays most</a></li><li><a href="#in-your-own-mcp-server">In your own MCP server</a></li></ul></nav>
+    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#set-it-up">Set it up</a></li><li><a href="#the-tools">The tools</a></li><li><a href="#structured-results-and-protocol-versions">Structured results and protocol versions</a></li><li><a href="#the-pattern-that-pays-most">The pattern that pays most</a></li><li><a href="#proxy-any-mcp-server">Proxy any MCP server</a></li><li><a href="#in-your-own-mcp-server">In your own MCP server</a></li></ul></nav>
   </div>
   <footer class="footer slim">
     <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/khaledmos3ad/jdogo/tree/master/docs/site/mcp.html">Edit this page</a>.</p></div>
