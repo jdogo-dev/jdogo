@@ -133,8 +133,11 @@ def same(a, b):
 
 def java_classpath(work):
     cp_file = os.path.join(work, "cp.txt")
-    subprocess.run(["mvn", "-q", "-o", "-pl", "jdogo-playground", "dependency:build-classpath",
-                    f"-Dmdep.outputFile={cp_file}"], cwd=ROOT, check=True, capture_output=True)
+    res = subprocess.run(["mvn", "-q", "-o", "-pl", "jdogo-playground", "dependency:build-classpath",
+                          f"-Dmdep.outputFile={cp_file}"], cwd=ROOT, capture_output=True)
+    if res.returncode != 0:
+        subprocess.run(["mvn", "-q", "-pl", "jdogo-playground", "dependency:build-classpath",
+                        f"-Dmdep.outputFile={cp_file}"], cwd=ROOT, check=True)
     with open(cp_file) as f:
         cp = f.read().strip()
     classes = os.path.join(work, "classes")
