@@ -140,7 +140,9 @@ def main():
     for path in ("/", "/playground", "/benchmarks", "/docs/format"):
         with urllib.request.urlopen(base + path, timeout=10) as resp:
             page = resp.read().decode("utf-8")
-        ext = re.findall(r'(?:src|href)="(https?://[^"]+)"', page)
+        # rel="canonical" names this page's own public URL; it loads nothing
+        loads = re.sub(r'<link rel="canonical"[^>]*>', "", page)
+        ext = re.findall(r'(?:src|href)="(https?://[^"]+)"', loads)
         ext = [u for u in ext if "github.com" not in u]
         check(not ext, f"No third-party resources on {path}" + (f": {ext[:2]}" if ext else ""))
 
