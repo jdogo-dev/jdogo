@@ -70,12 +70,11 @@ label.inline { display: inline-flex; align-items: center; gap: 8px; font-size: 1
 .tool.loading .out, .out.dim { opacity: .45; transition: opacity .2s; pointer-events: none; }
 .tool .run:disabled { opacity: 1; cursor: progress; font-variant-numeric: tabular-nums; min-width: 148px; }
 .skel { display: grid; gap: 10px; }
-.skel-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 8px; }
-.skel i, .skel b { display: block; border-radius: var(--r-sm); background: linear-gradient(90deg, var(--sunk) 25%, var(--line) 50%, var(--sunk) 75%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+.skel i, .skel b { display: block; border-radius: var(--r-sm); background: var(--sunk); animation: pulse 1.5s ease-in-out infinite; }
 .skel i { height: 64px; }
 .skel b { height: 18px; }
 .skel b:nth-child(odd) { width: 86%; }
-@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.3; } }
 .out.fresh > :first-child { animation: arrive .35s ease-out; }
 @keyframes arrive { from { opacity: .3; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .err-box p + p { margin-top: 10px; }
