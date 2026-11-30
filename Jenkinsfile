@@ -80,6 +80,7 @@ pipeline {
     }
 
     stage('Fetch Spec and SDK Submodules') {
+      steps {
         script {
           try {
             withCredentials([usernamePassword(credentialsId: 'github-jdogo-dev', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
