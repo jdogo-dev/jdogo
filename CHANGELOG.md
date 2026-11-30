@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Benchmark results measured again (2026-11-30)
+- **Token counts are measured again.** `jdogo-ai` declares jtokkit optional, so `jdogo-benchmarks` and `jdogo-examples` had fallen back to estimates; both now depend on jtokkit 1.1.0.
+- **The round-trip check compares values.** It used to count rows only. TOON had been reported as failing on the financial dataset because the adapter's JSON reader could not bind `Instant`; it now registers `JavaTimeModule`, and all 12 pairs decode back to the input.
+- **No fixed claims in `benchmark-summary.md`.** The summary is computed from the run. `context-results.csv`, which was written from constants rather than measured, is removed. Tests write results only under `target/`.
+
 ### Java SDK consolidation and Maven Central readiness (2026-11-30)
 - **Consolidated 22 fragmented modules into 9 clean Maven artifacts and a BOM (`dev.jdogo:jdogo-bom`)**:
   - `dev.jdogo:jdogo-core`: single core artifact containing the API, schema engine, 2.x document codec, JSON and typed codecs, and object mapper.

@@ -1,6 +1,7 @@
 package com.jdogo.benchmark.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.jdogo.api.FormatMode;
 import com.jdogo.api.JDogoConfig;
 import com.jdogo.api.JDogoMapper;
@@ -21,7 +22,8 @@ public final class ToonBenchmarkAdapter {
     public static final String TOON_INSTRUCTION =
             "The following data is formatted in TOON format.";
 
-    private static final ObjectMapper JSON_MAPPER = new ObjectMapper();
+    // JToon decodes to JSON; this mapper binds that JSON to the benchmark records (Instant, Duration included).
+    private static final ObjectMapper JSON_MAPPER = new ObjectMapper().registerModule(new JavaTimeModule());
     private static final JDogoMapper JDOGO_JSON_MAPPER = com.jdogo.core.mapper.JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
 
     public static final JDogoMapper TOON_MAPPER = new ToonBenchmarkMapper();
