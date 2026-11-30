@@ -598,6 +598,8 @@ pipeline {
                 "$PUBLIC_URL/api/encode" | jq -e '.text' >/dev/null
               test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "308"
               test "$(curl -s -o /dev/null -w '%{http_code}' "http://www.${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://www.${PUBLIC_DOMAIN}/")" = "308"
+              WWW_TARGET=$(curl -sI "https://www.${PUBLIC_DOMAIN}/playground" | grep -i '^location:' | awk '{print $2}' | tr -d '\r')
+              test "$WWW_TARGET" = "https://${PUBLIC_DOMAIN}/playground"
               echo "Verified: $PUBLIC_URL serves release $live_release (site, playground, docs, API, HTTPS & www redirect)."
               exit 0
             fi
