@@ -228,8 +228,10 @@ def java_classpath(work):
         cp = f.read().strip()
     classes = os.path.join(work, "classes")
     os.makedirs(classes, exist_ok=True)
-    subprocess.run(["javac", "-d", classes, "-cp", cp, os.path.join(FUZZ, "FuzzBridge.java")], check=True)
-    return classes + os.pathsep + cp
+    core_classes = os.path.join(ROOT, "sdk", "java", "jdogo-core", "target", "classes")
+    full_cp = classes + os.pathsep + core_classes + os.pathsep + cp
+    subprocess.run(["javac", "-d", classes, "-cp", full_cp, os.path.join(FUZZ, "FuzzBridge.java")], check=True)
+    return full_cp
 
 
 def run_bridge(sdk, mode, items, work, cp):
@@ -265,6 +267,23 @@ def run_bridge(sdk, mode, items, work, cp):
         return json.load(f)
 
 
+def is_byte_identical_candidate(v):
+    if isinstance(v, float):
+        # Spec Rule 5.2 permits whole floats to be written as 5.0 or 5; exclude whole floats and exponential threshold diffs
+        if v == int(v) or abs(v) >= 1e15 or (0 < abs(v) < 1e-4):
+            return False
+        return not (v == 0 and math.copysign(1, v) < 0)
+    if isinstance(v, (int, str, bool)) or v is None:
+        return js_exact(v)
+    if isinstance(v, list):
+        if any(isinstance(x, dict) for x in v):
+            return False
+        return all(is_byte_identical_candidate(x) for x in v)
+    if isinstance(v, dict):
+        return all(not is_index_key(k) and is_byte_identical_candidate(x) for k, x in v.items())
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--count", type=int, default=1000)
@@ -282,6 +301,22 @@ def main():
 
     enc = {sdk: run_bridge(sdk, "encode", texts, work, cp) for sdk in SDKS}
     findings = {}
+
+    # Verify byte-identity across SDK encoders for values JavaScript represents exactly
+    byte_diffs = []
+    for i, v in enumerate(values):
+        if not is_byte_identical_candidate(v):
+            continue
+        valid_encs = {sdk: enc[sdk][i]["text"] for sdk in SDKS if enc[sdk][i].get("ok")}
+        if len(valid_encs) == len(SDKS):
+            ref = valid_encs["java"]
+            for sdk in ("javab", "py", "ts"):
+                if valid_encs[sdk] != ref:
+                    byte_diffs.append((i, f"encoder byte diff: {sdk} wrote {valid_encs[sdk][:80]!r} != java {ref[:80]!r}", ref))
+                    break
+    if byte_diffs:
+        findings[("encoders", "bytes")] = byte_diffs
+
     for e in SDKS:
         items = [x["text"] if x["ok"] else None for x in enc[e]]
         for d in SDKS:
