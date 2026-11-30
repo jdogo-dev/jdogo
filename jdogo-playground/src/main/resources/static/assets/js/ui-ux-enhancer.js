@@ -16,7 +16,7 @@
     var targets = [
       { sel: '.brand-logo', content: 'JDogo 2.0 • Lossless Context Engine for AI' },
       { sel: '.badge-fidelity', content: 'Audited across 200/200 edge cases with 100% lossless fidelity' },
-      { sel: '.duel-pill', content: 'Empirical head-to-head showdown against TOON 2.0.9' },
+      { sel: '.duel-pill', content: 'Empirical head-to-head showdown against TOON v4 (latest reference)' },
       { sel: '.gh-badge', content: '1.8k GitHub Stars • Apache 2.0 Licensed' },
       { sel: '.btn-copy-install', content: 'Click to copy installation command' },
       { sel: '.sim-preset-btn', content: 'Click to load enterprise payload' },
