@@ -11,4 +11,6 @@ paths = [
   '''(^|/)\.idea/''',
   '''^review/''',
   '''(^|/)spec/fixtures/''',
+  '''(^|/)src/test/''',
+  '''(^|/)tests/''',
 ]

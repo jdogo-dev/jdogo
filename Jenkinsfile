@@ -1,13 +1,15 @@
-// jdogo: build, test, scan and deploy https://jdogo.dev (website, docs and playground) on the
-// kernel-gate server, the same way as the other kernel-gate services:
-//   Maven build and tests -> image -> Trivy scan + SBOM -> push to registry.kernel-gate.cloud (by digest)
-//   -> Coolify deploy (Traefik, Let's Encrypt) -> check https://jdogo.dev/api/health reports this release.
+// jdogo: build, test, scan and deploy https://jdogo.dev (website, docs and playground)
+//
+// Pipeline flow:
+//   Maven build and tests -> Docker image -> Trivy scan + SBOM -> push to private registry (by digest)
+//   -> Coolify deploy (Traefik, Let's Encrypt) -> health & API verification.
 //
 // Pull-request and non-main builds stop after the scans; only main deploys.
 //
-// Credentials (Jenkins > Credentials):
-//   docker-registry-cred   Username and password for registry.kernel-gate.cloud
+// Credentials (configured in Jenkins > Manage Jenkins > Credentials):
+//   docker-registry-cred   Username and password for Docker container registry
 //   coolify-api-token      Secret text: Coolify API token
+//   github-jdogo-dev       (Optional) GitHub credential for private submodule checkout
 pipeline {
   agent any
 
@@ -21,19 +23,21 @@ pipeline {
   parameters {
     string(name: 'PROJECT_NAME', defaultValue: 'JDogo', description: 'Coolify project name')
     string(name: 'ENVIRONMENT_NAME', defaultValue: 'production', description: 'Coolify environment name')
-    string(name: 'SERVER_NAME', defaultValue: 'kernel-gate', description: 'Coolify infrastructure server name')
-    booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Deploy to jdogo.dev after a successful main-branch build')
+    string(name: 'SERVER_NAME', defaultValue: (env.COOLIFY_SERVER_NAME ?: 'primary'), description: 'Coolify infrastructure server name')
+    string(name: 'PUBLIC_DOMAIN', defaultValue: 'jdogo.dev', description: 'Public domain name for the site')
+    booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Deploy to site after a successful main-branch build')
     booleanParam(name: 'DEBUG', defaultValue: false, description: 'Verbose pipeline logging')
   }
 
   environment {
-    REGISTRY = "registry.kernel-gate.cloud"
-    REGISTRY_HTTP_URL = "https://registry.kernel-gate.cloud"
-    COOLIFY_URL = "https://coolify.kernel-gate.cloud"
+    REGISTRY = "${env.REGISTRY ?: 'registry.example.com'}"
+    REGISTRY_HTTP_URL = "${env.REGISTRY_HTTP_URL ?: ('https://' + env.REGISTRY)}"
+    COOLIFY_URL = "${env.COOLIFY_URL ?: 'https://coolify.example.com'}"
     SERVICE_NAME = "jdogo-website"
     IMAGE_NAME = "jdogo-website"
-    LATEST_IMAGE = "${REGISTRY}/${IMAGE_NAME}:latest"
-    PUBLIC_URL = "https://jdogo.dev"
+    LATEST_IMAGE = "${env.REGISTRY ?: 'registry.example.com'}/${env.IMAGE_NAME}:latest"
+    PUBLIC_DOMAIN = "${params.PUBLIC_DOMAIN ?: 'jdogo.dev'}"
+    PUBLIC_URL = "https://${params.PUBLIC_DOMAIN ?: 'jdogo.dev'}"
     DEPLOY_COMPOSE_FILE = "docker-compose.coolify.yml"
     SHARED_M2_VOLUME = "jenkins-shared-m2"
     DOCKER_BUILDKIT = "1"
@@ -76,14 +80,21 @@ pipeline {
     }
 
     stage('Fetch Spec and SDK Submodules') {
-      steps {
-        // The jdogo-dev repositories are private. git gets the token from a one-off credential helper,
-        // so it is never part of a URL, the git config or the build log.
-        withCredentials([usernamePassword(credentialsId: 'github-jdogo-dev', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
-          sh '''
-            git submodule sync --recursive
-            git -c credential.helper= -c 'credential.helper=!f() { echo "username=$GH_USER"; echo "password=$GH_TOKEN"; }; f' submodule update --init --recursive
-          '''
+        script {
+          try {
+            withCredentials([usernamePassword(credentialsId: 'github-jdogo-dev', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
+              sh '''
+                git submodule sync --recursive
+                git -c credential.helper= -c 'credential.helper=!f() { echo "username=$GH_USER"; echo "password=$GH_TOKEN"; }; f' submodule update --init --recursive
+              '''
+            }
+          } catch (Exception e) {
+            echo "github-jdogo-dev credential not present; attempting standard submodule fetch..."
+            sh '''
+              git submodule sync --recursive
+              git submodule update --init --recursive
+            '''
+          }
         }
       }
     }
@@ -226,8 +237,8 @@ pipeline {
         sh '''
           rendered_compose="$(mktemp)"
           trap 'rm -f "$rendered_compose"' EXIT
-          export JDOGO_IMAGE="$DEPLOY_IMAGE" JDOGO_RELEASE_ID="$IMAGE_TAG"
-          envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
+          export JDOGO_IMAGE="$DEPLOY_IMAGE" JDOGO_RELEASE_ID="$IMAGE_TAG" PUBLIC_DOMAIN="$PUBLIC_DOMAIN"
+          envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID} ${PUBLIC_DOMAIN}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
           grep -q "$DEPLOY_IMAGE" "$rendered_compose"
           if docker compose version >/dev/null 2>&1; then
             docker compose -f "$rendered_compose" config --quiet
@@ -396,8 +407,9 @@ pipeline {
 
                 export JDOGO_IMAGE="$DEPLOY_IMAGE"
                 export JDOGO_RELEASE_ID="$IMAGE_TAG"
+                export PUBLIC_DOMAIN="$PUBLIC_DOMAIN"
                 set +x
-                envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
+                envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID} ${PUBLIC_DOMAIN}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
                 COMPOSE_B64=$(base64 -w 0 "$rendered_compose")
 
                 PAYLOAD=$(jq -n \
@@ -475,8 +487,9 @@ pipeline {
 
             export JDOGO_IMAGE="$DEPLOY_IMAGE"
             export JDOGO_RELEASE_ID="$IMAGE_TAG"
+            export PUBLIC_DOMAIN="$PUBLIC_DOMAIN"
             set +x
-            envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
+            envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID} ${PUBLIC_DOMAIN}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
             COMPOSE_B64=$(base64 -w 0 "$rendered_compose")
 
             BEFORE_SERVICE_RESPONSE=$(mktemp)
@@ -581,7 +594,7 @@ pipeline {
               curl -fsS -X POST -H 'Content-Type: application/json' \
                 -d '{"data":[{"id":1,"name":"a"},{"id":2,"name":"b"}],"mode":"compact"}' \
                 "$PUBLIC_URL/api/encode" | jq -e '.text' >/dev/null
-              test "$(curl -s -o /dev/null -w '%{http_code}' "http://jdogo.dev/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://jdogo.dev/")" = "308"
+              test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "308"
               echo "Verified: $PUBLIC_URL serves release $live_release (site, playground, docs, API, HTTPS redirect)."
               exit 0
             fi

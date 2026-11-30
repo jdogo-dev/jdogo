@@ -25,17 +25,16 @@ Ensure the following plugins are installed on the Jenkins controller:
 Before running the seed job, ensure the following credentials are configured in Jenkins (**Manage Jenkins** > **Credentials** > **System** > **Global credentials**):
 
 | Credential ID | Type | Used By | Description |
-|---|---|---|---|
-| `github-jdogo-dev` | Username with password | all four | The repositories are private. Password: a fine-grained GitHub token, resource owner `jdogo-dev`, all repositories, **Contents: read** (add **Commit statuses: write** if Jenkins should report build status). Username: any, e.g. `x-access-token` |
-| `docker-registry-cred` | Username with password | `jdogo-website` | Credentials for pushing to `registry.kernel-gate.cloud` |
+| `docker-registry-cred` | Username with password | `jdogo-website` | Credentials for pushing to your Docker container registry |
 | `coolify-api-token` | Secret text | `jdogo-website` | Coolify API token for triggering deployments |
+| `github-jdogo-dev` | Username with password | all (optional) | (Optional) GitHub token for private submodule checkout if repos are private |
 | `maven-central-token` | Username with password | `jdogo-java` | Central Portal user token (Sonatype) |
 | `gpg-signing-key` | Secret file | `jdogo-java` | ASCII-armoured private key for signing Maven artifacts |
 | `gpg-passphrase` | Secret text | `jdogo-java` | Passphrase for the GPG signing key |
 | `pypi-api-token` | Secret text | `jdogo-python` | PyPI API token for package `jdogo` |
 | `npm-publish-token` | Secret text | `jdogo-js` | npm granular token with publish permissions for `jdogo` |
 
-## How to Load and Execute
+## How to Load and Execute on Jenkins
 
 1. In Jenkins, create a **Freestyle project** named `jdogo-seed`.
 2. Under **Source Code Management**, select **Git**:
@@ -48,3 +47,22 @@ Before running the seed job, ensure the following credentials are configured in 
    - Action for removed jobs: **Delete** (or Ignore)
 4. Click **Save** and click **Build Now**.
 5. Once executed, the four multibranch jobs (`jdogo-website`, `jdogo-java`, `jdogo-python`, `jdogo-js`) will be created and trigger automatic branch and tag indexing.
+
+## GitHub Actions Automated Server Deployment
+
+When commits are pushed to `main` on GitHub, the workflow `.github/workflows/deploy.yml` can automatically trigger the Jenkins deployment pipeline on your server.
+
+Configure the following in GitHub: **Repository Settings** > **Secrets and variables** > **Actions**:
+
+### Secrets
+| Secret Name | Required | Description | Example |
+|---|---|---|---|
+| `JENKINS_URL` | Yes | Public HTTPS URL of your Jenkins controller | `https://jenkins.example.com` |
+| `JENKINS_USER` | Yes | Jenkins username or service account email | `admin@example.com` |
+| `JENKINS_API_TOKEN` | Yes | Jenkins user API token (User Profile > Configure > API Token) | `11...` |
+
+### Variables
+| Variable Name | Required | Description | Default |
+|---|---|---|---|
+| `JENKINS_JOB_NAME` | No | Jenkins job or multibranch pipeline name | `jdogo-website` |
+
