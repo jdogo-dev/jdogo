@@ -15,7 +15,7 @@
     <tr><td>Models reading rows, correct answers</td><td>313 of 444</td><td>315 of 444</td></tr>
   </tbody>
 </table>
-<p>Tokens counted with cl100k (GPT-4). TOON is JToon 2.0.9, the reference Java implementation. Every case is on the <a href="/benchmarks">benchmarks page</a>.</p>
+<p>Tokens counted with cl100k (GPT-4). TOON is evaluated against the latest reference implementation (@toon-format/toon@4.4.0, TOON v4). Every case is on the <a href="/benchmarks">benchmarks page</a>.</p>
 
 <h2>On TOON's own benchmark</h2>
 <p>TOON publishes one of its benchmark datasets as a data file: the top 100 GitHub repositories. <code>scripts/toon_upstream_benchmark.py</code> downloads it from TOON's repository at a pinned commit and counts it with the same tokenizer TOON uses (o200k). Our JSON and TOON counts reproduce TOON's published ones exactly.</p>
