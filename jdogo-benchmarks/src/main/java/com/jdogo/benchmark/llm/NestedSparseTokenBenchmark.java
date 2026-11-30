@@ -25,7 +25,7 @@ import java.util.*;
 public final class NestedSparseTokenBenchmark {
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
-    private static final JDogoMapper TOON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
+    private static final JDogoMapper TOON_MAPPER = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
     public static final long DEFAULT_SEED = 20261122L;
 
     public record Row(String dataset, String format, int dataTokens, int promptTokens, boolean roundTrip) {}
@@ -141,7 +141,7 @@ public final class NestedSparseTokenBenchmark {
             Object canon = data;
             Map<String, String[]> fmts = new LinkedHashMap<>();   // name -> {instruction, payload}
             fmts.put("JSON", new String[]{"", JSON_MAPPER.encode(data)});
-            fmts.put("TOON", new String[]{JDogoAI.TOON_INSTRUCTION, TOON_MAPPER.encode(data)});
+            fmts.put("TOON", new String[]{com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION, TOON_MAPPER.encode(data)});
             String std = DocCodec.encodeStandard(data);
             fmts.put("JDOGO_STANDARD", new String[]{JDogoAI.JDOGO_INSTRUCTION_CONCISE, std});
             String keys = DocCodec.encodeLegibleKeys(data);

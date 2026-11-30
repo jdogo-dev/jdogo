@@ -28,7 +28,7 @@ public class LiveTestItemGenerator {
     public static final String GENERATOR_VERSION = "2.1.0";
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
-    private static final JDogoMapper TOON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
+    private static final JDogoMapper TOON_MAPPER = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
 
     public static final List<String> CANARY_MODELS = List.of(
             "google/gemini-2.5-flash",
@@ -182,7 +182,7 @@ public class LiveTestItemGenerator {
 
         Map<String, Object> prompts = new LinkedHashMap<>();
         prompts.put("JSON", OptimizationResult.layout("", jsonPayload, question));
-        prompts.put("TOON", OptimizationResult.layout(JDogoAI.TOON_INSTRUCTION, toonPayload, question));
+        prompts.put("TOON", OptimizationResult.layout(com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION, toonPayload, question));
         prompts.put("JDOGO_STANDARD", OptimizationResult.layout(JDogoAI.JDOGO_INSTRUCTION_CONCISE, standardPayload, question));
         prompts.put("JDOGO_LEGIBLE", OptimizationResult.layout(JDogoAI.JDOGO_INSTRUCTION_CONCISE, legiblePayload, question));
         prompts.put("JDOGO_LEGIBLE_KEYS", OptimizationResult.layout(JDogoAI.instructionFor(legibleKeysPayload), legibleKeysPayload, question));

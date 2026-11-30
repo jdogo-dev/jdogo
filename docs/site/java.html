@@ -8,15 +8,15 @@
   <thead><tr><th>You have</th><th>Use</th><th>Module</th></tr></thead>
   <tbody>
     <tr><td>Maps, lists and records; the fastest path</td><td><code>DocCodec</code></td><td><code>jdogo-core</code></td></tr>
-    <tr><td>Your own classes, with limits from configuration</td><td><code>JDogoMapper</code></td><td><code>jdogo-core</code> + <code>jdogo-compact</code></td></tr>
-    <tr><td>Data for a model prompt, or a question to answer exactly</td><td><code>JDogoAI</code></td><td><code>jdogo-optimizer</code></td></tr>
+    <tr><td>Your own classes, with limits from configuration</td><td><code>JDogoMapper</code></td><td><code>jdogo-core</code></td></tr>
+    <tr><td>Data for a model prompt, or a question to answer exactly</td><td><code>JDogoAI</code></td><td><code>jdogo-ai</code></td></tr>
     <tr><td>A Spring Boot web app</td><td>The starter</td><td><code>jdogo-spring-boot-starter</code></td></tr>
     <tr><td>Jackson <code>JsonNode</code> trees</td><td><code>JDogoTreeCodec</code></td><td><code>jdogo-jackson</code></td></tr>
     <tr><td>Kotlin</td><td>Reified extensions</td><td><code>jdogo-kotlin</code></td></tr>
     <tr><td>Tables too large for memory</td><td><a href="/docs/streaming">Streaming</a> reader and writer</td><td><code>jdogo-core</code></td></tr>
   </tbody>
 </table>
-<p>All modules use the group <code>com.jdogo</code> and version <code>2.1.0</code>, and need Java 17 or newer. See <a href="/docs/install">Install</a>.</p>
+<p>All modules use the group <code>dev.jdogo</code> and version <code>2.1.0</code>, and need Java 17 or newer. See <a href="/docs/install">Install</a>.</p>
 
 <h2>The document codec</h2>
 <p>Static methods, no setup. Records are written by component name, in declaration order.</p>
@@ -93,7 +93,7 @@ mapper.write(orders, outputStream);             // streams too
 <h2>Spring Boot</h2>
 <codeblock>
 &lt;dependency&gt;
-  &lt;groupId&gt;com.jdogo&lt;/groupId&gt;
+  &lt;groupId&gt;dev.jdogo&lt;/groupId&gt;
   &lt;artifactId&gt;jdogo-spring-boot-starter&lt;/artifactId&gt;
   &lt;version&gt;2.1.0&lt;/version&gt;
 &lt;/dependency&gt;
@@ -192,6 +192,6 @@ System.out.println(est.summary());
 <h2>More Java modules</h2>
 <ul>
   <li><a href="/docs/context">Context sync</a>: versioned snapshots, deltas, signed envelopes, server-sent events and Redis or SQL stores.</li>
-  <li><a href="/docs/schemas">Schemas and Arrow</a>: a schema registry with compatibility checks, and column batches.</li>
+  <li><a href="/docs/schemas">Schemas and Governance</a>: a schema registry with compatibility checks, and schema evolution validation.</li>
   <li><a href="/docs/mcp">MCP server</a>: the <code>jdogo-cli</code> jar runs one for any MCP client.</li>
 </ul>

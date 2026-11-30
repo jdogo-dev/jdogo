@@ -23,7 +23,7 @@ public class MultiModelBenchmarkTest {
     private static final String OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
-    private static final JDogoMapper TOON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
+    private static final JDogoMapper TOON_MAPPER = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
 
     public record EngineResult(
             String engineName,
@@ -106,7 +106,7 @@ public class MultiModelBenchmarkTest {
                 Map<String, String> formatPrompts = new LinkedHashMap<>();
                 formatPrompts.put("JSON", task.question() + " Answer with only the answer value.\n\nData:\n" + JSON_MAPPER.encode(task.dataset()));
                 try {
-                    formatPrompts.put("TOON", JDogoAI.TOON_INSTRUCTION + "\n\n" + task.question() + " Answer with only the answer value.\n\nData:\n" + TOON_MAPPER.encode(task.dataset()));
+                    formatPrompts.put("TOON", com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION + "\n\n" + task.question() + " Answer with only the answer value.\n\nData:\n" + TOON_MAPPER.encode(task.dataset()));
                 } catch (Exception ignored) {}
                 formatPrompts.put("JDOGO_STANDARD", JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + " Answer with only the answer value.\n\nData:\n" + DocCodec.encodeStandard(task.dataset()));
                 
