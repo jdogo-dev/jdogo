@@ -18,31 +18,20 @@
     <dependencies>
         <dependency>
             <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-api</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
             <artifactId>jdogo-core</artifactId>
         </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-compact</artifactId>
+            <artifactId>jdogo-ai</artifactId>
         </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-typed</artifactId>
+            <artifactId>jdogo-context</artifactId>
         </dependency>
         <dependency>
-            <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-json</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-optimizer</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-context-core</artifactId>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
         </dependency>
         <!-- JMH -->
         <dependency>

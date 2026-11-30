@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ToonCompetitiveBenchmarkTest {
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
-    private static final JDogoMapper TOON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
+    private static final JDogoMapper TOON_MAPPER = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
 
     public record BenchmarkResultRow(
             String datasetName,

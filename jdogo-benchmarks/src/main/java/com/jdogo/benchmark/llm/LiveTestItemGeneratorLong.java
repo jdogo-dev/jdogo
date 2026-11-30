@@ -124,10 +124,10 @@ public final class LiveTestItemGeneratorLong {
 
         // In-repo TOON placeholder; replaced with reference @toon-format/toon@4.4.0 via toon_reference_prompts.mjs
         try {
-            JDogoMapper toonMapper = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
-            prompts.put("TOON", OptimizationResult.layout(JDogoAI.TOON_INSTRUCTION, toonMapper.encode(dataset), question));
+            JDogoMapper toonMapper = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
+            prompts.put("TOON", OptimizationResult.layout(com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION, toonMapper.encode(dataset), question));
         } catch (Exception e) {
-            prompts.put("TOON", OptimizationResult.layout(JDogoAI.TOON_INSTRUCTION, jsonPayload, question));
+            prompts.put("TOON", OptimizationResult.layout(com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION, jsonPayload, question));
         }
 
         String csv = BaselineFormats.csv(dataset);

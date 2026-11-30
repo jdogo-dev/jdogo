@@ -45,7 +45,7 @@ public class EndToEndAiExample {
 
         // 2. AI Prompt Optimization
         JDogoOptimizer optimizer = JDogoOptimizer.builder()
-                .formats(FormatMode.COMPACT, FormatMode.TOON, FormatMode.JSON)
+                .formats(FormatMode.COMPACT, FormatMode.TYPED, FormatMode.JSON)
                 .strategy(OptimizationStrategy.MINIMUM_TOKENS)
                 .build();
 

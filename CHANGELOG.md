@@ -5,6 +5,15 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Java SDK consolidation and Maven Central readiness (2026-11-30)
+- **Consolidated 22 fragmented modules into 9 clean Maven artifacts and a BOM (`dev.jdogo:jdogo-bom`)**:
+  - `dev.jdogo:jdogo-core`: single core artifact containing the API, schema engine, 2.x document codec, JSON and typed codecs, and object mapper.
+  - `dev.jdogo:jdogo-ai`: merges the token optimizer, tokenizer, and prompt/tool compactors.
+  - `dev.jdogo:jdogo-context`: merges context-core and in-memory context store.
+  - `dev.jdogo:jdogo-context-redis`, `dev.jdogo:jdogo-mcp`, `dev.jdogo:jdogo-spring-boot-starter`, `dev.jdogo:jdogo-jackson`, `dev.jdogo:jdogo-kotlin`, `dev.jdogo:jdogo-cli`.
+- **Removed dead and misleading modules**: eliminated `jdogo-toon-adapter` (comparison benchmark now uses official `dev.toonformat:jtoon:2.0.9`), `jdogo-legacy` (pre-JDogo classes), and `jdogo-arrow`. Internal modules (`jdogo-schema-jdbc`, `jdogo-context-store-sqlite`, `jdogo-observability`) marked with `<maven.deploy.skip>true</maven.deploy.skip>`.
+- **Standardized groupId and Kotlin compatibility**: standard `dev.jdogo` groupId across all artifacts; `jdogo-kotlin` configured with Kotlin 2.0 language/API compatibility, Java 17 release target, and strict explicit API mode.
+
 ### Demos from installed packages (2026-11-29)
 - **Examples load installed packages first (`import jdogo`, `require("jdogo")`)**, falling back to the repository SDK only when the package is not installed, and print the package source used.
 - **CI job `demos-from-packages`** downloads `release-artifacts`, installs the built wheel into a fresh venv and the npm tarball into a fresh `node_modules`, runs `ai-context` and `context-sync`, and requires every agent (Python and TypeScript separately) to report the installed package. The first version passed when either agent did. Each demo prints the version and path of the SDK it loaded, so an old installed version is never mistaken for the checkout.

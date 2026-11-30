@@ -5,7 +5,7 @@ Flat_Customers_100,TOON,true,100%
 Flat_Customers_100,Minified_JSON,true,100%
 Financial_UUID_Dec_100,JDogo_Compact,true,100%
 Financial_UUID_Dec_100,JDogo_Typed,true,100%
-Financial_UUID_Dec_100,TOON,true,100%
+Financial_UUID_Dec_100,TOON,false,FAIL
 Financial_UUID_Dec_100,Minified_JSON,true,100%
 Uniform_Table_500,JDogo_Compact,true,100%
 Uniform_Table_500,JDogo_Typed,true,100%

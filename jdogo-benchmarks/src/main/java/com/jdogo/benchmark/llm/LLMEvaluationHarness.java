@@ -104,7 +104,7 @@ public class LLMEvaluationHarness {
     }
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
-    private static final JDogoMapper TOON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
+    private static final JDogoMapper TOON_MAPPER = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
 
     private final String model;
     private final boolean dryRun;
@@ -302,7 +302,7 @@ public class LLMEvaluationHarness {
             // 2. TOON Envelope
             try {
                 String toonPayload = TOON_MAPPER.encode(task.dataset());
-                String toonPrompt = JDogoAI.TOON_INSTRUCTION + "\n\n" + task.question() + "\n\nData:\n" + toonPayload;
+                String toonPrompt = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION + "\n\n" + task.question() + "\n\nData:\n" + toonPayload;
                 TokenCountResult toonTokenRes = ModelTokenizer.countTokensForModel(toonPrompt, model);
                 int toonTokens = toonTokenRes.tokenCount();
                 toonTokensSum += toonTokens;
@@ -311,7 +311,7 @@ public class LLMEvaluationHarness {
                         toonPayload.getBytes(StandardCharsets.UTF_8).length,
                         toonPrompt.getBytes(StandardCharsets.UTF_8).length,
                         ModelTokenizer.countTokensForModel(toonPayload, model).tokenCount(),
-                        ModelTokenizer.countTokensForModel(JDogoAI.TOON_INSTRUCTION, model).tokenCount(),
+                        ModelTokenizer.countTokensForModel(com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION, model).tokenCount(),
                         toonTokens, toonTokenRes.method().name(), canExecuteLive);
                 envelopes.add(toonEnv);
                 if (canExecuteLive) {

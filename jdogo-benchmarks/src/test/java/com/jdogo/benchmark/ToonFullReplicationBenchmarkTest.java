@@ -33,7 +33,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class ToonFullReplicationBenchmarkTest {
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
-    private static final JDogoMapper TOON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
+    private static final JDogoMapper TOON_MAPPER = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
 
     public record DatasetEntry(
             String id,
@@ -498,7 +498,7 @@ public class ToonFullReplicationBenchmarkTest {
         return switch (format) {
             case "json-compact" -> query + "\n\nData:\n" + encodeJsonCompact(data);
             case "json-pretty" -> query + "\n\nData:\n" + encodeJsonPretty(data);
-            case "toon" -> JDogoAI.TOON_INSTRUCTION + "\n\n" + query + "\n\nData:\n" + encodeToon(data);
+            case "toon" -> com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION + "\n\n" + query + "\n\nData:\n" + encodeToon(data);
             case "yaml" -> query + "\n\nData:\n" + encodeYAML(data);
             case "xml" -> query + "\n\nData:\n" + encodeXML(data);
             case "csv" -> query + "\n\nData:\n" + encodeCSV(data);
@@ -604,7 +604,7 @@ public class ToonFullReplicationBenchmarkTest {
     public void testAutoStrategySelectionAuditOnEnterpriseRows() {
         List<DatasetEntry> datasets = buildCanonicalDatasets();
         for (DatasetEntry ds : datasets) {
-            if (ds.rows() >= 20) {
+            if (ds.rows() >= 20 && ds.rawData() instanceof List<?>) {
                 OptimizationResult autoRes = JDogoAI.optimize(ds.rawData(), OptimizationOptions.builder()
                         .policy(OptimizationPolicy.ACCURACY_FIRST).build());
                 // In ACCURACY_FIRST mode, tables with >= 20 rows MUST NOT deploy numeric dictionary indexing

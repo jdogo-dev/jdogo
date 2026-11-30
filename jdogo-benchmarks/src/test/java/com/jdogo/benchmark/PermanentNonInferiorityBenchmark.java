@@ -34,7 +34,7 @@ public class PermanentNonInferiorityBenchmark {
     private static final String OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
-    private static final JDogoMapper TOON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
+    private static final JDogoMapper TOON_MAPPER = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
 
     public record BenchmarkTask(
             String id,
@@ -368,7 +368,7 @@ public class PermanentNonInferiorityBenchmark {
                 } catch (Exception e) {
                     toonData = JSON_MAPPER.encode(task.dataset());
                 }
-                yield JDogoAI.TOON_INSTRUCTION + "\n\n" + task.question() + "\n\nData:\n" + toonData;
+                yield com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION + "\n\n" + task.question() + "\n\nData:\n" + toonData;
             }
             case "JDOGO_STANDARD" -> JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + task.question() + "\n\nData:\n" + DocCodec.encodeStandard(task.dataset());
             case "JDOGO_OPTIMIZED" -> {

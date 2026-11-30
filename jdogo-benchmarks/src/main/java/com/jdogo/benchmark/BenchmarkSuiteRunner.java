@@ -27,7 +27,7 @@ public class BenchmarkSuiteRunner {
         JDogoMapper compactMapper = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.COMPACT).build());
         JDogoMapper typedMapper = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TYPED).build());
         JDogoMapper jsonMapper = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
-        JDogoMapper toonMapper = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
+        JDogoMapper toonMapper = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
 
         var customers = BenchmarkDatasetFactory.createCustomerDataset(100);
         var financial = BenchmarkDatasetFactory.createFinancialDataset(100);

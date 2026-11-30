@@ -36,44 +36,23 @@
     <dependencies>
         <dependency>
             <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-api</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
             <artifactId>jdogo-core</artifactId>
         </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-compact</artifactId>
+            <artifactId>jdogo-ai</artifactId>
         </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-typed</artifactId>
+            <artifactId>jdogo-context</artifactId>
         </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-optimizer</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-context-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-context-store</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-context-store-redis</artifactId>
+            <artifactId>jdogo-context-redis</artifactId>
         </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
             <artifactId>jdogo-mcp</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-spring-ai</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
@@ -96,10 +75,6 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
             <version>${spring-boot.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-json</artifactId>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>

@@ -1,8 +1,8 @@
-<!-- title: Schemas and Arrow -->
-<!-- description: Describe JDogo tables with versioned schemas, check that changes stay compatible, store schemas in a database, and move column batches in and out of JDogo. -->
-<h1>Schemas and Arrow</h1>
-<p class="lead">For teams that share tables between services: give each table a versioned schema, block changes that would break a reader, and move column batches without hand-written conversion.</p>
-<p>Java modules: <code>jdogo-schema</code>, <code>jdogo-schema-jdbc</code> and <code>jdogo-arrow</code>. Documents never need a schema to be read; schemas are for checking and governance.</p>
+<!-- title: Schemas and Governance -->
+<!-- description: Describe JDogo tables with versioned schemas, check that changes stay compatible, and store schemas in a database. -->
+<h1>Schemas and Governance</h1>
+<p class="lead">For teams that share tables between services: give each table a versioned schema, block changes that would break a reader, and manage schemas across environments.</p>
+<p>Java modules: <code>jdogo-core</code> and <code>jdogo-schema-jdbc</code>. Documents never need a schema to be read; schemas are for checking and governance.</p>
 
 <h2>Define or infer a schema</h2>
 <codeblock>
@@ -54,20 +54,5 @@ registry.findByFingerprint(v2.getFingerprint());
 </codeblock>
 <p><code>JdbcSchemaRegistry</code> uses portable SQL with bound parameters. The test suite runs it on H2; bring the driver for your database.</p>
 
-<h2>Column batches</h2>
-<p><code>ArrowColumnBatch</code> holds named int, long, double, boolean and string vectors with null masks. Copy your Apache Arrow vectors into it, or fill it from any columnar source, and write it as the same 2.x table every SDK reads.</p>
-<codeblock>
-import com.jdogo.format.arrow.*;
-
-var batch = new ArrowColumnBatch(List.of(
-    new ArrowColumnVector.IntVector("id", ids, null),
-    new ArrowColumnVector.StringVector("symbol", symbols),
-    new ArrowColumnVector.DoubleVector("price", prices, priceNulls)));
-
-var out = new StringWriter();
-ArrowJDogoBridge.exportToJDogo(batch, out);
-
-ArrowColumnBatch back = ArrowJDogoBridge.importFromJDogo(new StringReader(out.toString()),
-    List.of(Integer.class, String.class, Double.class));
-</codeblock>
-<p>Nulls stay nulls in both directions. Reading also accepts the 1.x pipe-delimited form. For pandas and polars in Python, use <code>jdogo.to_dataframe(text)</code>; see <a href="/docs/integrations#dataframes">Integrations</a>.</p>
+<h2>DataFrames and Streaming</h2>
+<p>For pandas and polars in Python, use <code>jdogo.to_dataframe(text)</code>; see <a href="/docs/integrations#dataframes">Integrations</a>. In Java, <code>JDogoStreamWriter</code> and <code>JDogoStreamReader</code> in <code>jdogo-core</code> stream large tabular datasets row by row; see <a href="/docs/streaming">Streaming</a>.</p>

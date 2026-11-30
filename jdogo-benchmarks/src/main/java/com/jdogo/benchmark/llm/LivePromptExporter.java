@@ -23,7 +23,7 @@ import java.util.*;
 public class LivePromptExporter {
 
     private static final JDogoMapper JSON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.JSON).build());
-    private static final JDogoMapper TOON_MAPPER = JDogoCoreMapper.create(JDogoConfig.builder().formatMode(FormatMode.TOON).build());
+    private static final JDogoMapper TOON_MAPPER = com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_MAPPER;
 
     public static List<Map<String, Object>> generateUsers(int n) {
         String[] depts = {"Engineering", "Sales", "Marketing", "Finance", "Legal"};
@@ -129,7 +129,7 @@ public class LivePromptExporter {
         } catch (Exception e) {
             toonPayload = jsonPayload;
         }
-        formats.put("TOON", OptimizationResult.layout(JDogoAI.TOON_INSTRUCTION, toonPayload, question));
+        formats.put("TOON", OptimizationResult.layout(com.jdogo.benchmark.util.ToonBenchmarkAdapter.TOON_INSTRUCTION, toonPayload, question));
 
         // 3. JDogo Standard (Pure Columnar, DocCodec.encodeStandard, guaranteed zero ditto marks)
         String standardPayload = DocCodec.encodeStandard(dataset);
