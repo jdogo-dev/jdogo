@@ -25,13 +25,13 @@
 
 <h2>How compatibility is checked</h2>
 <ul>
-  <li><strong>Shared reference vectors.</strong> 203 encodings written by Java, which every SDK must decode to the same value, plus 158 compute vectors with the same answers in all three.</li>
+  <li><strong>Shared reference vectors.</strong> 203 encodings written by Java, which every SDK must decode to the same value, plus 176 compute vectors with the same answers in all three.</li>
   <li><strong>Cross-language fuzzing.</strong> Every build encodes thousands of random values in each SDK and decodes each result in all three: nine writer–reader pairs. A separate fuzzer feeds every decoder broken and hostile text.</li>
   <li><strong>Identical prompts.</strong> The prompt builders produce byte-identical text in all three SDKs, so a prompt measured in one language behaves the same in another.</li>
 </ul>
 
 <h2>Same data, same text?</h2>
-<p>Decoding is exact everywhere. Encoding can differ in small ways: Python and TypeScript pick the same column forms as Java on most tables, but Java decides some forms from the first 64 rows, and spells some numbers differently (<code>0.5</code> against <code>.5</code>). Every version decodes to the same value in every SDK.</p>
+<p>Decoding is exact everywhere. Encoding can differ in small ways: Python and TypeScript pick the same column forms as Java on most tables, but Java decides some forms from the first 64 rows. Fractional numbers strictly between -1 and 1 are canonically written without leading zeroes (<code>.5</code>, <code>-.5</code>) across all SDKs. Every version decodes to the same value in every SDK.</p>
 
 <h2>Known differences</h2>
 <ul>

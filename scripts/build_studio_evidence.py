@@ -393,13 +393,21 @@ def compute_set_totals(transfer):
 
 def transfer_run(server):
     """Encode, decode and compare every built-in case on a running playground server."""
+    import time
+    from urllib.error import URLError
     from urllib.request import Request, urlopen
 
     def get(path, body=None):
         req = Request(server + path, data=None if body is None else json.dumps(body).encode(),
                       headers={"Content-Type": "application/json"})
-        with urlopen(req, timeout=300) as resp:
-            return json.loads(resp.read())
+        for attempt in range(4):
+            try:
+                with urlopen(req, timeout=300) as resp:
+                    return json.loads(resp.read())
+            except (ConnectionResetError, URLError, TimeoutError) as e:
+                if attempt == 3:
+                    raise
+                time.sleep(1 + attempt)
 
     cases = get("/api/compare/cases")
     out = []
@@ -425,13 +433,22 @@ def transfer_run(server):
 def speed_run(server, case_id="t_flat_2000", repeats=3):
     """Full-mode timings on one large table, median of a few runs. Values under 1 µs mean 'not measured'."""
     from statistics import median
+    import time
+    from urllib.error import URLError
     from urllib.request import Request, urlopen
     samples = {}
     for _ in range(repeats):
         req = Request(server + "/api/compare", data=json.dumps({"caseId": case_id, "perf": "full"}).encode(),
                       headers={"Content-Type": "application/json"})
-        with urlopen(req, timeout=600) as resp:
-            r = json.loads(resp.read())
+        for attempt in range(4):
+            try:
+                with urlopen(req, timeout=600) as resp:
+                    r = json.loads(resp.read())
+                break
+            except (ConnectionResetError, URLError, TimeoutError) as e:
+                if attempt == 3:
+                    raise
+                time.sleep(1 + attempt)
         if r.get("timingBudgetMs", 250) < 250:
             raise SystemExit("The speed run needs full timings: start the playground with -Djdogo.dev=true "
                              "(or pass --skip-transfer to keep the existing speed data).")
