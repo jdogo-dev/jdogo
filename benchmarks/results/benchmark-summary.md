@@ -2,7 +2,7 @@
 
 **Date**: 2026-11-21  
 **Environment**: OpenJDK 64-Bit Server VM, Linux amd64  
-**Evaluated Formats**: JDogo Compact / Standard, JDogo Typed, TOON v4 (Latest Reference), Minified JSON  
+**Evaluated Formats**: JDogo Compact / Standard, JDogo Typed, TOON spec v4.4 (JToon 2.0.9), Minified JSON  
 
 ## 1. Token Efficiency Comparison
 
@@ -59,6 +59,6 @@
 
 - **JDogo Standard**: Achieves 35–45% token reduction over Minified JSON and beats TOON without dictionary indirection risks.
 - **JDogo Optimized**: Provides up to ~40–60% token reduction via schema hoisting, calibrated dictionaries, and delta encoding for dense repetitive tables.
-- **Official TOON v4 Head-to-Head**: Across 800 evaluated rows, JDogo achieves a **33.4% overall token reduction vs official TOON v4** (-40.8% enterprise, -20.0% short string).
+- **Official TOON Head-to-Head (spec v4.4, JToon 2.0.9)**: Across 800 evaluated rows, JDogo achieves a **33.4% overall token reduction vs official TOON** (-40.8% enterprise, -20.0% short string).
 - **Lossless Fidelity**: 100% roundtrip conformance across all standard tabular datasets and 200/200 comprehensive edge-case suites.
 - **Streaming Throughput**: Industrial streaming delivers 500,000+ records/sec with 65.9% wire reduction and 1.0 MB bounded heap RAM.

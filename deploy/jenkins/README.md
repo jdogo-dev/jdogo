@@ -26,6 +26,7 @@ Before running the seed job, ensure the following credentials are configured in 
 
 | Credential ID | Type | Used By | Description |
 |---|---|---|---|
+| `github-jdogo-dev` | Username with password | all four | The repositories are private. Password: a fine-grained GitHub token, resource owner `jdogo-dev`, all repositories, **Contents: read** (add **Commit statuses: write** if Jenkins should report build status). Username: any, e.g. `x-access-token` |
 | `docker-registry-cred` | Username with password | `jdogo-website` | Credentials for pushing to `registry.kernel-gate.cloud` |
 | `coolify-api-token` | Secret text | `jdogo-website` | Coolify API token for triggering deployments |
 | `maven-central-token` | Username with password | `jdogo-java` | Central Portal user token (Sonatype) |
@@ -39,6 +40,7 @@ Before running the seed job, ensure the following credentials are configured in 
 1. In Jenkins, create a **Freestyle project** named `jdogo-seed`.
 2. Under **Source Code Management**, select **Git**:
    - Repository URL: `https://github.com/jdogo-dev/jdogo.git`
+   - Credentials: `github-jdogo-dev`
    - Branch: `main`
 3. Under **Build Steps**, add **Process Job DSLs**:
    - Select **Look on Filesystem**.

@@ -4,6 +4,12 @@
 //
 // Credential IDs required by the Jenkinsfiles:
 // ============================================
+// All four jobs:
+//   - github-jdogo-dev     : Username/Password. The repositories are private: a fine-grained GitHub
+//                            token with Contents: read on all jdogo-dev repositories (username can be
+//                            anything, e.g. x-access-token). Used to scan branches and tags, check out,
+//                            and fetch the spec and SDK submodules.
+//
 // Repository 'jdogo' (job: jdogo-website):
 //   - docker-registry-cred : Username/Password for registry.kernel-gate.cloud
 //   - coolify-api-token    : Secret text containing the Coolify API token
@@ -57,6 +63,7 @@ repos.each { r ->
                         repository(r.repo)
                         repositoryUrl("https://github.com/jdogo-dev/${r.repo}.git")
                         configuredByUrl(true)
+                        credentialsId('github-jdogo-dev')
                         traits {
                             // Discover branches
                             gitHubBranchDiscovery {
