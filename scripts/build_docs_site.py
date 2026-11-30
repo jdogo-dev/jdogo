@@ -51,7 +51,8 @@ PAGE = """<!doctype html>
   <meta property="og:description" content="{description}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JDogo">
-  <meta property="og:image" content="{og_image}">
+  <meta property="og:url" content="https://jdogo.dev{page_url}">
+  <meta property="og:image" content="https://jdogo.dev{og_image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -95,7 +96,7 @@ PAGE = """<!doctype html>
     <nav class="docs-toc" aria-label="On this page">{toc}</nav>
   </div>
   <footer class="footer slim">
-    <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/jdogo-dev/jdogo/tree/master/docs/site/{slug}.html">Edit this page</a>.</p></div>
+    <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/jdogo-dev/jdogo/blob/main/docs/site/{slug}.html">Edit this page</a>.</p></div>
   </footer>
   <script src="/site/site.js?v=6"></script>
   <script src="/site/hl.js?v=6"></script>
@@ -253,7 +254,7 @@ def build_page(slug, flat, i):
     return PAGE.format(
         title=html.escape(re.sub(r"<[^>]+>", "", meta["title"])), description=html.escape(meta.get("description", "")),
         slug=slug, logo=LOGO, section=section, label=label, sidebar="\n".join(side), body=body,
-        pager="".join(pager), toc=toc_html, version=DOCS_VERSION,
+        pager="".join(pager), toc=toc_html, version=DOCS_VERSION, page_url=url(slug),
         og_image=f"/docs/og/{slug}.png" if (OUT / "og" / f"{slug}.png").exists() or CARDS else "/site/og.png")
 
 

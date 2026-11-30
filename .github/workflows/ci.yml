@@ -119,6 +119,10 @@ jobs:
           python scripts/studio_smoke_test.py --url http://localhost:8095
           # Accessibility (axe-core, light and dark), every playground tool end to end, page-weight budgets
           python scripts/qa_site.py all --url http://localhost:8095
+          # The TOON the site measures is TOON 4.4: same bytes as the TypeScript reference encoder
+          npm install --no-save --ignore-scripts --prefix "$RUNNER_TEMP/toon-ref" @toon-format/toon@4.4.0
+          TOON_MODULE="$RUNNER_TEMP/toon-ref/node_modules/@toon-format/toon/dist/index.mjs" \
+            node scripts/check_toon_reference.mjs --url http://localhost:8095
 
   package:
     name: Build release artifacts
