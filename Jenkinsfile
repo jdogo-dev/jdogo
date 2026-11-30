@@ -597,7 +597,8 @@ pipeline {
                 -d '{"data":[{"id":1,"name":"a"},{"id":2,"name":"b"}],"mode":"compact"}' \
                 "$PUBLIC_URL/api/encode" | jq -e '.text' >/dev/null
               test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "308"
-              echo "Verified: $PUBLIC_URL serves release $live_release (site, playground, docs, API, HTTPS redirect)."
+              test "$(curl -s -o /dev/null -w '%{http_code}' "http://www.${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://www.${PUBLIC_DOMAIN}/")" = "308"
+              echo "Verified: $PUBLIC_URL serves release $live_release (site, playground, docs, API, HTTPS & www redirect)."
               exit 0
             fi
             sleep 5
