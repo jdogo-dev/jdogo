@@ -38,19 +38,11 @@
         </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-toon-adapter</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
             <artifactId>jdogo-optimizer</artifactId>
         </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
             <artifactId>jdogo-context-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>dev.jdogo</groupId>
-            <artifactId>jdogo-legacy</artifactId>
         </dependency>
         <!-- JMH -->
         <dependency>
@@ -79,7 +71,6 @@
             <groupId>dev.toonformat</groupId>
             <artifactId>jtoon</artifactId>
             <version>2.0.9</version>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 </project>
