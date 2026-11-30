@@ -15,6 +15,24 @@
     <name>JDogo Examples</name>
     <description>Runnable examples of JDogo 2.0 serialization, AI optimization, and Context exchange</description>
 
+    <properties>
+        <!-- One Spring line for the demo: Boot 3.5.x is built on Framework 6.2.x; mixing lines fails at runtime -->
+        <spring-boot.version>3.5.16</spring-boot.version>
+        <spring-framework.version>6.2.19</spring-framework.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-framework-bom</artifactId>
+                <version>${spring-framework.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>dev.jdogo</groupId>
@@ -67,18 +85,17 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-web</artifactId>
-            <version>6.1.16</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-autoconfigure</artifactId>
-            <version>3.3.8</version>
+            <version>${spring-boot.version}</version>
         </dependency>
         <!-- A real Spring Boot web app for examples/data-exchange (embedded Tomcat) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>3.3.8</version>
+            <version>${spring-boot.version}</version>
         </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
