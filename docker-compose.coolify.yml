@@ -26,7 +26,7 @@ services:
       traefik.http.middlewares.jdogo-https.redirectscheme.scheme: "https"
       traefik.http.middlewares.jdogo-https.redirectscheme.permanent: "true"
       traefik.http.middlewares.jdogo-www.redirectregex.regex: "^https?://www\\.${PUBLIC_DOMAIN}/(.*)"
-      traefik.http.middlewares.jdogo-www.redirectregex.replacement: "https://${PUBLIC_DOMAIN}/$${1}"
+      traefik.http.middlewares.jdogo-www.redirectregex.replacement: "https://${PUBLIC_DOMAIN}/$1"
       traefik.http.middlewares.jdogo-www.redirectregex.permanent: "true"
       traefik.http.middlewares.jdogo-hsts.headers.stsSeconds: "31536000"
       traefik.http.routers.jdogo-http.entryPoints: "http"
