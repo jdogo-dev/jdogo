@@ -81,21 +81,11 @@ pipeline {
 
     stage('Fetch Spec and SDK Submodules') {
       steps {
-        script {
-          try {
-            withCredentials([usernamePassword(credentialsId: 'github-jdogo-dev', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
-              sh '''
-                git submodule sync --recursive
-                git -c credential.helper= -c 'credential.helper=!f() { echo "username=$GH_USER"; echo "password=$GH_TOKEN"; }; f' submodule update --init --recursive
-              '''
-            }
-          } catch (Exception e) {
-            echo "github-jdogo-dev credential not present; attempting standard submodule fetch..."
-            sh '''
-              git submodule sync --recursive
-              git submodule update --init --recursive
-            '''
-          }
+        withCredentials([usernamePassword(credentialsId: 'github-jdogo-dev', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
+          sh '''
+            git submodule sync --recursive
+            git -c credential.helper= -c 'credential.helper=!f() { echo "username=$GH_USER"; echo "password=$GH_TOKEN"; }; f' submodule update --init --recursive
+          '''
         }
       }
     }

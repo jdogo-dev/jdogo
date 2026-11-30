@@ -225,6 +225,7 @@ public class PlaygroundServer {
             else if (path.endsWith(".svg")) contentType = "image/svg+xml";
             else if (path.endsWith(".ico")) contentType = "image/x-icon";
             else if (path.endsWith(".txt")) contentType = "text/plain; charset=utf-8";
+            else if (path.endsWith(".xml")) contentType = "application/xml; charset=utf-8";
             else if (path.endsWith(".woff2")) contentType = "font/woff2";
 
             exchange.getResponseHeaders().set("Content-Type", contentType);
