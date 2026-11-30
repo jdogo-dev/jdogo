@@ -160,7 +160,7 @@ public class ComparisonService {
             }
         } catch (Throwable ignored) {}
 
-        cr.formats.add(measure("toon", "TOON (v4.4.0)", tree, budgetNs, warmNs,
+        cr.formats.add(measure("toon", "TOON v4.4 (JToon 2.0.9)", tree, budgetNs, warmNs,
                 () -> JToon.encodeJson(jsonMin),
                 w -> mapper.readValue(JToon.decodeToJson((String) w), Object.class),
                 w -> (String) w, null));
