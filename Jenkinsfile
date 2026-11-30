@@ -588,18 +588,15 @@ pipeline {
         sh '''
           for attempt in $(seq 1 60); do
             live_release=$(curl -fsS "$PUBLIC_URL/api/health" 2>/dev/null | jq -r '.release // empty' 2>/dev/null || true)
-            if [ -z "$live_release" ]; then
-              live_release=$(curl -fsSk "$PUBLIC_URL/api/health" 2>/dev/null | jq -r '.release // empty' 2>/dev/null || true)
-            fi
             if [ "$live_release" = "$IMAGE_TAG" ]; then
               sleep 3
-              curl -fsSk "$PUBLIC_URL/" | grep -q "<title>"
-              curl -fsSk -o /dev/null "$PUBLIC_URL/playground"
-              curl -fsSk -o /dev/null "$PUBLIC_URL/docs/"
-              curl -fsSk -X POST -H 'Content-Type: application/json' \
+              curl -fsS "$PUBLIC_URL/" | grep -q "<title>"
+              curl -fsS -o /dev/null "$PUBLIC_URL/playground"
+              curl -fsS -o /dev/null "$PUBLIC_URL/docs/"
+              curl -fsS -X POST -H 'Content-Type: application/json' \
                 -d '{"data":[{"id":1,"name":"a"},{"id":2,"name":"b"}],"mode":"compact"}' \
                 "$PUBLIC_URL/api/encode" | jq -e '.text' >/dev/null
-              test "$(curl -sk -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -sk -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "308"
+              test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "308"
               echo "Verified: $PUBLIC_URL serves release $live_release (site, playground, docs, API, HTTPS redirect)."
               exit 0
             fi

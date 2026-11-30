@@ -137,7 +137,7 @@ def main():
         for key, label in (("json_pretty", "JSON, pretty"), ("json_compact", "JSON, compact"), ("yaml", "YAML"), ("toon", "TOON")):
             if key in pub:
                 lines.append(f"| {title} | {label} | {pub[key]:,} | {m[key]:,} | {pct(m[key], pub[key])} |")
-    lines += ["", "Small differences come from the JSON and YAML writers (spacing, quoting); TOON itself is encoded by JToon 2.0.9, "
+    lines += ["", "Small differences come from the JSON and YAML writers (spacing, quoting); TOON itself is encoded by JToon 2.0.9 (the official Java implementation of TOON 4.4), "
               "the Java implementation, not TOON's TypeScript one.", "",
               "## JDogo on the same data", "",
               "| Dataset | JSON, compact | CSV (TOON's figure) | TOON | JDogo (Java) | JDogo (Python) | JDogo prompt layout | JDogo vs TOON | Exact round trip |",

@@ -37,6 +37,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # JToon 3.x is the Java 21 build of the same TOON 4.4 encoder (identical output on all 200
+      # playground cases); 2.0.x is its Java 17 line, which this project targets.
+      - dependency-name: "dev.toonformat:jtoon"
+        update-types: ["version-update:semver-major"]
     groups:
       maven:
         patterns: ["*"]
