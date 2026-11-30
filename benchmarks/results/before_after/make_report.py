@@ -85,7 +85,7 @@ DESC = {'users': 'flat, 100 rows', 'ledger': 'flat, 100 rows, code-like IDs', 'p
 PB, PA = tsv('playground_200_before_05f7ffa.tsv'), tsv('playground_200_after.tsv')
 PF = ['jdogo', 'jdogo_auto', 'toon', 'json', 'yaml', 'avro', 'xml', 'json_pretty']
 PL = {'jdogo': 'JDogo compact', 'jdogo_typed': 'JDogo typed', 'jdogo_compiled': 'JDogo compiled', 'jdogo_auto': 'JDogo AUTO',
-      'toon': 'TOON (JToon 2.0.9)', 'json': 'JSON (minified)', 'json_pretty': 'JSON (pretty)', 'yaml': 'YAML', 'xml': 'XML', 'avro': 'Avro (base64)'}
+      'toon': 'TOON 4.4 (JToon 2.0.9)', 'json': 'JSON (minified)', 'json_pretty': 'JSON (pretty)', 'yaml': 'YAML', 'xml': 'XML', 'avro': 'Avro (base64)'}
 def pagg(rows):
     A = collections.defaultdict(lambda: dict(p=0, n=0, tok=0, b=0, e=0.0, d=0.0))
     G = collections.defaultdict(lambda: collections.defaultdict(int))
@@ -359,7 +359,7 @@ for f in ['jdogo', 'jdogo_typed', 'jdogo_auto', 'json', 'yaml', 'avro', 'toon']:
 w('```')
 w('')
 tf = [r for r in PA if r['format'] == 'toon' and r['pass'] == '0']
-w(f'TOON (JToon 2.0.9) changes the data in {len(tf)} cases: high-precision decimals and very large exponents (e.g. 1E+308, 6.022E+23) and some deeply nested children. Avro loses precision on 3 decimal cases. JDogo compiled schemas apply to the {PAA["jdogo_compiled"]["n"]} cases with a stable shape and pass all of them. Before and after are identical here ({pab["p"]}/200 → {paa["p"]}/200 for AUTO).')
+w(f'TOON 4.4 (JToon 2.0.9) changes the data in {len(tf)} cases: high-precision decimals and very large exponents (e.g. 1E+308, 6.022E+23) and some deeply nested children. Avro loses precision on 3 decimal cases. JDogo compiled schemas apply to the {PAA["jdogo_compiled"]["n"]} cases with a stable shape and pass all of them. Before and after are identical here ({pab["p"]}/200 → {paa["p"]}/200 for AUTO).')
 w('')
 # ------------------------------------------------ speed
 w('## Speed and throughput')
@@ -450,7 +450,7 @@ w('<summary>Show run configuration</summary>')
 w('')
 w('- Models (OpenRouter): ' + ', '.join(models) + '.')
 w('- max_tokens 2000, temperature default, 1 repeat (nested run: 2 repeats). Every logged call stores the SHA-256 of its prompt; all match the item files.')
-w('- Tokenizer o200k (jtokkit 1.1.0). Reference TOON `@toon-format/toon@4.4.0`; the playground uses JToon 2.0.9 (Java).')
+w('- Tokenizer o200k (jtokkit 1.1.0). Reference TOON `@toon-format/toon@4.4.0`; the playground uses JToon 2.0.9, the official Java implementation of TOON 4.4.')
 w('- Prompt layout for every format: `[instruction]` then `Data:` then the payload then `Question:`.')
 w('- Before = commit `05f7ffa`, built in a separate worktree; now = commit `b67c622` plus the uncommitted working tree (small-table instruction, SDK fixes, cost calculator).')
 w('')
