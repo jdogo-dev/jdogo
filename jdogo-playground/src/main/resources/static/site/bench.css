@@ -79,7 +79,7 @@ table.data { width: 100%; border-collapse: collapse; font-size: 15px; font-varia
 
 /* placeholders while evidence.json loads */
 .ph td { padding: 12px 14px; }
-.ph i, .ph-block { display: block; height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--sunk) 25%, var(--line) 50%, var(--sunk) 75%); background-size: 200% 100%; animation: shimmer 1.3s linear infinite; }
+.ph i, .ph-block { display: block; height: 14px; border-radius: 6px; background: var(--sunk); animation: pulse 1.5s ease-in-out infinite; }
 .ph tr:nth-child(odd) i { width: 82%; }
 .ph-block { height: 96px; border-radius: var(--r-md); }
-@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.3; } }
