@@ -1,64 +1,66 @@
 # JDogo 2.1 Benchmark Summary (RC1)
 
-**Date**: 2026-11-21  
+**Date**: 2026-11-30  
 **Environment**: OpenJDK 64-Bit Server VM, Linux amd64  
-**Evaluated Formats**: JDogo Compact / Standard, JDogo Typed, TOON 4.4 (JToon 2.0.9, official Java implementation), Minified JSON  
+**Evaluated Formats**: JDogo Compact, JDogo Typed, TOON 4.4 (JToon 2.0.9), Minified JSON  
+**Tokenizer**: o200k (jtokkit). Latency is one 100-iteration run with a short warm-up, so treat it as indicative.  
 
 ## 1. Token Efficiency Comparison
 
 | Dataset | Format | Tokens | vs JSON | vs TOON |
 |---|---|---|---|---|
-| Flat_Customers_100 | JDogo_Compact | 1817 | -46.4% | -21.2% |
-| Flat_Customers_100 | JDogo_Typed | 2237 | -34.1% | -3.0% |
-| Flat_Customers_100 | TOON | 2306 | -32.0% | +0.0% |
-| Flat_Customers_100 | Minified_JSON | 3392 | +0.0% | +47.1% |
-| Financial_UUID_Dec_100 | JDogo_Compact | 4746 | -43.5% | -30.4% |
-| Financial_UUID_Dec_100 | JDogo_Typed | 6859 | -18.4% | +0.5% |
-| Financial_UUID_Dec_100 | TOON | 6823 | -18.8% | +0.0% |
-| Financial_UUID_Dec_100 | Minified_JSON | 8405 | +0.0% | +23.2% |
-| Uniform_Table_500 | JDogo_Compact | 15615 | -42.4% | -1.4% |
-| Uniform_Table_500 | JDogo_Typed | 15679 | -42.2% | -1.0% |
-| Uniform_Table_500 | TOON | 15844 | -41.6% | +0.0% |
-| Uniform_Table_500 | Minified_JSON | 27119 | +0.0% | +71.2% |
+| Flat_Customers_100 | JDogo_Compact | 1723 | -48.6% | -22.5% |
+| Flat_Customers_100 | JDogo_Typed | 2189 | -34.7% | -1.6% |
+| Flat_Customers_100 | TOON | 2224 | -33.7% | +0.0% |
+| Flat_Customers_100 | Minified_JSON | 3353 | +0.0% | +50.8% |
+| Financial_UUID_Dec_100 | JDogo_Compact | 4724 | -46.7% | -31.1% |
+| Financial_UUID_Dec_100 | JDogo_Typed | 6819 | -23.1% | -0.5% |
+| Financial_UUID_Dec_100 | TOON | 6852 | -22.7% | +0.0% |
+| Financial_UUID_Dec_100 | Minified_JSON | 8869 | +0.0% | +29.4% |
+| Uniform_Table_500 | JDogo_Compact | 13109 | -49.8% | -5.3% |
+| Uniform_Table_500 | JDogo_Typed | 14672 | -43.8% | +6.0% |
+| Uniform_Table_500 | TOON | 13838 | -47.0% | +0.0% |
+| Uniform_Table_500 | Minified_JSON | 26120 | +0.0% | +88.8% |
 
 ## 2. Serialization Performance (Throughput & Latency)
 
 | Dataset | Format | Ops/sec | Avg Latency (µs) | Payload Bytes |
 |---|---|---|---|---|
-| Flat_Customers_100 | JDogo_Compact | 3,423 | 292.14 µs | 4,198 B |
-| Flat_Customers_100 | JDogo_Typed | 5,265 | 189.95 µs | 5,912 B |
-| Flat_Customers_100 | TOON | 1,381 | 723.98 µs | 5,919 B |
-| Flat_Customers_100 | Minified_JSON | 3,323 | 300.93 µs | 11,179 B |
-| Financial_UUID_Dec_100 | JDogo_Compact | 1,839 | 543.88 µs | 7,640 B |
-| Financial_UUID_Dec_100 | JDogo_Typed | 2,784 | 359.24 µs | 11,805 B |
-| Financial_UUID_Dec_100 | TOON | 964 | 1037.54 µs | 11,891 B |
-| Financial_UUID_Dec_100 | Minified_JSON | 2,096 | 477.19 µs | 22,605 B |
-| Uniform_Table_500 | JDogo_Compact | 1,239 | 807.35 µs | 28,302 B |
-| Uniform_Table_500 | JDogo_Typed | 1,091 | 916.89 µs | 28,423 B |
-| Uniform_Table_500 | TOON | 360 | 2780.26 µs | 29,022 B |
-| Uniform_Table_500 | Minified_JSON | 737 | 1356.64 µs | 52,290 B |
+| Flat_Customers_100 | JDogo_Compact | 861 | 1160.95 µs | 4,198 B |
+| Flat_Customers_100 | JDogo_Typed | 1,841 | 543.33 µs | 5,912 B |
+| Flat_Customers_100 | TOON | 205 | 4889.07 µs | 5,919 B |
+| Flat_Customers_100 | Minified_JSON | 4,474 | 223.51 µs | 11,179 B |
+| Financial_UUID_Dec_100 | JDogo_Compact | 547 | 1827.34 µs | 7,640 B |
+| Financial_UUID_Dec_100 | JDogo_Typed | 1,543 | 648.20 µs | 11,805 B |
+| Financial_UUID_Dec_100 | TOON | 512 | 1952.60 µs | 11,891 B |
+| Financial_UUID_Dec_100 | Minified_JSON | 889 | 1125.30 µs | 22,605 B |
+| Uniform_Table_500 | JDogo_Compact | 325 | 3076.70 µs | 28,302 B |
+| Uniform_Table_500 | JDogo_Typed | 972 | 1028.45 µs | 28,423 B |
+| Uniform_Table_500 | TOON | 215 | 4644.20 µs | 29,022 B |
+| Uniform_Table_500 | Minified_JSON | 689 | 1451.41 µs | 52,290 B |
 
 ## 3. Correctness & Round-Trip Losslessness
 
-| Dataset | Format | Lossless | Score |
+Each payload is decoded back into the record type and every record is compared field by field with the input (decimals by value).
+
+| Dataset | Format | Lossless | Records equal |
 |---|---|---|---|
-| Flat_Customers_100 | JDogo_Compact | YES | 100% |
-| Flat_Customers_100 | JDogo_Typed | YES | 100% |
-| Flat_Customers_100 | TOON | YES | 100% |
-| Flat_Customers_100 | Minified_JSON | YES | 100% |
-| Financial_UUID_Dec_100 | JDogo_Compact | YES | 100% |
-| Financial_UUID_Dec_100 | JDogo_Typed | YES | 100% |
-| Financial_UUID_Dec_100 | TOON | NO | FAIL |
-| Financial_UUID_Dec_100 | Minified_JSON | YES | 100% |
-| Uniform_Table_500 | JDogo_Compact | YES | 100% |
-| Uniform_Table_500 | JDogo_Typed | YES | 100% |
-| Uniform_Table_500 | TOON | YES | 100% |
-| Uniform_Table_500 | Minified_JSON | YES | 100% |
+| Flat_Customers_100 | JDogo_Compact | YES | 100/100 |
+| Flat_Customers_100 | JDogo_Typed | YES | 100/100 |
+| Flat_Customers_100 | TOON | YES | 100/100 |
+| Flat_Customers_100 | Minified_JSON | YES | 100/100 |
+| Financial_UUID_Dec_100 | JDogo_Compact | YES | 100/100 |
+| Financial_UUID_Dec_100 | JDogo_Typed | YES | 100/100 |
+| Financial_UUID_Dec_100 | TOON | YES | 100/100 |
+| Financial_UUID_Dec_100 | Minified_JSON | YES | 100/100 |
+| Uniform_Table_500 | JDogo_Compact | YES | 500/500 |
+| Uniform_Table_500 | JDogo_Typed | YES | 500/500 |
+| Uniform_Table_500 | TOON | YES | 500/500 |
+| Uniform_Table_500 | Minified_JSON | YES | 500/500 |
 
-## 4. Key Takeaways
+## 4. Summary
 
-- **JDogo Standard**: Achieves 35–45% token reduction over Minified JSON and beats TOON without dictionary indirection risks.
-- **JDogo Optimized**: Provides up to ~40–60% token reduction via schema hoisting, calibrated dictionaries, and delta encoding for dense repetitive tables.
-- **Official TOON 4.4 Head-to-Head**: Across 800 evaluated rows, JDogo achieves a **33.4% overall token reduction vs official TOON** (-40.8% enterprise, -20.0% short string).
-- **Lossless Fidelity**: 100% roundtrip conformance across all standard tabular datasets and 200/200 comprehensive edge-case suites.
-- **Streaming Throughput**: Industrial streaming delivers 500,000+ records/sec with 65.9% wire reduction and 1.0 MB bounded heap RAM.
+- **JDogo_Compact**: -49.8% to -46.7% tokens vs minified JSON, -31.1% to -5.3% vs TOON on these datasets.
+- **JDogo_Typed**: -43.8% to -23.1% tokens vs minified JSON, -1.6% to +6.0% vs TOON on these datasets.
+- **Round trip**: 12 of 12 format and dataset pairs decode back to the input exactly.
+- For TOON on more shapes, with the reference `@toon-format/toon@4.4.0` encoder, see `TOON_REFERENCE_COMPARISON.md`.
