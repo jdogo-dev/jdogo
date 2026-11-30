@@ -7,16 +7,16 @@
 <table>
   <thead><tr><th></th><th>JDogo</th><th>TOON 4.4</th></tr></thead>
   <tbody>
-    <tr><td>Payload tokens, 60 production payloads (o200k)</td><td><strong>111,674</strong></td><td>161,677 (+44.8%)</td></tr>
-    <tr><td>With model format instruction</td><td><strong>115,235</strong></td><td>161,677 (+40.3%)</td></tr>
-    <tr><td>Payload tokens, all 200 cases (cl100k)</td><td><strong>609,460</strong></td><td>850,782 (+39.6%)</td></tr>
+    <tr><td>Tokens, 60 production payloads</td><td><strong>113,654</strong></td><td>163,049 (+43%)</td></tr>
+    <tr><td>Same, with the instruction a model needs to read JDogo</td><td><strong>117,237</strong></td><td>163,049 (+39%)</td></tr>
+    <tr><td>Tokens, all 200 cases</td><td><strong>609,460</strong></td><td>850,782 (+40%)</td></tr>
     <tr><td>Gzipped, all 200 cases</td><td><strong>332 KB</strong></td><td>399 KB</td></tr>
     <tr><td>Exact round trips, all 200 cases</td><td><strong>200</strong></td><td>192</td></tr>
-    <tr><td>Cases where TOON text is smaller</td><td colspan="2">0 of 60</td></tr>
+    <tr><td>Production payloads where JDogo is smaller</td><td colspan="2">60 of 60; 30 of 60 counting its instruction</td></tr>
     <tr><td>Models reading rows, correct answers</td><td>313 of 444</td><td>315 of 444</td></tr>
   </tbody>
 </table>
-<p>Tokens counted with o200k (GPT-4o) and cl100k (GPT-4). TOON is version 4.4 of the TOON spec, written by JToon 2.0.9, the official Java implementation. On 192 of the 200 cases its output is byte-for-byte what the TypeScript reference <code>@toon-format/toon</code> 4.4.0 writes. On the 60 production payloads, JDogo raw text is −30.9% smaller than TOON 4.4 default settings (−28.4% vs TOON’s best per-payload setting), and −28.7% smaller when including the model instruction (−26.2% vs TOON’s best setting). Across all 200 cases, JDogo is −28.8% vs default TOON (−25.0% with instruction). On small payloads, JDogo’s text is smaller in 60 of 60, but when adding the format instruction on tiny payloads, the instruction can outweigh the savings—which is why <code>optimize()</code> selects compact JSON for small inputs. Every case is on the <a href="/benchmarks">benchmarks page</a>.</p>
+<p>Tokens counted with cl100k (GPT-4); o200k (GPT-4o) gives the same results within a percentage point. TOON is version 4.4 of the TOON spec, written by JToon 2.0.9, the official Java implementation. On 192 of the 200 cases its output is byte-for-byte what the TypeScript reference <code>@toon-format/toon</code> 4.4.0 writes; the other 8 are three tables too large to export and five inputs JavaScript cannot hold exactly. TOON's encoder settings change little: its best setting for each payload is 3% smaller than the default, and JDogo is still 28% smaller than that (26% with its instruction). The instruction costs about 60 tokens, so on small payloads it can cost more than JDogo saves; <code>optimize()</code> counts it and sends JSON when that is cheaper. Every case is on the <a href="/benchmarks">benchmarks page</a>.</p>
 
 <h2>On TOON's own benchmark</h2>
 <p>TOON publishes one of its benchmark datasets as a data file: the top 100 GitHub repositories. <code>scripts/toon_upstream_benchmark.py</code> downloads it from TOON's repository at a pinned commit and counts it with the same tokenizer TOON uses (o200k). Our JSON and TOON counts reproduce TOON's published ones exactly.</p>
@@ -36,7 +36,7 @@
 <ul>
   <li><strong>Values, not just keys.</strong> TOON removes repeated keys. JDogo also stores ids as steps, lifts shared prefixes and suffixes, writes constant columns once and uses dictionaries for repeated strings.</li>
   <li><strong>Nested data.</strong> TOON falls back to indented <code>key: value</code> lines inside nested objects. JDogo keeps nested objects and lists of objects in the header (<code>customer{name,tier}</code>, <code>items[]{sku,qty}</code>), so rows stay flat.</li>
-  <li><strong>Exactness.</strong> JDogo returns every test value exactly (200 of 200). With the official Java decoder, TOON changed 8 cases due to decoder bugs: 5 extreme number cases (the digits are in the TOON text, but the Java decoder rounds them to doubles) and 3 empty-array cases (both implementations write <code>key: []</code>, but the Java decoder reads it back as the string <code>"[]"</code>, whereas the TypeScript reference reads it correctly as an empty list).</li>
+  <li><strong>Exactness.</strong> JDogo returns every test value exactly (200 of 200). Decoded with the official Java decoder (JToon 2.0.9), TOON changes 8 cases, although the TOON text holds the values: 3 empty arrays come back as the string <code>"[]"</code> (both implementations write <code>key: []</code>; the TypeScript reference reads it as an empty list), 4 very large numbers come back as text, and one 50-digit decimal is rounded to a double.</li>
   <li><strong>Exact answers to questions.</strong> With <code>ask()</code>, models wrote queries that got 150 of 150 counting questions right. Reading TOON rows directly, the same models got 72.</li>
 </ul>
 
