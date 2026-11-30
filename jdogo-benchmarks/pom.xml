@@ -24,6 +24,12 @@
             <groupId>dev.jdogo</groupId>
             <artifactId>jdogo-ai</artifactId>
         </dependency>
+        <!-- jdogo-ai declares jtokkit optional; without it token counts fall back to estimates -->
+        <dependency>
+            <groupId>com.knuddels</groupId>
+            <artifactId>jtokkit</artifactId>
+            <version>1.1.0</version>
+        </dependency>
         <dependency>
             <groupId>dev.jdogo</groupId>
             <artifactId>jdogo-context</artifactId>
@@ -31,6 +37,12 @@
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+        <!-- Lets the TOON adapter bind Instant and Duration fields after JToon decodes to JSON -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
             <version>${jackson.version}</version>
         </dependency>
         <!-- JMH -->

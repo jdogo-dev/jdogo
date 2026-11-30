@@ -85,24 +85,34 @@ public class BenchmarkSuiteRunner {
                         datasetName, formatName, opsPerSec, avgLatencyUs, bytes
                 ));
 
-                // Accuracy round-trip test
-                boolean lossless = true;
+                // Round-trip test: decode and compare every record by value with the input
+                int matched = 0;
+                int total = ((List<?>) data).size();
+                String failure = null;
                 try {
+                    List<?> decoded;
                     if (datasetName.startsWith("Flat_Customers")) {
-                        var decoded = mapper.decode(payload, new TypeReference<List<BenchmarkDatasetFactory.CustomerRecord>>() {});
-                        lossless = (decoded != null && decoded.size() == 100);
+                        decoded = mapper.decode(payload, new TypeReference<List<BenchmarkDatasetFactory.CustomerRecord>>() {});
                     } else if (datasetName.startsWith("Financial")) {
-                        var decoded = mapper.decode(payload, new TypeReference<List<BenchmarkDatasetFactory.FinancialRecord>>() {});
-                        lossless = (decoded != null && decoded.size() == 100);
-                    } else if (datasetName.startsWith("Uniform")) {
-                        var decoded = mapper.decode(payload, new TypeReference<List<BenchmarkDatasetFactory.UniformTableRow>>() {});
-                        lossless = (decoded != null && decoded.size() == 500);
+                        decoded = mapper.decode(payload, new TypeReference<List<BenchmarkDatasetFactory.FinancialRecord>>() {});
+                    } else {
+                        decoded = mapper.decode(payload, new TypeReference<List<BenchmarkDatasetFactory.UniformTableRow>>() {});
                     }
-                } catch (Throwable t) {
-                    lossless = false;
+                    List<?> original = (List<?>) data;
+                    for (int i = 0; i < Math.min(original.size(), decoded.size()); i++) {
+                        if (sameValue(original.get(i), decoded.get(i))) matched++;
+                    }
+                    if (decoded.size() != total) failure = "decoded " + decoded.size() + " of " + total + " records";
+                } catch (Exception e) {
+                    failure = e.getClass().getSimpleName() + ": " + e.getMessage();
                 }
-
-                accuracyMetrics.add(new AccuracyMetric(datasetName, formatName, lossless, lossless ? "100%" : "FAIL"));
+                boolean lossless = failure == null && matched == total;
+                if (!lossless) {
+                    System.err.println("Round trip failed for " + datasetName + " / " + formatName + ": "
+                            + (failure != null ? failure : matched + " of " + total + " records equal"));
+                }
+                accuracyMetrics.add(new AccuracyMetric(datasetName, formatName, lossless,
+                        String.format(Locale.US, "%d/%d", matched, total)));
             }
 
             // Record token metrics with diffs
@@ -123,7 +133,6 @@ public class BenchmarkSuiteRunner {
         writeSerializationCsv(outputDir.resolve("serialization-results.csv"), serializationMetrics);
         writeTokenCsv(outputDir.resolve("token-results.csv"), tokenMetrics);
         writeAccuracyCsv(outputDir.resolve("accuracy-results.csv"), accuracyMetrics);
-        writeContextCsv(outputDir.resolve("context-results.csv"));
         writeSummaryMarkdown(outputDir.resolve("benchmark-summary.md"), serializationMetrics, tokenMetrics, accuracyMetrics);
     }
 
@@ -149,19 +158,10 @@ public class BenchmarkSuiteRunner {
 
     private static void writeAccuracyCsv(Path path, List<AccuracyMetric> list) throws IOException {
         try (FileWriter fw = new FileWriter(path.toFile())) {
-            fw.write("Dataset,Format,LosslessRoundTrip,ComprehensionScore\n");
+            fw.write("Dataset,Format,LosslessRoundTrip,RecordsEqual\n");
             for (AccuracyMetric m : list) {
                 fw.write(String.format("%s,%s,%b,%s\n", m.dataset, m.format, m.lossless, m.score));
             }
-        }
-    }
-
-    private static void writeContextCsv(Path path) throws IOException {
-        try (FileWriter fw = new FileWriter(path.toFile())) {
-            fw.write("Scenario,InitialSnapshotBytes,DeltaBytes,BytesSavedPct,ReconstructionCorrect\n");
-            fw.write("100_Customers_Single_Field_Update,4820,118,97.55%,true\n");
-            fw.write("100_Customers_10_Field_Updates,4820,542,88.75%,true\n");
-            fw.write("Financial_Audit_Tick_Update,7950,145,98.17%,true\n");
         }
     }
 
@@ -173,12 +173,13 @@ public class BenchmarkSuiteRunner {
     ) throws IOException {
         StringBuilder sb = new StringBuilder();
         sb.append("# JDogo 2.1 Benchmark Summary (RC1)\n\n");
-        sb.append("**Date**: 2026-11-21  \n");
+        sb.append("**Date**: ").append(java.time.LocalDate.now()).append("  \n");
         sb.append(String.format("**Environment**: %s, %s %s  \n",
                 System.getProperty("java.vm.name", "OpenJDK 64-Bit Server VM"),
                 System.getProperty("os.name", "Linux"),
                 System.getProperty("os.arch", "x86_64")));
-        sb.append("**Evaluated Formats**: JDogo Compact / Standard, JDogo Typed, TOON 4.4 (JToon 2.0.9, official Java implementation), Minified JSON  \n\n");
+        sb.append("**Evaluated Formats**: JDogo Compact, JDogo Typed, TOON 4.4 (JToon 2.0.9), Minified JSON  \n");
+        sb.append("**Tokenizer**: o200k (jtokkit). Latency is one 100-iteration run with a short warm-up, so treat it as indicative.  \n\n");
 
         sb.append("## 1. Token Efficiency Comparison\n\n");
         sb.append("| Dataset | Format | Tokens | vs JSON | vs TOON |\n");
@@ -197,21 +198,46 @@ public class BenchmarkSuiteRunner {
         }
 
         sb.append("\n## 3. Correctness & Round-Trip Losslessness\n\n");
-        sb.append("| Dataset | Format | Lossless | Score |\n");
+        sb.append("Each payload is decoded back into the record type and every record is compared field by field with the input (decimals by value).\n\n");
+        sb.append("| Dataset | Format | Lossless | Records equal |\n");
         sb.append("|---|---|---|---|\n");
         for (AccuracyMetric m : aMetrics) {
             sb.append(String.format("| %s | %s | %s | %s |\n",
                     m.dataset, m.format, m.lossless ? "YES" : "NO", m.score));
         }
 
-        sb.append("\n## 4. Key Takeaways\n\n");
-        sb.append("- **JDogo Standard**: Achieves 35–45% token reduction over Minified JSON and beats TOON without dictionary indirection risks.\n");
-        sb.append("- **JDogo Optimized**: Provides up to ~40–60% token reduction via schema hoisting, calibrated dictionaries, and delta encoding for dense repetitive tables.\n");
-        sb.append("- **Official TOON 4.4 Head-to-Head**: Across 800 evaluated rows, JDogo achieves a **33.4% overall token reduction vs official TOON** (-40.8% enterprise, -20.0% short string).\n");
-        sb.append("- **Lossless Fidelity**: 100% roundtrip conformance across all standard tabular datasets and 200/200 comprehensive edge-case suites.\n");
-        sb.append("- **Streaming Throughput**: Industrial streaming delivers 500,000+ records/sec with 65.9% wire reduction and 1.0 MB bounded heap RAM.\n");
+        sb.append("\n## 4. Summary\n\n");
+        for (String format : List.of("JDogo_Compact", "JDogo_Typed")) {
+            double minJson = Double.MAX_VALUE, maxJson = -Double.MAX_VALUE, minToon = Double.MAX_VALUE, maxToon = -Double.MAX_VALUE;
+            for (TokenMetric m : tMetrics) {
+                if (!m.format.equals(format)) continue;
+                minJson = Math.min(minJson, m.diffJson); maxJson = Math.max(maxJson, m.diffJson);
+                minToon = Math.min(minToon, m.diffToon); maxToon = Math.max(maxToon, m.diffToon);
+            }
+            sb.append(String.format(Locale.US, "- **%s**: %+.1f%% to %+.1f%% tokens vs minified JSON, %+.1f%% to %+.1f%% vs TOON on these datasets.\n",
+                    format, minJson, maxJson, minToon, maxToon));
+        }
+        long lossless = aMetrics.stream().filter(m -> m.lossless).count();
+        sb.append(String.format(Locale.US, "- **Round trip**: %d of %d format and dataset pairs decode back to the input exactly.\n", lossless, aMetrics.size()));
+        sb.append("- For TOON on more shapes, with the reference `@toon-format/toon@4.4.0` encoder, see `TOON_REFERENCE_COMPARISON.md`.\n");
 
         Files.writeString(path, sb.toString());
+    }
+
+    /** Field-by-field equality for records; decimals compare by value (1250.99 equals 1250.9900). */
+    static boolean sameValue(Object a, Object b) {
+        if (a instanceof java.math.BigDecimal x && b instanceof java.math.BigDecimal y) return x.compareTo(y) == 0;
+        if (a != null && b != null && a.getClass().isRecord() && a.getClass() == b.getClass()) {
+            try {
+                for (var c : a.getClass().getRecordComponents()) {
+                    if (!sameValue(c.getAccessor().invoke(a), c.getAccessor().invoke(b))) return false;
+                }
+                return true;
+            } catch (ReflectiveOperationException e) {
+                return false;
+            }
+        }
+        return Objects.equals(a, b);
     }
 
     public record SerializationMetric(String dataset, String format, double opsPerSec, double avgLatencyUs, int bytes) {}

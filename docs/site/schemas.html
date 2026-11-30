@@ -1,8 +1,8 @@
 <!-- title: Schemas and Governance -->
-<!-- description: Describe JDogo tables with versioned schemas, check that changes stay compatible, and store schemas in a database. -->
+<!-- description: Describe JDogo tables with versioned schemas and check that changes stay compatible. -->
 <h1>Schemas and Governance</h1>
 <p class="lead">For teams that share tables between services: give each table a versioned schema, block changes that would break a reader, and manage schemas across environments.</p>
-<p>Java modules: <code>jdogo-core</code> and <code>jdogo-schema-jdbc</code>. Documents never need a schema to be read; schemas are for checking and governance.</p>
+<p>Java module: <code>jdogo-core</code>. Documents never need a schema to be read; schemas are for checking and governance.</p>
 
 <h2>Define or infer a schema</h2>
 <codeblock>
@@ -44,15 +44,12 @@ if (!result.valid()) {
 <h2>Registries</h2>
 <codeblock>
 SchemaRegistry registry = new InMemorySchemaRegistry();
-// or, shared by every service:
-SchemaRegistry registry = JdbcSchemaRegistry.create(dataSource);   // creates jdogo_schemas and jdogo_schema_fields
 
 registry.register(v2);
 registry.findLatest("Order");
 registry.findById(v2.getId());
 registry.findByFingerprint(v2.getFingerprint());
 </codeblock>
-<p><code>JdbcSchemaRegistry</code> uses portable SQL with bound parameters. The test suite runs it on H2; bring the driver for your database.</p>
 
 <h2>DataFrames and Streaming</h2>
 <p>For pandas and polars in Python, use <code>jdogo.to_dataframe(text)</code>; see <a href="/docs/integrations#dataframes">Integrations</a>. In Java, <code>JDogoStreamWriter</code> and <code>JDogoStreamReader</code> in <code>jdogo-core</code> stream large tabular datasets row by row; see <a href="/docs/streaming">Streaming</a>.</p>

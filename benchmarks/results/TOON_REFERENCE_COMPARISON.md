@@ -6,7 +6,7 @@
 > Datasets: the five flat datasets of `scripts/live_test_items.json` and the four shapes of `NestedSparseTokenBenchmark` (seed 20261122).
 
 ## Why this file exists
-The in-repo `jdogo-toon-adapter` is not a faithful TOON baseline:
+The in-repo `jdogo-toon-adapter` (removed in 2.1.0) was not a faithful TOON baseline. The "TOON (adapter)" column below records what it produced:
 
 | Dataset | Adapter problem (checked with the reference decoder) |
 |---|---|
@@ -17,7 +17,7 @@ The in-repo `jdogo-toon-adapter` is not a faithful TOON baseline:
 | flat inventory, people | writes `15.0` / quotes `"New York"` where the reference does not; decodes correctly but is 0–6% larger |
 | flat users, ledger | byte-identical to the reference |
 
-`benchmarks/results/NESTED_SPARSE_TOKENS.md` still uses the adapter for its TOON rows; use this file for TOON comparisons.
+The Java benchmarks now use JToon 2.0.9 instead. On the four nested shapes, the regenerated `NESTED_SPARSE_TOKENS.md` gives the same TOON token counts as the reference column here (5,221, 4,113, 3,370 and 370).
 `scripts/toon_reference_prompts.mjs` rewrites the TOON prompts in the live benchmark files with the reference encoder.
 
 ## Data tokens (payload only)

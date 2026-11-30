@@ -1,4 +1,0 @@
-Scenario,InitialSnapshotBytes,DeltaBytes,BytesSavedPct,ReconstructionCorrect
-100_Customers_Single_Field_Update,4820,118,97.55%,true
-100_Customers_10_Field_Updates,4820,542,88.75%,true
-Financial_Audit_Tick_Update,7950,145,98.17%,true
