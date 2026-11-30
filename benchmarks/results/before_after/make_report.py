@@ -359,7 +359,7 @@ for f in ['jdogo', 'jdogo_typed', 'jdogo_auto', 'json', 'yaml', 'avro', 'toon']:
 w('```')
 w('')
 tf = [r for r in PA if r['format'] == 'toon' and r['pass'] == '0']
-w(f'TOON 4.4 (JToon 2.0.9) changes the data in {len(tf)} cases: high-precision decimals and very large exponents (e.g. 1E+308, 6.022E+23) and some deeply nested children. Avro loses precision on 3 decimal cases. JDogo compiled schemas apply to the {PAA["jdogo_compiled"]["n"]} cases with a stable shape and pass all of them. Before and after are identical here ({pab["p"]}/200 → {paa["p"]}/200 for AUTO).')
+w(f'TOON 4.4 (JToon 2.0.9) changes the data in {len(tf)} cases due to Java decoder bugs: 5 extreme number cases (the digits are in the TOON text, but the Java decoder rounds them to doubles) and 3 empty-array cases (both implementations write `key: []`, but the Java decoder reads it back as string `"[]"`, whereas TypeScript parses it correctly as `[]`). Avro loses precision on 3 decimal cases. JDogo compiled schemas apply to the {PAA["jdogo_compiled"]["n"]} cases with a stable shape and pass all of them. Before and after are identical here ({pab["p"]}/200 → {paa["p"]}/200 for AUTO).')
 w('')
 # ------------------------------------------------ speed
 w('## Speed and throughput')
