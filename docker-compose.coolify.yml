@@ -1,7 +1,7 @@
-# jdogo.dev on the kernel-gate Coolify server: the website, docs and playground (one Java server).
-# Deployed by the Jenkinsfile, which substitutes ${JDOGO_IMAGE} (an immutable digest) and
-# ${JDOGO_RELEASE_ID} (the image tag), then checks https://jdogo.dev/api/health reports that release.
-# TLS: Traefik with Let's Encrypt; HTTP redirects to HTTPS; www.jdogo.dev redirects to jdogo.dev.
+# JDogo website, docs and playground (unified Java server).
+# Deployed by Jenkinsfile, which substitutes ${JDOGO_IMAGE} (immutable digest),
+# ${JDOGO_RELEASE_ID} (image tag), and ${PUBLIC_DOMAIN} (domain routing).
+# TLS: Traefik with Let's Encrypt; HTTP redirects to HTTPS; www redirects to root.
 name: jdogo-website
 
 services:
@@ -25,16 +25,16 @@ services:
       traefik.http.middlewares.jdogo-gzip.compress: "true"
       traefik.http.middlewares.jdogo-https.redirectscheme.scheme: "https"
       traefik.http.middlewares.jdogo-https.redirectscheme.permanent: "true"
-      traefik.http.middlewares.jdogo-www.redirectregex.regex: "^https?://www\\.jdogo\\.dev/(.*)"
-      traefik.http.middlewares.jdogo-www.redirectregex.replacement: "https://jdogo.dev/$${1}"
+      traefik.http.middlewares.jdogo-www.redirectregex.regex: "^https?://www\\.${PUBLIC_DOMAIN}/(.*)"
+      traefik.http.middlewares.jdogo-www.redirectregex.replacement: "https://${PUBLIC_DOMAIN}/$${1}"
       traefik.http.middlewares.jdogo-www.redirectregex.permanent: "true"
       traefik.http.middlewares.jdogo-hsts.headers.stsSeconds: "31536000"
       traefik.http.routers.jdogo-http.entryPoints: "http"
       traefik.http.routers.jdogo-http.middlewares: "jdogo-https"
-      traefik.http.routers.jdogo-http.rule: "Host(`jdogo.dev`) || Host(`www.jdogo.dev`)"
+      traefik.http.routers.jdogo-http.rule: "Host(`${PUBLIC_DOMAIN}`) || Host(`www.${PUBLIC_DOMAIN}`)"
       traefik.http.routers.jdogo-https.entryPoints: "https"
       traefik.http.routers.jdogo-https.middlewares: "jdogo-www,jdogo-hsts,jdogo-gzip"
-      traefik.http.routers.jdogo-https.rule: "Host(`jdogo.dev`) || Host(`www.jdogo.dev`)"
+      traefik.http.routers.jdogo-https.rule: "Host(`${PUBLIC_DOMAIN}`) || Host(`www.${PUBLIC_DOMAIN}`)"
       traefik.http.routers.jdogo-https.tls: "true"
       traefik.http.routers.jdogo-https.tls.certresolver: "letsencrypt"
       traefik.http.routers.jdogo-https.service: "jdogo-website"

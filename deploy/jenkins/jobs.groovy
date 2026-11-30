@@ -11,7 +11,7 @@
 //                            and fetch the spec and SDK submodules.
 //
 // Repository 'jdogo' (job: jdogo-website):
-//   - docker-registry-cred : Username/Password for registry.kernel-gate.cloud
+//   - docker-registry-cred : Username/Password for Docker container registry
 //   - coolify-api-token    : Secret text containing the Coolify API token
 //
 // Repository 'jdogo-java' (job: jdogo-java):
@@ -32,7 +32,7 @@ def repos = [
     [
         name: 'jdogo-website',
         repo: 'jdogo',
-        desc: 'jdogo: build, test, scan and deploy https://jdogo.dev (website, docs and playground) on kernel-gate cloud via Coolify'
+        desc: 'jdogo: build, test, scan and deploy https://jdogo.dev (website, docs and playground) via Coolify'
     ],
     [
         name: 'jdogo-java',
