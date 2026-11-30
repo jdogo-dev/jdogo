@@ -1,4 +1,5 @@
 """Builds JDOGO_COMPLETE_REPORT.md from measured data only (logs and TSVs in this folder and live_runs/)."""
+import re
 import csv, json, collections, math, sys, os
 from math import comb
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -359,7 +360,13 @@ for f in ['jdogo', 'jdogo_typed', 'jdogo_auto', 'json', 'yaml', 'avro', 'toon']:
 w('```')
 w('')
 tf = [r for r in PA if r['format'] == 'toon' and r['pass'] == '0']
-w(f'TOON 4.4 (JToon 2.0.9) changes the data in {len(tf)} cases due to Java decoder bugs: 5 extreme number cases (the digits are in the TOON text, but the Java decoder rounds them to doubles) and 3 empty-array cases (both implementations write `key: []`, but the Java decoder reads it back as string `"[]"`, whereas TypeScript parses it correctly as `[]`). Avro loses precision on 3 decimal cases. JDogo compiled schemas apply to the {PAA["jdogo_compiled"]["n"]} cases with a stable shape and pass all of them. Before and after are identical here ({pab["p"]}/200 → {paa["p"]}/200 for AUTO).')
+tf_arr = [r for r in tf if 'got "[]" (String)' in r['error']]
+tf_txt = [r for r in tf if r not in tf_arr and re.search(r'expected \S+ \(Big(Decimal|Integer)\) got .*\(String\)$', r['error'])]
+tf_rnd = [r for r in tf if r not in tf_arr and r not in tf_txt]
+w(f'TOON 4.4 changes the data in {len(tf)} cases when decoded by the Java decoder (JToon 2.0.9); the TOON text itself holds the values: '
+  f'{len(tf_arr)} empty arrays come back as the string `"[]"` (the TypeScript reference reads `key: []` as an empty list), '
+  f'{len(tf_txt)} very large numbers come back as text, and {len(tf_rnd)} high-precision decimal{"s are" if len(tf_rnd) != 1 else " is"} rounded to a double. '
+  f'Avro loses precision on 3 decimal cases. JDogo compiled schemas apply to the {PAA["jdogo_compiled"]["n"]} cases with a stable shape and pass all of them. Before and after are identical here ({pab["p"]}/200 → {paa["p"]}/200 for AUTO).')
 w('')
 # ------------------------------------------------ speed
 w('## Speed and throughput')
