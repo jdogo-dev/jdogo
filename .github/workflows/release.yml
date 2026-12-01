@@ -5,8 +5,8 @@ on:
     tags:
       - 'v*.*.*'
   # A manual run builds, checks and attests everything but creates no GitHub release:
-  # the files are kept as a workflow artifact. Registry publishing (PyPI, npm, Maven
-  # Central) is done by the Jenkins pipelines; the Python and npm packages release from their own repositories.
+  # the files are kept as a workflow artifact. PyPI, npm and Maven Central are published by the
+  # release.yml workflow of jdogo-python, jdogo-js and jdogo-java on their own vX.Y.Z tags.
   workflow_dispatch:
     inputs:
       version:

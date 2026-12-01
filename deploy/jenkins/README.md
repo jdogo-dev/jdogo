@@ -7,9 +7,9 @@ This directory contains the Jenkins Job DSL script (`jobs.groovy`) that creates 
 | Pipeline Name | Repository | Purpose | Release Behavior |
 |---|---|---|---|
 | `jdogo-website` | `jdogo-dev/jdogo` | Builds reactor, runs tests, builds container, scans with Trivy/SBOM, deploys to Coolify (`https://jdogo.dev`) | Auto-deploys on `main` |
-| `jdogo-java` | `jdogo-dev/jdogo-java` | Builds SDK, runs test matrix | Signs with GPG and publishes `dev.jdogo:*` to Maven Central when `PUBLISH=true` on release tag `v*` |
-| `jdogo-python` | `jdogo-dev/jdogo-python` | Builds wheel & sdist, runs tests | Publishes to PyPI when `PUBLISH=true` on release tag `v*` |
-| `jdogo-js` | `jdogo-dev/jdogo-js` | Builds TypeScript, runs tests across Node versions | Publishes to npm when `PUBLISH=true` on release tag `v*` |
+| `jdogo-java` | `jdogo-dev/jdogo-java` | Builds SDK, runs tests | None: GitHub Actions publishes (see below) |
+| `jdogo-python` | `jdogo-dev/jdogo-python` | Builds wheel & sdist, runs tests | None: GitHub Actions publishes (see below) |
+| `jdogo-js` | `jdogo-dev/jdogo-js` | Builds TypeScript, runs tests | None: GitHub Actions publishes (see below) |
 
 ## Required Jenkins Plugins
 
@@ -25,14 +25,22 @@ Ensure the following plugins are installed on the Jenkins controller:
 Before running the seed job, ensure the following credentials are configured in Jenkins (**Manage Jenkins** > **Credentials** > **System** > **Global credentials**):
 
 | Credential ID | Type | Used By | Description |
+|---|---|---|---|
 | `docker-registry-cred` | Username with password | `jdogo-website` | Credentials for pushing to your Docker container registry |
 | `coolify-api-token` | Secret text | `jdogo-website` | Coolify API token for triggering deployments |
 | `github-jdogo-dev` | Username with password | all (optional) | (Optional) GitHub token for private submodule checkout if repos are private |
-| `maven-central-token` | Username with password | `jdogo-java` | Central Portal user token (Sonatype) |
-| `gpg-signing-key` | Secret file | `jdogo-java` | ASCII-armoured private key for signing Maven artifacts |
-| `gpg-passphrase` | Secret text | `jdogo-java` | Passphrase for the GPG signing key |
-| `pypi-api-token` | Secret text | `jdogo-python` | PyPI API token for package `jdogo` |
-| `npm-publish-token` | Secret text | `jdogo-js` | npm granular token with publish permissions for `jdogo` |
+
+## Publishing to PyPI, npm and Maven Central
+
+Jenkins does not publish packages. Pushing a tag `vX.Y.Z` to an SDK repository runs that repository's `.github/workflows/release.yml`, which checks the tag against the package version, runs the tests and publishes:
+
+| Repository | Registry | Authentication |
+|---|---|---|
+| `jdogo-python` | PyPI `jdogo` | Trusted Publishing (OIDC); publisher registered on pypi.org for workflow `release.yml` |
+| `jdogo-js` | npm `jdogo` | Trusted publishing (OIDC); trusted publisher set on npmjs.com for workflow `release.yml` |
+| `jdogo-java` | Maven Central `dev.jdogo` | Repository secrets `CENTRAL_USERNAME`, `CENTRAL_PASSWORD` (Central Portal user token), `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE` |
+
+Tag the three SDK repositories first, then this repository: its `release.yml` creates the GitHub release and pushes the container image. The full steps and the one-time registry setup are in [RELEASING.md](../../RELEASING.md).
 
 ## How to Load and Execute on Jenkins
 
