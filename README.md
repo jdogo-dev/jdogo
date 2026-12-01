@@ -3,6 +3,8 @@
 **Half the tokens. Every value back.**
 
 [![CI](https://github.com/jdogo-dev/jdogo/actions/workflows/ci.yml/badge.svg)](https://github.com/jdogo-dev/jdogo/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/jdogo.svg?label=PyPI)](https://pypi.org/project/jdogo/)
+[![npm](https://img.shields.io/npm/v/jdogo.svg?label=npm)](https://www.npmjs.com/package/jdogo)
 [![Spec](https://img.shields.io/badge/spec-2.1-blue.svg)](https://github.com/jdogo-dev/jdogo-spec)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
 [![Website](https://img.shields.io/badge/jdogo.dev-website%20%26%20playground-orange.svg)](https://jdogo.dev)
@@ -34,9 +36,9 @@ Every case and format, and how each was measured, is on [jdogo.dev/benchmarks](h
 
 | Language | Package | Repository |
 |---|---|---|
-| Java 17+ | `dev.jdogo:jdogo-core:2.1.0` (Maven Central release pending) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
-| Python 3.9+ | `pip install jdogo` | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) |
-| TypeScript / JavaScript | `npm install jdogo` | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) |
+| Python 3.9+ | `pip install jdogo` ([PyPI](https://pypi.org/project/jdogo/)) | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) |
+| TypeScript / JavaScript | `npm install jdogo` ([npm](https://www.npmjs.com/package/jdogo)) | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) |
+| Java 17+ | `dev.jdogo:jdogo-core:2.1.0` (Maven Central, coming soon) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
 
 No runtime dependencies in Python or TypeScript. All three implement [spec 2.1](https://github.com/jdogo-dev/jdogo-spec) and write identical bytes for the same value.
 
@@ -72,7 +74,7 @@ java -jar jdogo-cli-2.1.0.jar mcp start
 java -jar jdogo-cli-2.1.0.jar mcp proxy -- <command that starts any MCP server>
 ```
 
-The CLI jar is in each [jdogo-java release](https://github.com/jdogo-dev/jdogo-java/releases). `mcp start` gives Claude Desktop, Cursor or any MCP client eight tools, including `jdogo_compute` (exact counts and totals computed locally). `mcp proxy` sits in front of any stdio MCP server and rewrites only the model-facing text of large JSON results into JDogo, when that is cheaper with the instruction included; `structuredContent`, errors and every other message pass through byte for byte.
+The CLI jar is `dev.jdogo:jdogo-cli`, published to Maven Central with the other Java modules and attached to each [release of this repository](https://github.com/jdogo-dev/jdogo/releases). `mcp start` gives Claude Desktop, Cursor or any MCP client eight tools, including `jdogo_compute` (exact counts and totals computed locally). `mcp proxy` sits in front of any stdio MCP server and rewrites only the model-facing text of large JSON results into JDogo, when that is cheaper with the instruction included; `structuredContent`, errors and every other message pass through byte for byte.
 
 ## The JDogo repositories
 
@@ -80,7 +82,7 @@ The CLI jar is in each [jdogo-java release](https://github.com/jdogo-dev/jdogo-j
 |---|---|
 | **[jdogo](https://github.com/jdogo-dev/jdogo)** (this one) | The hub: the jdogo.dev website and playground, docs, benchmarks, demos, deployment, and the cross-language fuzzers |
 | [jdogo-spec](https://github.com/jdogo-dev/jdogo-spec) | The specification and the shared fixtures every implementation runs |
-| [jdogo-java](https://github.com/jdogo-dev/jdogo-java) | The Java implementation (the reference): core, integrations (Spring Boot, Spring AI, Jackson, MCP), the CLI |
+| [jdogo-java](https://github.com/jdogo-dev/jdogo-java) | The Java implementation (the reference): core, AI, integrations (Spring Boot, Jackson, Kotlin, MCP), the CLI |
 | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) | The Python implementation |
 | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) | The TypeScript / JavaScript implementation |
 
@@ -109,7 +111,7 @@ python3 scripts/fuzz_codecs.py --count 200       # cross-language fuzzing (Pytho
 java -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8090   # the site at http://localhost:8090
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). To self-host the website and playground, see [jdogo.dev/docs/playground](https://jdogo.dev/docs/playground) (Docker Compose with HTTPS, Kubernetes, or the published container image).
+See [CONTRIBUTING.md](CONTRIBUTING.md); releases follow [RELEASING.md](RELEASING.md). To self-host the website and playground, see [jdogo.dev/docs/playground](https://jdogo.dev/docs/playground) (Docker Compose with HTTPS, Kubernetes, or the published container image).
 
 ## Security
 
