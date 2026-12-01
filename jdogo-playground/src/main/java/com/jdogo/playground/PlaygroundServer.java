@@ -1141,6 +1141,7 @@ public class PlaygroundServer {
 
     private static String sanitizeError(String msg) {
         if (msg == null) return "Unknown error";
-        return msg.replace("\"", "'").replace("\n", " ").replace("\r", "");
+        // The result is placed inside a JSON string: drop backslashes and control characters as well as quotes
+        return msg.replace("\\", "/").replace("\"", "'").replaceAll("[\\p{Cntrl}]", " ");
     }
 }
