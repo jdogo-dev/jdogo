@@ -27,3 +27,7 @@ Java 17+, Python 3.9+ and Node 18+.
 A change in how a value is written must land in all three implementations ([jdogo-java](https://github.com/jdogo-dev/jdogo-java), [jdogo-python](https://github.com/jdogo-dev/jdogo-python), [jdogo-js](https://github.com/jdogo-dev/jdogo-js)) with the spec fixtures that test it. CI checks that all three pin the same spec version.
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) for pull-request titles (`fix(core): …`, `feat(mcp): …`). By contributing you agree that your contribution is licensed under the Apache License 2.0.
+
+## Releasing
+
+See [RELEASING.md](RELEASING.md): tag the SDK repositories, check the published packages, then tag this repository.
