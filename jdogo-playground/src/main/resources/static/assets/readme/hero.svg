@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="JSON 121 tokens, TOON 83 tokens, JDogo 67 tokens for the same five records">
+<title>JSON 121 tokens, TOON 83 tokens, JDogo 67 tokens for the same five records</title>
+<rect width="1280" height="560" rx="16" fill="#f4f6f9"/>
+<text x="56" y="92" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="800" fill="#151a28" text-anchor="start">JDogo</text>
+<text x="56" y="134" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#151a28" text-anchor="start">Half the tokens. Every value back.</text>
+<text x="56" y="166" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#5b6478" text-anchor="start">A compact, lossless text format for structured data, built for language models.</text>
+<rect x="56" y="204" width="376" height="246" rx="12" fill="#ffffff" stroke="#dce1ea" stroke-width="1"/>
+<text x="76" y="238" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#151a28" text-anchor="start">JSON</text>
+<text x="412" y="238" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#a8302b" text-anchor="end">121 tokens</text>
+<text x="76" y="274" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">[{"id":1001,"name":"Ada Lovelace",</text>
+<text x="76" y="300" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">  "role":"admin","city":"London",</text>
+<text x="76" y="326" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">  "active":true},</text>
+<text x="76" y="352" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start"> {"id":1002,"name":"Grace Hopper",</text>
+<text x="76" y="378" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">  "role":"editor","city":"New York",</text>
+<text x="76" y="404" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">  "active":true},</text>
+<text x="76" y="430" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start"> … 3 more objects like these]</text>
+<rect x="452" y="204" width="376" height="246" rx="12" fill="#ffffff" stroke="#dce1ea" stroke-width="1"/>
+<text x="472" y="238" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#151a28" text-anchor="start">TOON 4.4</text>
+<text x="808" y="238" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#5b6478" text-anchor="end">83 tokens</text>
+<text x="472" y="274" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">[5]{id,name,role,city,active}:</text>
+<text x="472" y="300" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">  1001,Ada Lovelace,admin,London,true</text>
+<text x="472" y="326" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">  1002,Grace Hopper,editor,New York,true</text>
+<text x="472" y="352" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">  1003,Alan Turing,viewer,London,false</text>
+<text x="472" y="378" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">  1004,Katherine Johnson,editor,Hampton,true</text>
+<text x="472" y="404" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">  1005,Edsger Dijkstra,viewer,Austin,false</text>
+<rect x="848" y="204" width="376" height="246" rx="12" fill="#fffbea" stroke="#f5b700" stroke-width="2"/>
+<text x="868" y="238" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#151a28" text-anchor="start">JDogo</text>
+<text x="1204" y="238" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#136a45" text-anchor="end">67 tokens</text>
+<text x="868" y="274" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">@id+,name,role,city,active</text>
+<text x="868" y="300" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">1001,Ada Lovelace,admin,London,true</text>
+<text x="868" y="326" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">1,Grace Hopper,editor,New York,true</text>
+<text x="868" y="352" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">1,Alan Turing,viewer,London,false</text>
+<text x="868" y="378" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">1,Katherine Johnson,editor,Hampton,true</text>
+<text x="868" y="404" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" fill="#151a28" text-anchor="start">1,Edsger Dijkstra,viewer,Austin,false</text>
+<rect x="56" y="486" width="1168" height="14" rx="7" fill="#eaeef4"/>
+<rect x="56" y="486" width="801" height="14" rx="7" fill="#dce1ea"/>
+<rect x="56" y="486" width="647" height="14" rx="7" fill="#f5b700"/>
+<text x="56" y="530" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="start">Same five records, o200k tokens: JDogo 67, TOON 83, JSON 121  (−45% vs JSON, −19% vs TOON). Decodes back exactly.</text>
+</svg>
