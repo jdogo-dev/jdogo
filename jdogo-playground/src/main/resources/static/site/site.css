@@ -204,3 +204,8 @@ p { margin: 0; text-wrap: pretty; }
 .h-null { color: var(--waste); font-weight: 600; }
 .h-rep { color: var(--mark-ink); background: var(--mark-soft); border-radius: 2px; font-weight: 600; }
 .h-p { color: var(--ink-3); }
+
+/* Version badge next to the brand: links to the release notes */
+.ver-badge { margin-left: -2px; font: 500 12.5px var(--mono, ui-monospace, monospace); color: var(--ink-2); background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; text-decoration: none; white-space: nowrap; }
+.ver-badge:hover { color: var(--ink); border-color: var(--line-2); }
+@media (max-width: 380px) { .ver-badge { display: none; } }

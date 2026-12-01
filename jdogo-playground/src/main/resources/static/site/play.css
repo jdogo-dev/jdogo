@@ -249,3 +249,11 @@ body.focus .tool-tabs { padding-left: 16px; }
 .why td { padding: 2px 16px 2px 0; color: var(--ink-2); }
 .why td + td { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
 .why tr.total td { border-top: 1px solid var(--line); padding-top: 4px; font-weight: 600; color: var(--ink); }
+
+/* Phones: keep the top bar within the screen. Focus mode and shortcuts are keyboard features. */
+@media (max-width: 520px) {
+  .brand-sub { display: none; }
+  #focusBtn, #keysBtn { display: none; }
+  .topbar-end { gap: 6px; }
+  .tok-seg button { padding-inline: 8px; }
+}
