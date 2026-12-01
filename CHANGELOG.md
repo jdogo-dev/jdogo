@@ -5,6 +5,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Java on Maven Central (2026-12-01)
+- **`dev.jdogo:*:2.1.0` is on Maven Central:** the nine modules, `jdogo-bom` and `jdogo-parent`, signed, from tag v2.1.0 of jdogo-java. The install page, release notes, the home page's install box and the READMEs say so.
+- **jdogo-java release workflow:** setup-java v6 pointed maven-gpg-plugin at `GPG_PASSPHRASE` while the sign step set `MAVEN_GPG_PASSPHRASE`, so the first v2.1.0 run failed at signing with nothing uploaded. The workflow now sets `gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE`.
+
 ### Docs, site and monitoring (2026-12-01)
 - **New docs pages:**
   - [Benchmarks and methodology](https://jdogo.dev/docs/benchmarks): cases, formats, tokenizers, models, statistics, run dates and how to check any number through the public API. It is generated from `evidence.json` by `scripts/build_benchmarks_docs.py`, and CI fails when it drifts.
