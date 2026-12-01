@@ -208,7 +208,7 @@ curl localhost:8080/orders                                     # JSON, as before
     <tr><td><code>jdogo.reference-tracking</code>, <code>jdogo.strict-type-validation</code>, <code>jdogo.pretty-print</code></td><td>Mapper settings, as above</td></tr>
   </tbody>
 </table>
-<p>Compiled against Spring Boot 3.3; works with Spring Boot 3.x on Spring Framework 6. WebFlux is not covered yet.</p>
+<p>Tested against Spring Boot 3.5 on Spring Framework 6.2. Spring is a <code>provided</code> dependency, so your application's own Spring Boot 3.x version is the one that runs. WebFlux is not covered yet.</p>
 
 <h2 id="spring-ai-and-other-agent-frameworks"><a class="anchor" href="#spring-ai-and-other-agent-frameworks" aria-hidden="true" tabindex="-1">#</a>Spring AI and other agent frameworks</h2>
 <p>Plain helpers with no framework dependency: they return strings you put in a prompt or return from a tool.</p>

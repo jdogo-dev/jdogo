@@ -2135,7 +2135,7 @@ curl localhost:8080/orders                                     # JSON, as before
 
   
 
-Compiled against Spring Boot 3.3; works with Spring Boot 3.x on Spring Framework 6. WebFlux is not covered yet.
+Tested against Spring Boot 3.5 on Spring Framework 6.2. Spring is a provided dependency, so your application's own Spring Boot 3.x version is the one that runs. WebFlux is not covered yet.
 
 ## Spring AI and other agent frameworks
 
