@@ -5,6 +5,21 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Docs, site and monitoring (2026-12-01)
+- **New docs pages:**
+  - [Benchmarks and methodology](https://jdogo.dev/docs/benchmarks): cases, formats, tokenizers, models, statistics, run dates and how to check any number through the public API. It is generated from `evidence.json` by `scripts/build_benchmarks_docs.py`, and CI fails when it drifts.
+  - [Logging and monitoring](https://jdogo.dev/docs/monitoring): what to watch in receipts and `ask()` results; Prometheus, OpenTelemetry and Micrometer examples; the server health check.
+  - [Transforming data](https://jdogo.dev/docs/transform): JSON files, shell pipelines, typed Java objects, DataFrames, streams, HTTP.
+  - [Production checklist](https://jdogo.dev/docs/production).
+- **`on_receipt` / `onReceipt` in all three SDKs** (pinned here; ships in 2.2.0): a listener receives every `optimize()` receipt, for logging and metrics.
+- **`/llms.txt` and `/llms-full.txt`**, built from the docs, so coding assistants can read them.
+- **Phones:**
+  - the playground's top bar and the format guide's stepper overflowed a 375 px screen;
+  - the home page's SDK matrix was 1 px too wide;
+  - `qa_site.py mobile` now checks every page at 375 px in CI.
+- **Install page:** tabs for pip, uv and Poetry, and for npm, pnpm, Yarn and Bun.
+- **Navigation:** a version badge in the docs and on the home page links to the release notes; the home page links the monitoring, methodology and production pages; the sidebar no longer says "Schemas and Arrow".
+
 ### Releases publish from GitHub Actions (2026-12-01)
 - **A `vX.Y.Z` tag publishes each SDK.** `release.yml` in jdogo-python (PyPI Trusted Publishing), jdogo-js (npm trusted publishing) and jdogo-java (Maven Central with a Central Portal token and GPG key in repository secrets) checks the tag against the package version, runs the tests and publishes. No PyPI or npm token is stored anywhere.
 - **One-command releases:** `python3 scripts/release.py X.Y.Z python js java` checks that `main` carries the version, CI passed, the tag and registry version are new and the Java secrets are set; with `--go` it tags, waits for each release run and confirms the registry serves the version. `RELEASING.md` gives the steps and the one-time PyPI, npm and Maven Central setup. Re-running a release skips a version already on the registry.

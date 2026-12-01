@@ -29,6 +29,7 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5.5c-3 0-4.2 1.3-4.2 3.8v3.4c0 1.9-.8 3-2.3 3.3 1.5.4 2.3 1.5 2.3 3.4v3.4c0 2.5 1.2 3.8 4.2 3.8M22 5.5c3 0 4.2 1.3 4.2 3.8v3.4c0 1.9.8 3 2.3 3.3-1.5.4-2.3 1.5-2.3 3.4v3.4c0 2.5-1.2 3.8-4.2 3.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="11" y="10.4" width="10" height="2.8" rx="1.4" fill="#f5b700"/><rect x="11" y="14.7" width="10" height="2.8" rx="1.4" fill="currentColor"/><rect x="11" y="19" width="6.5" height="2.8" rx="1.4" fill="currentColor"/></svg>
         JDogo
       </a>
+      <a class="ver-badge" href="/docs/release-notes" title="Release notes">v2.1</a>
       <nav class="nav" id="nav" aria-label="Main">
         <a href="/docs/">Docs</a>
         <a href="/playground">Playground</a>
@@ -297,6 +298,9 @@ var r = JDogoAI.ask(<span class="s">"Total revenue?"</span>, orders, llm);</pre>
           <div><h3>Lossless, proven</h3><p>200 of 200 test cases come back exactly, including 50-digit decimals, special floats and delimiter storms. TOON: <span data-ev="toonTrips">192</span>. Avro: <span data-ev="avroTrips">161</span>.</p></div>
           <div><h3>Hostile input, handled</h3><p>Depth and size limits on by default. Every decoder is fuzzed with broken and malicious text and must fail cleanly.</p></div>
           <div><h3>No migration</h3><p>Plain JSON is valid JDogo. Readers accept both, so you can switch one service at a time.</p></div>
+          <div><h3>Observable</h3><p>Every call returns a receipt: format chosen, tokens saved, encode time. Log it or export it to Prometheus, OpenTelemetry or Micrometer. <a href="/docs/monitoring">Logging and monitoring</a></p></div>
+          <div><h3>Measured in the open</h3><p>Every number comes from recorded runs, with the method, the models and an API to check any case yourself. <a href="/docs/benchmarks">Methodology</a></p></div>
+          <div><h3>Ready for production</h3><p>Pinned versions, limits, alerts and a rollout plan, on one page. <a href="/docs/production">Production checklist</a></p></div>
         </div>
       </div>
     </section>

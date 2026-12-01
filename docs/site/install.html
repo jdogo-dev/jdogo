@@ -2,20 +2,41 @@
 <!-- description: Install the JDogo SDK for Python, TypeScript and Node, or Java. -->
 <h1>Install</h1>
 <p class="lead">One package per language. Python and TypeScript have no runtime dependencies.</p>
-<p>Version 2.1.0 is on <a href="https://pypi.org/project/jdogo/">PyPI</a> and <a href="https://www.npmjs.com/package/jdogo">npm</a>. The Java modules are on their way to Maven Central.</p>
+<p>JDogo is on <a href="https://pypi.org/project/jdogo/">PyPI</a> and <a href="https://www.npmjs.com/package/jdogo">npm</a>. The Java modules are on their way to Maven Central.</p>
 
 <h2>Python</h2>
-<p>Needs Python 3.9 or newer. pandas is optional and only used by the DataFrame helpers.</p>
-<codeblock>
+<p>Needs Python 3.9 or newer. pandas is optional and only used by the DataFrame helpers; <code>tiktoken</code> is optional and gives exact token counts in <code>optimize()</code>.</p>
+<codetabs>
+<tab name="pip">
 pip install jdogo
+</tab>
+<tab name="uv">
+uv add jdogo
+</tab>
+<tab name="Poetry">
+poetry add jdogo
+</tab>
+</codetabs>
+<codeblock>
 python -c "import jdogo; print(jdogo.__version__)"
 </codeblock>
 
 <h2>TypeScript and Node</h2>
-<p>Works in Node and in bundlers. Ships with type definitions.</p>
-<codeblock>
+<p>Works in Node 18 and newer, browsers and bundlers. Ships with type definitions.</p>
+<codetabs>
+<tab name="npm">
 npm install jdogo
-</codeblock>
+</tab>
+<tab name="pnpm">
+pnpm add jdogo
+</tab>
+<tab name="Yarn">
+yarn add jdogo
+</tab>
+<tab name="Bun">
+bun add jdogo
+</tab>
+</codetabs>
 <codeblock>
 import { stringify, parse } from "jdogo";
 </codeblock>

@@ -194,3 +194,10 @@
 .hoist-edit[hidden] { display: none; }
 .hoist-actions { display: inline-flex; gap: 6px; flex: none; }
 .replay[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* Phones: the SDK matrix fits a 375 px screen */
+@media (max-width: 420px) {
+  .matrix { font-size: 13.5px; }
+  .matrix th, .matrix td { padding: 8px 5px; }
+  .matrix thead th { font-size: 12px; }
+}
