@@ -90,10 +90,7 @@
     <article class="prose" id="doc">
 <h1>Install</h1>
 <p class="lead">One package per language. Python and TypeScript have no runtime dependencies.</p>
-
-<div class="callout">
-  <p><strong>Before the 2.1.0 release:</strong> until the packages are on PyPI, npm and Maven Central, install them from GitHub: <code>pip install git+https://github.com/jdogo-dev/jdogo-python</code>, <code>npm install github:jdogo-dev/jdogo-js</code>, and build the Java modules from a clone of jdogo-java as shown below.</p>
-</div>
+<p>Version 2.1.0 is on <a href="https://pypi.org/project/jdogo/">PyPI</a> and <a href="https://www.npmjs.com/package/jdogo">npm</a>. The Java modules are on their way to Maven Central.</p>
 
 <h2 id="python"><a class="anchor" href="#python" aria-hidden="true" tabindex="-1">#</a>Python</h2>
 <p>Needs Python 3.9 or newer. pandas is optional and only used by the DataFrame helpers.</p>
@@ -106,22 +103,24 @@ python -c "import jdogo; print(jdogo.__version__)"</pre></div>
 <div class="code"><pre tabindex="0">import { stringify, parse } from "jdogo";</pre></div>
 
 <h2 id="java"><a class="anchor" href="#java" aria-hidden="true" tabindex="-1">#</a>Java</h2>
-<p>Needs Java 17 or newer. Until the release is on Maven Central, build the modules once into your local Maven repository:</p>
-<div class="code"><pre tabindex="0">git clone --recurse-submodules https://github.com/jdogo-dev/jdogo-java.git
-cd jdogo-java
-mvn -q install -DskipTests</pre></div>
+<p>Needs Java 17 or newer. All modules use the group <code>dev.jdogo</code>.</p>
+<div class="callout">
+  <p><strong>Not on Maven Central yet.</strong> The 2.1.0 Java release is waiting for the <code>dev.jdogo</code> namespace to be verified; this page will say so when it is available. The coordinates below are final.</p>
+</div>
 <div class="code"><pre tabindex="0">&lt;dependency&gt;
   &lt;groupId&gt;dev.jdogo&lt;/groupId&gt;
   &lt;artifactId&gt;jdogo-core&lt;/artifactId&gt;
   &lt;version&gt;2.1.0&lt;/version&gt;
 &lt;/dependency&gt;</pre></div>
-<p>Add <code>jdogo-ai</code> (same group and version) for the prompt builder and <code>ask()</code>. You can also import the BOM <code>jdogo-bom</code> to align versions across all modules. Integration modules are listed under <a href="/docs/integrations">Integrations</a>.</p>
+<p>With Gradle:</p>
+<div class="code"><pre tabindex="0">implementation("dev.jdogo:jdogo-core:2.1.0")</pre></div>
+<p>Add <code>jdogo-ai</code> (same group and version) for the prompt builder and <code>ask()</code>. To keep every module on the same version, import the BOM <code>jdogo-bom</code>. Integration modules are listed under <a href="/docs/integrations">Integrations</a>.</p>
 
 <h2 id="command-line"><a class="anchor" href="#command-line" aria-hidden="true" tabindex="-1">#</a>Command line</h2>
-<p>Installing the Python or Node package also installs a <code>jdogo</code> command. The Java CLI is a single jar:</p>
-<div class="code"><pre tabindex="0"># in the jdogo-java clone
-mvn -q package -pl jdogo-cli -am -DskipTests
-java -jar jdogo-cli/target/jdogo-cli-2.1.0.jar help</pre></div>
+<p>Installing the Python or Node package also installs a <code>jdogo</code> command:</p>
+<div class="code"><pre tabindex="0">jdogo --version
+jdogo --help</pre></div>
+<p>The Java command line is one jar, <code>dev.jdogo:jdogo-cli</code>, published to Maven Central with the other Java modules: <code>java -jar jdogo-cli-2.1.0.jar help</code>.</p>
 <p>Next: <a href="/docs/quickstart">Quick start</a>.</p>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/"><span>Previous</span>Overview</a><a class="next" href="/docs/quickstart"><span>Next</span>Quick start</a></nav>
     </article>

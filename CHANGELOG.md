@@ -7,6 +7,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Releases publish from GitHub Actions (2026-12-01)
 - **A `vX.Y.Z` tag publishes each SDK.** `release.yml` in jdogo-python (PyPI Trusted Publishing), jdogo-js (npm trusted publishing) and jdogo-java (Maven Central with a Central Portal token and GPG key in repository secrets) checks the tag against the package version, runs the tests and publishes. No PyPI or npm token is stored anywhere.
+- **Release runbook:** `RELEASING.md` gives the steps and the one-time PyPI, npm and Maven Central setup. Re-running a release skips a version already on the registry.
+- **Install docs match the registries:** Python 2.1.0 is on PyPI and the TypeScript package on npm; the install page, the landing page's install box (which copied `pip install ./sdk/python`) and the release notes say so, and say that the Java modules are not on Maven Central yet. The release notes no longer mention the removed Arrow bridge.
 - **Jenkins no longer publishes.** The `PUBLISH` parameter and the publish stages are removed from the SDK Jenkinsfiles; the Jenkins credentials `maven-central-token`, `gpg-signing-key`, `gpg-passphrase`, `pypi-api-token` and `npm-publish-token` are no longer used.
 
 ### Benchmark results measured again (2026-11-30)

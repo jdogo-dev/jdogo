@@ -40,7 +40,7 @@ Jenkins does not publish packages. Pushing a tag `vX.Y.Z` to an SDK repository r
 | `jdogo-js` | npm `jdogo` | Trusted publishing (OIDC); trusted publisher set on npmjs.com for workflow `release.yml` |
 | `jdogo-java` | Maven Central `dev.jdogo` | Repository secrets `CENTRAL_USERNAME`, `CENTRAL_PASSWORD` (Central Portal user token), `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE` |
 
-Tag the three SDK repositories first, then this repository: its `release.yml` creates the GitHub release and pushes the container image.
+Tag the three SDK repositories first, then this repository: its `release.yml` creates the GitHub release and pushes the container image. The full steps and the one-time registry setup are in [RELEASING.md](../../RELEASING.md).
 
 ## How to Load and Execute on Jenkins
 
