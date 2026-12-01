@@ -90,6 +90,8 @@ jobs:
         run: python scripts/build_docs_site.py --check
       - name: README images match the benchmark evidence
         run: python scripts/build_readme_images.py --check
+      - name: Benchmarks page matches the benchmark evidence
+        run: python scripts/build_benchmarks_docs.py --check
       - name: Grounded-compute page matches the ledger data
         run: python scripts/generate_grounded_compute_docs.py --check
       - name: Docs code samples call APIs that exist
@@ -119,7 +121,8 @@ jobs:
           java -jar "$JAR" 8095 &
           for i in $(seq 60); do curl -sf localhost:8095/api/health && break; sleep 2; done
           python scripts/studio_smoke_test.py --url http://localhost:8095
-          # Accessibility (axe-core, light and dark), every playground tool end to end, page-weight budgets
+          # Accessibility (axe-core, light and dark), every playground tool end to end, page-weight budgets,
+          # and every page at 375 px with nothing scrolling sideways
           python scripts/qa_site.py all --url http://localhost:8095
           # The TOON the site measures is TOON 4.4: same bytes as the TypeScript reference encoder
           npm install --no-save --ignore-scripts --prefix "$RUNNER_TEMP/toon-ref" @toon-format/toon@4.4.0

@@ -5,6 +5,7 @@
     python3 scripts/qa_site.py a11y     # axe-core on every page, light and dark: no serious or critical issues
     python3 scripts/qa_site.py e2e      # every playground tool runs on a sample and shows a result
     python3 scripts/qa_site.py perf     # bytes each page needs (gzipped) stay under budget
+    python3 scripts/qa_site.py mobile   # every page fits a 375 px phone screen: nothing scrolls sideways
     python3 scripts/qa_site.py visual [--update]   # screenshots at 375/768/1440 px, light and dark, against baselines
 
 How it works: pages refuse to be framed (frame-ancestors 'none'), so a local proxy forwards everything to the
@@ -53,7 +54,7 @@ HARNESS = r"""<!doctype html><meta charset="utf-8"><title>qa</title>
   const mode = q.get('mode');
   const pages = JSON.parse(q.get('pages') || '[]');
   const frame = document.createElement('iframe');
-  frame.style.cssText = 'width:1280px;height:900px;border:0';
+  frame.style.cssText = mode === 'mobile' ? 'width:375px;height:812px;border:0' : 'width:1280px;height:900px;border:0';
   document.body.appendChild(frame);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const load = (url) => new Promise((res) => { frame.onload = () => res(); frame.src = url; });
@@ -92,6 +93,23 @@ HARNESS = r"""<!doctype html><meta charset="utf-8"><title>qa</title>
         const r = await frame.contentWindow.axe.run(d, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
         out[p] = r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, count: v.nodes.length,
           nodes: v.nodes.slice(0, 3).map((n) => n.target.join(' ')) }));
+      }
+    } else if (mode === 'mobile') {
+      for (const p of pages) {
+        await load(p);
+        await sleep(1200);
+        const d = frame.contentDocument, vw = d.documentElement.clientWidth;
+        // Wide code, tables and tab strips scroll inside their own box; the page itself must not.
+        const wide = [...d.querySelectorAll('body *')].filter((e) => {
+          const r = e.getBoundingClientRect();
+          if (!(r.width > 0 && r.right > vw + 1)) return false;
+          for (let a = e.parentElement; a && a !== d.body; a = a.parentElement) {
+            const ox = getComputedStyle(a).overflowX;
+            if (ox === 'auto' || ox === 'scroll' || ox === 'hidden') return false;
+          }
+          return true;
+        }).slice(0, 3).map((e) => e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + ' ' + Math.round(e.getBoundingClientRect().right) + 'px');
+        out[p] = { width: vw, scrollWidth: d.documentElement.scrollWidth, wide };
       }
     } else if (mode === 'e2e') {
       await load('/playground#compare&s=case:t_flat_100');
@@ -259,6 +277,34 @@ def e2e(base):
     return 1 if fails else 0
 
 
+def mobile(base):
+    """Every page fits a 375 px phone screen: the page itself never scrolls sideways."""
+    srv, proxy = start_proxy(base)
+    try:
+        pages = ["/", "/playground", "/benchmarks"] + docs_pages()
+        q = urllib.parse.urlencode({"mode": "mobile", "pages": json.dumps(pages)})
+        res = dump(f"{proxy}/__qa/harness.html?{q}", 240000, size="375,812")
+    finally:
+        srv.shutdown()
+    if "harnessError" in res:
+        print("harness error:", res["harnessError"][:300])
+        return 1
+    fails = 0
+    for page, r in res.items():
+        ok = r["scrollWidth"] <= r["width"] and not r["wide"]
+        fails += not ok
+        detail = "" if ok else f": page is {r['scrollWidth']} px wide; " + ", ".join(r["wide"])
+        print(f"{'PASS' if ok else 'FAIL'}  mobile {page}{detail}")
+    return 1 if fails else 0
+
+
+def docs_pages():
+    """Every docs page, from the docs builder's navigation."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    from build_docs_site import NAV
+    return ["/docs/" if k == "index" else f"/docs/{k}" for _, items in NAV for k, _ in items]
+
+
 def perf(base):
     fails = 0
     for page, limit in BUDGET.items():
@@ -328,7 +374,7 @@ def visual(base, update):
 def main():
     import urllib.parse  # noqa: F401  (used by a11y)
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("check", choices=["all", "a11y", "e2e", "perf", "visual"])
+    ap.add_argument("check", choices=["all", "a11y", "e2e", "perf", "mobile", "visual"])
     ap.add_argument("--url", default="http://localhost:8095")
     ap.add_argument("--update", action="store_true", help="visual: replace the baselines with new screenshots")
     args = ap.parse_args()
@@ -338,9 +384,9 @@ def main():
     except OSError as e:
         print(f"SKIP: playground not reachable at {base} ({e})")
         return 2
-    runs = {"a11y": lambda: a11y(base), "e2e": lambda: e2e(base), "perf": lambda: perf(base),
+    runs = {"a11y": lambda: a11y(base), "e2e": lambda: e2e(base), "perf": lambda: perf(base), "mobile": lambda: mobile(base),
             "visual": lambda: visual(base, args.update)}
-    selected = ["a11y", "e2e", "perf"] if args.check == "all" else [args.check]
+    selected = ["a11y", "e2e", "perf", "mobile"] if args.check == "all" else [args.check]
     codes = [runs[c]() for c in selected]
     return 1 if any(codes) else 0
 

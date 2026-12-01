@@ -1,0 +1,125 @@
+<!-- title: Transforming data -->
+<!-- description: Recipes for moving data into and out of JDogo: JSON files, shell pipelines, DataFrames, typed objects, large streams and HTTP services. -->
+<h1>Transforming data</h1>
+<p class="lead">JDogo reads and writes the JSON data model, so any data you already have as JSON converts both ways without loss. These recipes cover the usual paths in and out.</p>
+
+<h2>Choose the form</h2>
+<table>
+  <thead><tr><th>Form</th><th>Write it with</th><th>Use it for</th></tr></thead>
+  <tbody>
+    <tr><td>Compact (default)</td><td><code>dumps(x)</code>, <code>stringify(x)</code>, <code>DocCodec.encode(x)</code></td><td>Prompts and transfer: every column form, the fewest tokens.</td></tr>
+    <tr><td>Readable</td><td><code>dumps(x, mode="readable")</code></td><td>Logs and files people read: full keys and values, about 16% more tokens.</td></tr>
+    <tr><td>Typed</td><td><code>dumps(x, mode="typed")</code></td><td>Messages a receiver must identify before parsing: starts with <code>!JDOGO/2 @doc</code>.</td></tr>
+  </tbody>
+</table>
+<p>One reader handles all three, and plain JSON too: <code>loads</code>, <code>parse</code> and <code>DocCodec.decode</code>. Details in <a href="/docs/modes">Choosing a mode</a>.</p>
+
+<h2>JSON files and shell pipelines</h2>
+<p>The <code>jdogo</code> command comes with the Python and Node packages. It reads a file or standard input, so it fits between other tools:</p>
+<codeblock>
+jdogo compact orders.json > orders.jdogo         # JSON to JDogo
+jdogo decode orders.jdogo > orders.json          # and back, exactly
+jdogo compact -m typed orders.json               # the typed form
+curl -s https://api.example.com/orders | jq '.items' | jdogo compact
+jdogo stats orders.json                          # what JDogo saves on this file
+</codeblock>
+
+<h2>In code</h2>
+<codetabs>
+<tab name="Python">
+import json, jdogo
+
+rows = json.load(open("orders.json"))
+text = jdogo.dumps(rows)
+assert jdogo.loads(text) == rows
+</tab>
+<tab name="TypeScript">
+import { readFileSync } from "fs";
+import { stringify, parse } from "jdogo";
+
+const rows = JSON.parse(readFileSync("orders.json", "utf8"));
+const text = stringify(rows);
+const back = parse(text);   // deep-equals rows
+</tab>
+<tab name="Java">
+import com.jdogo.core.doc.DocCodec;
+
+Object rows = DocCodec.decode(jsonText);   // any JSON is valid JDogo
+String text = DocCodec.encode(rows);
+</tab>
+</codetabs>
+
+<h2>Typed objects (Java)</h2>
+<p>The mapper binds JDogo to your classes and records, the way Jackson binds JSON:</p>
+<codeblock>
+import com.jdogo.api.JDogoConfig;
+import com.jdogo.api.JDogoMapper;
+import com.jdogo.api.type.TypeReference;
+import com.jdogo.core.mapper.JDogoCoreMapper;
+
+record Order(long id, String customer, String status, java.math.BigDecimal total) {}
+
+JDogoMapper mapper = JDogoCoreMapper.create(JDogoConfig.builder().build());
+String text = mapper.encode(orders);
+List&lt;Order&gt; back = mapper.decode(text, new TypeReference&lt;List&lt;Order&gt;&gt;() {});
+</codeblock>
+<p>Decimals stay <code>BigDecimal</code>, big integers stay <code>BigInteger</code>: nothing is rounded through a <code>double</code>. With Spring Boot or Jackson, use the <a href="/docs/integrations">integrations</a> instead of the mapper.</p>
+
+<h2>DataFrames (Python)</h2>
+<codeblock>
+import pandas as pd, jdogo
+
+df = pd.DataFrame({"sku": ["A-1", "A-2", "A-3"], "qty": [5, 0, 12], "price": [9.5, 12.0, 3.25]})
+text = jdogo.from_dataframe(df)
+back = jdogo.to_dataframe(text)       # same columns, values and dtypes
+</codeblock>
+<codeblock>
+@sku^A-,qty,price
+1,5,9.5
+2,0,12
+3,12,3.25
+</codeblock>
+<p>The shared prefix <code>A-</code> is written once in the header. The <code>df.jdogo</code> accessor offers <code>encode()</code>, <code>schema_card()</code> and <code>ask()</code> on any DataFrame.</p>
+
+<h2>Large data: stream it</h2>
+<p>For exports, logs and anything that does not fit in memory, write and read one row at a time. The writer emits the header once; the reader yields rows as the text arrives.</p>
+<codetabs>
+<tab name="Python">
+from jdogo import JDogoStreamWriter, JDogoStreamReader
+
+with open("events.jdogo", "w", encoding="utf-8") as f:
+    w = JDogoStreamWriter(f)
+    w.write_header("id", "type", "ms")
+    for e in events:
+        w.write_row(e)
+    w.flush()
+
+with open("events.jdogo", encoding="utf-8") as f:
+    for row in JDogoStreamReader(f):
+        handle(row)
+</tab>
+<tab name="TypeScript">
+import { DocStreamReader } from "jdogo";
+
+const r = new DocStreamReader();
+for await (const chunk of stream) {
+  for (const row of r.feed(chunk)) handle(row);   // text arrives in any pieces
+}
+for (const row of r.end()) handle(row);
+</tab>
+</codetabs>
+<p>More in <a href="/docs/streaming">Streaming</a>, including the Vercel AI SDK transformer.</p>
+
+<h2>Between services</h2>
+<p>Send <code>Content-Type: application/jdogo</code> and let clients ask for it with <code>Accept: application/jdogo</code>. Middleware for FastAPI, Flask, Express, Next.js and Spring Boot does the negotiation and falls back to JSON for clients that did not ask. Gzip or Brotli on top still helps: see <a href="/docs/use-transfer">Service-to-service transfer</a>.</p>
+
+<h2>Into a prompt</h2>
+<p>For language models, let <code>optimize()</code> decide: it sends JDogo with its one-line instruction, or JSON when that is cheaper, and returns a receipt. For questions about many rows, <code>ask()</code> sends only a schema card and computes the answer locally. See <a href="/docs/ai">AI prompts and ask()</a>.</p>
+
+<h2>Check a conversion</h2>
+<p>Every reader returns the value that was written, so a round trip is the test:</p>
+<codeblock>
+assert jdogo.loads(jdogo.dumps(rows)) == rows
+</codeblock>
+<p>CI runs this on 200 cases in all three languages, plus cross-language fuzzing: text written by any implementation reads back the same in the other two.</p>
+<p>Next: <a href="/docs/monitoring">Logging and monitoring</a>.</p>
