@@ -136,7 +136,7 @@ TOON pioneered a token-oriented notation for LLM prompts, and on uniform tables 
 |---|---|---|
 | Python 3.9+ | `pip install jdogo` | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) |
 | TypeScript / JavaScript | `npm install jdogo` | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) |
-| Java 17+ | `dev.jdogo:jdogo-core:2.1.0` (Maven Central, coming soon) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
+| Java 17+ | `dev.jdogo:jdogo-core:2.1.0` on [Maven Central](https://central.sonatype.com/artifact/dev.jdogo/jdogo-core) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
 
 ```python
 import jdogo

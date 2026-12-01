@@ -98,7 +98,7 @@
     <article class="prose" id="doc">
 <h1>Install</h1>
 <p class="lead">One package per language. Python and TypeScript have no runtime dependencies.</p>
-<p>JDogo is on <a href="https://pypi.org/project/jdogo/">PyPI</a> and <a href="https://www.npmjs.com/package/jdogo">npm</a>. The Java modules are on their way to Maven Central.</p>
+<p>JDogo is on <a href="https://pypi.org/project/jdogo/">PyPI</a>, <a href="https://www.npmjs.com/package/jdogo">npm</a> and <a href="https://central.sonatype.com/namespace/dev.jdogo">Maven Central</a>.</p>
 
 <h2 id="python"><a class="anchor" href="#python" aria-hidden="true" tabindex="-1">#</a>Python</h2>
 <p>Needs Python 3.9 or newer. pandas is optional and only used by the DataFrame helpers; <code>tiktoken</code> is optional and gives exact token counts in <code>optimize()</code>.</p>
@@ -111,10 +111,7 @@
 <div class="code"><pre tabindex="0">import { stringify, parse } from "jdogo";</pre></div>
 
 <h2 id="java"><a class="anchor" href="#java" aria-hidden="true" tabindex="-1">#</a>Java</h2>
-<p>Needs Java 17 or newer. All modules use the group <code>dev.jdogo</code>.</p>
-<div class="callout">
-  <p><strong>Not on Maven Central yet.</strong> The 2.1.0 Java release is waiting for the <code>dev.jdogo</code> namespace to be verified; this page will say so when it is available. The coordinates below are final.</p>
-</div>
+<p>Needs Java 17 or newer. All modules use the group <code>dev.jdogo</code> and are on Maven Central.</p>
 <div class="code"><pre tabindex="0">&lt;dependency&gt;
   &lt;groupId&gt;dev.jdogo&lt;/groupId&gt;
   &lt;artifactId&gt;jdogo-core&lt;/artifactId&gt;
