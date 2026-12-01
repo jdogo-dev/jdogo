@@ -13,24 +13,25 @@ A release is one version number (`X.Y.Z`) across the spec, the three SDKs and th
 
 ## 1. Prepare
 
-1. Every SDK carries the new version: `pyproject.toml` (jdogo-python), `package.json` (jdogo-js), every `pom.xml` (jdogo-java), and this repository's `pom.xml`.
+1. Every SDK being released carries the new version in its one place: `jdogo/__init__.py` (jdogo-python; `pyproject.toml` and the CLI read it from there), `package.json` and `package-lock.json` (jdogo-js; the CLI reads it), every `pom.xml` (jdogo-java: `mvn versions:set -DnewVersion=X.Y.Z -DgenerateBackupPoms=false`). The SDKs share the major and minor version; a patch release can cover only the SDKs it fixes.
 2. Every repository pins the same `jdogo-spec` commit, and this repository pins the SDK commits that will be tagged (`sdk/java`, `sdk/python`, `sdk/typescript`). CI checks both.
 3. Each SDK's `CHANGELOG.md` has the version with today's date.
 4. `main` CI is green in all four repositories.
 
-## 2. Tag the SDKs
+## 2. Publish the SDKs
 
-Tag each SDK at its `main` commit. The workflow checks that the tag matches the package version, runs the tests and only then publishes.
+One command checks everything, tags, waits for each release run and confirms the registry serves the new version:
 
 ```bash
-gh release create vX.Y.Z -R jdogo-dev/jdogo-python --target main --title vX.Y.Z --generate-notes
-gh release create vX.Y.Z -R jdogo-dev/jdogo-js --target main --title vX.Y.Z --generate-notes
-gh release create vX.Y.Z -R jdogo-dev/jdogo-java --target main --title vX.Y.Z --generate-notes
+python3 scripts/release.py X.Y.Z python js java          # check only: nothing is tagged
+python3 scripts/release.py X.Y.Z python js java --go     # tag and publish
 ```
 
-Watch the runs under each repository's **Actions → Release**. Maven Central takes the longest: the job waits until Central reports the release published (up to an hour).
+Name only the SDKs you are releasing (`python js` for a fix in those two). Before tagging, the script checks for each one that `main` carries the version (`jdogo/__init__.py`, `package.json`, `pom.xml`), that the latest CI run on `main` passed, that the tag and the registry version do not exist yet and, for Java, that the four publishing secrets are set. It stops at the first release that fails and prints the link to its run.
 
-A release run can be re-run safely: a version that is already on the registry is skipped, not published again.
+Each tag starts that repository's `release.yml`, which checks the tag against the package version, runs the tests and only then publishes. Maven Central takes the longest: the job waits until Central reports the release published (up to an hour). A release run can be re-run safely from the Actions page: a version already on the registry is skipped, not published again.
+
+To tag by hand instead: `gh release create vX.Y.Z -R jdogo-dev/<repository> --target main --title vX.Y.Z --generate-notes`.
 
 ## 3. Check what was published
 
