@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="458" viewBox="0 0 1000 458" role="img" aria-label="Prompt tokens for 60 production payloads">
+<title>Prompt tokens for 60 production payloads</title>
+<rect width="1000" height="458" rx="16" fill="#f4f6f9"/>
+<text x="40" y="52" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#151a28" text-anchor="start">Prompt tokens for 60 production payloads</text>
+<text x="40" y="82" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="start">Total o200k tokens (GPT-4o and newer). Lower is cheaper.</text>
+<text x="214" y="134" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#151a28" text-anchor="end">JSON, pretty</text>
+<rect x="230" y="118" width="440" height="24" rx="6" fill="#dfe4ff"/>
+<text x="682.0" y="135" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#151a28" text-anchor="start">397,764</text>
+<text x="960" y="135" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="end">−71.9% with JDogo</text>
+<text x="214" y="180" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#151a28" text-anchor="end">XML</text>
+<rect x="230" y="164" width="394" height="24" rx="6" fill="#dfe4ff"/>
+<text x="635.6387405597288" y="181" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#151a28" text-anchor="start">355,853</text>
+<text x="960" y="181" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="end">−68.6% with JDogo</text>
+<text x="214" y="226" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#151a28" text-anchor="end">YAML</text>
+<rect x="230" y="210" width="335" height="24" rx="6" fill="#dfe4ff"/>
+<text x="577.2532657555737" y="227" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#151a28" text-anchor="start">303,072</text>
+<text x="960" y="227" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="end">−63.2% with JDogo</text>
+<text x="214" y="272" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#151a28" text-anchor="end">JSON, minified</text>
+<rect x="230" y="256" width="266" height="24" rx="6" fill="#dfe4ff"/>
+<text x="508.08250118160515" y="273" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#151a28" text-anchor="start">240,541</text>
+<text x="960" y="273" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="end">−53.6% with JDogo</text>
+<text x="214" y="318" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#151a28" text-anchor="end">TOON 4.4</text>
+<rect x="230" y="302" width="179" height="24" rx="6" fill="#dfe4ff"/>
+<text x="420.8444404219588" y="319" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#151a28" text-anchor="start">161,677</text>
+<text x="960" y="319" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="end">−30.9% with JDogo</text>
+<text x="214" y="364" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#151a28" text-anchor="end">JDogo</text>
+<rect x="230" y="348" width="124" height="24" rx="6" fill="#f5b700"/>
+<text x="365.5319435645257" y="365" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#151a28" text-anchor="start">111,674</text>
+<text x="960" y="365" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#136a45" text-anchor="end">−53.6% vs JSON</text>
+<text x="40" y="430" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">Nested, enterprise, tabular, AI-agent, multilingual and irregular payloads. Every case and the cl100k counts: jdogo.dev/benchmarks</text>
+</svg>

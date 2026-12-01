@@ -91,7 +91,8 @@
 <h1>Release notes</h1>
 <p class="lead">The highlights. The full list is in <a href="https://github.com/jdogo-dev/jdogo/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
 
-<h2 id="2-1-upcoming"><a class="anchor" href="#2-1-upcoming" aria-hidden="true" tabindex="-1">#</a>2.1 (upcoming)</h2>
+<h2 id="2-1-0-1-december-2026"><a class="anchor" href="#2-1-0-1-december-2026" aria-hidden="true" tabindex="-1">#</a>2.1.0 (1 December 2026)</h2>
+<p>Python: <code>pip install jdogo</code>. TypeScript and Node: <code>npm install jdogo</code>. Java: the <code>dev.jdogo</code> modules follow on Maven Central once the namespace is verified.</p>
 <h3 id="agents-and-mcp"><a class="anchor" href="#agents-and-mcp" aria-hidden="true" tabindex="-1">#</a>Agents and MCP</h3>
 <ul>
   <li><strong>Proxy any MCP server.</strong> <code>jdogo mcp proxy -- &lt;server command&gt;</code> sits between an MCP client and any stdio server and rewrites only the text of large JSON tool results into JDogo, when that costs fewer tokens with the instruction included. <code>structuredContent</code>, errors and every message it does not rewrite pass through byte for byte, and numbers keep every digit. See <a href="/docs/mcp">MCP server for agents</a>.</li>
@@ -115,7 +116,7 @@
 </ul>
 <h3 id="every-language-every-module"><a class="anchor" href="#every-language-every-module" aria-hidden="true" tabindex="-1">#</a>Every language, every module</h3>
 <ul>
-  <li>The Java mapper, the Spring Boot starter, the Jackson codec and the Arrow bridge write the same 2.x documents as Python and TypeScript, and read them back exactly. See the <a href="/docs/java">Java guide</a>.</li>
+  <li>The Java mapper, the Spring Boot starter, and the Jackson codec write the same 2.x documents as Python and TypeScript, and read them back exactly. See the <a href="/docs/java">Java guide</a>.</li>
   <li><a href="/docs/context">Context sync</a> (experimental) in Python and TypeScript, byte for byte with Java: snapshots, deltas, signed envelopes and server-sent events. Values keep their types, any key works, and altered or cut-off snapshots are rejected.</li>
   <li><strong>Security fix:</strong> a context envelope with its signature removed passed <code>verifySignature</code>. It now fails. Upgrade before you rely on signed context.</li>
   <li><strong>Formatted JSON reads correctly.</strong> Every decoder used to keep the spaces in <code>{"a": "x"}</code> as part of the value and rejected indented JSON. Whitespace between values is now ignored, as in JSON, and strings with leading or trailing spaces are always quoted.</li>
@@ -148,7 +149,7 @@
 </ul>
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/docs/playground"><span>Previous</span>Running the playground</a></nav>
     </article>
-    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#2-1-upcoming">2.1 (upcoming)</a></li><li><a href="#2-0">2.0</a></li></ul></nav>
+    <nav class="docs-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#2-1-0-1-december-2026">2.1.0 (1 December 2026)</a></li><li><a href="#2-0">2.0</a></li></ul></nav>
   </div>
   <footer class="footer slim">
     <div class="wrap wide"><p>JDogo is Apache 2.0. Found a mistake in these docs? <a href="https://github.com/jdogo-dev/jdogo/blob/main/docs/site/release-notes.html">Edit this page</a>.</p></div>
