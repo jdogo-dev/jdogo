@@ -5,6 +5,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Releases publish from GitHub Actions (2026-12-01)
+- **A `vX.Y.Z` tag publishes each SDK.** `release.yml` in jdogo-python (PyPI Trusted Publishing), jdogo-js (npm trusted publishing) and jdogo-java (Maven Central with a Central Portal token and GPG key in repository secrets) checks the tag against the package version, runs the tests and publishes. No PyPI or npm token is stored anywhere.
+- **Jenkins no longer publishes.** The `PUBLISH` parameter and the publish stages are removed from the SDK Jenkinsfiles; the Jenkins credentials `maven-central-token`, `gpg-signing-key`, `gpg-passphrase`, `pypi-api-token` and `npm-publish-token` are no longer used.
+
 ### Benchmark results measured again (2026-11-30)
 - **Token counts are measured again.** `jdogo-ai` declares jtokkit optional, so `jdogo-benchmarks` and `jdogo-examples` had fallen back to estimates; both now depend on jtokkit 1.1.0.
 - **The round-trip check compares values.** It used to count rows only. TOON had been reported as failing on the financial dataset because the adapter's JSON reader could not bind `Instant`; it now registers `JavaTimeModule`, and all 12 pairs decode back to the input.
