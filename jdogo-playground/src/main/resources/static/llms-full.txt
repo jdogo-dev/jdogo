@@ -94,7 +94,7 @@ Source: https://jdogo.dev/docs/install
 
 One package per language. Python and TypeScript have no runtime dependencies.
 
-JDogo is on PyPI and npm. The Java modules are on their way to Maven Central.
+JDogo is on PyPI, npm and Maven Central.
 
 ## Python
 
@@ -164,9 +164,7 @@ import { stringify, parse } from "jdogo";
 
 ## Java
 
-Needs Java 17 or newer. All modules use the group dev.jdogo.
-
-  Not on Maven Central yet. The 2.1.0 Java release is waiting for the dev.jdogo namespace to be verified; this page will say so when it is available. The coordinates below are final.
+Needs Java 17 or newer. All modules use the group dev.jdogo and are on Maven Central.
 
 ```
 
@@ -3727,7 +3725,7 @@ The highlights. The full list is in CHANGELOG.md.
 
 ## 2.1.0 (1 December 2026)
 
-Python: pip install jdogo. TypeScript and Node: npm install jdogo. Java: the dev.jdogo modules follow on Maven Central once the namespace is verified.
+Python: pip install jdogo. TypeScript and Node: npm install jdogo. Java: dev.jdogo:jdogo-core:2.1.0 and the other dev.jdogo modules on Maven Central.
 
 ### Agents and MCP
 

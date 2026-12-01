@@ -4,7 +4,7 @@
 <p class="lead">The highlights. The full list is in <a href="https://github.com/jdogo-dev/jdogo/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
 
 <h2>2.1.0 (1 December 2026)</h2>
-<p>Python: <code>pip install jdogo</code>. TypeScript and Node: <code>npm install jdogo</code>. Java: the <code>dev.jdogo</code> modules follow on Maven Central once the namespace is verified.</p>
+<p>Python: <code>pip install jdogo</code>. TypeScript and Node: <code>npm install jdogo</code>. Java: <code>dev.jdogo:jdogo-core:2.1.0</code> and the other <code>dev.jdogo</code> modules on Maven Central.</p>
 <h3>Agents and MCP</h3>
 <ul>
   <li><strong>Proxy any MCP server.</strong> <code>jdogo mcp proxy -- &lt;server command&gt;</code> sits between an MCP client and any stdio server and rewrites only the text of large JSON tool results into JDogo, when that costs fewer tokens with the instruction included. <code>structuredContent</code>, errors and every message it does not rewrite pass through byte for byte, and numbers keep every digit. See <a href="/docs/mcp">MCP server for agents</a>.</li>
