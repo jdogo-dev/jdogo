@@ -25,11 +25,12 @@ NAV = [
     ("Start", [("index", "Overview"), ("install", "Install"), ("quickstart", "Quick start")]),
     ("Use cases", [("use-rag", "RAG context"), ("use-agents", "Agent tool results"),
                    ("use-analytics", "Questions about large tables"), ("use-transfer", "Service-to-service transfer")]),
-    ("Guides", [("vs-toon", "JDogo vs TOON"), ("format", "Format guide"), ("modes", "Choosing a mode"), ("ai", "AI prompts and ask()"),
+    ("Guides", [("vs-toon", "JDogo vs TOON"), ("format", "Format guide"), ("modes", "Choosing a mode"), ("transform", "Transforming data"), ("ai", "AI prompts and ask()"),
                 ("compute", "Compute expressions"), ("grounded-compute", "Grounded compute"), ("mcp", "MCP server for agents"), ("streaming", "Streaming"),
                 ("cli", "Command line"), ("java", "Java guide"), ("context", "Context sync"),
-                ("schemas", "Schemas and Arrow")]),
-    ("Reference", [("api", "API reference"), ("http-api", "HTTP API"), ("languages", "Languages and compatibility"), ("integrations", "Integrations"), ("security", "Security and limits"),
+                ("schemas", "Schemas")]),
+    ("Production", [("production", "Production checklist"), ("monitoring", "Logging and monitoring")]),
+    ("Reference", [("benchmarks", "Benchmarks and methodology"), ("api", "API reference"), ("http-api", "HTTP API"), ("languages", "Languages and compatibility"), ("integrations", "Integrations"), ("security", "Security and limits"),
                    ("migration", "Migrating from 1.x"), ("playground", "Running the playground"),
                    ("release-notes", "Release notes")]),
 ]
@@ -69,6 +70,7 @@ PAGE = """<!doctype html>
   <header class="topbar">
     <div class="wrap wide">
       <a class="brand" href="/" aria-label="JDogo home">{logo}JDogo</a>
+      <a class="ver-badge" href="/docs/release-notes" title="Release notes">v{version}</a>
       <nav class="nav" id="nav" aria-label="Main">
         <a href="/docs/" aria-current="page">Docs</a>
         <a href="/playground">Playground</a>
@@ -260,6 +262,49 @@ def build_page(slug, flat, i):
         og_image=f"/docs/og/{slug}.png" if (OUT / "og" / f"{slug}.png").exists() or CARDS else "/site/og.png")
 
 
+LLMS_INTRO = (
+    "JDogo is a compact, lossless text format for structured data, built for language models: "
+    "about half the tokens of JSON, every value decoded back exactly, in Java, Python and TypeScript. "
+    "Install: pip install jdogo, npm install jdogo, Maven dev.jdogo:jdogo-core."
+)
+
+
+def _plain(html_text):
+    """Readable text of a docs source page, for llms-full.txt."""
+    t = re.sub(r"<!--.*?-->", "", html_text, flags=re.S)
+    t = re.sub(r"<tab name=\"([^\"]+)\">", lambda m: f"\n[{m.group(1)}]\n", t)
+    t = re.sub(r"</?(codeblock|codetabs|tab)>", "\n```\n", t)
+    t = re.sub(r"<h1[^>]*>(.*?)</h1>", lambda m: f"\n# {m.group(1)}\n", t, flags=re.S)
+    t = re.sub(r"<h2[^>]*>(.*?)</h2>", lambda m: f"\n## {m.group(1)}\n", t, flags=re.S)
+    t = re.sub(r"<h3[^>]*>(.*?)</h3>", lambda m: f"\n### {m.group(1)}\n", t, flags=re.S)
+    t = re.sub(r"<li[^>]*>", "\n- ", t)
+    t = re.sub(r'<a href="([^"]+)"><b>(.*?)</b><span>(.*?)</span></a>', lambda m: f"\n- {m.group(2)}: {m.group(3)} (https://jdogo.dev{m.group(1)})", t)
+    t = re.sub(r"</t[dh]>", " | ", t)
+    t = re.sub(r"<(br|/p|/tr|/ul|/ol|/table)[^>]*>", "\n", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = html.unescape(t)
+    t = re.sub(r"\n```\n\s*\n```\n", "\n```\n", t)
+    return re.sub(r"\n{3,}", "\n\n", t).strip() + "\n"
+
+
+def build_llms(flat):
+    """llms.txt (an index) and llms-full.txt (every page as text), per llmstxt.org."""
+    index = [f"# JDogo\n\n> {LLMS_INTRO}\n"]
+    full = [f"# JDogo documentation\n\n{LLMS_INTRO}\n"]
+    for section, items in NAV:
+        index.append(f"\n## {section}\n")
+        for slug, label in items:
+            src = (SRC / f"{slug}.html").read_text(encoding="utf-8")
+            desc = re.search(r"<!--\s*description:\s*(.*?)\s*-->", src)
+            url = "https://jdogo.dev/docs/" + ("" if slug == "index" else slug)
+            index.append(f"- [{label}]({url})" + (f": {desc.group(1)}" if desc else ""))
+            full.append(f"\n\n---\nSource: {url}\n\n" + _plain(src))
+    index.append("\n## Optional\n\n- [Benchmarks](https://jdogo.dev/benchmarks): every case and format, measured\n"
+                 "- [Playground](https://jdogo.dev/playground): encode your own data\n"
+                 "- [Full docs as one file](https://jdogo.dev/llms-full.txt)")
+    return "\n".join(index) + "\n", "".join(full)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="Exit 1 if a built page differs from its source")
@@ -291,6 +336,14 @@ def main():
             stale.append("search.json")
     else:
         target.write_text(index, encoding="utf-8")
+    llms, llms_full = build_llms(flat)
+    for name, text in (("llms.txt", llms), ("llms-full.txt", llms_full)):
+        target = OUT.parent / name
+        if args.check:
+            if not target.exists() or target.read_text(encoding="utf-8") != text:
+                stale.append(name)
+        else:
+            target.write_text(text, encoding="utf-8")
     if args.check:
         if stale:
             print(f"Out of date: {', '.join(stale)}. Run python3 scripts/build_docs_site.py")
