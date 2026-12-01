@@ -14,16 +14,8 @@
 //   - docker-registry-cred : Username/Password for Docker container registry
 //   - coolify-api-token    : Secret text containing the Coolify API token
 //
-// Repository 'jdogo-java' (job: jdogo-java):
-//   - maven-central-token  : Username/Password (Sonatype Central Portal user token)
-//   - gpg-signing-key      : Secret file (ASCII-armoured private key to sign artifacts)
-//   - gpg-passphrase       : Secret text (passphrase for the signing key)
-//
-// Repository 'jdogo-python' (job: jdogo-python):
-//   - pypi-api-token       : Secret text (PyPI API token scoped to the "jdogo" project)
-//
-// Repository 'jdogo-js' (job: jdogo-js):
-//   - npm-publish-token    : Secret text (npm granular access token with publish rights on "jdogo")
+// The SDK jobs (jdogo-java, jdogo-python, jdogo-js) only build and test. Publishing to Maven Central,
+// PyPI and npm is done by each SDK repository's .github/workflows/release.yml on a vX.Y.Z tag.
 //
 // Note: As specified, credentials are NOT defined or embedded in this script. They must be
 // added to Jenkins under Manage Jenkins > Credentials > System > Global credentials.
@@ -37,17 +29,17 @@ def repos = [
     [
         name: 'jdogo-java',
         repo: 'jdogo-java',
-        desc: 'jdogo-java: build, test and (on a release tag, when asked) sign and publish to Maven Central as dev.jdogo'
+        desc: 'jdogo-java: build and test (GitHub Actions publishes releases to Maven Central)'
     ],
     [
         name: 'jdogo-python',
         repo: 'jdogo-python',
-        desc: 'jdogo-python: test, build and (on a release tag, when asked) publish wheel and sdist to PyPI'
+        desc: 'jdogo-python: test and build wheel and sdist (GitHub Actions publishes releases to PyPI)'
     ],
     [
         name: 'jdogo-js',
         repo: 'jdogo-js',
-        desc: 'jdogo-js: test, build and (on a release tag, when asked) publish package to npm'
+        desc: 'jdogo-js: test and build (GitHub Actions publishes releases to npm)'
     ]
 ]
 
