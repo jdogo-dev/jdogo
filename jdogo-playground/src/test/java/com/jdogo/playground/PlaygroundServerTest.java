@@ -86,6 +86,74 @@ class PlaygroundServerTest {
     }
 
     @Test
+    void aSpoofedXRealIpDoesNotEscapeTheRateLimit() throws Exception {
+        // From a trusted proxy (loopback here) the rightmost X-Forwarded-For entry is the client; a client-sent
+        // X-Real-IP is ignored unless JDOGO_TRUST_X_REAL_IP=true, so random values cannot mint fresh buckets.
+        int limited = 0;
+        for (int i = 0; i < 80; i++) {
+            HttpResponse<String> r = get("/api/compare/cases", "X-Forwarded-For", "10.77.0.1", "X-Real-IP", "198.51.100." + (i % 250 + 1));
+            if (r.statusCode() == 429) limited++;
+        }
+        assertThat(limited).isPositive();
+    }
+
+    @Test
+    void ipv6ClientsShareOneBucketPerSlash64() {
+        assertThat(PlaygroundServer.RateLimitingFilter.bucketKey("2001:db8:1:2:aaaa::1"))
+                .isEqualTo(PlaygroundServer.RateLimitingFilter.bucketKey("2001:db8:1:2:ffff:ffff:ffff:ffff"))
+                .isEqualTo("2001:0db8:0001:0002::/64");
+        assertThat(PlaygroundServer.RateLimitingFilter.bucketKey("203.0.113.9")).isEqualTo("203.0.113.9");
+    }
+
+    @Test
+    void aFloodOfAddressesEvictsTheOldestNotEveryone() {
+        // Two hours ahead: another test sweeps with a clock one hour ahead, and sweeps run at most once a second
+        long now = System.currentTimeMillis() + 7_200_000L;
+        PlaygroundServer.RateLimitingFilter.seed("keep-me", now);   // recently seen, idle less than a minute
+        for (int i = 0; i < 41_000; i++) PlaygroundServer.RateLimitingFilter.seed("flood-" + i, now - 30_000 + (i % 1000));
+        PlaygroundServer.RateLimitingFilter.sweep(now + 2_000);
+        assertThat(PlaygroundServer.RateLimitingFilter.trackedClients()).isBetween(1, 20_001);
+        assertThat(PlaygroundServer.RateLimitingFilter.tracks("keep-me")).isTrue();
+    }
+
+    @Test
+    void workBeyondTheQueueRunsOnTheSheddingPool() throws Exception {
+        java.util.concurrent.ThreadPoolExecutor pool = PlaygroundServer.newExecutor(1, 1);
+        java.util.concurrent.CountDownLatch hold = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.CompletableFuture<String> overflow = new java.util.concurrent.CompletableFuture<>();
+        try {
+            pool.execute(() -> { try { hold.await(); } catch (InterruptedException ignored) { } }); // the worker
+            pool.execute(() -> { });                                                               // the queue
+            pool.execute(() -> overflow.complete(Thread.currentThread().getName()));               // beyond it
+            assertThat(overflow.get(5, java.util.concurrent.TimeUnit.SECONDS)).startsWith(PlaygroundServer.OVERFLOW_THREAD);
+        } finally {
+            hold.countDown();
+            pool.shutdown();
+        }
+    }
+
+    @Test
+    void cspReportsAreAcceptedAndLoggedAsOneCleanLine() throws Exception {
+        String legacy = "{\"csp-report\":{\"document-uri\":\"https://jdogo.dev/\",\"effective-directive\":\"script-src\",\"blocked-uri\":\"inline\"}}";
+        String modern = "[{\"type\":\"csp-violation\",\"body\":{\"documentURL\":\"https://jdogo.dev/docs\",\"effectiveDirective\":\"connect-src\",\"blockedURL\":\"https://evil.example/\\n[x]\"}}]";
+        for (String[] r : new String[][] {{legacy, "application/csp-report"}, {modern, "application/reports+json"}}) {
+            HttpResponse<String> resp = client.send(HttpRequest.newBuilder().uri(URI.create("http://localhost:" + port + "/api/csp-report"))
+                    .header("Content-Type", r[1]).POST(HttpRequest.BodyPublishers.ofString(r[0])).build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(resp.statusCode()).isEqualTo(204);
+        }
+        assertThat(PlaygroundServer.CspReportHandler.lines(legacy)).containsExactly("[csp] page=https://jdogo.dev/ directive=script-src blocked=inline");
+        assertThat(PlaygroundServer.CspReportHandler.lines(modern)).singleElement().asString().doesNotContain("\n").contains("directive=connect-src");
+        assertThat(PlaygroundServer.CspReportHandler.lines("not json")).isEmpty();
+    }
+
+    @Test
+    void bodiesOverTheLimitAreRefused() throws Exception {
+        assertThat(PlaygroundServer.MAX_REQUEST_BODY_BYTES).isEqualTo(1 << 20);
+        HttpResponse<String> resp = post("/api/encode", "{\"data\":\"" + "x".repeat((1 << 20) + 10) + "\"}");
+        assertThat(resp.statusCode()).isEqualTo(413);
+    }
+
+    @Test
     void apiResponsesForbidRenderingAnything() throws Exception {
         HttpResponse<String> resp = get("/api/health");
         assertThat(resp.headers().firstValue("Content-Security-Policy")).contains("default-src 'none'; frame-ancestors 'none'");

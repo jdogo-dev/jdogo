@@ -3,7 +3,7 @@
   "info": {
     "title": "JDogo playground API",
     "version": "2.2.0",
-    "description": "The JSON API behind the JDogo playground: encode and decode, compare formats, count tokens, build prompts, run compute expressions and grammars. Every endpoint takes and returns JSON unless noted, accepts bodies up to 10 MB and shares a per-client limit (a burst of 40 calls, then 10 a second). Browsers may call it only from the website's origin (CORS).",
+    "description": "The JSON API behind the JDogo playground: encode and decode, compare formats, count tokens, build prompts, run compute expressions and grammars. Every endpoint takes and returns JSON unless noted, accepts bodies up to 1 MB and shares a per-client limit (a burst of 40 calls, then 10 a second). Browsers may call it only from the website's origin (CORS).",
     "license": {
       "name": "Apache-2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0"
@@ -1452,6 +1452,44 @@
           }
         }
       }
+    },
+    "/api/csp-report": {
+      "post": {
+        "summary": "Report a content-security-policy violation",
+        "tags": [
+          "Service"
+        ],
+        "description": "Where jdogo.dev's CSP sends violation reports (report-uri and report-to). Each report is logged as one line; nothing is stored.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/csp-report": {
+              "schema": {
+                "type": "object"
+              }
+            },
+            "application/reports+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Received"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1480,7 +1518,7 @@
         }
       },
       "TooLarge": {
-        "description": "Body over 10 MB",
+        "description": "Body over 1 MB",
         "content": {
           "application/json": {
             "schema": {
