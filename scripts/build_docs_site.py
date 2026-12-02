@@ -111,7 +111,7 @@ PAGE = """<!doctype html>
 
 
 SEARCH = []
-DOCS_VERSION = "2.1"
+DOCS_VERSION = "2.2"
 CARDS = False
 FONTS = ROOT / "scripts" / "assets" / "fonts"
 

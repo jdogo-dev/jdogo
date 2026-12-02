@@ -5,6 +5,13 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-02
+
+### Release
+- **2.2.0 of all three SDKs** on PyPI, npm and Maven Central, published from GitHub Actions. New: `on_receipt` / `onReceipt` for logging and metrics; the Java starter built against Spring Boot 3.5.16 / Spring 6.2.19.
+- **This repository** pins `sdk/java`, `sdk/python` and `sdk/typescript` to the 2.2.0 release commits; the site, docs, Docker image and Kubernetes manifests use the 2.2.0 jars and coordinates; the docs badge says v2.2.
+- **Security:** the Docker image applies Alpine updates at build time (the Trivy gate failed on busybox and OpenSSL fixes newer than the base image); `jdogo-examples` uses Tomcat 10.1.62 and Log4j 2.25.6; every repository scans its full git history for secrets with gitleaks.
+
 ### Java on Maven Central (2026-12-01)
 - **`dev.jdogo:*:2.1.0` is on Maven Central:** the nine modules, `jdogo-bom` and `jdogo-parent`, signed, from tag v2.1.0 of jdogo-java. The install page, release notes, the home page's install box and the READMEs say so.
 - **jdogo-java release workflow:** setup-java v6 pointed maven-gpg-plugin at `GPG_PASSPHRASE` while the sign step set `MAVEN_GPG_PASSPHRASE`, so the first v2.1.0 run failed at signing with nothing uploaded. The workflow now sets `gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE`.
