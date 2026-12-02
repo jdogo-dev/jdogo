@@ -12,8 +12,9 @@ LABEL org.opencontainers.image.title="JDogo Playground & Context Studio" \
       org.opencontainers.image.authors="JDogo Team" \
       org.opencontainers.image.licenses="Apache-2.0"
 
-# Install curl for container health checks
-RUN apk add --no-cache curl
+# Apply Alpine security updates published after the base image was built (the Jenkins Trivy gate
+# fails on fixed HIGH/CRITICAL OS findings), and install curl for container health checks
+RUN apk upgrade --no-cache && apk add --no-cache curl
 
 # Create non-root system user and group
 RUN addgroup -g 1001 jdogo && \
