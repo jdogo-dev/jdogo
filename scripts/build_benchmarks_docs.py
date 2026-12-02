@@ -122,7 +122,7 @@ def build(ev):
            "</codeblock>",
            "<p>To rebuild everything from a clone of the <code>jdogo</code> repository, start the server and run the evidence builder; it re-runs all 200 cases and re-scores the recorded model answers with the current SDK:</p>",
            "<codeblock>",
-           "java -Djdogo.dev=true -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8095",
+           "java -Djdogo.dev=true -jar jdogo-playground/target/jdogo-playground-2.2.0.jar 8095",
            "python3 scripts/build_studio_evidence.py --server http://localhost:8095",
            "python3 scripts/build_benchmarks_docs.py && python3 scripts/build_readme_images.py",
            "</codeblock>",

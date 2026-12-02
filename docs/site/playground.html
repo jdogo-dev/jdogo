@@ -6,7 +6,7 @@
 <h2>Locally</h2>
 <codeblock>
 mvn -q install -DskipTests
-java -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8090
+java -jar jdogo-playground/target/jdogo-playground-2.2.0.jar 8090
 </codeblock>
 <p>Open <code>http://localhost:8090</code>. The playground is at <code>/playground</code>.</p>
 
@@ -43,7 +43,7 @@ JDOGO_TLS_CERT_DIR=/etc/letsencrypt/live/example.com \
 <h2>Rebuilding the figures</h2>
 <p>The site's numbers come from <code>studio/evidence.json</code>, built from the benchmark suite. To rebuild after a change:</p>
 <codeblock>
-java -Djdogo.dev=true -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8095 &
+java -Djdogo.dev=true -jar jdogo-playground/target/jdogo-playground-2.2.0.jar 8095 &
 python3 scripts/build_studio_evidence.py --server http://localhost:8095
 </codeblock>
 

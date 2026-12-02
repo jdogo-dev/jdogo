@@ -14,7 +14,7 @@ mvn -q package -pl jdogo-cli -am -DskipTests
   "mcpServers": {
     "jdogo": {
       "command": "java",
-      "args": ["-jar", "/path/to/jdogo-cli-2.1.0.jar", "mcp", "start"]
+      "args": ["-jar", "/path/to/jdogo-cli-2.2.0.jar", "mcp", "start"]
     }
   }
 }
@@ -24,13 +24,13 @@ mvn -q package -pl jdogo-cli -am -DskipTests
   "mcpServers": {
     "jdogo": {
       "command": "java",
-      "args": ["-jar", "/path/to/jdogo-cli-2.1.0.jar", "mcp", "start"]
+      "args": ["-jar", "/path/to/jdogo-cli-2.2.0.jar", "mcp", "start"]
     }
   }
 }
 </tab>
 <tab name="Any client">
-java -jar jdogo-cli-2.1.0.jar mcp start
+java -jar jdogo-cli-2.2.0.jar mcp start
 </tab>
 </codetabs>
 <p>Claude Desktop reads <code>claude_desktop_config.json</code>; Cursor reads <code>.cursor/mcp.json</code> in your project or home folder.</p>
@@ -73,7 +73,7 @@ java -jar jdogo-cli-2.1.0.jar mcp start
 <p>You can optimize tool responses from any third-party MCP server without modifying it. The proxy sits between an MCP client and any stdio MCP server, runs the target server as a child process, and relays messages both ways. It rewrites only the model-facing text of large JSON tool results into JDogo when it strictly saves tokens.</p>
 
 <codeblock>
-java -jar jdogo-cli-2.1.0.jar mcp proxy [options] -- &lt;server-command&gt; [args...]
+java -jar jdogo-cli-2.2.0.jar mcp proxy [options] -- &lt;server-command&gt; [args...]
 </codeblock>
 
 <p>To use it in Claude Desktop, point the client at the proxy command:</p>
@@ -84,7 +84,7 @@ java -jar jdogo-cli-2.1.0.jar mcp proxy [options] -- &lt;server-command&gt; [arg
     "filesystem": {
       "command": "java",
       "args": [
-        "-jar", "/path/to/jdogo-cli-2.1.0.jar",
+        "-jar", "/path/to/jdogo-cli-2.2.0.jar",
         "mcp", "proxy",
         "--",
         "npx", "-y", "@modelcontextprotocol/server-filesystem", "/workspace"
