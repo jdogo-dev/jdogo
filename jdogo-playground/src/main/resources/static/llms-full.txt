@@ -170,7 +170,7 @@ Needs Java 17 or newer. All modules use the group dev.jdogo and are on Maven Cen
 
   dev.jdogo
   jdogo-core
-  2.1.0
+  2.2.0
 
 ```
 
@@ -178,7 +178,7 @@ With Gradle:
 
 ```
 
-implementation("dev.jdogo:jdogo-core:2.1.0")
+implementation("dev.jdogo:jdogo-core:2.2.0")
 
 ```
 
@@ -195,7 +195,7 @@ jdogo --help
 
 ```
 
-The Java command line is one jar, dev.jdogo:jdogo-cli, published to Maven Central with the other Java modules: java -jar jdogo-cli-2.1.0.jar help.
+The Java command line is one jar, dev.jdogo:jdogo-cli, published to Maven Central with the other Java modules: java -jar jdogo-cli-2.2.0.jar help.
 
 Next: Quick start.
 
@@ -466,7 +466,7 @@ export const searchOrders = createJDogoTool({
 
 [MCP]
 
-java -jar jdogo-cli-2.1.0.jar mcp start
+java -jar jdogo-cli-2.2.0.jar mcp start
 
 ```
 
@@ -1631,7 +1631,7 @@ mvn -q package -pl jdogo-cli -am -DskipTests
   "mcpServers": {
     "jdogo": {
       "command": "java",
-      "args": ["-jar", "/path/to/jdogo-cli-2.1.0.jar", "mcp", "start"]
+      "args": ["-jar", "/path/to/jdogo-cli-2.2.0.jar", "mcp", "start"]
     }
   }
 }
@@ -1644,7 +1644,7 @@ mvn -q package -pl jdogo-cli -am -DskipTests
   "mcpServers": {
     "jdogo": {
       "command": "java",
-      "args": ["-jar", "/path/to/jdogo-cli-2.1.0.jar", "mcp", "start"]
+      "args": ["-jar", "/path/to/jdogo-cli-2.2.0.jar", "mcp", "start"]
     }
   }
 }
@@ -1653,7 +1653,7 @@ mvn -q package -pl jdogo-cli -am -DskipTests
 
 [Any client]
 
-java -jar jdogo-cli-2.1.0.jar mcp start
+java -jar jdogo-cli-2.2.0.jar mcp start
 
 ```
 
@@ -1714,7 +1714,7 @@ You can optimize tool responses from any third-party MCP server without modifyin
 
 ```
 
-java -jar jdogo-cli-2.1.0.jar mcp proxy [options] -- <server-command> [args...]
+java -jar jdogo-cli-2.2.0.jar mcp proxy [options] -- <server-command> [args...]
 
 ```
 
@@ -1727,7 +1727,7 @@ To use it in Claude Desktop, point the client at the proxy command:
     "filesystem": {
       "command": "java",
       "args": [
-        "-jar", "/path/to/jdogo-cli-2.1.0.jar",
+        "-jar", "/path/to/jdogo-cli-2.2.0.jar",
         "mcp", "proxy",
         "--",
         "npx", "-y", "@modelcontextprotocol/server-filesystem", "/workspace"
@@ -1983,7 +1983,7 @@ Every Java entry point, what it writes, and when to use it. Everything on this p
 
   
 
-All modules use the group dev.jdogo and version 2.1.0, and need Java 17 or newer. See Install.
+All modules use the group dev.jdogo and version 2.2.0, and need Java 17 or newer. See Install.
 
 ## The document codec
 
@@ -2090,7 +2090,7 @@ Reading 1.x text. The mapper still reads the 1.x pipe format (1|Ana|Paris), so s
 <dependency>
   <groupId>dev.jdogo</groupId>
   <artifactId>jdogo-spring-boot-starter</artifactId>
-  <version>2.1.0</version>
+  <version>2.2.0</version>
 </dependency>
 
 ```
@@ -2983,7 +2983,7 @@ To rebuild everything from a clone of the jdogo repository, start the server and
 
 ```
 
-java -Djdogo.dev=true -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8095
+java -Djdogo.dev=true -jar jdogo-playground/target/jdogo-playground-2.2.0.jar 8095
 python3 scripts/build_studio_evidence.py --server http://localhost:8095
 python3 scripts/build_benchmarks_docs.py && python3 scripts/build_readme_images.py
 
@@ -3360,7 +3360,7 @@ export async function GET() {
 
   dev.jdogo
   jdogo-spring-boot-starter
-  2.1.0
+  2.2.0
 
 ```
 
@@ -3441,7 +3441,7 @@ const rows = modelTextStream.pipeThrough(createJDogoStreamTransformer());
 
 [MCP server]
 
-java -jar jdogo-cli-2.1.0.jar mcp start   # eight tools for Claude Desktop, Cursor and other MCP clients
+java -jar jdogo-cli-2.2.0.jar mcp start   # eight tools for Claude Desktop, Cursor and other MCP clients
 
 ```
 
@@ -3640,7 +3640,7 @@ One Java server hosts this website, the docs and the interactive playground.
 ```
 
 mvn -q install -DskipTests
-java -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8090
+java -jar jdogo-playground/target/jdogo-playground-2.2.0.jar 8090
 
 ```
 
@@ -3700,7 +3700,7 @@ The site's numbers come from studio/evidence.json, built from the benchmark suit
 
 ```
 
-java -Djdogo.dev=true -jar jdogo-playground/target/jdogo-playground-2.1.0.jar 8095 &
+java -Djdogo.dev=true -jar jdogo-playground/target/jdogo-playground-2.2.0.jar 8095 &
 python3 scripts/build_studio_evidence.py --server http://localhost:8095
 
 ```
@@ -3722,6 +3722,27 @@ Source: https://jdogo.dev/docs/release-notes
 # Release notes
 
 The highlights. The full list is in CHANGELOG.md.
+
+## 2.2.0 (2 December 2026)
+
+Python: pip install jdogo==2.2.0. TypeScript and Node: npm install jdogo@2.2.0. Java: dev.jdogo:jdogo-core:2.2.0 on Maven Central.
+
+### Logging and monitoring
+
+  
+- A listener for every receipt. jdogo.on_receipt(fn) in Python, onReceipt(fn) in TypeScript and JDogoOptimizer.onReceipt(listener) in Java call your function after every optimize() with the receipt: chosen format, tokens saved, encode time. Each listener gets its own copy, and one that fails is reported as a warning instead of breaking optimize(). See Logging and monitoring.
+
+### Java
+
+  
+- The Spring Boot starter is built and tested against Spring Boot 3.5.16 and Spring Framework 6.2.19. Spring stays a provided dependency, so your application's own Spring Boot 3.x is the one that runs.
+  
+- The MCP server reports its real version.
+
+### Command line
+
+  
+- jdogo compact big.json | head stops quietly when the pipe closes, in Python and Node (since 2.1.1).
 
 ## 2.1.0 (1 December 2026)
 

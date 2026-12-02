@@ -39,7 +39,7 @@ export async function GET() {
 <dependency>
   <groupId>dev.jdogo</groupId>
   <artifactId>jdogo-spring-boot-starter</artifactId>
-  <version>2.1.0</version>
+  <version>2.2.0</version>
 </dependency>
 </tab>
 </codetabs>
@@ -100,7 +100,7 @@ const tool = createJDogoTool({ name: "search", description: "Search products", e
 const rows = modelTextStream.pipeThrough(createJDogoStreamTransformer());
 </tab>
 <tab name="MCP server">
-java -jar jdogo-cli-2.1.0.jar mcp start   # eight tools for Claude Desktop, Cursor and other MCP clients
+java -jar jdogo-cli-2.2.0.jar mcp start   # eight tools for Claude Desktop, Cursor and other MCP clients
 </tab>
 <tab name="MCP (Java)">
 var optimizer = new McpToolOptimizer();      // or new McpToolOptimizer(JDogoOptimizer.builder().build(), true)
