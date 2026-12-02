@@ -20,8 +20,9 @@ Java 17+, Python 3.9+ and Node 18+.
 | The server, benchmarks or examples | `mvn -q verify` |
 | An implementation (`sdk/java`, `sdk/python`, `sdk/typescript`) | Open the pull request in that implementation's repository, then update the submodule here |
 | Anything the encoders or decoders touch | `python3 scripts/fuzz_codecs.py --count 500 --seed 1`, plus `fuzz_streams.py`, `fuzz_typed.py`, `fuzz_malformed.py`, `fuzz_context.py` |
-| Docs pages (`docs/site/`) | `python3 scripts/build_docs_site.py`, then `python3 scripts/check_doc_snippets.py` |
-| Website or playground | `python3 scripts/studio_smoke_test.py --url http://localhost:8090` and `python3 scripts/qa_site.py all --url http://localhost:8090` |
+| The playground API (`jdogo-playground`) | `mvn -q -pl jdogo-playground verify`, then `python3 scripts/api_smoke_test.py --url http://localhost:8090` |
+| Benchmark evidence (`benchmarks/evidence/`) | `python3 scripts/build_studio_evidence.py`, `python3 scripts/build_readme_images.py`, `python3 scripts/generate_grounded_compute_docs.py`; then sync it into [jdogo-website](https://github.com/jdogo-dev/jdogo-website) |
+| Website, docs or playground UI | Open the pull request in [jdogo-website](https://github.com/jdogo-dev/jdogo-website) |
 | Spec rules or fixtures | Open the pull request in [jdogo-spec](https://github.com/jdogo-dev/jdogo-spec) first, then update the `spec` submodule here |
 
 A change in how a value is written must land in all three implementations ([jdogo-java](https://github.com/jdogo-dev/jdogo-java), [jdogo-python](https://github.com/jdogo-dev/jdogo-python), [jdogo-js](https://github.com/jdogo-dev/jdogo-js)) with the spec fixtures that test it. CI checks that all three pin the same spec version.

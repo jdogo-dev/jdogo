@@ -1,11 +1,13 @@
-# JDogo website, docs and playground (unified Java server).
+# JDogo playground API (the Java server, API only) at https://api.${PUBLIC_DOMAIN}.
+# The website, docs and playground UI are a separate service from the jdogo-dev/jdogo-website repository.
 # Deployed by Jenkinsfile, which substitutes ${JDOGO_IMAGE} (immutable digest),
-# ${JDOGO_RELEASE_ID} (image tag), and ${PUBLIC_DOMAIN} (domain routing).
-# TLS: Traefik with Let's Encrypt; HTTP redirects to HTTPS; www redirects to root.
-name: jdogo-website
+# ${JDOGO_RELEASE_ID} (image tag), and ${PUBLIC_DOMAIN} (the website's domain; the API is api.<domain>).
+# TLS: Traefik with Let's Encrypt; HTTP redirects to HTTPS. Router and middleware names start with
+# "jdogo-api-" so they never collide with the website's routers on the shared Traefik.
+name: jdogo-playground
 
 services:
-  jdogo-website:
+  jdogo-playground:
     image: ${JDOGO_IMAGE}
     pull_policy: always
     restart: unless-stopped
@@ -16,29 +18,28 @@ services:
       JDOGO_RELEASE_ID: ${JDOGO_RELEASE_ID}
       # Client IPs for the per-client API limits come from Traefik on the private Coolify network
       JDOGO_TRUSTED_PROXIES: private
+      # Browser origins that may call the API (CORS)
+      JDOGO_ALLOWED_ORIGINS: "https://${PUBLIC_DOMAIN},https://www.${PUBLIC_DOMAIN}"
       JVM_OPTS: "-Xms128m -Xmx512m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
     expose:
       - "8090"
     labels:
       traefik.enable: "true"
       traefik.docker.network: "coolify"
-      traefik.http.middlewares.jdogo-gzip.compress: "true"
-      traefik.http.middlewares.jdogo-https.redirectscheme.scheme: "https"
-      traefik.http.middlewares.jdogo-https.redirectscheme.permanent: "true"
-      traefik.http.middlewares.jdogo-www.redirectregex.regex: "^https?://www\\.${PUBLIC_DOMAIN}/(.*)"
-      traefik.http.middlewares.jdogo-www.redirectregex.replacement: "https://${PUBLIC_DOMAIN}/$1"
-      traefik.http.middlewares.jdogo-www.redirectregex.permanent: "true"
-      traefik.http.middlewares.jdogo-hsts.headers.stsSeconds: "31536000"
-      traefik.http.routers.jdogo-http.entryPoints: "http"
-      traefik.http.routers.jdogo-http.middlewares: "jdogo-https"
-      traefik.http.routers.jdogo-http.rule: "Host(`${PUBLIC_DOMAIN}`) || Host(`www.${PUBLIC_DOMAIN}`)"
-      traefik.http.routers.jdogo-https.entryPoints: "https"
-      traefik.http.routers.jdogo-https.middlewares: "jdogo-www,jdogo-hsts,jdogo-gzip"
-      traefik.http.routers.jdogo-https.rule: "Host(`${PUBLIC_DOMAIN}`) || Host(`www.${PUBLIC_DOMAIN}`)"
-      traefik.http.routers.jdogo-https.tls: "true"
-      traefik.http.routers.jdogo-https.tls.certresolver: "letsencrypt"
-      traefik.http.routers.jdogo-https.service: "jdogo-website"
-      traefik.http.services.jdogo-website.loadbalancer.server.port: "8090"
+      traefik.http.middlewares.jdogo-api-gzip.compress: "true"
+      traefik.http.middlewares.jdogo-api-https.redirectscheme.scheme: "https"
+      traefik.http.middlewares.jdogo-api-https.redirectscheme.permanent: "true"
+      traefik.http.middlewares.jdogo-api-hsts.headers.stsSeconds: "31536000"
+      traefik.http.routers.jdogo-api-http.entryPoints: "http"
+      traefik.http.routers.jdogo-api-http.middlewares: "jdogo-api-https"
+      traefik.http.routers.jdogo-api-http.rule: "Host(`api.${PUBLIC_DOMAIN}`)"
+      traefik.http.routers.jdogo-api-https.entryPoints: "https"
+      traefik.http.routers.jdogo-api-https.middlewares: "jdogo-api-hsts,jdogo-api-gzip"
+      traefik.http.routers.jdogo-api-https.rule: "Host(`api.${PUBLIC_DOMAIN}`)"
+      traefik.http.routers.jdogo-api-https.tls: "true"
+      traefik.http.routers.jdogo-api-https.tls.certresolver: "letsencrypt"
+      traefik.http.routers.jdogo-api-https.service: "jdogo-playground"
+      traefik.http.services.jdogo-playground.loadbalancer.server.port: "8090"
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8090/api/health"]
       interval: 30s
@@ -48,7 +49,7 @@ services:
     networks:
       coolify:
         aliases:
-          - jdogo-website
+          - jdogo-playground
 
 networks:
   coolify:

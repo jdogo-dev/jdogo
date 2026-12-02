@@ -1,12 +1,13 @@
 # Jenkins Job DSL for JDogo Repositories
 
-This directory contains the Jenkins Job DSL script (`jobs.groovy`) that creates and manages the four Multibranch Pipeline jobs for the repositories under the `jdogo-dev` organization.
+This directory contains the Jenkins Job DSL script (`jobs.groovy`) that creates and manages the five Multibranch Pipeline jobs for the repositories under the `jdogo-dev` organization.
 
 ## Managed Pipelines
 
 | Pipeline Name | Repository | Purpose | Release Behavior |
 |---|---|---|---|
-| `jdogo-website` | `jdogo-dev/jdogo` | Builds reactor, runs tests, builds container, scans with Trivy/SBOM, deploys to Coolify (`https://jdogo.dev`) | Auto-deploys on `main` |
+| `jdogo-playground` | `jdogo-dev/jdogo` | Builds reactor, runs tests, builds the API container, scans with Trivy/SBOM, deploys to Coolify (`https://api.jdogo.dev`) | Auto-deploys on `main` |
+| `jdogo-website` | `jdogo-dev/jdogo-website` | Builds the Astro site, checks it, builds the nginx container, scans with Trivy/SBOM, deploys to Coolify (`https://jdogo.dev`) | Auto-deploys on `main` |
 | `jdogo-java` | `jdogo-dev/jdogo-java` | Builds SDK, runs tests | None: GitHub Actions publishes (see below) |
 | `jdogo-python` | `jdogo-dev/jdogo-python` | Builds wheel & sdist, runs tests | None: GitHub Actions publishes (see below) |
 | `jdogo-js` | `jdogo-dev/jdogo-js` | Builds TypeScript, runs tests | None: GitHub Actions publishes (see below) |
@@ -26,8 +27,8 @@ Before running the seed job, ensure the following credentials are configured in 
 
 | Credential ID | Type | Used By | Description |
 |---|---|---|---|
-| `docker-registry-cred` | Username with password | `jdogo-website` | Credentials for pushing to your Docker container registry |
-| `coolify-api-token` | Secret text | `jdogo-website` | Coolify API token for triggering deployments |
+| `docker-registry-cred` | Username with password | `jdogo-playground`, `jdogo-website` | Credentials for pushing to your Docker container registry |
+| `coolify-api-token` | Secret text | `jdogo-playground`, `jdogo-website` | Coolify API token for triggering deployments |
 | `github-jdogo-dev` | Username with password | all (optional) | (Optional) GitHub token for private submodule checkout if repos are private |
 
 ## Publishing to PyPI, npm and Maven Central
@@ -54,7 +55,7 @@ Tag the three SDK repositories first, then this repository: its `release.yml` cr
    - DSL Scripts: `deploy/jenkins/jobs.groovy`
    - Action for removed jobs: **Delete** (or Ignore)
 4. Click **Save** and click **Build Now**.
-5. Once executed, the four multibranch jobs (`jdogo-website`, `jdogo-java`, `jdogo-python`, `jdogo-js`) will be created and trigger automatic branch and tag indexing.
+5. Once executed, the five multibranch jobs (`jdogo-playground`, `jdogo-website`, `jdogo-java`, `jdogo-python`, `jdogo-js`) will be created and trigger automatic branch and tag indexing.
 
 ## GitHub Actions Automated Server Deployment
 
@@ -72,5 +73,5 @@ Configure the following in GitHub: **Repository Settings** > **Secrets and varia
 ### Variables
 | Variable Name | Required | Description | Default |
 |---|---|---|---|
-| `JENKINS_JOB_NAME` | No | Jenkins job or multibranch pipeline name | `jdogo-website` |
+| `JENKINS_JOB_NAME` | No | Jenkins job or multibranch pipeline name | `jdogo-playground` |
 

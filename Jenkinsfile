@@ -1,4 +1,7 @@
-// jdogo: build, test, scan and deploy https://jdogo.dev (website, docs and playground)
+// jdogo: build, test, scan and deploy the playground API at https://api.jdogo.dev
+//
+// The website, docs and playground UI are built and deployed by the jdogo-website pipeline from the
+// jdogo-dev/jdogo-website repository. This pipeline only ships the Java API they call.
 //
 // Pipeline flow:
 //   Maven build and tests -> Docker image -> Trivy scan + SBOM -> push to private registry (by digest)
@@ -24,8 +27,8 @@ pipeline {
     string(name: 'PROJECT_NAME', defaultValue: 'JDogo', description: 'Coolify project name')
     string(name: 'ENVIRONMENT_NAME', defaultValue: 'production', description: 'Coolify environment name')
     string(name: 'SERVER_NAME', defaultValue: (env.COOLIFY_SERVER_NAME ?: 'primary'), description: 'Coolify infrastructure server name')
-    string(name: 'PUBLIC_DOMAIN', defaultValue: 'jdogo.dev', description: 'Public domain name for the site')
-    booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Deploy to site after a successful main-branch build')
+    string(name: 'PUBLIC_DOMAIN', defaultValue: 'jdogo.dev', description: 'Website domain; the API is served at api.<domain> and allows this origin (CORS)')
+    booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Deploy the API after a successful main-branch build')
     booleanParam(name: 'DEBUG', defaultValue: false, description: 'Verbose pipeline logging')
   }
 
@@ -33,11 +36,12 @@ pipeline {
     REGISTRY = "${env.REGISTRY ?: 'registry.example.com'}"
     REGISTRY_HTTP_URL = "${env.REGISTRY_HTTP_URL ?: ('https://' + env.REGISTRY)}"
     COOLIFY_URL = "${env.COOLIFY_URL ?: 'https://coolify.example.com'}"
-    SERVICE_NAME = "jdogo-website"
-    IMAGE_NAME = "jdogo-website"
+    SERVICE_NAME = "jdogo-playground"
+    IMAGE_NAME = "jdogo-playground"
     LATEST_IMAGE = "${env.REGISTRY ?: 'registry.example.com'}/${env.IMAGE_NAME}:latest"
     PUBLIC_DOMAIN = "${params.PUBLIC_DOMAIN ?: 'jdogo.dev'}"
-    PUBLIC_URL = "https://${params.PUBLIC_DOMAIN ?: 'jdogo.dev'}"
+    PUBLIC_URL = "https://api.${params.PUBLIC_DOMAIN ?: 'jdogo.dev'}"
+    SITE_ORIGIN = "https://${params.PUBLIC_DOMAIN ?: 'jdogo.dev'}"
     DEPLOY_COMPOSE_FILE = "docker-compose.coolify.yml"
     SHARED_M2_VOLUME = "jenkins-shared-m2"
     DOCKER_BUILDKIT = "1"
@@ -152,7 +156,8 @@ pipeline {
             sleep 2
           done
           docker exec "$name" curl -fsS http://127.0.0.1:8090/api/health | grep -q "\\"release\\":\\"$IMAGE_TAG\\""
-          docker exec "$name" curl -fsS http://127.0.0.1:8090/ | grep -q "<title>"
+          docker exec "$name" curl -fsS http://127.0.0.1:8090/ | grep -q '"service":"jdogo-playground-api"'
+          test "$(docker exec "$name" curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/playground)" = "404"
           docker exec "$name" curl -fsS -X POST -H 'Content-Type: application/json' \
             -d '{"data":[{"id":1,"name":"a"},{"id":2,"name":"b"}],"mode":"compact"}' \
             http://127.0.0.1:8090/api/encode | grep -q '"text"'
@@ -580,17 +585,17 @@ pipeline {
             live_release=$(curl -fsS "$PUBLIC_URL/api/health" 2>/dev/null | jq -r '.release // empty' 2>/dev/null || true)
             if [ "$live_release" = "$IMAGE_TAG" ]; then
               sleep 3
-              curl -fsS "$PUBLIC_URL/" | grep -q "<title>"
-              curl -fsS -o /dev/null "$PUBLIC_URL/playground"
-              curl -fsS -o /dev/null "$PUBLIC_URL/docs/"
+              curl -fsS "$PUBLIC_URL/" | jq -e '.service == "jdogo-playground-api"' >/dev/null
               curl -fsS -X POST -H 'Content-Type: application/json' \
                 -d '{"data":[{"id":1,"name":"a"},{"id":2,"name":"b"}],"mode":"compact"}' \
                 "$PUBLIC_URL/api/encode" | jq -e '.text' >/dev/null
-              test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "308"
-              test "$(curl -s -o /dev/null -w '%{http_code}' "http://www.${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://www.${PUBLIC_DOMAIN}/")" = "308"
-              WWW_TARGET=$(curl -sI "https://www.${PUBLIC_DOMAIN}/playground" | grep -i '^location:' | awk '{print $2}' | tr -d '\r')
-              test "$WWW_TARGET" = "https://${PUBLIC_DOMAIN}/playground"
-              echo "Verified: $PUBLIC_URL serves release $live_release (site, playground, docs, API, HTTPS & www redirect)."
+              # The website origin may call the API from the browser; others may not
+              ACAO=$(curl -fsS -o /dev/null -D - -H "Origin: $SITE_ORIGIN" "$PUBLIC_URL/api/compare/cases" | grep -i '^access-control-allow-origin:' | awk '{print $2}' | tr -d '\r')
+              test "$ACAO" = "$SITE_ORIGIN"
+              test "$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H "Origin: $SITE_ORIGIN" -H 'Access-Control-Request-Method: POST' "$PUBLIC_URL/api/encode")" = "204"
+              code=$(curl -s -o /dev/null -w '%{http_code}' "http://api.${PUBLIC_DOMAIN}/api/health")
+              test "$code" = "301" || test "$code" = "308"
+              echo "Verified: $PUBLIC_URL serves release $live_release (API, CORS for $SITE_ORIGIN, HTTPS redirect)."
               exit 0
             fi
             sleep 5

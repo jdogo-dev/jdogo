@@ -4,9 +4,9 @@
     python3 scripts/build_readme_images.py           # write the SVGs
     python3 scripts/build_readme_images.py --check   # fail if they are out of date
 
-Reads jdogo-playground/src/main/resources/static/studio/evidence.json (built by
+Reads benchmarks/evidence/evidence.json (built by
 scripts/build_studio_evidence.py) and writes SVGs to
-jdogo-playground/src/main/resources/static/assets/readme/, so they are served at
+docs/images/readme/. The jdogo-website repo syncs them, so they are served at
 https://jdogo.dev/assets/readme/<name>.svg and every README (GitHub, PyPI, npm) can show them.
 Every number in the images comes from the evidence file, except the hero example, whose
 token counts are fixed below and were measured with tiktoken (o200k_base) and
@@ -19,8 +19,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-EVIDENCE = ROOT / "jdogo-playground/src/main/resources/static/studio/evidence.json"
-OUT = ROOT / "jdogo-playground/src/main/resources/static/assets/readme"
+EVIDENCE = ROOT / "benchmarks/evidence/evidence.json"
+OUT = ROOT / "docs/images/readme"
 
 # Brand palette (site.css)
 PAPER, SURFACE, SUNK, INK, MUTED, LINE = "#f4f6f9", "#ffffff", "#eaeef4", "#151a28", "#5b6478", "#dce1ea"

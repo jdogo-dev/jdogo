@@ -77,6 +77,7 @@ public class PlaygroundServer {
     private void registerContext(String path, HttpHandler handler) {
         com.sun.net.httpserver.HttpContext ctx = server.createContext(path, handler);
         ctx.getFilters().add(new LoggingFilter());
+        ctx.getFilters().add(new CorsFilter());
         ctx.getFilters().add(new RateLimitingFilter());
     }
 
@@ -84,7 +85,8 @@ public class PlaygroundServer {
         server = HttpServer.create(new InetSocketAddress(port), 0);
         server.setExecutor(Executors.newFixedThreadPool(Math.max(4, 2 * Runtime.getRuntime().availableProcessors())));
 
-        registerContext("/", new StaticFileHandler());
+        // API only: the website, docs and playground UI are served by the jdogo-website frontend
+        registerContext("/", new RootHandler());
         registerContext("/api/health", exchange -> sendResponse(exchange, 200, HEALTH_BODY));
         registerContext("/api/compact", new CompactHandler());
         registerContext("/api/encode", new EncodeHandler());
@@ -134,8 +136,9 @@ public class PlaygroundServer {
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
         exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
         exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
-        exchange.getResponseHeaders().set("Content-Security-Policy", "default-src 'self' 'unsafe-inline'");
+        exchange.getResponseHeaders().set("Content-Security-Policy", API_CSP);
         exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
+        exchange.getResponseHeaders().set("Cache-Control", "no-store");
         exchange.sendResponseHeaders(statusCode, bytes.length);
         try (OutputStream os = exchange.getResponseBody()) {
             os.write(bytes);
@@ -159,86 +162,74 @@ public class PlaygroundServer {
         }
     }
 
-    /** Pages get the site's 404 page; missing assets get a short text body. */
-    private void notFound(HttpExchange exchange, boolean page) throws IOException {
-        InputStream is = page ? getClass().getResourceAsStream("/static/404.html") : null;
-        if (is == null) {
-            sendResponse(exchange, 404, "404 Not Found");
-            return;
-        }
-        byte[] bytes;
-        try (is) { bytes = is.readAllBytes(); }
-        exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
-        exchange.getResponseHeaders().set("Cache-Control", "no-cache");
-        exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
-        exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
-        exchange.getResponseHeaders().set("Content-Security-Policy", PAGE_CSP);
-        exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
-        exchange.sendResponseHeaders(404, bytes.length);
-        try (OutputStream os = exchange.getResponseBody()) {
-            os.write(bytes);
+    /** JSON responses render nothing, so the API's own policy forbids everything. */
+    static final String API_CSP = "default-src 'none'; frame-ancestors 'none'";
+
+    static final String ROOT_BODY = "{\"service\":\"jdogo-playground-api\",\"health\":\"/api/health\","
+            + "\"docs\":\"https://jdogo.dev/docs/http-api\"}";
+
+    /** "/" names the service; anything else outside /api/... is not here. */
+    private static class RootHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            String path = exchange.getRequestURI().getPath();
+            if ("/".equals(path) && ("GET".equalsIgnoreCase(exchange.getRequestMethod())
+                    || "HEAD".equalsIgnoreCase(exchange.getRequestMethod()))) {
+                sendResponse(exchange, 200, ROOT_BODY);
+                return;
+            }
+            sendResponse(exchange, 404, "{\"error\":\"Not found. The API lives under /api/; the website is https://jdogo.dev\"}");
         }
     }
 
-    static final String PAGE_CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; "
-            + "script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+    /**
+     * Browser origins allowed to call the API. Set with -Djdogo.allowedOrigins or JDOGO_ALLOWED_ORIGINS:
+     * a comma list of exact origins. Default: the public website.
+     */
+    static java.util.Set<String> allowedOrigins() {
+        String conf = System.getProperty("jdogo.allowedOrigins",
+                System.getenv().getOrDefault("JDOGO_ALLOWED_ORIGINS", "https://jdogo.dev,https://www.jdogo.dev"));
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (String o : conf.split(",")) {
+            String v = o.trim();
+            if (!v.isEmpty()) out.add(v.endsWith("/") ? v.substring(0, v.length() - 1) : v);
+        }
+        return out;
+    }
 
-    private class StaticFileHandler implements HttpHandler {
+    static final java.util.Set<String> ALLOWED_ORIGINS = allowedOrigins();
+
+    /**
+     * CORS for the website on another origin. Only listed origins get Access-Control-Allow-Origin (echoed,
+     * never "*", never with credentials). Preflights are answered here, before rate limiting, so a browser's
+     * OPTIONS request does not spend the caller's request budget.
+     */
+    public static class CorsFilter extends com.sun.net.httpserver.Filter {
         @Override
-        public void handle(HttpExchange exchange) throws IOException {
-            String path = exchange.getRequestURI().normalize().getPath();
-            if (path.contains("..")) {
-                sendResponse(exchange, 400, "Bad Request");
-                return;
+        public void doFilter(HttpExchange exchange, Chain chain) throws IOException {
+            String origin = exchange.getRequestHeaders().getFirst("Origin");
+            exchange.getResponseHeaders().add("Vary", "Origin");
+            boolean allowed = origin != null && ALLOWED_ORIGINS.contains(origin);
+            if (allowed) {
+                exchange.getResponseHeaders().set("Access-Control-Allow-Origin", origin);
+                exchange.getResponseHeaders().set("Access-Control-Expose-Headers", "Retry-After");
             }
-            // Clean URLs: "/docs/" -> "/docs/index.html", "/playground" -> "/playground.html"
-            if (path.endsWith("/")) {
-                path = path + "index.html";
-            }
-            // A path without an extension is a page ("/playground" -> playground.html) or a folder ("/docs" -> "/docs/").
-            // Checked first: on the classpath a folder name can resolve to a stream of its own.
-            if (!path.substring(path.lastIndexOf('/') + 1).contains(".")) {
-                if (getClass().getResource("/static" + path + ".html") != null) {
-                    path = path + ".html";
-                } else if (getClass().getResource("/static" + path + "/index.html") != null) {
-                    exchange.getResponseHeaders().set("Location", path + "/");
-                    sendResponse(exchange, 301, "");
-                    return;
-                } else {
-                    notFound(exchange, true);
-                    return;
+            if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
+                if (allowed) {
+                    exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+                    exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
+                    exchange.getResponseHeaders().set("Access-Control-Max-Age", "600");
                 }
-            }
-            InputStream is = getClass().getResourceAsStream("/static" + path);
-            if (is == null) {
-                notFound(exchange, path.endsWith(".html"));
+                exchange.sendResponseHeaders(allowed ? 204 : 403, -1);
+                exchange.close();
                 return;
             }
-            byte[] bytes = is.readAllBytes();
-            String contentType = "application/octet-stream";
-            if (path.endsWith(".html")) contentType = "text/html; charset=utf-8";
-            else if (path.endsWith(".css")) contentType = "text/css; charset=utf-8";
-            else if (path.endsWith(".js")) contentType = "application/javascript; charset=utf-8";
-            else if (path.endsWith(".json")) contentType = "application/json; charset=utf-8";
-            else if (path.endsWith(".jpg") || path.endsWith(".jpeg")) contentType = "image/jpeg";
-            else if (path.endsWith(".png")) contentType = "image/png";
-            else if (path.endsWith(".svg")) contentType = "image/svg+xml";
-            else if (path.endsWith(".ico")) contentType = "image/x-icon";
-            else if (path.endsWith(".txt")) contentType = "text/plain; charset=utf-8";
-            else if (path.endsWith(".xml")) contentType = "application/xml; charset=utf-8";
-            else if (path.endsWith(".woff2")) contentType = "font/woff2";
+            chain.doFilter(exchange);
+        }
 
-            exchange.getResponseHeaders().set("Content-Type", contentType);
-            // Revalidate on every load: pages and scripts change together on each deploy
-            exchange.getResponseHeaders().set("Cache-Control", "no-cache");
-            exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
-            exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
-            exchange.getResponseHeaders().set("Content-Security-Policy", PAGE_CSP);
-            exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
-            exchange.sendResponseHeaders(200, bytes.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(bytes);
-            }
+        @Override
+        public String description() {
+            return "CORS Filter";
         }
     }
 
@@ -354,7 +345,7 @@ public class PlaygroundServer {
         @Override
         public void doFilter(HttpExchange exchange, Chain chain) throws IOException {
             String path = exchange.getRequestURI().getPath();
-            // Health checks and every static page or asset bypass rate limiting; only the API is limited
+            // Health checks and the service root bypass rate limiting; only the API is limited
             if ("/api/health".equals(path) || !path.startsWith("/api/")) {
                 chain.doFilter(exchange);
                 return;
