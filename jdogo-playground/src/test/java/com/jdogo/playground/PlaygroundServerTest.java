@@ -73,6 +73,19 @@ class PlaygroundServerTest {
     }
 
     @Test
+    void openApiDescribesExactlyTheEndpointsTheServerAnswers() throws Exception {
+        HttpResponse<String> resp = get("/api/openapi.json");
+        assertThat(resp.statusCode()).isEqualTo(200);
+        com.fasterxml.jackson.databind.JsonNode spec = new com.fasterxml.jackson.databind.ObjectMapper().readTree(resp.body());
+        assertThat(spec.get("openapi").asText()).startsWith("3.");
+        java.util.Set<String> documented = new java.util.TreeSet<>();
+        spec.get("paths").fieldNames().forEachRemaining(documented::add);
+        java.util.Set<String> served = new java.util.TreeSet<>(server.registeredPaths);
+        served.remove("/");
+        assertThat(documented).isEqualTo(served);
+    }
+
+    @Test
     void apiResponsesForbidRenderingAnything() throws Exception {
         HttpResponse<String> resp = get("/api/health");
         assertThat(resp.headers().firstValue("Content-Security-Policy")).contains("default-src 'none'; frame-ancestors 'none'");

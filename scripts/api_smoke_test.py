@@ -16,7 +16,6 @@ import urllib.error
 import urllib.request
 
 UA = {"User-Agent": "JDogoApiSmokeTest/2.2"}
-SITE_ORIGIN = "https://jdogo.dev"
 
 
 def call(url, payload=None, method=None, headers=None):
@@ -37,8 +36,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--url", default="http://localhost:8095", help="API base URL (default %(default)s)")
     ap.add_argument("--release", help="Fail unless /api/health reports this release id")
+    ap.add_argument("--origin", default="https://jdogo.dev", help="The website origin the API must allow (default %(default)s)")
     args = ap.parse_args()
     base = args.url.rstrip("/")
+    SITE_ORIGIN = args.origin
 
     failures = 0
 
@@ -61,6 +62,10 @@ def main():
     status, headers, body = call(base + "/")
     check(status == 200 and '"service":"jdogo-playground-api"' in body, "Root: names the API service")
     check("default-src 'none'" in headers.get("Content-Security-Policy", ""), "Root: API content-security policy")
+
+    status, _, body = call(base + "/api/openapi.json")
+    check(status == 200 and json.loads(body).get("openapi", "").startswith("3.") and "/api/encode" in json.loads(body).get("paths", {}),
+          "OpenAPI: /api/openapi.json describes the API")
 
     for path in ("/playground", "/docs/", "/no-such-page"):
         status, _, body = call(base + path)
