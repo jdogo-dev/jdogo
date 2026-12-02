@@ -5,6 +5,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **Install page:** what to do about `error: externally-managed-environment` on Ubuntu and Debian (a virtual environment, or pipx).
+
 ## [2.2.0] - 2026-12-02
 
 ### Release

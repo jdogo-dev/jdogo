@@ -126,6 +126,24 @@ python -c "import jdogo; print(jdogo.__version__)"
 
 ```
 
+  error: externally-managed-environment? On Ubuntu 23.04+, Debian 12+ and other systems whose Python is managed by the operating system, pip install refuses to install outside a virtual environment. This is not specific to JDogo. Create one, or use pipx if you only need the jdogo command:
+
+```
+
+[venv]
+
+python3 -m venv .venv
+. .venv/bin/activate
+pip install jdogo
+
+```
+
+[pipx]
+
+pipx install jdogo
+
+```
+
 ## TypeScript and Node
 
 Works in Node 18 and newer, browsers and bundlers. Ships with type definitions.
