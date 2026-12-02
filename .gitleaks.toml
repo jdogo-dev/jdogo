@@ -20,3 +20,8 @@ paths = [
   '''(^|/)jdogo-context(-core)?/src/test/java/com/jdogo/context/core/ContextWireTest\.java$''',
   '''(^|/)tests/context\.test\.js$''',
 ]
+
+[[allowlists]]
+description = "Placeholders left where keys were scrubbed from history (sk-or-v1- plus capitals; a real OpenRouter key is 64 hex characters)"
+targetRules = ["generic-api-key"]
+regexes = ['''sk-or-v1-[A-Z_]+$''']
