@@ -468,6 +468,8 @@ pipeline {
             }
 
             env.SERVICE_UUID = createdUuid
+            // Created from this release's compose a moment ago: the update below changes nothing, and that is fine
+            env.SERVICE_CREATED = 'true'
             echo "Created Coolify service UUID: ${env.SERVICE_UUID}"
           }
         }
@@ -552,7 +554,8 @@ pipeline {
               fi
             done
 
-            if [ -n "$BEFORE_UPDATED_AT" ] && [ -n "$AFTER_UPDATED_AT" ] && [ "$AFTER_UPDATED_AT" = "$BEFORE_UPDATED_AT" ]; then
+            # An unchanged service after the update means Coolify ignored it, except right after this run created it
+            if [ "${SERVICE_CREATED:-}" != "true" ] && [ -n "$BEFORE_UPDATED_AT" ] && [ -n "$AFTER_UPDATED_AT" ] && [ "$AFTER_UPDATED_AT" = "$BEFORE_UPDATED_AT" ]; then
               echo "Coolify accepted the PATCH but the service state did not change."
               echo "Expected image: $DEPLOY_IMAGE"
               echo "Previous updated_at: $BEFORE_UPDATED_AT"
