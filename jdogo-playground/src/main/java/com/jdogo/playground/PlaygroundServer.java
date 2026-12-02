@@ -74,7 +74,11 @@ public class PlaygroundServer {
         return "{\"status\":\"UP\",\"release\":\"" + release + "\"}";
     }
 
+    /** Every path this server answers, in registration order; the OpenAPI test checks the spec covers them all. */
+    final java.util.List<String> registeredPaths = new java.util.ArrayList<>();
+
     private void registerContext(String path, HttpHandler handler) {
+        registeredPaths.add(path);
         com.sun.net.httpserver.HttpContext ctx = server.createContext(path, handler);
         ctx.getFilters().add(new LoggingFilter());
         ctx.getFilters().add(new CorsFilter());
@@ -88,6 +92,7 @@ public class PlaygroundServer {
         // API only: the website, docs and playground UI are served by the jdogo-website frontend
         registerContext("/", new RootHandler());
         registerContext("/api/health", exchange -> sendResponse(exchange, 200, HEALTH_BODY));
+        registerContext("/api/openapi.json", exchange -> sendResponse(exchange, 200, OPENAPI));
         registerContext("/api/compact", new CompactHandler());
         registerContext("/api/encode", new EncodeHandler());
         registerContext("/api/decode", new DecodeHandler());
@@ -165,8 +170,19 @@ public class PlaygroundServer {
     /** JSON responses render nothing, so the API's own policy forbids everything. */
     static final String API_CSP = "default-src 'none'; frame-ancestors 'none'";
 
+    /** The API description (src/main/resources/openapi.json), served at /api/openapi.json. */
+    static final String OPENAPI = loadOpenApi();
+
+    private static String loadOpenApi() {
+        try (InputStream in = PlaygroundServer.class.getResourceAsStream("/openapi.json")) {
+            return in == null ? "{}" : new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return "{}";
+        }
+    }
+
     static final String ROOT_BODY = "{\"service\":\"jdogo-playground-api\",\"health\":\"/api/health\","
-            + "\"docs\":\"https://jdogo.dev/docs/http-api\"}";
+            + "\"openapi\":\"/api/openapi.json\",\"docs\":\"https://jdogo.dev/docs/http-api\"}";
 
     /** "/" names the service; anything else outside /api/... is not here. */
     private static class RootHandler implements HttpHandler {
