@@ -1,0 +1,1576 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "JDogo playground API",
+    "version": "2.2.0",
+    "description": "The JSON API behind the JDogo playground: encode and decode, compare formats, count tokens, build prompts, run compute expressions and grammars. Every endpoint takes and returns JSON unless noted, accepts bodies up to 1 MB and shares a per-client limit (a burst of 40 calls, then 10 a second). Browsers may call it only from the website's origin (CORS).",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.jdogo.dev",
+      "description": "Public"
+    },
+    {
+      "url": "http://localhost:8090",
+      "description": "Local (java -jar jdogo-playground-2.2.0.jar 8090)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Encode and decode"
+    },
+    {
+      "name": "Compare"
+    },
+    {
+      "name": "Tokens"
+    },
+    {
+      "name": "Prompts and compute"
+    },
+    {
+      "name": "Service"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "tags": [
+          "Service"
+        ],
+        "description": "Not rate limited; for load balancers and probes. `release` is the deployed image tag when the deployment sets one.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "UP"
+                      ]
+                    },
+                    "release": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "summary": "This description",
+        "tags": [
+          "Service"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/encode": {
+      "post": {
+        "summary": "Encode JSON as JDogo",
+        "tags": [
+          "Encode and decode"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {},
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "compact",
+                      "readable",
+                      "typed"
+                    ],
+                    "default": "compact"
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "example": {
+                "data": [
+                  {
+                    "id": 1,
+                    "city": "Paris",
+                    "active": true
+                  },
+                  {
+                    "id": 2,
+                    "city": "Oslo",
+                    "active": false
+                  }
+                ],
+                "mode": "compact"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "tokensCl100k": {
+                      "type": "integer"
+                    },
+                    "tokensO200k": {
+                      "type": "integer"
+                    },
+                    "bytes": {
+                      "type": "integer"
+                    },
+                    "gzipBytes": {
+                      "type": "integer"
+                    },
+                    "jsonTokensCl100k": {
+                      "type": "integer"
+                    },
+                    "jsonTokensO200k": {
+                      "type": "integer"
+                    },
+                    "jsonBytes": {
+                      "type": "integer"
+                    },
+                    "jsonGzipBytes": {
+                      "type": "integer"
+                    },
+                    "instructionTokensCl100k": {
+                      "type": "integer"
+                    },
+                    "instructionTokensO200k": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/compact": {
+      "post": {
+        "summary": "Encode raw JSON",
+        "tags": [
+          "Encode and decode"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "Any JSON value"
+              },
+              "example": [
+                {
+                  "id": 1,
+                  "city": "Paris",
+                  "active": true
+                },
+                {
+                  "id": 2,
+                  "city": "Oslo",
+                  "active": false
+                }
+              ]
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "payload": {
+                      "type": "string"
+                    },
+                    "tokens": {
+                      "type": "integer"
+                    },
+                    "bytes": {
+                      "type": "integer"
+                    },
+                    "baselineTokens": {
+                      "type": "integer"
+                    },
+                    "baselineBytes": {
+                      "type": "integer"
+                    },
+                    "tokenReductionPct": {
+                      "type": "number"
+                    },
+                    "byteReductionPct": {
+                      "type": "number"
+                    },
+                    "stages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        },
+        "description": "Add `?mode=TYPED` for a typed document."
+      }
+    },
+    "/api/decode": {
+      "post": {
+        "summary": "Decode JDogo text",
+        "tags": [
+          "Encode and decode"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "@id,city\n1,Paris\n2,Oslo"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "The decoded JSON value"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/columnar": {
+      "post": {
+        "summary": "A table as columns",
+        "tags": [
+          "Encode and decode"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "example": [
+                {
+                  "id": 1,
+                  "city": "Paris",
+                  "active": true
+                },
+                {
+                  "id": 2,
+                  "city": "Oslo",
+                  "active": false
+                }
+              ]
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "rowCount": {
+                      "type": "integer"
+                    },
+                    "columnCount": {
+                      "type": "integer"
+                    },
+                    "columns": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array"
+                      }
+                    },
+                    "types": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "jdogo": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/compare": {
+      "post": {
+        "summary": "Compare every format",
+        "tags": [
+          "Compare"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {},
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "data"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "caseId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "caseId"
+                    ]
+                  }
+                ]
+              },
+              "example": {
+                "caseId": "t_flat_100"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "group": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "inputBytes": {
+                      "type": "integer"
+                    },
+                    "prettyBytes": {
+                      "type": "integer"
+                    },
+                    "prettyTokensCl100k": {
+                      "type": "integer"
+                    },
+                    "timingBudgetMs": {
+                      "type": "integer"
+                    },
+                    "dataJson": {
+                      "type": "string"
+                    },
+                    "formats": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "tokensCl100k": {
+                            "type": "integer"
+                          },
+                          "bytes": {
+                            "type": "integer"
+                          },
+                          "encodeOk": {
+                            "type": "boolean"
+                          },
+                          "decodeOk": {
+                            "type": "boolean"
+                          },
+                          "lossless": {
+                            "type": "boolean"
+                          },
+                          "orderKept": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          },
+          "503": {
+            "$ref": "#/components/responses/Busy"
+          }
+        },
+        "description": "At most seven comparisons run or wait at once; beyond that, `503` with `Retry-After`."
+      }
+    },
+    "/api/compare/cases": {
+      "get": {
+        "summary": "Benchmark cases",
+        "tags": [
+          "Compare"
+        ],
+        "description": "The cases you can pass to /api/compare as `caseId`.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "group": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "set": {
+                        "type": "string"
+                      },
+                      "large": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profile": {
+      "post": {
+        "summary": "Token and cost profile",
+        "tags": [
+          "Compare"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "Any JSON value"
+              },
+              "example": [
+                {
+                  "id": 1,
+                  "city": "Paris",
+                  "active": true
+                },
+                {
+                  "id": 2,
+                  "city": "Oslo",
+                  "active": false
+                }
+              ]
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "baselineTokens": {
+                      "type": "integer"
+                    },
+                    "jdogoTokens": {
+                      "type": "integer"
+                    },
+                    "tokensSaved": {
+                      "type": "integer"
+                    },
+                    "tokenReductionPercent": {
+                      "type": "number"
+                    },
+                    "baselineBytes": {
+                      "type": "integer"
+                    },
+                    "jdogoBytes": {
+                      "type": "integer"
+                    },
+                    "byteReductionPercent": {
+                      "type": "number"
+                    },
+                    "capacityMultiplier": {
+                      "type": "number"
+                    },
+                    "summaryHeadline": {
+                      "type": "string"
+                    },
+                    "modelSavings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/tokens": {
+      "post": {
+        "summary": "Count tokens",
+        "tags": [
+          "Tokens"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              },
+              "example": "hello world"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cl100k": {
+                      "type": "integer"
+                    },
+                    "o200k": {
+                      "type": "integer"
+                    },
+                    "bytes": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/tokens/batch": {
+      "post": {
+        "summary": "Count tokens for many texts",
+        "tags": [
+          "Tokens"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "texts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 2000
+                  },
+                  "encoding": {
+                    "type": "string",
+                    "enum": [
+                      "cl100k",
+                      "o200k"
+                    ]
+                  }
+                },
+                "required": [
+                  "texts"
+                ]
+              },
+              "example": {
+                "texts": [
+                  "a b",
+                  "c"
+                ],
+                "encoding": "cl100k"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tokens": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/tokens/spans": {
+      "post": {
+        "summary": "Split text into tokens",
+        "tags": [
+          "Tokens"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "encoding": {
+                    "type": "string",
+                    "enum": [
+                      "cl100k",
+                      "o200k"
+                    ]
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              },
+              "example": {
+                "text": "@id,city",
+                "encoding": "cl100k"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "encoding": {
+                      "type": "string"
+                    },
+                    "tokens": {
+                      "type": "integer"
+                    },
+                    "pieces": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/studio/prompt": {
+      "post": {
+        "summary": "Build a model prompt",
+        "tags": [
+          "Prompts and compute"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "data": {}
+                },
+                "required": [
+                  "question",
+                  "data"
+                ]
+              },
+              "example": {
+                "question": "Who is in Paris?",
+                "data": [
+                  {
+                    "id": 1,
+                    "city": "Paris",
+                    "active": true
+                  },
+                  {
+                    "id": 2,
+                    "city": "Oslo",
+                    "active": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "tokens": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/compute/schemacard": {
+      "post": {
+        "summary": "Schema card for a table",
+        "tags": [
+          "Prompts and compute"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {}
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "example": {
+                "data": [
+                  {
+                    "id": 1,
+                    "city": "Paris",
+                    "active": true
+                  },
+                  {
+                    "id": 2,
+                    "city": "Oslo",
+                    "active": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "schemaCard": {
+                      "type": "string"
+                    },
+                    "routingInstruction": {
+                      "type": "string"
+                    },
+                    "tokens": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/compute/eval": {
+      "post": {
+        "summary": "Run a compute expression",
+        "tags": [
+          "Prompts and compute"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expression": {
+                    "type": "string"
+                  },
+                  "data": {}
+                },
+                "required": [
+                  "expression",
+                  "data"
+                ]
+              },
+              "example": {
+                "expression": "count where active = true",
+                "data": [
+                  {
+                    "id": 1,
+                    "city": "Paris",
+                    "active": true
+                  },
+                  {
+                    "id": 2,
+                    "city": "Oslo",
+                    "active": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Errors in the expression come back as `ok: false` with `error`, not as a failed call.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "expression": {
+                      "type": "string"
+                    },
+                    "result": {},
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/compute/ask": {
+      "post": {
+        "summary": "What ask() does with a model reply",
+        "tags": [
+          "Prompts and compute"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "data": {},
+                  "mockResponse": {
+                    "type": "string",
+                    "description": "The model reply to use; no model is called"
+                  },
+                  "allowGroupBy": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "question",
+                  "data",
+                  "mockResponse"
+                ]
+              },
+              "example": {
+                "question": "How many are active?",
+                "data": [
+                  {
+                    "id": 1,
+                    "city": "Paris",
+                    "active": true
+                  },
+                  {
+                    "id": 2,
+                    "city": "Oslo",
+                    "active": false
+                  }
+                ],
+                "mockResponse": "count where active = true"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "question": {
+                      "type": "string"
+                    },
+                    "routeChosen": {
+                      "type": "string"
+                    },
+                    "expression": {
+                      "type": "string"
+                    },
+                    "result": {},
+                    "check": {
+                      "type": "string"
+                    },
+                    "matchedRows": {
+                      "type": "integer"
+                    },
+                    "rowRefs": {
+                      "type": "array"
+                    },
+                    "fallbackUsed": {
+                      "type": "boolean"
+                    },
+                    "fallbackReason": {
+                      "type": "string"
+                    },
+                    "schemaCard": {
+                      "type": "string"
+                    },
+                    "routingPrompt": {
+                      "type": "string"
+                    },
+                    "routingPromptTokens": {
+                      "type": "integer"
+                    },
+                    "fullDataTokens": {
+                      "type": "integer"
+                    },
+                    "tokenReductionPct": {
+                      "type": "number"
+                    },
+                    "executionMicroseconds": {
+                      "type": "integer"
+                    },
+                    "explanation": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/gbnf": {
+      "post": {
+        "summary": "GBNF grammar for a sample",
+        "tags": [
+          "Prompts and compute"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "A JSON sample"
+              },
+              "example": [
+                {
+                  "id": 1,
+                  "city": "Paris",
+                  "active": true
+                },
+                {
+                  "id": 2,
+                  "city": "Oslo",
+                  "active": false
+                }
+              ]
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "table",
+                        "generic"
+                      ]
+                    },
+                    "gbnf": {
+                      "type": "string"
+                    },
+                    "jdogo": {
+                      "type": "string"
+                    },
+                    "tokensCl100k": {
+                      "type": "integer"
+                    },
+                    "tokensO200k": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/diff": {
+      "post": {
+        "summary": "Context delta between two objects",
+        "tags": [
+          "Prompts and compute"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "base": {
+                    "type": "object"
+                  },
+                  "target": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "base",
+                  "target"
+                ]
+              },
+              "example": {
+                "base": {
+                  "user": "alice",
+                  "score": 10
+                },
+                "target": {
+                  "user": "alice",
+                  "score": 25
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "delta": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    },
+    "/api/studio/live": {
+      "get": {
+        "summary": "Recorded evidence state",
+        "tags": [
+          "Service"
+        ],
+        "description": "The state of the recorded measurements behind the site's figures. POST (refresh) needs dev mode.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Refresh the evidence (dev mode)",
+        "tags": [
+          "Service"
+        ],
+        "responses": {
+          "200": {
+            "description": "Started"
+          },
+          "403": {
+            "$ref": "#/components/responses/DevOnly"
+          }
+        }
+      }
+    },
+    "/api/test/suite": {
+      "post": {
+        "summary": "Run the conformance suite",
+        "tags": [
+          "Service"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "allPassed": {
+                      "type": "boolean"
+                    },
+                    "totalSuites": {
+                      "type": "integer"
+                    },
+                    "totalTests": {
+                      "type": "integer"
+                    },
+                    "totalPassed": {
+                      "type": "integer"
+                    },
+                    "totalFailed": {
+                      "type": "integer"
+                    },
+                    "durationMs": {
+                      "type": "integer"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "suites": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/llm/compare": {
+      "post": {
+        "summary": "Compare with a live model (dev mode)",
+        "tags": [
+          "Service"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "403": {
+            "$ref": "#/components/responses/DevOnly"
+          }
+        }
+      }
+    },
+    "/api/stress/million": {
+      "post": {
+        "summary": "Million-row timing run (dev mode)",
+        "tags": [
+          "Service"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "403": {
+            "$ref": "#/components/responses/DevOnly"
+          }
+        }
+      }
+    },
+    "/api/csp-report": {
+      "post": {
+        "summary": "Report a content-security-policy violation",
+        "tags": [
+          "Service"
+        ],
+        "description": "Where jdogo.dev's CSP sends violation reports (report-uri and report-to). Each report is logged as one line; nothing is stored.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/csp-report": {
+              "schema": {
+                "type": "object"
+              }
+            },
+            "application/reports+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Received"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooMany"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid JSON or JDogo, or a missing field",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "TooLarge": {
+        "description": "Body over 1 MB",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "TooMany": {
+        "description": "Too many calls; retry after `Retry-After` seconds",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Busy": {
+        "description": "The server is busy; retry after `Retry-After` seconds",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "DevOnly": {
+        "description": "Only when the server runs with -Djdogo.dev=true",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

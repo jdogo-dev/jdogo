@@ -1,4 +1,7 @@
-// jdogo: build, test, scan and deploy https://jdogo.dev (website, docs and playground)
+// jdogo: build, test, scan and deploy the playground API at https://api.jdogo.dev
+//
+// The website, docs and playground UI are built and deployed by the jdogo-website pipeline from the
+// jdogo-dev/jdogo-website repository. This pipeline only ships the Java API they call.
 //
 // Pipeline flow:
 //   Maven build and tests -> Docker image -> Trivy scan + SBOM -> push to private registry (by digest)
@@ -24,8 +27,9 @@ pipeline {
     string(name: 'PROJECT_NAME', defaultValue: 'JDogo', description: 'Coolify project name')
     string(name: 'ENVIRONMENT_NAME', defaultValue: 'production', description: 'Coolify environment name')
     string(name: 'SERVER_NAME', defaultValue: (env.COOLIFY_SERVER_NAME ?: 'primary'), description: 'Coolify infrastructure server name')
-    string(name: 'PUBLIC_DOMAIN', defaultValue: 'jdogo.dev', description: 'Public domain name for the site')
-    booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Deploy to site after a successful main-branch build')
+    string(name: 'PUBLIC_DOMAIN', defaultValue: 'jdogo.dev', description: 'Website domain; the API is served at api.<domain> and allows this origin (CORS)')
+    string(name: 'STAGING_DOMAIN', defaultValue: 'staging.jdogo.dev', description: 'Domain the staging branch deploys to (the API is api.<domain>)')
+    booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Deploy after a successful build of main (production) or staging (staging)')
     booleanParam(name: 'DEBUG', defaultValue: false, description: 'Verbose pipeline logging')
   }
 
@@ -33,11 +37,8 @@ pipeline {
     REGISTRY = "${env.REGISTRY ?: 'registry.example.com'}"
     REGISTRY_HTTP_URL = "${env.REGISTRY_HTTP_URL ?: ('https://' + env.REGISTRY)}"
     COOLIFY_URL = "${env.COOLIFY_URL ?: 'https://coolify.example.com'}"
-    SERVICE_NAME = "jdogo-website"
-    IMAGE_NAME = "jdogo-website"
+    IMAGE_NAME = "jdogo-playground"
     LATEST_IMAGE = "${env.REGISTRY ?: 'registry.example.com'}/${env.IMAGE_NAME}:latest"
-    PUBLIC_DOMAIN = "${params.PUBLIC_DOMAIN ?: 'jdogo.dev'}"
-    PUBLIC_URL = "https://${params.PUBLIC_DOMAIN ?: 'jdogo.dev'}"
     DEPLOY_COMPOSE_FILE = "docker-compose.coolify.yml"
     SHARED_M2_VOLUME = "jenkins-shared-m2"
     DOCKER_BUILDKIT = "1"
@@ -55,10 +56,19 @@ pipeline {
           def gitSha = sh(script: 'git rev-parse --short=12 HEAD', returnStdout: true).trim()
           env.IMAGE_TAG = "${gitSha}-${env.BUILD_NUMBER}"
           env.FULL_IMAGE = "${env.REGISTRY}/${env.IMAGE_NAME}:${env.IMAGE_TAG}"
-          // Only main deploys; pull requests and other branches stop after the scans.
-          def onMain = !env.CHANGE_ID && (env.BRANCH_NAME == null || env.BRANCH_NAME == 'main')
-          env.DEPLOY_ENABLED = (params.DEPLOY && onMain) ? 'true' : 'false'
-          echo "Image: ${env.FULL_IMAGE} (deploy: ${env.DEPLOY_ENABLED})"
+          // main deploys production; the staging branch deploys api.staging.<domain>; everything else only builds and scans
+          def branch = env.BRANCH_NAME ?: 'main'
+          def staging = !env.CHANGE_ID && branch == 'staging'
+          def production = !env.CHANGE_ID && branch == 'main'
+          env.TARGET_ENV = staging ? 'staging' : 'production'
+          env.COOLIFY_ENV = staging ? 'staging' : params.ENVIRONMENT_NAME
+          env.PUBLIC_DOMAIN = staging ? params.STAGING_DOMAIN : params.PUBLIC_DOMAIN
+          env.PUBLIC_URL = "https://api.${env.PUBLIC_DOMAIN}"
+          env.SITE_ORIGIN = "https://${env.PUBLIC_DOMAIN}"
+          env.SERVICE_NAME = staging ? 'jdogo-playground-staging' : 'jdogo-playground'
+          env.ROUTER = staging ? 'jdogo-api-staging' : 'jdogo-api'
+          env.DEPLOY_ENABLED = (params.DEPLOY && (staging || production)) ? 'true' : 'false'
+          echo "Image: ${env.FULL_IMAGE} (deploy: ${env.DEPLOY_ENABLED}, target: ${env.TARGET_ENV} at ${env.PUBLIC_URL})"
         }
       }
     }
@@ -152,7 +162,8 @@ pipeline {
             sleep 2
           done
           docker exec "$name" curl -fsS http://127.0.0.1:8090/api/health | grep -q "\\"release\\":\\"$IMAGE_TAG\\""
-          docker exec "$name" curl -fsS http://127.0.0.1:8090/ | grep -q "<title>"
+          docker exec "$name" curl -fsS http://127.0.0.1:8090/ | grep -q '"service":"jdogo-playground-api"'
+          test "$(docker exec "$name" curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090/playground)" = "404"
           docker exec "$name" curl -fsS -X POST -H 'Content-Type: application/json' \
             -d '{"data":[{"id":1,"name":"a"},{"id":2,"name":"b"}],"mode":"compact"}' \
             http://127.0.0.1:8090/api/encode | grep -q '"text"'
@@ -229,7 +240,7 @@ pipeline {
           rendered_compose="$(mktemp)"
           trap 'rm -f "$rendered_compose"' EXIT
           export JDOGO_IMAGE="$DEPLOY_IMAGE" JDOGO_RELEASE_ID="$IMAGE_TAG" PUBLIC_DOMAIN="$PUBLIC_DOMAIN"
-          envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID} ${PUBLIC_DOMAIN}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
+          envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID} ${PUBLIC_DOMAIN} ${SERVICE_NAME} ${ROUTER}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
           grep -q "$DEPLOY_IMAGE" "$rendered_compose"
           if docker compose version >/dev/null 2>&1; then
             docker compose -f "$rendered_compose" config --quiet
@@ -287,7 +298,7 @@ pipeline {
               script: """
                 curl -s "$COOLIFY_URL/api/v1/projects/${PROJECT_UUID}/environments" \
                   -H "Authorization: Bearer $API_TOKEN" |
-                jq -r --arg name "$ENVIRONMENT_NAME" '
+                jq -r --arg name "$COOLIFY_ENV" '
                   .[] | select(.name==\$name) | .uuid
                 ' | head -n 1
               """,
@@ -300,7 +311,7 @@ pipeline {
                   curl -s -X POST "$COOLIFY_URL/api/v1/projects/${PROJECT_UUID}/environments" \
                     -H "Authorization: Bearer $API_TOKEN" \
                     -H "Content-Type: application/json" \
-                    -d "{\\"name\\": \\\"$ENVIRONMENT_NAME\\\"}" |
+                    -d "{\\"name\\": \\\"$COOLIFY_ENV\\\"}" |
                   jq -r '.uuid // empty'
                 """,
                 returnStdout: true
@@ -308,7 +319,7 @@ pipeline {
             }
 
             if (!environmentUuid) {
-              error "Could not resolve or create Coolify environment: ${params.ENVIRONMENT_NAME}"
+              error "Could not resolve or create Coolify environment: ${env.COOLIFY_ENV}"
             }
 
             env.ENVIRONMENT_UUID = environmentUuid
@@ -400,7 +411,7 @@ pipeline {
                 export JDOGO_RELEASE_ID="$IMAGE_TAG"
                 export PUBLIC_DOMAIN="$PUBLIC_DOMAIN"
                 set +x
-                envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID} ${PUBLIC_DOMAIN}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
+                envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID} ${PUBLIC_DOMAIN} ${SERVICE_NAME} ${ROUTER}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
                 COMPOSE_B64=$(base64 -w 0 "$rendered_compose")
 
                 PAYLOAD=$(jq -n \
@@ -480,7 +491,7 @@ pipeline {
             export JDOGO_RELEASE_ID="$IMAGE_TAG"
             export PUBLIC_DOMAIN="$PUBLIC_DOMAIN"
             set +x
-            envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID} ${PUBLIC_DOMAIN}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
+            envsubst '${JDOGO_IMAGE} ${JDOGO_RELEASE_ID} ${PUBLIC_DOMAIN} ${SERVICE_NAME} ${ROUTER}' < "$WORKSPACE/$DEPLOY_COMPOSE_FILE" > "$rendered_compose"
             COMPOSE_B64=$(base64 -w 0 "$rendered_compose")
 
             BEFORE_SERVICE_RESPONSE=$(mktemp)
@@ -580,17 +591,17 @@ pipeline {
             live_release=$(curl -fsS "$PUBLIC_URL/api/health" 2>/dev/null | jq -r '.release // empty' 2>/dev/null || true)
             if [ "$live_release" = "$IMAGE_TAG" ]; then
               sleep 3
-              curl -fsS "$PUBLIC_URL/" | grep -q "<title>"
-              curl -fsS -o /dev/null "$PUBLIC_URL/playground"
-              curl -fsS -o /dev/null "$PUBLIC_URL/docs/"
+              curl -fsS "$PUBLIC_URL/" | jq -e '.service == "jdogo-playground-api"' >/dev/null
               curl -fsS -X POST -H 'Content-Type: application/json' \
                 -d '{"data":[{"id":1,"name":"a"},{"id":2,"name":"b"}],"mode":"compact"}' \
                 "$PUBLIC_URL/api/encode" | jq -e '.text' >/dev/null
-              test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://${PUBLIC_DOMAIN}/")" = "308"
-              test "$(curl -s -o /dev/null -w '%{http_code}' "http://www.${PUBLIC_DOMAIN}/")" = "301" || test "$(curl -s -o /dev/null -w '%{http_code}' "http://www.${PUBLIC_DOMAIN}/")" = "308"
-              WWW_TARGET=$(curl -sI "https://www.${PUBLIC_DOMAIN}/playground" | grep -i '^location:' | awk '{print $2}' | tr -d '\r')
-              test "$WWW_TARGET" = "https://${PUBLIC_DOMAIN}/playground"
-              echo "Verified: $PUBLIC_URL serves release $live_release (site, playground, docs, API, HTTPS & www redirect)."
+              # The website origin may call the API from the browser; others may not
+              ACAO=$(curl -fsS -o /dev/null -D - -H "Origin: $SITE_ORIGIN" "$PUBLIC_URL/api/compare/cases" | grep -i '^access-control-allow-origin:' | awk '{print $2}' | tr -d '\r')
+              test "$ACAO" = "$SITE_ORIGIN"
+              test "$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H "Origin: $SITE_ORIGIN" -H 'Access-Control-Request-Method: POST' "$PUBLIC_URL/api/encode")" = "204"
+              code=$(curl -s -o /dev/null -w '%{http_code}' "http://api.${PUBLIC_DOMAIN}/api/health")
+              test "$code" = "301" || test "$code" = "308"
+              echo "Verified: $PUBLIC_URL serves release $live_release (API, CORS for $SITE_ORIGIN, HTTPS redirect)."
               exit 0
             fi
             sleep 5

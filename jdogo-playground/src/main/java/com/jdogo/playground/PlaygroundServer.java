@@ -40,6 +40,10 @@ public class PlaygroundServer {
                 }
             }
         }
+        // Close connections that send a request, or take a response, too slowly (slow-client exhaustion).
+        // Seconds; an explicit -D on the command line wins.
+        System.setProperty("sun.net.httpserver.maxReqTime", System.getProperty("sun.net.httpserver.maxReqTime", "30"));
+        System.setProperty("sun.net.httpserver.maxRspTime", System.getProperty("sun.net.httpserver.maxRspTime", "120"));
         PlaygroundServer playgroundServer = new PlaygroundServer();
         playgroundServer.start(port);
         if (refreshLive) {
@@ -74,18 +78,27 @@ public class PlaygroundServer {
         return "{\"status\":\"UP\",\"release\":\"" + release + "\"}";
     }
 
+    /** Every path this server answers, in registration order; the OpenAPI test checks the spec covers them all. */
+    final java.util.List<String> registeredPaths = new java.util.ArrayList<>();
+
     private void registerContext(String path, HttpHandler handler) {
+        registeredPaths.add(path);
         com.sun.net.httpserver.HttpContext ctx = server.createContext(path, handler);
+        ctx.getFilters().add(new LoadSheddingFilter());
         ctx.getFilters().add(new LoggingFilter());
+        ctx.getFilters().add(new CorsFilter());
         ctx.getFilters().add(new RateLimitingFilter());
     }
 
     public synchronized void start(int port) throws IOException {
         server = HttpServer.create(new InetSocketAddress(port), 0);
-        server.setExecutor(Executors.newFixedThreadPool(Math.max(4, 2 * Runtime.getRuntime().availableProcessors())));
+        server.setExecutor(newExecutor(Math.max(4, 2 * Runtime.getRuntime().availableProcessors()), QUEUE_CAPACITY));
 
-        registerContext("/", new StaticFileHandler());
+        // API only: the website, docs and playground UI are served by the jdogo-website frontend
+        registerContext("/", new RootHandler());
         registerContext("/api/health", exchange -> sendResponse(exchange, 200, HEALTH_BODY));
+        registerContext("/api/openapi.json", exchange -> sendResponse(exchange, 200, OPENAPI));
+        registerContext("/api/csp-report", new CspReportHandler());
         registerContext("/api/compact", new CompactHandler());
         registerContext("/api/encode", new EncodeHandler());
         registerContext("/api/decode", new DecodeHandler());
@@ -110,6 +123,46 @@ public class PlaygroundServer {
         server.start();
     }
 
+    /** Requests waiting for a worker; beyond this the server is overloaded and answers 503 at once. */
+    static final int QUEUE_CAPACITY = 64;
+    static final String OVERFLOW_THREAD = "jdogo-overflow-";
+
+    /**
+     * Workers with a bounded queue. Work the queue cannot take runs on a small overflow pool, where
+     * {@link LoadSheddingFilter} answers 503 with Retry-After without doing the work, so an overload costs a few
+     * microseconds per request instead of an ever-growing queue (and memory) behind slow requests.
+     */
+    static java.util.concurrent.ThreadPoolExecutor newExecutor(int workers, int queueCapacity) {
+        java.util.concurrent.atomic.AtomicInteger n = new java.util.concurrent.atomic.AtomicInteger();
+        java.util.concurrent.ThreadPoolExecutor overflow = new java.util.concurrent.ThreadPoolExecutor(2, 2, 0, java.util.concurrent.TimeUnit.SECONDS,
+                new java.util.concurrent.ArrayBlockingQueue<>(1024), r -> {
+                    Thread t = new Thread(r, OVERFLOW_THREAD + n.incrementAndGet());
+                    t.setDaemon(true);
+                    return t;
+                }, new java.util.concurrent.ThreadPoolExecutor.DiscardPolicy()); // past this, the connection times out
+        return new java.util.concurrent.ThreadPoolExecutor(workers, workers, 0, java.util.concurrent.TimeUnit.SECONDS,
+                new java.util.concurrent.ArrayBlockingQueue<>(queueCapacity), (r, pool) -> overflow.execute(r));
+    }
+
+    /** On the overflow pool: answer 503 and do no work. Health checks are still answered, so probes see the server is up. */
+    public static class LoadSheddingFilter extends com.sun.net.httpserver.Filter {
+        @Override
+        public void doFilter(HttpExchange exchange, Chain chain) throws IOException {
+            if (!Thread.currentThread().getName().startsWith(OVERFLOW_THREAD)
+                    || "/api/health".equals(exchange.getRequestURI().getPath())) {
+                chain.doFilter(exchange);
+                return;
+            }
+            exchange.getResponseHeaders().set("Retry-After", "5");
+            sendResponse(exchange, 503, "{\"error\":\"The server is busy. Try again in a few seconds.\"}");
+        }
+
+        @Override
+        public String description() {
+            return "Load Shedding Filter";
+        }
+    }
+
     public synchronized void stop() {
         if (server != null) {
             server.stop(0);
@@ -121,7 +174,16 @@ public class PlaygroundServer {
         return server != null ? server.getAddress().getPort() : -1;
     }
 
-    public static final int MAX_REQUEST_BODY_BYTES = 10 * 1024 * 1024; // 10 MB limit
+    /** Largest request body. The playground UI caps input at 1 MB; set JDOGO_MAX_BODY_BYTES to change it. */
+    public static final int MAX_REQUEST_BODY_BYTES = maxBodyBytes();
+
+    static int maxBodyBytes() {
+        try {
+            return Integer.parseInt(System.getProperty("jdogo.maxBodyBytes", System.getenv().getOrDefault("JDOGO_MAX_BODY_BYTES", "1048576")));
+        } catch (NumberFormatException e) {
+            return 1 << 20;
+        }
+    }
 
     public static class PayloadTooLargeException extends RuntimeException {
         public PayloadTooLargeException(String message) {
@@ -134,8 +196,9 @@ public class PlaygroundServer {
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
         exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
         exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
-        exchange.getResponseHeaders().set("Content-Security-Policy", "default-src 'self' 'unsafe-inline'");
+        exchange.getResponseHeaders().set("Content-Security-Policy", API_CSP);
         exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
+        exchange.getResponseHeaders().set("Cache-Control", "no-store");
         exchange.sendResponseHeaders(statusCode, bytes.length);
         try (OutputStream os = exchange.getResponseBody()) {
             os.write(bytes);
@@ -151,7 +214,7 @@ public class PlaygroundServer {
             while ((n = is.read(buf)) != -1) {
                 total += n;
                 if (total > MAX_REQUEST_BODY_BYTES) {
-                    throw new PayloadTooLargeException("Request payload exceeds maximum allowed size (10 MB)");
+                    throw new PayloadTooLargeException("Request payload exceeds maximum allowed size (" + (MAX_REQUEST_BODY_BYTES >> 10) + " KB)");
                 }
                 baos.write(buf, 0, n);
             }
@@ -159,86 +222,139 @@ public class PlaygroundServer {
         }
     }
 
-    /** Pages get the site's 404 page; missing assets get a short text body. */
-    private void notFound(HttpExchange exchange, boolean page) throws IOException {
-        InputStream is = page ? getClass().getResourceAsStream("/static/404.html") : null;
-        if (is == null) {
-            sendResponse(exchange, 404, "404 Not Found");
-            return;
-        }
-        byte[] bytes;
-        try (is) { bytes = is.readAllBytes(); }
-        exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
-        exchange.getResponseHeaders().set("Cache-Control", "no-cache");
-        exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
-        exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
-        exchange.getResponseHeaders().set("Content-Security-Policy", PAGE_CSP);
-        exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
-        exchange.sendResponseHeaders(404, bytes.length);
-        try (OutputStream os = exchange.getResponseBody()) {
-            os.write(bytes);
+    /** JSON responses render nothing, so the API's own policy forbids everything. */
+    static final String API_CSP = "default-src 'none'; frame-ancestors 'none'";
+
+    /** The API description (src/main/resources/openapi.json), served at /api/openapi.json. */
+    static final String OPENAPI = loadOpenApi();
+
+    private static String loadOpenApi() {
+        try (InputStream in = PlaygroundServer.class.getResourceAsStream("/openapi.json")) {
+            return in == null ? "{}" : new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return "{}";
         }
     }
 
-    static final String PAGE_CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; "
-            + "script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+    static final String ROOT_BODY = "{\"service\":\"jdogo-playground-api\",\"health\":\"/api/health\","
+            + "\"openapi\":\"/api/openapi.json\",\"docs\":\"https://jdogo.dev/docs/http-api\"}";
 
-    private class StaticFileHandler implements HttpHandler {
-        @Override
-        public void handle(HttpExchange exchange) throws IOException {
-            String path = exchange.getRequestURI().normalize().getPath();
-            if (path.contains("..")) {
-                sendResponse(exchange, 400, "Bad Request");
-                return;
-            }
-            // Clean URLs: "/docs/" -> "/docs/index.html", "/playground" -> "/playground.html"
-            if (path.endsWith("/")) {
-                path = path + "index.html";
-            }
-            // A path without an extension is a page ("/playground" -> playground.html) or a folder ("/docs" -> "/docs/").
-            // Checked first: on the classpath a folder name can resolve to a stream of its own.
-            if (!path.substring(path.lastIndexOf('/') + 1).contains(".")) {
-                if (getClass().getResource("/static" + path + ".html") != null) {
-                    path = path + ".html";
-                } else if (getClass().getResource("/static" + path + "/index.html") != null) {
-                    exchange.getResponseHeaders().set("Location", path + "/");
-                    sendResponse(exchange, 301, "");
-                    return;
-                } else {
-                    notFound(exchange, true);
-                    return;
+    /**
+     * Content-security-policy violation reports from the website (CSP report-uri and the Reporting API).
+     * Each report becomes one log line (page, directive, blocked resource, truncated and stripped of control
+     * characters); nothing is stored. Reports share the per-client rate limit, so they cannot flood the log.
+     */
+    static class CspReportHandler implements HttpHandler {
+        private static final com.fasterxml.jackson.databind.ObjectMapper JSON = new com.fasterxml.jackson.databind.ObjectMapper();
+
+        static String clean(com.fasterxml.jackson.databind.JsonNode n, String field) {
+            com.fasterxml.jackson.databind.JsonNode v = n.get(field);
+            String s = v == null || v.isNull() ? "-" : v.asText();
+            s = s.replaceAll("[\\p{Cntrl}]", "");
+            return s.length() > 200 ? s.substring(0, 200) + "…" : s;
+        }
+
+        /** One line per violation, from either report format; empty when the body is not a report. */
+        static java.util.List<String> lines(String body) {
+            java.util.List<String> out = new java.util.ArrayList<>();
+            com.fasterxml.jackson.databind.JsonNode root;
+            try { root = JSON.readTree(body); } catch (Exception e) { return out; }
+            java.util.List<com.fasterxml.jackson.databind.JsonNode> reports = new java.util.ArrayList<>();
+            if (root != null && root.has("csp-report")) {
+                com.fasterxml.jackson.databind.JsonNode r = root.get("csp-report");
+                reports.add(JSON.createObjectNode().put("documentURL", r.path("document-uri").asText("-"))
+                        .put("effectiveDirective", r.path("effective-directive").asText(r.path("violated-directive").asText("-")))
+                        .put("blockedURL", r.path("blocked-uri").asText("-")));
+            } else if (root != null && root.isArray()) {
+                for (com.fasterxml.jackson.databind.JsonNode r : root) {
+                    if ("csp-violation".equals(r.path("type").asText()) && r.has("body")) reports.add(r.get("body"));
                 }
             }
-            InputStream is = getClass().getResourceAsStream("/static" + path);
-            if (is == null) {
-                notFound(exchange, path.endsWith(".html"));
+            for (com.fasterxml.jackson.databind.JsonNode b : reports.subList(0, Math.min(reports.size(), 20))) {
+                out.add("[csp] page=" + clean(b, "documentURL") + " directive=" + clean(b, "effectiveDirective") + " blocked=" + clean(b, "blockedURL"));
+            }
+            return out;
+        }
+
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+                sendResponse(exchange, 405, "{\"error\":\"Method Not Allowed\"}");
                 return;
             }
-            byte[] bytes = is.readAllBytes();
-            String contentType = "application/octet-stream";
-            if (path.endsWith(".html")) contentType = "text/html; charset=utf-8";
-            else if (path.endsWith(".css")) contentType = "text/css; charset=utf-8";
-            else if (path.endsWith(".js")) contentType = "application/javascript; charset=utf-8";
-            else if (path.endsWith(".json")) contentType = "application/json; charset=utf-8";
-            else if (path.endsWith(".jpg") || path.endsWith(".jpeg")) contentType = "image/jpeg";
-            else if (path.endsWith(".png")) contentType = "image/png";
-            else if (path.endsWith(".svg")) contentType = "image/svg+xml";
-            else if (path.endsWith(".ico")) contentType = "image/x-icon";
-            else if (path.endsWith(".txt")) contentType = "text/plain; charset=utf-8";
-            else if (path.endsWith(".xml")) contentType = "application/xml; charset=utf-8";
-            else if (path.endsWith(".woff2")) contentType = "font/woff2";
-
-            exchange.getResponseHeaders().set("Content-Type", contentType);
-            // Revalidate on every load: pages and scripts change together on each deploy
-            exchange.getResponseHeaders().set("Cache-Control", "no-cache");
-            exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
-            exchange.getResponseHeaders().set("X-Frame-Options", "DENY");
-            exchange.getResponseHeaders().set("Content-Security-Policy", PAGE_CSP);
-            exchange.getResponseHeaders().set("Referrer-Policy", "strict-origin-when-cross-origin");
-            exchange.sendResponseHeaders(200, bytes.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(bytes);
+            try {
+                lines(readBody(exchange)).forEach(System.out::println);
+            } catch (PayloadTooLargeException e) {
+                sendResponse(exchange, 413, "{\"error\":\"Report too large\"}");
+                return;
             }
+            exchange.sendResponseHeaders(204, -1);
+            exchange.close();
+        }
+    }
+
+    /** "/" names the service; anything else outside /api/... is not here. */
+    private static class RootHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            String path = exchange.getRequestURI().getPath();
+            if ("/".equals(path) && ("GET".equalsIgnoreCase(exchange.getRequestMethod())
+                    || "HEAD".equalsIgnoreCase(exchange.getRequestMethod()))) {
+                sendResponse(exchange, 200, ROOT_BODY);
+                return;
+            }
+            sendResponse(exchange, 404, "{\"error\":\"Not found. The API lives under /api/; the website is https://jdogo.dev\"}");
+        }
+    }
+
+    /**
+     * Browser origins allowed to call the API. Set with -Djdogo.allowedOrigins or JDOGO_ALLOWED_ORIGINS:
+     * a comma list of exact origins. Default: the public website.
+     */
+    static java.util.Set<String> allowedOrigins() {
+        String conf = System.getProperty("jdogo.allowedOrigins",
+                System.getenv().getOrDefault("JDOGO_ALLOWED_ORIGINS", "https://jdogo.dev,https://www.jdogo.dev"));
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (String o : conf.split(",")) {
+            String v = o.trim();
+            if (!v.isEmpty()) out.add(v.endsWith("/") ? v.substring(0, v.length() - 1) : v);
+        }
+        return out;
+    }
+
+    static final java.util.Set<String> ALLOWED_ORIGINS = allowedOrigins();
+
+    /**
+     * CORS for the website on another origin. Only listed origins get Access-Control-Allow-Origin (echoed,
+     * never "*", never with credentials). Preflights are answered here, before rate limiting, so a browser's
+     * OPTIONS request does not spend the caller's request budget.
+     */
+    public static class CorsFilter extends com.sun.net.httpserver.Filter {
+        @Override
+        public void doFilter(HttpExchange exchange, Chain chain) throws IOException {
+            String origin = exchange.getRequestHeaders().getFirst("Origin");
+            exchange.getResponseHeaders().add("Vary", "Origin");
+            boolean allowed = origin != null && ALLOWED_ORIGINS.contains(origin);
+            if (allowed) {
+                exchange.getResponseHeaders().set("Access-Control-Allow-Origin", origin);
+                exchange.getResponseHeaders().set("Access-Control-Expose-Headers", "Retry-After");
+            }
+            if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
+                if (allowed) {
+                    exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+                    exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
+                    exchange.getResponseHeaders().set("Access-Control-Max-Age", "600");
+                }
+                exchange.sendResponseHeaders(allowed ? 204 : 403, -1);
+                exchange.close();
+                return;
+            }
+            chain.doFilter(exchange);
+        }
+
+        @Override
+        public String description() {
+            return "CORS Filter";
         }
     }
 
@@ -262,18 +378,24 @@ public class PlaygroundServer {
         return false;
     }
 
+    static final boolean TRUST_X_REAL_IP = "true".equalsIgnoreCase(
+            System.getProperty("jdogo.trustXRealIp", System.getenv().getOrDefault("JDOGO_TRUST_X_REAL_IP", "false")));
+
     public static String getClientIp(HttpExchange exchange) {
         java.net.InetAddress peer = exchange.getRemoteAddress() != null ? exchange.getRemoteAddress().getAddress() : null;
         String direct = peer != null ? peer.getHostAddress() : "unknown";
         if (!isTrustedProxy(peer)) {
             return direct;
         }
-        // nginx sets X-Real-IP to the address it saw, replacing anything the client sent
-        String realIp = exchange.getRequestHeaders().getFirst("X-Real-IP");
-        if (realIp != null && !realIp.isBlank()) {
-            return realIp.trim();
+        // X-Real-IP only when the operator says the proxy in front always overwrites it (JDOGO_TRUST_X_REAL_IP=true).
+        // A proxy that passes a client's own X-Real-IP through would otherwise let every request pick its own bucket.
+        if (TRUST_X_REAL_IP) {
+            String realIp = exchange.getRequestHeaders().getFirst("X-Real-IP");
+            if (realIp != null && !realIp.isBlank()) {
+                return realIp.trim();
+            }
         }
-        // Otherwise the last X-Forwarded-For entry is the one our proxy appended; earlier entries are client-supplied
+        // The last X-Forwarded-For entry is the one our proxy appended; earlier entries are client-supplied
         String xff = exchange.getRequestHeaders().getFirst("X-Forwarded-For");
         if (xff != null && !xff.isBlank()) {
             String[] parts = xff.split(",");
@@ -326,8 +448,38 @@ public class PlaygroundServer {
             if (now - prev < 1000 || !LAST_SWEEP.compareAndSet(prev, now)) return;
             CLIENTS.entrySet().removeIf(e -> now - e.getValue().lastRefill > IDLE_MS);
             if (CLIENTS.size() > 4 * SWEEP_ABOVE) {
-                CLIENTS.clear(); // a flood of distinct addresses: start over rather than run out of memory
+                // A flood of distinct addresses: forget the least recently seen, never everyone, so a flood
+                // cannot hand every other client a fresh burst
+                CLIENTS.entrySet().stream()
+                        .sorted(java.util.Comparator.comparingLong(e -> e.getValue().lastRefill))
+                        .limit(CLIENTS.size() - 2L * SWEEP_ABOVE)
+                        .map(java.util.Map.Entry::getKey)
+                        .toList()
+                        .forEach(CLIENTS::remove);
             }
+        }
+
+        /** The bucket key: the address, or for IPv6 its /64 (one subscriber usually holds a whole /64). */
+        static String bucketKey(String ip) {
+            if (ip == null || ip.indexOf(':') < 0) return ip;
+            try {
+                byte[] a = java.net.InetAddress.getByName(ip).getAddress();
+                if (a.length != 16) return ip;
+                return String.format("%02x%02x:%02x%02x:%02x%02x:%02x%02x::/64", a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]);
+            } catch (java.net.UnknownHostException e) {
+                return ip;
+            }
+        }
+
+        /** Tests only: a client last seen at {@code lastRefill}. */
+        static void seed(String key, long lastRefill) {
+            TokenBucket b = new TokenBucket();
+            b.lastRefill = lastRefill;
+            CLIENTS.put(key, b);
+        }
+
+        static boolean tracks(String key) {
+            return CLIENTS.containsKey(key);
         }
 
         static int trackedClients() {
@@ -354,7 +506,7 @@ public class PlaygroundServer {
         @Override
         public void doFilter(HttpExchange exchange, Chain chain) throws IOException {
             String path = exchange.getRequestURI().getPath();
-            // Health checks and every static page or asset bypass rate limiting; only the API is limited
+            // Health checks and the service root bypass rate limiting; only the API is limited
             if ("/api/health".equals(path) || !path.startsWith("/api/")) {
                 chain.doFilter(exchange);
                 return;
@@ -362,7 +514,7 @@ public class PlaygroundServer {
 
             String clientIp = getClientIp(exchange);
             if (CLIENTS.size() > SWEEP_ABOVE) sweep(System.currentTimeMillis());
-            TokenBucket bucket = CLIENTS.computeIfAbsent(clientIp, k -> new TokenBucket());
+            TokenBucket bucket = CLIENTS.computeIfAbsent(bucketKey(clientIp), k -> new TokenBucket());
             if (!bucket.tryAcquire()) {
                 exchange.getResponseHeaders().set("Retry-After", "2");
                 sendResponse(exchange, 429, "{\"error\":\"Too many requests in a short time. Try again in a few seconds.\"}");

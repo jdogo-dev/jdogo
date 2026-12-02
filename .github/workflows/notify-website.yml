@@ -1,0 +1,33 @@
+name: Notify the website
+
+# When the evidence, the README images or the API description change on main, ask jdogo-website to sync them.
+# It opens a pull request there (see jdogo-website/.github/workflows/sync-evidence.yml).
+# Needs the secret WEBSITE_DISPATCH_TOKEN: a fine-grained token with Contents: read and write on
+# jdogo-dev/jdogo-website (dispatching an event needs write). Without it, this job does nothing.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "benchmarks/evidence/**"
+      - "docs/images/readme/**"
+      - "jdogo-playground/src/main/resources/openapi.json"
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send hub-evidence to jdogo-website
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::WEBSITE_DISPATCH_TOKEN is not set; run the website's sync-evidence workflow by hand for $SHA."
+            exit 0
+          fi
+          gh api repos/jdogo-dev/jdogo-website/dispatches -f event_type=hub-evidence -f "client_payload[ref]=$SHA"
+          echo "Asked jdogo-website to sync from $SHA"
