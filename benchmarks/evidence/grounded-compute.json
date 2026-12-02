@@ -1,0 +1,87 @@
+{
+  "source": "examples/data/ledger.json",
+  "rows": 2000,
+  "generator": "scripts/generate_grounded_compute_docs.py",
+  "results": [
+    {
+      "question": "How many completed transactions are there?",
+      "expression": "count where status = \"COMPLETED\"",
+      "value": 1518,
+      "matched_rows": 1518,
+      "row_refs": [
+        "ORD-1001",
+        "ORD-1003",
+        "ORD-1004",
+        "ORD-1005",
+        "ORD-1006"
+      ],
+      "row_refs_capped": true,
+      "check": "passed",
+      "row_refs_named": 1000
+    },
+    {
+      "question": "What is the total fee collected from completed credit card transactions?",
+      "expression": "sum(fee) where status = \"COMPLETED\" and method = \"credit_card\"",
+      "value": 8896.69,
+      "matched_rows": 374,
+      "row_refs": [
+        "ORD-1004",
+        "ORD-1006",
+        "ORD-1008",
+        "ORD-1009",
+        "ORD-1017"
+      ],
+      "row_refs_capped": false,
+      "check": "passed",
+      "row_refs_named": 374
+    },
+    {
+      "question": "What is the average transaction amount for USD orders?",
+      "expression": "avg(amount) where currency = \"USD\" and type = \"ORDER\"",
+      "value": 897.6285238095238,
+      "matched_rows": 420,
+      "row_refs": [
+        "ORD-1005",
+        "ORD-1009",
+        "ORD-1017",
+        "ORD-1019",
+        "ORD-1020"
+      ],
+      "row_refs_capped": false,
+      "check": "passed",
+      "row_refs_named": 420
+    },
+    {
+      "question": "How many distinct customers had pending transactions?",
+      "expression": "count distinct(customer_id) where status = \"PENDING\"",
+      "value": 177,
+      "matched_rows": 296,
+      "row_refs": [
+        "ORD-1002",
+        "ORD-1021",
+        "ORD-1022",
+        "ORD-1023",
+        "ORD-1056"
+      ],
+      "row_refs_capped": false,
+      "check": "passed",
+      "row_refs_named": 296
+    },
+    {
+      "question": "What is the maximum transaction amount among crypto payments?",
+      "expression": "max(amount) where method = \"crypto\"",
+      "value": 1848.61,
+      "matched_rows": 506,
+      "row_refs": [
+        "ORD-1002",
+        "ORD-1016",
+        "ORD-1018",
+        "ORD-1028",
+        "ORD-1031"
+      ],
+      "row_refs_capped": false,
+      "check": "passed",
+      "row_refs_named": 506
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # =========================================================================
-# JDogo website and playground
+# JDogo playground API (run the website from jdogo-dev/jdogo-website with its API base set to this proxy)
 #   proxy:      nginx on ${JDOGO_HTTP_PORT:-80}: rate limits, gzip (the only published port)
-#   playground: the Java server (website, docs, playground, API), private
+#   playground: the Java API server, private
 #   redis:      context store for the jdogo-context module, private
 # Build the jars first: mvn -q install -DskipTests
 # =========================================================================

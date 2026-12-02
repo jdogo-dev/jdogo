@@ -5,6 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **Website and playground split:** the website, docs and playground UI moved to the [jdogo-website](https://github.com/jdogo-dev/jdogo-website) repository (Astro Starlight, its own Jenkins pipeline). The Java playground is now API only at `https://api.jdogo.dev`, with CORS for `https://jdogo.dev`, a `default-src 'none'` policy and JSON 404s; its Jenkins job is `jdogo-playground`. Benchmark evidence lives in `benchmarks/evidence/`, README images in `docs/images/readme/`, and `scripts/api_smoke_test.py` replaces the site smoke tests.
 - **Install page:** what to do about `error: externally-managed-environment` on Ubuntu and Debian (a virtual environment, or pipx).
 
 ## [2.2.0] - 2026-12-02
