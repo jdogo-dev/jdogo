@@ -8,7 +8,7 @@ that was typed by hand. Run after any benchmark run:
     python3 scripts/build_studio_evidence.py
 
 Inputs (generated, git-ignored): review/routing/{items,e7_run,e8_run} files.
-Output: jdogo-playground/src/main/resources/static/studio/evidence.json
+Output: benchmarks/evidence/evidence.json and summary.json (the jdogo-website repo syncs a pinned copy)
 """
 import ast
 import json
@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from jdogo.compute import is_need_rows, parse_compute_answer, run_compute  # noqa: E402
 from scorers import score_e7_answer  # noqa: E402
 
-OUT = os.path.join(ROOT, "jdogo-playground", "src", "main", "resources", "static", "studio", "evidence.json")
+OUT = os.path.join(ROOT, "benchmarks", "evidence", "evidence.json")
 SMALL_DATASET_MAX_ROWS = 100
 MODEL_NAMES = {
     "google/gemini-2.5-flash": "Gemini 2.5 Flash",

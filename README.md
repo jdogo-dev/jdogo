@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://jdogo.dev"><img src="jdogo-playground/src/main/resources/static/assets/readme/hero.svg" alt="JDogo: the same five records cost 121 tokens as JSON, 83 as TOON and 67 as JDogo" width="100%"></a>
+  <a href="https://jdogo.dev"><img src="docs/images/readme/hero.svg" alt="JDogo: the same five records cost 121 tokens as JSON, 83 as TOON and 67 as JDogo" width="100%"></a>
 </p>
 
 <p align="center">
@@ -64,7 +64,7 @@ All numbers are recorded runs; each case, format and model call is on [jdogo.dev
 
 ### Tokens
 
-<img src="jdogo-playground/src/main/resources/static/assets/readme/tokens.svg" alt="Prompt tokens for 60 production payloads: JDogo 111,674, TOON 161,677, JSON 240,541" width="100%">
+<img src="docs/images/readme/tokens.svg" alt="Prompt tokens for 60 production payloads: JDogo 111,674, TOON 161,677, JSON 240,541" width="100%">
 
 | 60 production payloads | o200k (GPT-4o and newer) | cl100k (GPT-4, GPT-3.5) | gzip bytes |
 |---|---:|---:|---:|
@@ -79,7 +79,7 @@ JDogo is also smaller than binary Avro once both are gzipped (−21.6%).
 
 ### Every value back
 
-<img src="jdogo-playground/src/main/resources/static/assets/readme/lossless.svg" alt="Exact round trips out of 200: JDogo 200, JSON 200, YAML 198, TOON 192, Avro 161" width="100%">
+<img src="docs/images/readme/lossless.svg" alt="Exact round trips out of 200: JDogo 200, JSON 200, YAML 198, TOON 192, Avro 161" width="100%">
 
 The 200 cases include the ones formats get wrong: number extremes, 50-digit decimals, 200-bit integers, IEEE-754 edge floats, recursive trees, strings that look like numbers, emoji, control characters and delimiter storms. Round trips run in Java; TOON's are decoded by JToon, which returns some very large numbers as text.
 
@@ -102,7 +102,7 @@ Models read the three formats about equally well: no per-model difference agains
 
 ### Exact answers
 
-<img src="jdogo-playground/src/main/resources/static/assets/readme/answers.svg" alt="Counting questions answered right of 150: JDogo ask() 150, model reading JDogo 74, model reading TOON 72" width="100%">
+<img src="docs/images/readme/answers.svg" alt="Counting questions answered right of 150: JDogo ask() 150, model reading JDogo 74, model reading TOON 72" width="100%">
 
 Reading rows, any format, models miscount. With `ask()` the model only writes a short expression from a schema card, and JDogo computes the answer over every row: 150 of 150, with the schema card costing about 20× fewer prompt tokens than the rows.
 
@@ -214,10 +214,10 @@ cd jdogo
 mvn -q install                                   # the Java implementation, the server and their tests
 npm ci --prefix sdk/typescript && npm run build --prefix sdk/typescript
 python3 scripts/fuzz_codecs.py --count 200       # cross-language fuzzing (Python 3, Node 18+)
-java -jar jdogo-playground/target/jdogo-playground-2.2.0.jar 8090   # the site at http://localhost:8090
+java -jar jdogo-playground/target/jdogo-playground-2.2.0.jar 8090   # the playground API at http://localhost:8090/api/health
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md); releases follow [RELEASING.md](RELEASING.md). To self-host the website and playground, see [jdogo.dev/docs/playground](https://jdogo.dev/docs/playground). Report vulnerabilities privately through [GitHub security advisories](https://github.com/jdogo-dev/jdogo/security/advisories/new).
+See [CONTRIBUTING.md](CONTRIBUTING.md); releases follow [RELEASING.md](RELEASING.md). The website, docs and playground UI live in [jdogo-website](https://github.com/jdogo-dev/jdogo-website); this repository ships the playground API they call (`https://api.jdogo.dev`). To self-host both, see [jdogo.dev/docs/playground](https://jdogo.dev/docs/playground). Report vulnerabilities privately through [GitHub security advisories](https://github.com/jdogo-dev/jdogo/security/advisories/new).
 
 ## License
 

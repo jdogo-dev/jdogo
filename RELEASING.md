@@ -51,7 +51,7 @@ Tag `jdogo` last, after the SDK packages are live: its `release.yml` builds and 
 gh release create vX.Y.Z -R jdogo-dev/jdogo --target main --title vX.Y.Z --generate-notes
 ```
 
-Then update `docs/site/release-notes.html` and the install page if anything about installing changed.
+Then, in [jdogo-website](https://github.com/jdogo-dev/jdogo-website), bump the version in `src/data/site.ts`, sync the evidence (`npm run sync:evidence -- vX.Y.Z`), and update the release notes and the install page if anything about installing changed.
 
 ## One-time registry setup
 

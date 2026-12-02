@@ -53,33 +53,146 @@ class PlaygroundServerTest {
         assertThat(resp.body()).contains("\"status\":\"UP\"");
     }
 
-    @Test
-    void testStaticIndexPage() throws Exception {
-        HttpRequest req = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:" + port + "/"))
-                .GET()
-                .build();
-        HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
-
-        assertThat(resp.statusCode()).isEqualTo(200);
-        assertThat(resp.body()).contains("Half the tokens.");
-        assertThat(resp.body()).contains("href=\"/playground\"");
-        assertThat(resp.headers().firstValue("Content-Security-Policy")).isPresent();
-        assertThat(resp.headers().firstValue("Content-Security-Policy").get()).contains("default-src 'self'");
-        assertThat(resp.headers().firstValue("Referrer-Policy")).contains("strict-origin-when-cross-origin");
+    private HttpResponse<String> get(String path, String... headers) throws Exception {
+        HttpRequest.Builder b = HttpRequest.newBuilder().uri(URI.create("http://localhost:" + port + path)).GET();
+        for (int i = 0; i + 1 < headers.length; i += 2) b.header(headers[i], headers[i + 1]);
+        return client.send(b.build(), HttpResponse.BodyHandlers.ofString());
     }
 
     @Test
-    void testStaticLogoAsset() throws Exception {
-        HttpRequest req = HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:" + port + "/assets/logo.jpg"))
-                .GET()
-                .build();
-        HttpResponse<byte[]> resp = client.send(req, HttpResponse.BodyHandlers.ofByteArray());
+    void rootNamesTheApiAndServesNoWebsite() throws Exception {
+        HttpResponse<String> root = get("/");
+        assertThat(root.statusCode()).isEqualTo(200);
+        assertThat(root.headers().firstValue("Content-Type").orElse("")).startsWith("application/json");
+        assertThat(root.body()).contains("\"service\":\"jdogo-playground-api\"").doesNotContain("<html");
+        for (String path : new String[] {"/playground", "/docs/", "/site/site.css", "/studio/evidence.json", "/no-such-page"}) {
+            HttpResponse<String> resp = get(path);
+            assertThat(resp.statusCode()).as(path).isEqualTo(404);
+            assertThat(resp.body()).as(path).contains("https://jdogo.dev").doesNotContain("<html");
+        }
+    }
 
+    @Test
+    void openApiDescribesExactlyTheEndpointsTheServerAnswers() throws Exception {
+        HttpResponse<String> resp = get("/api/openapi.json");
         assertThat(resp.statusCode()).isEqualTo(200);
-        assertThat(resp.headers().firstValue("Content-Type")).contains("image/jpeg");
-        assertThat(resp.body().length).isGreaterThan(1000);
+        com.fasterxml.jackson.databind.JsonNode spec = new com.fasterxml.jackson.databind.ObjectMapper().readTree(resp.body());
+        assertThat(spec.get("openapi").asText()).startsWith("3.");
+        java.util.Set<String> documented = new java.util.TreeSet<>();
+        spec.get("paths").fieldNames().forEachRemaining(documented::add);
+        java.util.Set<String> served = new java.util.TreeSet<>(server.registeredPaths);
+        served.remove("/");
+        assertThat(documented).isEqualTo(served);
+    }
+
+    @Test
+    void aSpoofedXRealIpDoesNotEscapeTheRateLimit() throws Exception {
+        // From a trusted proxy (loopback here) the rightmost X-Forwarded-For entry is the client; a client-sent
+        // X-Real-IP is ignored unless JDOGO_TRUST_X_REAL_IP=true, so random values cannot mint fresh buckets.
+        int limited = 0;
+        for (int i = 0; i < 80; i++) {
+            HttpResponse<String> r = get("/api/compare/cases", "X-Forwarded-For", "10.77.0.1", "X-Real-IP", "198.51.100." + (i % 250 + 1));
+            if (r.statusCode() == 429) limited++;
+        }
+        assertThat(limited).isPositive();
+    }
+
+    @Test
+    void ipv6ClientsShareOneBucketPerSlash64() {
+        assertThat(PlaygroundServer.RateLimitingFilter.bucketKey("2001:db8:1:2:aaaa::1"))
+                .isEqualTo(PlaygroundServer.RateLimitingFilter.bucketKey("2001:db8:1:2:ffff:ffff:ffff:ffff"))
+                .isEqualTo("2001:0db8:0001:0002::/64");
+        assertThat(PlaygroundServer.RateLimitingFilter.bucketKey("203.0.113.9")).isEqualTo("203.0.113.9");
+    }
+
+    @Test
+    void aFloodOfAddressesEvictsTheOldestNotEveryone() {
+        // Two hours ahead: another test sweeps with a clock one hour ahead, and sweeps run at most once a second
+        long now = System.currentTimeMillis() + 7_200_000L;
+        PlaygroundServer.RateLimitingFilter.seed("keep-me", now);   // recently seen, idle less than a minute
+        for (int i = 0; i < 41_000; i++) PlaygroundServer.RateLimitingFilter.seed("flood-" + i, now - 30_000 + (i % 1000));
+        PlaygroundServer.RateLimitingFilter.sweep(now + 2_000);
+        assertThat(PlaygroundServer.RateLimitingFilter.trackedClients()).isBetween(1, 20_001);
+        assertThat(PlaygroundServer.RateLimitingFilter.tracks("keep-me")).isTrue();
+    }
+
+    @Test
+    void workBeyondTheQueueRunsOnTheSheddingPool() throws Exception {
+        java.util.concurrent.ThreadPoolExecutor pool = PlaygroundServer.newExecutor(1, 1);
+        java.util.concurrent.CountDownLatch hold = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.CompletableFuture<String> overflow = new java.util.concurrent.CompletableFuture<>();
+        try {
+            pool.execute(() -> { try { hold.await(); } catch (InterruptedException ignored) { } }); // the worker
+            pool.execute(() -> { });                                                               // the queue
+            pool.execute(() -> overflow.complete(Thread.currentThread().getName()));               // beyond it
+            assertThat(overflow.get(5, java.util.concurrent.TimeUnit.SECONDS)).startsWith(PlaygroundServer.OVERFLOW_THREAD);
+        } finally {
+            hold.countDown();
+            pool.shutdown();
+        }
+    }
+
+    @Test
+    void cspReportsAreAcceptedAndLoggedAsOneCleanLine() throws Exception {
+        String legacy = "{\"csp-report\":{\"document-uri\":\"https://jdogo.dev/\",\"effective-directive\":\"script-src\",\"blocked-uri\":\"inline\"}}";
+        String modern = "[{\"type\":\"csp-violation\",\"body\":{\"documentURL\":\"https://jdogo.dev/docs\",\"effectiveDirective\":\"connect-src\",\"blockedURL\":\"https://evil.example/\\n[x]\"}}]";
+        for (String[] r : new String[][] {{legacy, "application/csp-report"}, {modern, "application/reports+json"}}) {
+            HttpResponse<String> resp = client.send(HttpRequest.newBuilder().uri(URI.create("http://localhost:" + port + "/api/csp-report"))
+                    .header("Content-Type", r[1]).POST(HttpRequest.BodyPublishers.ofString(r[0])).build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(resp.statusCode()).isEqualTo(204);
+        }
+        assertThat(PlaygroundServer.CspReportHandler.lines(legacy)).containsExactly("[csp] page=https://jdogo.dev/ directive=script-src blocked=inline");
+        assertThat(PlaygroundServer.CspReportHandler.lines(modern)).singleElement().asString().doesNotContain("\n").contains("directive=connect-src");
+        assertThat(PlaygroundServer.CspReportHandler.lines("not json")).isEmpty();
+    }
+
+    @Test
+    void bodiesOverTheLimitAreRefused() throws Exception {
+        assertThat(PlaygroundServer.MAX_REQUEST_BODY_BYTES).isEqualTo(1 << 20);
+        HttpResponse<String> resp = post("/api/encode", "{\"data\":\"" + "x".repeat((1 << 20) + 10) + "\"}");
+        assertThat(resp.statusCode()).isEqualTo(413);
+    }
+
+    @Test
+    void apiResponsesForbidRenderingAnything() throws Exception {
+        HttpResponse<String> resp = get("/api/health");
+        assertThat(resp.headers().firstValue("Content-Security-Policy")).contains("default-src 'none'; frame-ancestors 'none'");
+        assertThat(resp.headers().firstValue("Referrer-Policy")).contains("strict-origin-when-cross-origin");
+        assertThat(resp.headers().firstValue("Cache-Control")).contains("no-store");
+    }
+
+    @Test
+    void corsAllowsOnlyTheWebsiteOrigins() throws Exception {
+        HttpResponse<String> site = get("/api/compare/cases", "Origin", "https://jdogo.dev");
+        assertThat(site.statusCode()).isEqualTo(200);
+        assertThat(site.headers().firstValue("Access-Control-Allow-Origin")).contains("https://jdogo.dev");
+        assertThat(site.headers().allValues("Vary")).anyMatch(v -> v.contains("Origin"));
+        assertThat(site.headers().firstValue("Access-Control-Allow-Credentials")).isEmpty();
+
+        HttpResponse<String> other = get("/api/compare/cases", "Origin", "https://evil.example");
+        assertThat(other.headers().firstValue("Access-Control-Allow-Origin")).isEmpty();
+    }
+
+    @Test
+    void corsPreflightIsAnsweredWithoutSpendingTheRateLimit() throws Exception {
+        for (int i = 0; i < 60; i++) {
+            HttpResponse<String> pre = client.send(HttpRequest.newBuilder()
+                    .uri(URI.create("http://localhost:" + port + "/api/encode"))
+                    .method("OPTIONS", HttpRequest.BodyPublishers.noBody())
+                    .header("Origin", "https://jdogo.dev")
+                    .header("Access-Control-Request-Method", "POST")
+                    .header("Access-Control-Request-Headers", "content-type").build(), HttpResponse.BodyHandlers.ofString());
+            assertThat(pre.statusCode()).as("preflight " + i).isEqualTo(204);
+            assertThat(pre.headers().firstValue("Access-Control-Allow-Methods").orElse("")).contains("POST");
+            assertThat(pre.headers().firstValue("Access-Control-Allow-Headers").orElse("").toLowerCase()).contains("content-type");
+        }
+        HttpResponse<String> denied = client.send(HttpRequest.newBuilder()
+                .uri(URI.create("http://localhost:" + port + "/api/encode"))
+                .method("OPTIONS", HttpRequest.BodyPublishers.noBody())
+                .header("Origin", "https://evil.example")
+                .header("Access-Control-Request-Method", "POST").build(), HttpResponse.BodyHandlers.ofString());
+        assertThat(denied.statusCode()).isEqualTo(403);
+        assertThat(denied.headers().firstValue("Access-Control-Allow-Origin")).isEmpty();
     }
 
     @Test
@@ -364,49 +477,6 @@ class PlaygroundServerTest {
         String expected = com.jdogo.ai.JDogoAI.formatQueryPrompt("How many rows?", rows);
         assertThat(json.get("prompt").asText()).isEqualTo(expected).contains("@id,city");
         assertThat(json.get("tokens").asInt()).isPositive();
-    }
-
-    @Test
-    void testSitePagesAndAssetsAreServed() throws Exception {
-        assertThat(client.send(HttpRequest.newBuilder().uri(URI.create("http://localhost:" + port + "/")).GET().build(),
-                HttpResponse.BodyHandlers.ofString()).body()).contains("/site/site.js");
-        // Clean URLs: "/x" serves x.html, "/docs/" serves docs/index.html
-        String[][] pages = {
-                {"/playground", "JDogo playground"}, {"/benchmarks", "JDogo benchmarks"},
-                {"/docs/", "JDogo documentation"}, {"/docs/quickstart", "Quick start"}, {"/docs/format", "Format guide"},
-        };
-        for (String[] p : pages) {
-            HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
-                    .uri(URI.create("http://localhost:" + port + p[0])).GET().build(), HttpResponse.BodyHandlers.ofString());
-            assertThat(resp.statusCode()).as(p[0]).isEqualTo(200);
-            assertThat(resp.body()).as(p[0]).contains(p[1]);
-            assertThat(resp.headers().firstValue("Content-Type").orElse("")).as(p[0]).startsWith("text/html");
-        }
-        for (String path : new String[] {"/site/site.css", "/site/site.js", "/site/play.js", "/site/logo.svg", "/studio/evidence.json"}) {
-            HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
-                    .uri(URI.create("http://localhost:" + port + path)).GET().build(), HttpResponse.BodyHandlers.ofString());
-            assertThat(resp.statusCode()).as(path).isEqualTo(200);
-        }
-        HttpResponse<String> folder = client.send(HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:" + port + "/docs")).GET().build(), HttpResponse.BodyHandlers.ofString());
-        assertThat(folder.statusCode()).isEqualTo(301);
-        assertThat(folder.headers().firstValue("Location")).contains("/docs/");
-        HttpResponse<String> missing = client.send(HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:" + port + "/no-such-page")).GET().build(), HttpResponse.BodyHandlers.ofString());
-        assertThat(missing.statusCode()).isEqualTo(404);
-        HttpResponse<String> ev = client.send(HttpRequest.newBuilder()
-                .uri(URI.create("http://localhost:" + port + "/studio/evidence.json")).GET().build(), HttpResponse.BodyHandlers.ofString());
-        assertThat(ev.body()).contains("\"transfer\"").contains("\"reading\"").contains("\"experiments\"");
-    }
-
-    @Test
-    void testStaticPagesAreNotRateLimited() throws Exception {
-        // The per-client limit (burst 40) is for the API; browsing the site must never hit it.
-        for (int i = 0; i < 60; i++) {
-            HttpResponse<String> resp = client.send(HttpRequest.newBuilder()
-                    .uri(URI.create("http://localhost:" + port + "/docs/format")).GET().build(), HttpResponse.BodyHandlers.ofString());
-            assertThat(resp.statusCode()).as("request " + i).isEqualTo(200);
-        }
     }
 
     @Test

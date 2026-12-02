@@ -86,16 +86,11 @@ jobs:
           python scripts/build_optimizer_vectors.py --check
       - name: Every pinned action points to its tag's commit
         run: python scripts/check_action_pins.py
-      - name: Docs pages match their sources
-        run: python scripts/build_docs_site.py --check
       - name: README images match the benchmark evidence
         run: python scripts/build_readme_images.py --check
-      - name: Benchmarks page matches the benchmark evidence
-        run: python scripts/build_benchmarks_docs.py --check
-      - name: Grounded-compute page matches the ledger data
+      # The website (jdogo-dev/jdogo-website) syncs benchmarks/evidence/ and renders its pages from it
+      - name: Grounded-compute evidence matches the ledger data
         run: python scripts/generate_grounded_compute_docs.py --check
-      - name: Docs code samples call APIs that exist
-        run: python scripts/check_doc_snippets.py
       - name: Every spec rule cites a fixture or test that exists
         run: python spec/scripts/check_spec_refs.py --root .
       # Fixed seeds, so a failure reproduces locally with the same command.
@@ -114,16 +109,14 @@ jobs:
           python3 examples/ai-context/run.py
           ./examples/context-sync/run.sh
           ./examples/data-exchange/run.sh
-      - name: Playground smoke test
+      - name: Playground API smoke test
         run: |
           mvn -B -q -pl jdogo-playground package -DskipTests
           JAR=$(ls jdogo-playground/target/jdogo-playground-*.jar | grep -v -e original- -e -sources -e -javadoc)
           java -jar "$JAR" 8095 &
           for i in $(seq 60); do curl -sf localhost:8095/api/health && break; sleep 2; done
-          python scripts/studio_smoke_test.py --url http://localhost:8095
-          # Accessibility (axe-core, light and dark), every playground tool end to end, page-weight budgets,
-          # and every page at 375 px with nothing scrolling sideways
-          python scripts/qa_site.py all --url http://localhost:8095
+          # API only: the website, docs and playground UI are tested in the jdogo-website repository
+          python scripts/api_smoke_test.py --url http://localhost:8095
           # The TOON the site measures is TOON 4.4: same bytes as the TypeScript reference encoder
           npm install --no-save --ignore-scripts --prefix "$RUNNER_TEMP/toon-ref" @toon-format/toon@4.4.0
           TOON_MODULE="$RUNNER_TEMP/toon-ref/node_modules/@toon-format/toon/dist/index.mjs" \

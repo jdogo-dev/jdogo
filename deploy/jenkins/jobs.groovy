@@ -10,9 +10,12 @@
 //                            anything, e.g. x-access-token). Used to scan branches and tags, check out,
 //                            and fetch the spec and SDK submodules.
 //
-// Repository 'jdogo' (job: jdogo-website):
+// Repository 'jdogo' (job: jdogo-playground) and repository 'jdogo-website' (job: jdogo-website):
 //   - docker-registry-cred : Username/Password for Docker container registry
 //   - coolify-api-token    : Secret text containing the Coolify API token
+//
+// Deploy order when both change: jdogo-playground first (it creates the API at api.jdogo.dev),
+// then jdogo-website (it replaces the old all-in-one service at jdogo.dev with the static frontend).
 //
 // The SDK jobs (jdogo-java, jdogo-python, jdogo-js) only build and test. Publishing to Maven Central,
 // PyPI and npm is done by each SDK repository's .github/workflows/release.yml on a vX.Y.Z tag.
@@ -22,9 +25,14 @@
 
 def repos = [
     [
-        name: 'jdogo-website',
+        name: 'jdogo-playground',
         repo: 'jdogo',
-        desc: 'jdogo: build, test, scan and deploy https://jdogo.dev (website, docs and playground) via Coolify'
+        desc: 'jdogo: build, test, scan and deploy the playground API at https://api.jdogo.dev via Coolify'
+    ],
+    [
+        name: 'jdogo-website',
+        repo: 'jdogo-website',
+        desc: 'jdogo-website: build, test, scan and deploy https://jdogo.dev (website, docs and playground UI) via Coolify'
     ],
     [
         name: 'jdogo-java',
