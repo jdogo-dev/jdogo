@@ -89,11 +89,15 @@ class PlaygroundServerTest {
     void aSpoofedXRealIpDoesNotEscapeTheRateLimit() throws Exception {
         // From a trusted proxy (loopback here) the rightmost X-Forwarded-For entry is the client; a client-sent
         // X-Real-IP is ignored unless JDOGO_TRUST_X_REAL_IP=true, so random values cannot mint fresh buckets.
-        int limited = 0;
-        for (int i = 0; i < 80; i++) {
-            HttpResponse<String> r = get("/api/compare/cases", "X-Forwarded-For", "10.77.0.1", "X-Real-IP", "198.51.100." + (i % 250 + 1));
-            if (r.statusCode() == 429) limited++;
-        }
+        // Send in parallel against a lightweight endpoint so a slower CI host cannot refill the bucket between calls.
+        long limited = java.util.stream.IntStream.range(0, 80).parallel().filter(i -> {
+            try {
+                HttpResponse<String> r = get("/api/openapi.json", "X-Forwarded-For", "10.77.0.1", "X-Real-IP", "198.51.100." + (i % 250 + 1));
+                return r.statusCode() == 429;
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }).count();
         assertThat(limited).isPositive();
     }
 
