@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CLI_JAR = os.path.join(REPO_ROOT, "sdk", "java", "jdogo-cli", "target", "jdogo-cli-2.2.0.jar")
+CLI_JAR = os.path.join(REPO_ROOT, "sdk", "java", "jdogo-cli", "target", "jdogo-cli-2.3.0.jar")
 
 
 def get_classpath():
