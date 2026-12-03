@@ -8,6 +8,10 @@ SDKs (Java twice: its text API and its byte-stream API) and every encoding is de
 
     python3 scripts/fuzz_codecs.py --count 2000 --seed 1
     python3 scripts/fuzz_codecs.py --count 500 --seed 7 --keep /tmp/fuzz   # keep the batch files
+    python3 scripts/fuzz_codecs.py --count 800 --seed 2 --time-deltas       # spec 2.2 time columns turned on
+
+With --time-deltas the encoders write time columns (+t, +t3), so Java's byte-stream API, which has no such
+option, sits out the encode side; every SDK still decodes every encoding.
 
 Needs: built TypeScript SDK (sdk/typescript/dist), Java modules installed in ~/.m2 (mvn -o install),
 node and a JDK on PATH. Exit code 1 if any pair changed or failed to read a value.
@@ -29,6 +33,7 @@ if hasattr(sys, "set_int_max_str_digits"):
     sys.set_int_max_str_digits(0)
 sys.path.insert(0, os.path.join(ROOT, "sdk", "python"))
 from jdogo import doc_decode, doc_encode  # noqa: E402
+from jdogo.doc import format_timestamp  # noqa: E402
 
 FUZZ = os.path.join(ROOT, "scripts", "fuzz")
 # "javab" is Java through its byte-stream API (DocCodec.encode(value, OutputStream) / decode(InputStream)).
@@ -93,10 +98,49 @@ def rvalue(r, depth=0):
     return rtable(r, depth)
 
 
+TIME_MIN, TIME_MAX = -62135596800, 253402300799  # 0001-01-01T00:00:00Z .. 9999-12-31T23:59:59Z
+# Timestamp-like strings a time column must leave as text: not canonical, or not a real instant.
+TIME_ODD = ["2026-02-29T00:00:00Z", "2026-11-31T10:00:00Z", "2016-12-31T23:59:60Z", "2026-01-01T24:00:00Z",
+            "0000-01-01T00:00:00Z", "2026-01-01T00:00:00z", "2026-01-01T00:00:00+00:00", "2026-01-01 00:00:00Z",
+            "2026-01-01T00:00:00.5Z", "2026-01-01T00:00:00.123456Z", "10000-01-01T00:00:00Z", "2026-1-01T00:00:00Z"]
+
+
+def time_column(r, nrows):
+    """UTC timestamps (spec 2.2 time columns): sorted or not, whole seconds or milliseconds, near the ends of the
+    range, sometimes with a value that must keep the column as text (in the first rows, or a null or number after
+    Java's 64-row sample, where every SDK falls back to plain cells)."""
+    millis = r.random() < 0.4
+    unit = 1000 if millis else 1
+    kind = r.choice(["sorted", "sorted", "random", "edges", "same"])
+    if kind == "edges":
+        lo, hi = r.choice([(TIME_MIN, TIME_MIN + 10 ** 6), (TIME_MAX - 10 ** 6, TIME_MAX), (-10 ** 5, 10 ** 5)])
+        vals = [r.randint(lo * unit, hi * unit + unit - 1) for _ in range(nrows)]
+    elif kind == "random":
+        vals = [r.randint(TIME_MIN * unit, TIME_MAX * unit + unit - 1) for _ in range(nrows)]
+    else:
+        t = r.randint(0, 4 * 10 ** 9) * unit
+        vals = []
+        for _ in range(nrows):
+            vals.append(t)
+            if kind == "sorted":
+                t += r.randint(-5, 10 ** 6) * (unit if r.random() < 0.7 else 1)
+    out = [format_timestamp(3 if millis else 0, v) for v in vals]
+    k = r.random()
+    if k < 0.15:
+        out[r.randrange(min(nrows, 64))] = r.choice(TIME_ODD)
+    elif k < 0.25 and nrows > 65:
+        out[r.randrange(64, nrows)] = r.choice([None, 5])
+    elif k < 0.3:
+        out[r.randrange(nrows)] = format_timestamp(0 if millis else 3, 0)  # one value at the other precision
+    return out
+
+
 def column(r, nrows):
     """One column of a table, in one of the styles the encoder has a special form for."""
     style = r.choice(["const", "prefix", "prefix0", "dict", "delta", "bool", "float", "str", "mixed",
-                      "late", "nested", "list", "objlist", "null", "affix", "affix", "constobj"])
+                      "late", "nested", "list", "objlist", "null", "affix", "affix", "constobj", "time", "time"])
+    if style == "time":
+        return time_column(r, nrows)
     if style == "affix":
         # Shared prefixes and suffixes, including the header's own marker characters (+ $ ^ @ = , ;):
         # a '$' inside an unquoted prefix once decoded to different text in Python and TypeScript.
@@ -252,6 +296,8 @@ def run_bridge(sdk, mode, items, work, cp):
             try:
                 if mode == "encode":
                     r = {"ok": True, "text": doc_encode(json.loads(item))}
+                elif mode == "timeencode":
+                    r = {"ok": True, "text": doc_encode(json.loads(item), time_deltas=True)}
                 else:
                     if item is None:
                         raise ValueError("no input")
@@ -290,7 +336,10 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--keep", help="Directory to keep the batch files and findings in")
     ap.add_argument("--show", type=int, default=3, help="Examples to print per encoder/decoder pair")
+    ap.add_argument("--time-deltas", action="store_true", help="Encode with spec 2.2 time columns turned on")
     args = ap.parse_args()
+    encoders = ("java", "py", "ts") if args.time_deltas else SDKS
+    enc_mode = "timeencode" if args.time_deltas else "encode"
 
     r = random.Random(args.seed)
     values = [rvalue(r) for _ in range(args.count)]
@@ -299,7 +348,7 @@ def main():
     os.makedirs(work, exist_ok=True)
     cp = java_classpath(work)
 
-    enc = {sdk: run_bridge(sdk, "encode", texts, work, cp) for sdk in SDKS}
+    enc = {sdk: run_bridge(sdk, enc_mode, texts, work, cp) for sdk in encoders}
     findings = {}
 
     # Verify byte-identity across SDK encoders for values JavaScript represents exactly
@@ -307,17 +356,17 @@ def main():
     for i, v in enumerate(values):
         if not is_byte_identical_candidate(v):
             continue
-        valid_encs = {sdk: enc[sdk][i]["text"] for sdk in SDKS if enc[sdk][i].get("ok")}
-        if len(valid_encs) == len(SDKS):
+        valid_encs = {sdk: enc[sdk][i]["text"] for sdk in encoders if enc[sdk][i].get("ok")}
+        if len(valid_encs) == len(encoders):
             ref = valid_encs["java"]
-            for sdk in ("javab", "py", "ts"):
+            for sdk in encoders[1:]:
                 if valid_encs[sdk] != ref:
                     byte_diffs.append((i, f"encoder byte diff: {sdk} wrote {valid_encs[sdk][:80]!r} != java {ref[:80]!r}", ref))
                     break
     if byte_diffs:
         findings[("encoders", "bytes")] = byte_diffs
 
-    for e in SDKS:
+    for e in encoders:
         items = [x["text"] if x["ok"] else None for x in enc[e]]
         for d in SDKS:
             dec = run_bridge(d, "decode", items, work, cp)
@@ -350,7 +399,7 @@ def main():
             findings[(label, d)] = bad
 
     total = 0
-    print(f"{args.count} values, seed {args.seed}\n")
+    print(f"{args.count} values, seed {args.seed}" + (", time columns on" if args.time_deltas else "") + "\n")
     for (e, d), bad in findings.items():
         total += len(bad)
         print(f"{e:>8} -> {d:<5} {'OK' if not bad else f'{len(bad)} problem(s)'}")

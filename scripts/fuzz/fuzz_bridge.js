@@ -1,5 +1,6 @@
 // TypeScript-SDK side of scripts/fuzz_codecs.py (uses the built sdk/typescript/dist).
 //   node fuzz_bridge.js encode in.json out.json   in: JSON array of JSON texts; out: [{ok, text | error}]
+//   (timeencode: the same, with spec 2.2 time columns turned on)
 //   node fuzz_bridge.js decode in.json out.json   in: JSON array of encodings (or null); out: [{ok, json | error}]
 //   streamwrite (in: {columns, rows} texts) and streamread (in: tables) are used by scripts/fuzz_streams.py
 // BigInt values from the decoder are written back as plain JSON numbers.
@@ -22,6 +23,7 @@ const out = input.map((item) => {
   let r;
   try {
     if (mode === "encode") r = { ok: true, text: docEncode(JSON.parse(item)) };
+    else if (mode === "timeencode") r = { ok: true, text: docEncode(JSON.parse(item), { timeDeltas: true }) };
     else if (mode === "typedencode") r = { ok: true, text: typedEncode(JSON.parse(item)) };
     else if (mode === "typeddecode") {
       if (item === null) throw new Error("no input");
