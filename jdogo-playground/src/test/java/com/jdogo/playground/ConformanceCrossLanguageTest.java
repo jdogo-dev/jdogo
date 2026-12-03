@@ -200,6 +200,7 @@ public class ConformanceCrossLanguageTest {
                         .groundCounts(grounded)
                         .idColumn(idCol)
                         .groundMaxRows(maxRows)
+                        .numberRows(!Boolean.FALSE.equals(optsMap.get("number_rows")))
                         .build();
                 if ("id_column".equals(error)) {
                     assertThatThrownBy(() -> JDogoAI.formatQueryPrompt(q, data, opts))
@@ -218,6 +219,7 @@ public class ConformanceCrossLanguageTest {
                         .groundCounts(grounded)
                         .idColumn(idCol)
                         .groundMaxRows(maxRows)
+                        .numberRows(!Boolean.FALSE.equals(optsMap.get("number_rows")))
                         .build();
                 String prompt = JDogoAI.formatQueryPrompt(q, data, opts);
                 assertThat(prompt).as(name).isEqualTo(vec.get("prompt"));
