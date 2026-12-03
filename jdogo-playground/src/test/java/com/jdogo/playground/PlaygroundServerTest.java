@@ -274,8 +274,9 @@ class PlaygroundServerTest {
 
     @Test
     void testPayloadTooLargeReturns413() throws Exception {
-        // Construct oversized payload exceeding 10MB
-        byte[] oversized = new byte[10 * 1024 * 1024 + 1024];
+        // Just over the limit (1 MB by default): the server drops the rest and answers 413 instead of
+        // cutting the upload off, so the client reliably reads the answer.
+        byte[] oversized = new byte[PlaygroundServer.MAX_REQUEST_BODY_BYTES + 64 * 1024];
         java.util.Arrays.fill(oversized, (byte) 'A');
 
         HttpRequest req = HttpRequest.newBuilder()
