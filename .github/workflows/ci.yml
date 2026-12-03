@@ -98,6 +98,8 @@ jobs:
       # Fixed seeds, so a failure reproduces locally with the same command.
       - name: Fuzz the document codec (Java, Java bytes, Python, TypeScript)
         run: python scripts/fuzz_codecs.py --count 1500 --seed 1
+      - name: Fuzz the document codec with time columns on (spec 2.2)
+        run: python scripts/fuzz_codecs.py --count 800 --seed 2 --time-deltas
       - name: Fuzz the stream writers and readers
         run: python scripts/fuzz_streams.py --count 800 --seed 1
       - name: Fuzz the typed format
