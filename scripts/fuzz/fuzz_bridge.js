@@ -24,6 +24,11 @@ const out = input.map((item) => {
   try {
     if (mode === "encode") r = { ok: true, text: docEncode(JSON.parse(item)) };
     else if (mode === "timeencode") r = { ok: true, text: docEncode(JSON.parse(item), { timeDeltas: true }) };
+    else if (mode === "reencode") {
+      // decode this SDK's own document, then encode the decoded value again: must give the same bytes
+      if (item === null) throw new Error("no input");
+      r = { ok: true, text: docEncode(docDecode(item)) };
+    }
     else if (mode === "typedencode") r = { ok: true, text: typedEncode(JSON.parse(item)) };
     else if (mode === "typeddecode") {
       if (item === null) throw new Error("no input");

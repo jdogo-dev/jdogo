@@ -5,6 +5,15 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-03
+
+### Release
+- **2.4.0 of all three SDKs** on PyPI, npm and Maven Central, implementing **spec 2.3.0**: identical compact bytes in Java, Python and TypeScript; prompt layout fixes (whole timestamps, hybrid rows for sparse columns, descriptive prefix notes, rows of long tables numbered by default); `ask()` additions (`is missing` / `is present`, text min/max, nested leaf names, null vs missing in the schema card); a context view for models. `spec` and the SDKs' own `spec/` pins point to spec 2.3.0 (2cf4729).
+- **Evidence:** the December 2026 model benchmark (5 current models x 1,009 questions, a held-out set on 6 models): JDogo prompts match JSON and TOON with 12-40% fewer tokens; `ask()` 250/250 on counting against 222 when models count the rows.
+
+### Tests
+- The codec fuzzer byte-compares tables across the three SDKs and checks decode-then-re-encode by value; `scripts/bench_time_nulls.py` generates the timestamp and null datasets. CI checks the citations of `SPEC_2.3.md`.
+
 ## [2.3.0] - 2026-12-03
 
 ### Release
