@@ -92,7 +92,9 @@ jobs:
       - name: Grounded-compute evidence matches the ledger data
         run: python scripts/generate_grounded_compute_docs.py --check
       - name: Every spec rule cites a fixture or test that exists
-        run: python spec/scripts/check_spec_refs.py --root .
+        run: |
+          python spec/scripts/check_spec_refs.py --root .
+          python spec/scripts/check_spec_refs.py --root . --spec spec/SPEC_2.2.md
       # Fixed seeds, so a failure reproduces locally with the same command.
       - name: Fuzz the document codec (Java, Java bytes, Python, TypeScript)
         run: python scripts/fuzz_codecs.py --count 1500 --seed 1

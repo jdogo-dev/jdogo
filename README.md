@@ -136,7 +136,7 @@ TOON pioneered a token-oriented notation for LLM prompts, and on uniform tables 
 |---|---|---|
 | Python 3.9+ | `pip install jdogo` | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) |
 | TypeScript / JavaScript | `npm install jdogo` | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) |
-| Java 17+ | `dev.jdogo:jdogo-core:2.2.0` on [Maven Central](https://central.sonatype.com/artifact/dev.jdogo/jdogo-core) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
+| Java 17+ | `dev.jdogo:jdogo-core:2.3.0` on [Maven Central](https://central.sonatype.com/artifact/dev.jdogo/jdogo-core) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
 
 ```python
 import jdogo
@@ -171,8 +171,8 @@ The model writes the expression; JDogo runs it over every row, names the rows be
 ## Agents and MCP
 
 ```bash
-java -jar jdogo-cli-2.2.0.jar mcp start                              # an MCP server with eight tools
-java -jar jdogo-cli-2.2.0.jar mcp proxy -- <command of any MCP server>   # shrink another server's results
+java -jar jdogo-cli-2.3.0.jar mcp start                              # an MCP server with eight tools
+java -jar jdogo-cli-2.3.0.jar mcp proxy -- <command of any MCP server>   # shrink another server's results
 ```
 
 `mcp start` gives Claude Desktop, Cursor or any MCP client eight tools, including `jdogo_compute` for exact counts and totals. `mcp proxy` sits in front of any stdio MCP server and rewrites only the model-facing text of large JSON results into JDogo, when that is cheaper with the instruction included; `structuredContent`, errors and every other message pass through byte for byte. The CLI jar is `dev.jdogo:jdogo-cli`, and it is attached to each [release of this repository](https://github.com/jdogo-dev/jdogo/releases).
@@ -214,7 +214,7 @@ cd jdogo
 mvn -q install                                   # the Java implementation, the server and their tests
 npm ci --prefix sdk/typescript && npm run build --prefix sdk/typescript
 python3 scripts/fuzz_codecs.py --count 200       # cross-language fuzzing (Python 3, Node 18+)
-java -jar jdogo-playground/target/jdogo-playground-2.2.0.jar 8090   # the playground API at http://localhost:8090/api/health
+java -jar jdogo-playground/target/jdogo-playground-2.3.0.jar 8090   # the playground API at http://localhost:8090/api/health
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md); releases follow [RELEASING.md](RELEASING.md). The website, docs and playground UI live in [jdogo-website](https://github.com/jdogo-dev/jdogo-website); this repository ships the playground API they call (`https://api.jdogo.dev`). To self-host both, see [jdogo.dev/docs/playground](https://jdogo.dev/docs/playground). Report vulnerabilities privately through [GitHub security advisories](https://github.com/jdogo-dev/jdogo/security/advisories/new).
