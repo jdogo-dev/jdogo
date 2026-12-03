@@ -284,7 +284,7 @@ def run_bridge(sdk, mode, items, work, cp):
     with open(src, "w", encoding="utf-8") as f:
         json.dump(items, f)
     if sdk in ("java", "javab"):
-        jmode = mode + "bytes" if sdk == "javab" else mode
+        jmode = mode + "bytes" if sdk == "javab" and mode != "reencode" else mode
         subprocess.run(["java", "-Xss64m", "-cp", cp, "FuzzBridge", jmode, src, dst], check=True)
     elif sdk == "ts":
         subprocess.run(["node", os.path.join(FUZZ, "fuzz_bridge.js"), mode, src, dst], check=True)
@@ -298,6 +298,10 @@ def run_bridge(sdk, mode, items, work, cp):
                     r = {"ok": True, "text": doc_encode(json.loads(item))}
                 elif mode == "timeencode":
                     r = {"ok": True, "text": doc_encode(json.loads(item), time_deltas=True)}
+                elif mode == "reencode":
+                    if item is None:
+                        raise ValueError("no input")
+                    r = {"ok": True, "text": doc_encode(doc_decode(item))}
                 else:
                     if item is None:
                         raise ValueError("no input")
@@ -314,16 +318,13 @@ def run_bridge(sdk, mode, items, work, cp):
 
 
 def is_byte_identical_candidate(v):
+    """Spec 2.3: every SDK writes the same compact bytes, tables and all numbers included, for any value JavaScript
+    holds exactly (JSON.parse rounds integers past 2^53 and moves integer-like keys first)."""
     if isinstance(v, float):
-        # Spec Rule 5.2 permits whole floats to be written as 5.0 or 5; exclude whole floats and exponential threshold diffs
-        if v == int(v) or abs(v) >= 1e15 or (0 < abs(v) < 1e-4):
-            return False
-        return not (v == 0 and math.copysign(1, v) < 0)
+        return True
     if isinstance(v, (int, str, bool)) or v is None:
         return js_exact(v)
     if isinstance(v, list):
-        if any(isinstance(x, dict) for x in v):
-            return False
         return all(is_byte_identical_candidate(x) for x in v)
     if isinstance(v, dict):
         return all(not is_index_key(k) and is_byte_identical_candidate(x) for k, x in v.items())
@@ -365,6 +366,24 @@ def main():
                     break
     if byte_diffs:
         findings[("encoders", "bytes")] = byte_diffs
+
+    # Decode each SDK's own document and encode the decoded value again: the new document must still hold the
+    # same value (bytes may differ: decoding puts keys in header order). A decoded sparse table once lost
+    # columns here in Java (rows sharing one schema object were read as full rows).
+    if not args.time_deltas:
+        for e in encoders:
+            items = [x["text"] if x["ok"] else None for x in enc[e]]
+            again = run_bridge(e, "reencode", items, work, cp)
+            back = run_bridge("py", "decode", [y.get("text") if y.get("ok") else None for y in again], work, cp)
+            bad = []
+            for i, (v, x, y, z) in enumerate(zip(values, enc[e], again, back)):
+                if not x["ok"]:
+                    continue
+                if not y.get("ok"):
+                    bad.append((i, "re-encode failed: " + y.get("error", ""), x["text"]))
+                elif not z.get("ok") or not same(v, json.loads(z["json"]), js_exact(v) or e != "ts"):
+                    bad.append((i, "re-encoded document changed the value: " + y["text"][:120], x["text"]))
+            findings[(e, "reencode")] = bad
 
     for e in encoders:
         items = [x["text"] if x["ok"] else None for x in enc[e]]

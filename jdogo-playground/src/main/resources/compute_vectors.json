@@ -6996,5 +6996,884 @@
     "data": [{"n": 1}, {"n": "1"}],
     "value": 1,
     "expected": { "check_status": "not checked" }
+  },
+  {
+    "name": "eval_23_is_null_means_null_or_missing",
+    "type": "eval",
+    "expression": "count where email is null",
+    "data": [
+      {
+        "seq": 1,
+        "email": null,
+        "phone": "+49 1"
+      },
+      {
+        "seq": 2,
+        "email": "a@x.io"
+      },
+      {
+        "seq": 3
+      },
+      {
+        "seq": 4,
+        "email": null,
+        "phone": null
+      },
+      {
+        "seq": 5,
+        "phone": "+49 2"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 4.0,
+      "error_contains": null
+    },
+    "spec": [
+      "4.1"
+    ]
+  },
+  {
+    "name": "eval_23_is_missing",
+    "type": "eval",
+    "expression": "count where email is missing",
+    "data": [
+      {
+        "seq": 1,
+        "email": null,
+        "phone": "+49 1"
+      },
+      {
+        "seq": 2,
+        "email": "a@x.io"
+      },
+      {
+        "seq": 3
+      },
+      {
+        "seq": 4,
+        "email": null,
+        "phone": null
+      },
+      {
+        "seq": 5,
+        "phone": "+49 2"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 2.0,
+      "error_contains": null
+    },
+    "spec": [
+      "4.1"
+    ]
+  },
+  {
+    "name": "eval_23_is_present",
+    "type": "eval",
+    "expression": "count where email is present",
+    "data": [
+      {
+        "seq": 1,
+        "email": null,
+        "phone": "+49 1"
+      },
+      {
+        "seq": 2,
+        "email": "a@x.io"
+      },
+      {
+        "seq": 3
+      },
+      {
+        "seq": 4,
+        "email": null,
+        "phone": null
+      },
+      {
+        "seq": 5,
+        "phone": "+49 2"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 3.0,
+      "error_contains": null
+    },
+    "spec": [
+      "4.1"
+    ]
+  },
+  {
+    "name": "eval_23_explicit_null",
+    "type": "eval",
+    "expression": "count where email is null and email is present",
+    "data": [
+      {
+        "seq": 1,
+        "email": null,
+        "phone": "+49 1"
+      },
+      {
+        "seq": 2,
+        "email": "a@x.io"
+      },
+      {
+        "seq": 3
+      },
+      {
+        "seq": 4,
+        "email": null,
+        "phone": null
+      },
+      {
+        "seq": 5,
+        "phone": "+49 2"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 2.0,
+      "error_contains": null
+    },
+    "spec": [
+      "4.1"
+    ]
+  },
+  {
+    "name": "eval_23_not_missing",
+    "type": "eval",
+    "expression": "count where not phone is missing",
+    "data": [
+      {
+        "seq": 1,
+        "email": null,
+        "phone": "+49 1"
+      },
+      {
+        "seq": 2,
+        "email": "a@x.io"
+      },
+      {
+        "seq": 3
+      },
+      {
+        "seq": 4,
+        "email": null,
+        "phone": null
+      },
+      {
+        "seq": 5,
+        "phone": "+49 2"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 3.0,
+      "error_contains": null
+    },
+    "spec": [
+      "4.1"
+    ]
+  },
+  {
+    "name": "eval_23_nested_missing",
+    "type": "eval",
+    "expression": "count where customer.zip is missing",
+    "data": [
+      {
+        "id": "O1",
+        "customer": {
+          "city": "Oslo",
+          "zip": "0150"
+        },
+        "total": 10,
+        "at": "2026-11-01T08:00:00Z"
+      },
+      {
+        "id": "O2",
+        "customer": {
+          "city": "Bergen",
+          "zip": "5003"
+        },
+        "total": 20,
+        "at": "2026-11-01T09:30:00Z"
+      },
+      {
+        "id": "O3",
+        "customer": {
+          "city": "Oslo"
+        },
+        "total": 5,
+        "at": "2026-11-01T07:45:00Z",
+        "note": null
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 1.0,
+      "error_contains": null
+    },
+    "spec": [
+      "4.1"
+    ]
+  },
+  {
+    "name": "eval_23_missing_whole_parent",
+    "type": "eval",
+    "expression": "count where note is missing",
+    "data": [
+      {
+        "id": "O1",
+        "customer": {
+          "city": "Oslo",
+          "zip": "0150"
+        },
+        "total": 10,
+        "at": "2026-11-01T08:00:00Z"
+      },
+      {
+        "id": "O2",
+        "customer": {
+          "city": "Bergen",
+          "zip": "5003"
+        },
+        "total": 20,
+        "at": "2026-11-01T09:30:00Z"
+      },
+      {
+        "id": "O3",
+        "customer": {
+          "city": "Oslo"
+        },
+        "total": 5,
+        "at": "2026-11-01T07:45:00Z",
+        "note": null
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 2.0,
+      "error_contains": null
+    },
+    "spec": [
+      "4.1"
+    ]
+  },
+  {
+    "name": "eval_23_max_timestamp",
+    "type": "eval",
+    "expression": "max(at)",
+    "data": [
+      {
+        "id": "O1",
+        "customer": {
+          "city": "Oslo",
+          "zip": "0150"
+        },
+        "total": 10,
+        "at": "2026-11-01T08:00:00Z"
+      },
+      {
+        "id": "O2",
+        "customer": {
+          "city": "Bergen",
+          "zip": "5003"
+        },
+        "total": 20,
+        "at": "2026-11-01T09:30:00Z"
+      },
+      {
+        "id": "O3",
+        "customer": {
+          "city": "Oslo"
+        },
+        "total": 5,
+        "at": "2026-11-01T07:45:00Z",
+        "note": null
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "2026-11-01T09:30:00Z",
+      "error_contains": null
+    },
+    "spec": [
+      "4.2"
+    ]
+  },
+  {
+    "name": "eval_23_min_timestamp",
+    "type": "eval",
+    "expression": "min(at)",
+    "data": [
+      {
+        "id": "O1",
+        "customer": {
+          "city": "Oslo",
+          "zip": "0150"
+        },
+        "total": 10,
+        "at": "2026-11-01T08:00:00Z"
+      },
+      {
+        "id": "O2",
+        "customer": {
+          "city": "Bergen",
+          "zip": "5003"
+        },
+        "total": 20,
+        "at": "2026-11-01T09:30:00Z"
+      },
+      {
+        "id": "O3",
+        "customer": {
+          "city": "Oslo"
+        },
+        "total": 5,
+        "at": "2026-11-01T07:45:00Z",
+        "note": null
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "2026-11-01T07:45:00Z",
+      "error_contains": null
+    },
+    "spec": [
+      "4.2"
+    ]
+  },
+  {
+    "name": "eval_23_max_text",
+    "type": "eval",
+    "expression": "max(id)",
+    "data": [
+      {
+        "id": "O1",
+        "customer": {
+          "city": "Oslo",
+          "zip": "0150"
+        },
+        "total": 10,
+        "at": "2026-11-01T08:00:00Z"
+      },
+      {
+        "id": "O2",
+        "customer": {
+          "city": "Bergen",
+          "zip": "5003"
+        },
+        "total": 20,
+        "at": "2026-11-01T09:30:00Z"
+      },
+      {
+        "id": "O3",
+        "customer": {
+          "city": "Oslo"
+        },
+        "total": 5,
+        "at": "2026-11-01T07:45:00Z",
+        "note": null
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "O3",
+      "error_contains": null
+    },
+    "spec": [
+      "4.2"
+    ]
+  },
+  {
+    "name": "eval_23_min_text_where",
+    "type": "eval",
+    "expression": "min(at) where customer.city = \"Oslo\"",
+    "data": [
+      {
+        "id": "O1",
+        "customer": {
+          "city": "Oslo",
+          "zip": "0150"
+        },
+        "total": 10,
+        "at": "2026-11-01T08:00:00Z"
+      },
+      {
+        "id": "O2",
+        "customer": {
+          "city": "Bergen",
+          "zip": "5003"
+        },
+        "total": 20,
+        "at": "2026-11-01T09:30:00Z"
+      },
+      {
+        "id": "O3",
+        "customer": {
+          "city": "Oslo"
+        },
+        "total": 5,
+        "at": "2026-11-01T07:45:00Z",
+        "note": null
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "2026-11-01T07:45:00Z",
+      "error_contains": null
+    },
+    "spec": [
+      "4.2"
+    ]
+  },
+  {
+    "name": "eval_23_mixed_text_numbers",
+    "type": "eval",
+    "expression": "max(v)",
+    "data": [
+      {
+        "v": 1
+      },
+      {
+        "v": "a"
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "value": null,
+      "error_contains": "Mixed text and numbers in max"
+    },
+    "spec": [
+      "4.2"
+    ]
+  },
+  {
+    "name": "eval_23_leaf_resolves_to_nested",
+    "type": "eval",
+    "expression": "count where city = \"Oslo\"",
+    "data": [
+      {
+        "id": "O1",
+        "customer": {
+          "city": "Oslo",
+          "zip": "0150"
+        },
+        "total": 10,
+        "at": "2026-11-01T08:00:00Z"
+      },
+      {
+        "id": "O2",
+        "customer": {
+          "city": "Bergen",
+          "zip": "5003"
+        },
+        "total": 20,
+        "at": "2026-11-01T09:30:00Z"
+      },
+      {
+        "id": "O3",
+        "customer": {
+          "city": "Oslo"
+        },
+        "total": 5,
+        "at": "2026-11-01T07:45:00Z",
+        "note": null
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 2.0,
+      "error_contains": null
+    },
+    "spec": [
+      "4.3"
+    ]
+  },
+  {
+    "name": "eval_23_leaf_in_count_distinct",
+    "type": "eval",
+    "expression": "count distinct(city)",
+    "data": [
+      {
+        "id": "O1",
+        "customer": {
+          "city": "Oslo",
+          "zip": "0150"
+        },
+        "total": 10,
+        "at": "2026-11-01T08:00:00Z"
+      },
+      {
+        "id": "O2",
+        "customer": {
+          "city": "Bergen",
+          "zip": "5003"
+        },
+        "total": 20,
+        "at": "2026-11-01T09:30:00Z"
+      },
+      {
+        "id": "O3",
+        "customer": {
+          "city": "Oslo"
+        },
+        "total": 5,
+        "at": "2026-11-01T07:45:00Z",
+        "note": null
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 2.0,
+      "error_contains": null
+    },
+    "spec": [
+      "4.3"
+    ]
+  },
+  {
+    "name": "eval_23_leaf_in_group_by",
+    "type": "eval",
+    "expression": "group by city with sum(total)",
+    "data": [
+      {
+        "id": "O1",
+        "customer": {
+          "city": "Oslo",
+          "zip": "0150"
+        },
+        "total": 10,
+        "at": "2026-11-01T08:00:00Z"
+      },
+      {
+        "id": "O2",
+        "customer": {
+          "city": "Bergen",
+          "zip": "5003"
+        },
+        "total": 20,
+        "at": "2026-11-01T09:30:00Z"
+      },
+      {
+        "id": "O3",
+        "customer": {
+          "city": "Oslo"
+        },
+        "total": 5,
+        "at": "2026-11-01T07:45:00Z",
+        "note": null
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "Bergen",
+      "error_contains": null
+    },
+    "spec": [
+      "4.3"
+    ]
+  },
+  {
+    "name": "eval_23_ambiguous_leaf_is_an_error",
+    "type": "eval",
+    "expression": "sum(x)",
+    "data": [
+      {
+        "a": {
+          "x": 1
+        },
+        "b": {
+          "x": 2
+        }
+      },
+      {
+        "a": {
+          "x": 3
+        },
+        "b": {
+          "x": 4
+        }
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "value": null,
+      "error_contains": "Unknown column 'x'"
+    },
+    "spec": [
+      "4.3"
+    ]
+  },
+  {
+    "name": "schema_card_23_nulls_missing_timestamps",
+    "type": "schema_card",
+    "data": [
+      {
+        "id": 0,
+        "at": "2026-11-01T08:00:00Z",
+        "paid": null,
+        "shipped": "s"
+      },
+      {
+        "id": 1,
+        "at": "2026-11-01T08:01:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 2,
+        "at": "2026-11-01T08:02:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 3,
+        "at": "2026-11-01T08:03:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 4,
+        "at": "2026-11-01T08:04:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 5,
+        "at": "2026-11-01T08:05:00Z",
+        "paid": null
+      },
+      {
+        "id": 6,
+        "at": "2026-11-01T08:06:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 7,
+        "at": "2026-11-01T08:07:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 8,
+        "at": "2026-11-01T08:08:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 9,
+        "at": "2026-11-01T08:09:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 10,
+        "at": "2026-11-01T08:10:00Z",
+        "paid": null
+      },
+      {
+        "id": 11,
+        "at": "2026-11-01T08:11:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 12,
+        "at": "2026-11-01T08:12:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 13,
+        "at": "2026-11-01T08:13:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 14,
+        "at": "2026-11-01T08:14:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 15,
+        "at": "2026-11-01T08:15:00Z",
+        "paid": null,
+        "shipped": "s"
+      },
+      {
+        "id": 16,
+        "at": "2026-11-01T08:16:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 17,
+        "at": "2026-11-01T08:17:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 18,
+        "at": "2026-11-01T08:18:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 19,
+        "at": "2026-11-01T08:19:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 20,
+        "at": "2026-11-01T08:20:00Z",
+        "paid": null
+      },
+      {
+        "id": 21,
+        "at": "2026-11-01T08:21:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 22,
+        "at": "2026-11-01T08:22:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 23,
+        "at": "2026-11-01T08:23:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 24,
+        "at": "2026-11-01T08:24:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 25,
+        "at": "2026-11-01T08:25:00Z",
+        "paid": null
+      },
+      {
+        "id": 26,
+        "at": "2026-11-01T08:26:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 27,
+        "at": "2026-11-01T08:27:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 28,
+        "at": "2026-11-01T08:28:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 29,
+        "at": "2026-11-01T08:29:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 30,
+        "at": "2026-11-01T08:30:00Z",
+        "paid": null,
+        "shipped": "s"
+      },
+      {
+        "id": 31,
+        "at": "2026-11-01T08:31:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 32,
+        "at": "2026-11-01T08:32:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 33,
+        "at": "2026-11-01T08:33:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 34,
+        "at": "2026-11-01T08:34:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 35,
+        "at": "2026-11-01T08:35:00Z",
+        "paid": null
+      },
+      {
+        "id": 36,
+        "at": "2026-11-01T08:36:00Z",
+        "paid": "y",
+        "shipped": "s"
+      },
+      {
+        "id": 37,
+        "at": "2026-11-01T08:37:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 38,
+        "at": "2026-11-01T08:38:00Z",
+        "paid": "y"
+      },
+      {
+        "id": 39,
+        "at": "2026-11-01T08:39:00Z",
+        "paid": "y",
+        "shipped": "s"
+      }
+    ],
+    "expected_card": "Table: 40 rows\nColumns:\n- id (number): 0..39 [e.g. 0, 1, 2]\n- at (string): 40 timestamps, 2026-11-01T08:00:00Z..2026-11-01T08:39:00Z\n- paid (string, nulls: 8): [\"y\"]\n- shipped (string, missing: 26): [\"s\"]",
+    "spec": [
+      "4.4"
+    ]
+  },
+  {
+    "name": "compute_question_17",
+    "type": "compute_question",
+    "question": "How many orders are unpaid? Respond with only the number.",
+    "expected_question": "How many orders are unpaid?",
+    "spec": [
+      "4.5"
+    ]
+  },
+  {
+    "name": "compute_question_18",
+    "type": "compute_question",
+    "question": "What is the total? Respond with only the number, rounded to 2 decimals.",
+    "expected_question": "What is the total?",
+    "spec": [
+      "4.5"
+    ]
+  },
+  {
+    "name": "compute_question_19",
+    "type": "compute_question",
+    "question": "How many? reply only with digits",
+    "expected_question": "How many?",
+    "spec": [
+      "4.5"
+    ]
+  },
+  {
+    "name": "compute_question_20",
+    "type": "compute_question",
+    "question": "Respond with only the number.",
+    "expected_question": "Respond with only the number.",
+    "spec": [
+      "4.5"
+    ]
+  },
+  {
+    "name": "compute_question_21",
+    "type": "compute_question",
+    "question": "How many rows have status SHIPPED?",
+    "expected_question": "How many rows have status SHIPPED?",
+    "spec": [
+      "4.5"
+    ]
   }
 ]
