@@ -15,6 +15,7 @@ import java.util.Map;
  * Java side of scripts/fuzz_codecs.py. Batch mode, so one JVM handles thousands of values.
  *
  *   java FuzzBridge encode in.json out.json   in: JSON array of JSON texts; out: [{ok, text | error}]
+ *   (timeencode: the same, with spec 2.2 time columns turned on)
  *   java FuzzBridge decode in.json out.json   in: JSON array of encodings (or null); out: [{ok, json | error}]
  *   streamwrite / streamread: used by scripts/fuzz_streams.py
  */
@@ -33,6 +34,10 @@ public class FuzzBridge {
                 if (args[0].equals("encode")) {
                     Object value = om.readValue((String) item, Object.class);
                     r.put("text", DocCodec.encode(value));
+                } else if (args[0].equals("timeencode")) {
+                    // Spec 2.2 time columns, opt-in: the same encoder with EncodeOptions(timeDeltas=true)
+                    Object value = om.readValue((String) item, Object.class);
+                    r.put("text", DocCodec.encode(value, new DocCodec.EncodeOptions(true)));
                 } else if (args[0].equals("typedencode")) {
                     Object value = om.readValue((String) item, Object.class);
                     r.put("text", TYPED.encode(value));
