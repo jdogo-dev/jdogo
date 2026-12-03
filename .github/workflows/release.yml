@@ -65,12 +65,15 @@ jobs:
                        --label "org.opencontainers.image.revision=${GITHUB_SHA}" -t "$IMAGE" .
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
 
-      - name: Check the image serves the site
+      - name: Check the image serves the API
         run: |
           docker run -d --name smoke -p 8090:8090 "$IMAGE"
           for i in $(seq 60); do curl -sf localhost:8090/api/health && break; sleep 2; done
           curl -sf localhost:8090/api/health
-          curl -sf localhost:8090/ | grep -q "<title>"
+          # API only since the website moved to jdogo-website: the root describes the service
+          curl -sf localhost:8090/ | grep -q '"service":"jdogo-playground-api"'
+          # The image carries the version being released
+          curl -sf localhost:8090/api/openapi.json | grep -q "\"version\": \"${IMAGE##*:}\""
           docker rm -f smoke
 
       - name: Push the container image (tag pushes only)
