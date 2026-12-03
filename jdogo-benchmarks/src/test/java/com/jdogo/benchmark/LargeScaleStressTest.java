@@ -54,10 +54,11 @@ class LargeScaleStressTest {
         System.out.printf("⚡ [100,000 Rows Encode]: %d ms (%.0f records/sec, %.2f MB payload)%n",
                 encodeDurationMs, encodeRecordsPerSec, payload.length() / (1024.0 * 1024.0));
 
-        // A 2.x document: the shared "sensor-" prefix is written once in the header
-        assertThat(payload).startsWith("@id,device^sensor-,temperature,humidity,battery,alert\n");
+        // A 2.x document: the shared "sensor-" prefix is written once in the header, and the ids as steps. Spec 2.3:
+        // every row decides the column forms, and a whole double is written as an integer (20.0 -> 20).
+        assertThat(payload).startsWith("@id+,device^sensor-,temperature,humidity,battery,alert\n");
         assertThat(payload).contains("\n1,1,20.1,40.2,99,false\n");
-        assertThat(payload).endsWith("\n100000,0,20.0,40.0,100,true");
+        assertThat(payload).endsWith("\n1,0,20,40,100,true");
 
         // Measure Deserialization Throughput
         long startDecode = System.currentTimeMillis();

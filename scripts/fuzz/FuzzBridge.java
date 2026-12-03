@@ -38,6 +38,10 @@ public class FuzzBridge {
                     // Spec 2.2 time columns, opt-in: the same encoder with EncodeOptions(timeDeltas=true)
                     Object value = om.readValue((String) item, Object.class);
                     r.put("text", DocCodec.encode(value, new DocCodec.EncodeOptions(true)));
+                } else if (args[0].equals("reencode")) {
+                    // decode this SDK's own document, then encode the decoded value again: must give the same bytes
+                    if (item == null) throw new IllegalArgumentException("no input");
+                    r.put("text", DocCodec.encode(DocCodec.decode((String) item)));
                 } else if (args[0].equals("typedencode")) {
                     Object value = om.readValue((String) item, Object.class);
                     r.put("text", TYPED.encode(value));
