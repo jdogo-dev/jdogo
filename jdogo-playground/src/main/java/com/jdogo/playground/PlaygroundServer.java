@@ -214,12 +214,28 @@ public class PlaygroundServer {
             while ((n = is.read(buf)) != -1) {
                 total += n;
                 if (total > MAX_REQUEST_BODY_BYTES) {
+                    discardRest(is);
                     throw new PayloadTooLargeException("Request payload exceeds maximum allowed size (" + (MAX_REQUEST_BODY_BYTES >> 10) + " KB)");
                 }
                 baos.write(buf, 0, n);
             }
             return baos.toString(StandardCharsets.UTF_8);
         }
+    }
+
+    /** How much of an oversized body is read and dropped before the 413, beyond that the connection is cut. */
+    static final long MAX_DISCARD_BYTES = 4L * MAX_REQUEST_BODY_BYTES;
+
+    /**
+     * Reads and drops the rest of an oversized body, up to {@link #MAX_DISCARD_BYTES}. A client that is still
+     * uploading when the server answers can see a reset connection instead of the 413; reading a bounded
+     * remainder lets a moderately oversized request get its answer, while a huge one is still cut off.
+     */
+    private static void discardRest(InputStream is) throws IOException {
+        byte[] buf = new byte[8192];
+        long dropped = 0;
+        int n;
+        while (dropped < MAX_DISCARD_BYTES && (n = is.read(buf)) != -1) dropped += n;
     }
 
     /** JSON responses render nothing, so the API's own policy forbids everything. */

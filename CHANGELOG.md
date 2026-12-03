@@ -5,6 +5,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-03
+
+### Release
+- **2.3.0 of all three SDKs** on PyPI, npm and Maven Central, published from GitHub Actions. New: opt-in time columns (spec 2.2, `+t` / `+t3`), UTC timestamps stored as differences, with the exact strings back on decode. 34% fewer tokens than 2.1 on the five measured datasets with timestamps; off by default. Python's `tokens`, `pandas` and `all` extras reach PyPI with this release.
+- **Spec 2.2.0** (time columns) is released; `spec` and the SDKs' own `spec/` pins point to it, and `time_vectors.json` runs in all three SDKs.
+- **This repository** pins `sdk/java`, `sdk/python` and `sdk/typescript` to the 2.3.0 release commits; the playground API, its OpenAPI description, the Docker image and the Kubernetes manifests use the 2.3.0 jars and coordinates.
+
+### Playground API and website
 - **Playground API hardening:**
   - The client address is the last `X-Forwarded-For` entry from a trusted proxy. `X-Real-IP` counts only with `JDOGO_TRUST_X_REAL_IP=true`.
   - Request bodies are capped at 1 MB (`JDOGO_MAX_BODY_BYTES`).
