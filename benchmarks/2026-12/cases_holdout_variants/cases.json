@@ -1,0 +1,1453 @@
+{
+ "meta": {
+  "built": "2026-12-03T16:58:34+00:00",
+  "jdogo_python": "2.3.0",
+  "toon": "@toon-format/toon (TOON_MODULE)",
+  "counts": {
+   "d4": 90
+  },
+  "calls_per_model": 450
+ },
+ "cases": [
+  {
+   "id": "HD_event_log_1",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "How many events have a null error? Respond with only the number.",
+   "expected": "191",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_2",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "How many events have the error E_TIMEOUT? Respond with only the number.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_3",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "How many events have a ts at or after 2026-11-01T08:01:00.000Z and before 2026-11-01T08:04:00.000Z? Respond with only the number.",
+   "expected": "79",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_4",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "Which user had the event at 2026-11-01T08:02:47.675Z? Respond with only the value, exactly as written in the data.",
+   "expected": "u_100",
+   "answer_type": "string",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_5",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "What was the event type at 2026-11-01T08:05:15.820Z? Respond with only the value, exactly as written in the data.",
+   "expected": "search",
+   "answer_type": "string",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_6",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "What is the ts of the first event with the error E_AUTH? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:05:11.961Z",
+   "answer_type": "string",
+   "question_type": "time_reverse_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_7",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "What is the ts of the last event in the data? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:06:58.833Z",
+   "answer_type": "string",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_8",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "How many checkout events have a non-null error? Respond with only the number.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_9",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "What is the latency_ms of the event at 2026-11-01T08:01:13.218Z? Respond with only the number.",
+   "expected": "417",
+   "answer_type": "number",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_10",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "How many events belong to the user u_058? Respond with only the number.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_11",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "How many login events have a ts at or after 2026-11-01T08:01:00.000Z and before 2026-11-01T08:04:00.000Z? Respond with only the number.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_12",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "What is the largest latency_ms? Respond with only the number.",
+   "expected": "898",
+   "answer_type": "number",
+   "question_type": "max",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_13",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "How many whole seconds passed between the first and the last event (ignore milliseconds)? Respond with only the number.",
+   "expected": "415",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_14",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "Which error code occurs most often? Respond with only the value, exactly as written in the data.",
+   "expected": "E_RATE",
+   "answer_type": "string",
+   "question_type": "aggregate_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_event_log_15",
+   "block": "d4",
+   "dataset": "d4_event_log_h",
+   "question": "How many events have a non-null error? Respond with only the number.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_1",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "How many orders are unpaid (paid_at is null)? Respond with only the number.",
+   "expected": "28",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_2",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "How many orders have a shipped_at? Respond with only the number.",
+   "expected": "93",
+   "answer_type": "number",
+   "question_type": "absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_3",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "How many orders are paid but have no shipped_at? Respond with only the number.",
+   "expected": "29",
+   "answer_type": "number",
+   "question_type": "null_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_4",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "How many orders have a coupon that is not null? Respond with only the number.",
+   "expected": "32",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_5",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "Which coupon is used most often? Respond with only the value, exactly as written in the data.",
+   "expected": "VIP",
+   "answer_type": "string",
+   "question_type": "aggregate_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_6",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "What is the created_at of ORD-10042? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T12:57:45Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_7",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "What is the paid_at of ORD-10060? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T15:42:58Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_8",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "Which customer placed ORD-10099? Respond with only the value, exactly as written in the data.",
+   "expected": "C0180",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_9",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "What is the total of ORD-10017? Respond with only the number.",
+   "expected": "489.8",
+   "answer_type": "number",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_10",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "How many orders have a created_at at or after 2026-11-01T11:26:45Z and before 2026-11-01T18:44:40Z? Respond with only the number.",
+   "expected": "60",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_11",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "What is the sum of total over the unpaid orders (paid_at is null)? Round to 2 decimals. Respond with only the number.",
+   "expected": "12559.86",
+   "answer_type": "number",
+   "question_type": "sum",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_12",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "How many orders have a total above 500 and paid_at null? Respond with only the number.",
+   "expected": "10",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_13",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "What is the latest shipped_at in the data? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-04T21:11:38Z",
+   "answer_type": "string",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_14",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "How many whole hours passed between created_at and shipped_at for ORD-10112? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_orders_15",
+   "block": "d4",
+   "dataset": "d4_orders_h",
+   "question": "How many distinct customers are there? Respond with only the number.",
+   "expected": "128",
+   "answer_type": "number",
+   "question_type": "distinct_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_1",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "How many readings have a null temp_c? Respond with only the number.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_2",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "How many readings have a null humidity? Respond with only the number.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_3",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "At what time is the first reading with a null temp_c? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:04:00Z",
+   "answer_type": "string",
+   "question_type": "time_reverse_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_4",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "What is temp_c at 2026-11-01T08:08:20Z? Respond with only the number.",
+   "expected": "21.2",
+   "answer_type": "number",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_5",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "What is the humidity at 2026-11-01T08:30:00Z? Respond with only the number.",
+   "expected": "60",
+   "answer_type": "number",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_6",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "How many readings have an at time at or after 2026-11-01T08:10:00Z and before 2026-11-01T08:25:00Z? Respond with only the number.",
+   "expected": "90",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_7",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "What is the highest temp_c? Respond with only the number.",
+   "expected": "22.8",
+   "answer_type": "number",
+   "question_type": "max",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_8",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "What is the lowest temp_c? Respond with only the number.",
+   "expected": "19.4",
+   "answer_type": "number",
+   "question_type": "min",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_9",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "What is the average humidity over the non-null readings, rounded to 2 decimals? Respond with only the number.",
+   "expected": "47.84",
+   "answer_type": "number",
+   "question_type": "avg",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_10",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "At what time does temp_c first reach its highest value? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:20:00Z",
+   "answer_type": "string",
+   "question_type": "time_reverse_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_11",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "How many readings have temp_c above 21.2? Respond with only the number.",
+   "expected": "110",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_12",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "How many readings have both temp_c and humidity null? Respond with only the number.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_13",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "What is the at time of the last reading? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:39:50Z",
+   "answer_type": "string",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_14",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "How many readings have humidity of 50 or more and an at time at or after 2026-11-01T08:10:00Z and before 2026-11-01T08:25:00Z? Respond with only the number.",
+   "expected": "34",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_sensor_15",
+   "block": "d4",
+   "dataset": "d4_sensor_h",
+   "question": "What is the sensor name? Respond with only the value, exactly as written in the data.",
+   "expected": "hall-3",
+   "answer_type": "string",
+   "question_type": "constant",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_1",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "PATCH 5022 cleared exactly one field (set it to null). Which field? Respond with only the value, exactly as written in the data.",
+   "expected": "address",
+   "answer_type": "string",
+   "question_type": "null_vs_absent",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_2",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "PATCH 5061 set exactly one field to a new value. Which field? Respond with only the value, exactly as written in the data.",
+   "expected": "address",
+   "answer_type": "string",
+   "question_type": "null_vs_absent",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_3",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "How many patches cleared the email (email is null, not just missing)? Respond with only the number.",
+   "expected": "41",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_4",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "How many patches set the email to a new value (email present and not null)? Respond with only the number.",
+   "expected": "31",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_5",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "How many patches left the phone unchanged (no phone field at all)? Respond with only the number.",
+   "expected": "86",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_6",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "What new email did PATCH 5087 set? Respond with only the value, exactly as written in the data.",
+   "expected": "user1431@example.com",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_7",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "Which user_id does PATCH 5045 belong to? Respond with only the value, exactly as written in the data.",
+   "expected": "U00977",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_8",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "What is the changed_at of PATCH 5123? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T18:00:17Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_9",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "How many patches have a changed_at at or after 2026-11-01T09:54:38Z and before 2026-11-01T16:23:51Z? Respond with only the number.",
+   "expected": "75",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_10",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "How many patches cleared at least one field? Respond with only the number.",
+   "expected": "90",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_11",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "How many patches have none of email, phone or address (they change nothing)? Respond with only the number.",
+   "expected": "21",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_12",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "What is the seq of the last patch that cleared the address? Respond with only the number.",
+   "expected": "5148",
+   "answer_type": "number",
+   "question_type": "null_vs_absent",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_13",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "How many patches cleared the phone (phone is null, not just missing)? Respond with only the number.",
+   "expected": "36",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_14",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "What new phone did PATCH 5013 set? Respond with only the value, exactly as written in the data.",
+   "expected": "+49 30 1163376",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_patch_feed_15",
+   "block": "d4",
+   "dataset": "d4_patch_feed_h",
+   "question": "How many distinct user_id values are there? Respond with only the number.",
+   "expected": "141",
+   "answer_type": "number",
+   "question_type": "distinct_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_1",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "How many accounts are still open (closed_at is null)? Respond with only the number.",
+   "expected": "14",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_2",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "When was ACC-0107 opened? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-04T19:12:41Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_3",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "How many history entries does ACC-0111 have? Respond with only the number.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_4",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "Who made the first approve action on ACC-0100? Respond with only the value, exactly as written in the data.",
+   "expected": "staff_14",
+   "answer_type": "string",
+   "question_type": "nested_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_5",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "What is the last action in the history of ACC-0104? Respond with only the value, exactly as written in the data.",
+   "expected": "reject",
+   "answer_type": "string",
+   "question_type": "nested_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_6",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "When did the last history entry of ACC-0115 happen? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-07T19:37:52Z",
+   "answer_type": "string",
+   "question_type": "nested_time_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_7",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "How many accounts have 10 or more history entries? Respond with only the number.",
+   "expected": "13",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_8",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "How many history entries, across all accounts, have a note that is not null? Respond with only the number.",
+   "expected": "54",
+   "answer_type": "number",
+   "question_type": "nested_null_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_9",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "Which account was closed last? Respond with only the value, exactly as written in the data.",
+   "expected": "ACC-0118",
+   "answer_type": "string",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_10",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "How many accounts have an opened_at at or after 2026-11-02T19:24:26Z and before 2026-11-07T03:20:38Z? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_11",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "How many reject actions does ACC-0100 have? Respond with only the number.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_12",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "Which staff member made the first history entry of ACC-0109? Respond with only the value, exactly as written in the data.",
+   "expected": "staff_10",
+   "answer_type": "string",
+   "question_type": "nested_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_13",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "How many open accounts (closed_at null) were opened before 2026-11-07T03:20:38Z? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_14",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "How many whole hours passed between opened_at and closed_at for ACC-0115? Respond with only the number.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_audit_trail_15",
+   "block": "d4",
+   "dataset": "d4_audit_trail_h",
+   "question": "How many accounts have at least one reject action in their history? Respond with only the number.",
+   "expected": "17",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_1",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "How many profiles have a company that is not null? Respond with only the number.",
+   "expected": "41",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_2",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "How many profiles have company set to null (the field is there, with a null value)? Respond with only the number.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_3",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "How many profiles have no company field at all? Respond with only the number.",
+   "expected": "97",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_4",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "What is the title of the profile with id 1031? Respond with only the value, exactly as written in the data.",
+   "expected": "title_21",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_5",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "What is the last_login of the profile with id 1055? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2024-12-28T08:00:00Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_6",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "How many profiles have a last_login at or after 2025-11-28T08:00:00Z? Respond with only the number.",
+   "expected": "26",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_7",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "What is the city of the profile with id 1072? Respond with only the value, exactly as written in the data.",
+   "expected": "city_28",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_8",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "How many profiles have a non-null company but no non-null title? Respond with only the number.",
+   "expected": "32",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_9",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "How many profiles have nickname set to null (the field is there, with a null value)? Respond with only the number.",
+   "expected": "21",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_10",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "What is the id of the profile with the most recent last_login? Respond with only the number.",
+   "expected": "1086",
+   "answer_type": "number",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_11",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "How many profiles have country country_31? Respond with only the number.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_12",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "What is the name of the profile whose website is website_37? Respond with only the value, exactly as written in the data.",
+   "expected": "Person 6",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_13",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "How many profiles have both a non-null nickname and a non-null bio? Respond with only the number.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_14",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "Besides id and name, how many fields does the profile with id 1088 have (count a field even if its value is null)? Respond with only the number.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "HD_profiles_15",
+   "block": "d4",
+   "dataset": "d4_profiles_h",
+   "question": "What is the birthday of the profile with id 1101? Respond with only the value, exactly as written in the data.",
+   "expected": "birthday_42",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "JDOGO",
+    "JDOGO_GATED",
+    "JDOGO_NULLWORD",
+    "ASK_AUTO"
+   ]
+  }
+ ]
+}
