@@ -14,3 +14,15 @@
 	path = sdk/java
 	url = https://github.com/jdogo-dev/jdogo-java.git
 	branch = main
+[submodule "sdk/go"]
+	path = sdk/go
+	url = https://github.com/jdogo-dev/jdogo-go.git
+	branch = main
+[submodule "sdk/dart"]
+	path = sdk/dart
+	url = https://github.com/jdogo-dev/jdogo-dart.git
+	branch = main
+[submodule "sdk/swift"]
+	path = sdk/swift
+	url = https://github.com/jdogo-dev/jdogo-swift.git
+	branch = main

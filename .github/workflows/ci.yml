@@ -60,6 +60,13 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 20
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.23'
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
+        with:
+          swift-version: '6.0'
       - name: Use the latest main of every repository (scheduled runs only)
         if: github.event_name == 'schedule'
         run: git submodule update --remote --recursive
@@ -67,7 +74,7 @@ jobs:
         if: github.event_name != 'schedule'
         run: |
           want="$(git -C spec rev-parse HEAD)"
-          for s in sdk/java sdk/python sdk/typescript; do
+          for s in sdk/java sdk/python sdk/typescript sdk/go sdk/dart sdk/swift; do
             got="$(git -C $s/spec rev-parse HEAD)"
             [ "$got" = "$want" ] || { echo "$s pins spec $got, this repository pins $want"; exit 1; }
           done
@@ -78,6 +85,7 @@ jobs:
           npm ci --prefix sdk/typescript
           npm run build --prefix sdk/typescript
           pip install -e sdk/python
+          (cd sdk/dart && dart pub get)
       - name: Script tests
         run: python -m unittest discover -s scripts/tests
       - name: Optimizer vectors match what the SDK measures
@@ -97,16 +105,16 @@ jobs:
           python spec/scripts/check_spec_refs.py --root . --spec spec/SPEC_2.2.md
           python spec/scripts/check_spec_refs.py --root . --spec spec/SPEC_2.3.md
       # Fixed seeds, so a failure reproduces locally with the same command.
-      - name: Fuzz the document codec (Java, Java bytes, Python, TypeScript)
-        run: python scripts/fuzz_codecs.py --count 1500 --seed 1
+      - name: Fuzz the document codec (Java, Java bytes, Python, TypeScript, Go, Dart, Swift)
+        run: python scripts/fuzz_codecs.py --count 1500 --seed 1 --sdks java,javab,py,ts,go,dart,swift
       - name: Fuzz the document codec with time columns on (spec 2.2)
-        run: python scripts/fuzz_codecs.py --count 800 --seed 2 --time-deltas
+        run: python scripts/fuzz_codecs.py --count 800 --seed 2 --time-deltas --sdks java,py,ts,go,dart,swift
       - name: Fuzz the stream writers and readers
         run: python scripts/fuzz_streams.py --count 800 --seed 1
       - name: Fuzz the typed format
         run: python scripts/fuzz_typed.py --count 800 --seed 1 --only typed
       - name: Fuzz malformed input
-        run: python scripts/fuzz_malformed.py --count 3000 --seed 1
+        run: python scripts/fuzz_malformed.py --count 3000 --seed 1 --sdks java,javab,py,ts,go,dart,swift
       - name: Fuzz context sync (snapshots, deltas, cross-language identity, tamper safety)
         run: python scripts/fuzz_context.py --count 500 --seed 1
       - name: Run standalone demo showcases (data-exchange, ai-context, context-sync)
