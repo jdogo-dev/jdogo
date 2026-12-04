@@ -20,8 +20,8 @@ def get_classpath():
     # Build classpath for test classes including FakeMcpServer
     cp_parts = [
         CLI_JAR,
-        os.path.join(REPO_ROOT, "sdk", "java", "jdogo-integrations", "jdogo-mcp", "target", "test-classes"),
-        os.path.join(REPO_ROOT, "sdk", "java", "jdogo-integrations", "jdogo-mcp", "target", "classes"),
+        os.path.join(REPO_ROOT, "sdk", "java", "jdogo-mcp", "target", "test-classes"),
+        os.path.join(REPO_ROOT, "sdk", "java", "jdogo-mcp", "target", "classes"),
     ]
     # Add dependency jars if needed
     for f in glob.glob(os.path.join(os.path.expanduser("~"), ".m2", "repository", "**", "*.jar"), recursive=True):
