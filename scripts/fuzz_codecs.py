@@ -13,6 +13,11 @@ SDKs (Java twice: its text API and its byte-stream API) and every encoding is de
 With --time-deltas the encoders write time columns (+t, +t3), so Java's byte-stream API, which has no such
 option, sits out the encode side; every SDK still decodes every encoding.
 
+--sdks picks the SDKs (default java,javab,py,ts). The Go, Dart and Swift SDKs join when named, for example
+--sdks java,py,ts,go,dart,swift: each is found in sdk/<lang>, else in a sibling checkout ../jdogo-<lang>, or
+where JDOGO_GO_DIR, JDOGO_DART_DIR or JDOGO_SWIFT_DIR points, and its fuzz bridge is built once per run
+(needs go, dart or swift on PATH; JDOGO_SWIFT_BRIDGE may name a prebuilt Swift bridge instead).
+
 Needs: built TypeScript SDK (sdk/typescript/dist), Java modules installed in ~/.m2 (mvn -o install),
 node and a JDK on PATH. Exit code 1 if any pair changed or failed to read a value.
 """
@@ -38,6 +43,13 @@ from jdogo.doc import format_timestamp  # noqa: E402
 FUZZ = os.path.join(ROOT, "scripts", "fuzz")
 # "javab" is Java through its byte-stream API (DocCodec.encode(value, OutputStream) / decode(InputStream)).
 SDKS = ("java", "javab", "py", "ts")
+# SDKs with a compiled fuzz bridge in their own repository: how to build it, and where the program lands.
+NATIVE = {
+    "go": (["go", "build", "-o", "{out}", "./internal/cmd/fuzzbridge"], "{out}"),
+    "dart": (["dart", "compile", "exe", "tool/fuzz_bridge.dart", "-o", "{out}"], "{out}"),
+    "swift": (["swift", "build", "-c", "release", "--product", "JDogoFuzzBridge"], ".build/release/JDogoFuzzBridge"),
+}
+ALL_SDKS = SDKS + tuple(NATIVE)
 
 # ------------------------------------------------------------------ generator
 
@@ -278,6 +290,33 @@ def java_classpath(work):
     return full_cp
 
 
+def sdk_dir(lang):
+    """Where the checkout of an SDK with a compiled bridge is: JDOGO_<LANG>_DIR, sdk/<lang>, or ../jdogo-<lang>."""
+    for d in (os.environ.get(f"JDOGO_{lang.upper()}_DIR"), os.path.join(ROOT, "sdk", lang),
+              os.path.join(os.path.dirname(ROOT), f"jdogo-{lang}")):
+        if d and os.path.isdir(d):
+            return d
+    sys.exit(f"no {lang} SDK: set JDOGO_{lang.upper()}_DIR, or check it out at sdk/{lang} or ../jdogo-{lang}")
+
+
+_bridges = {}
+
+
+def native_bridge(sdk, work):
+    """Builds the SDK's fuzz bridge once per run and returns the program's path."""
+    if sdk not in _bridges:
+        prebuilt = os.environ.get(f"JDOGO_{sdk.upper()}_BRIDGE")
+        if prebuilt:
+            _bridges[sdk] = prebuilt
+        else:
+            cmd, program = NATIVE[sdk]
+            out = os.path.join(work, f"{sdk}-bridge")
+            cwd = sdk_dir(sdk)
+            subprocess.run([c.format(out=out) for c in cmd], cwd=cwd, check=True)
+            _bridges[sdk] = os.path.join(cwd, program.format(out=out))
+    return _bridges[sdk]
+
+
 def run_bridge(sdk, mode, items, work, cp):
     src = os.path.join(work, f"{sdk}_{mode}_in.json")
     dst = os.path.join(work, f"{sdk}_{mode}_out.json")
@@ -288,6 +327,8 @@ def run_bridge(sdk, mode, items, work, cp):
         subprocess.run(["java", "-Xss64m", "-cp", cp, "FuzzBridge", jmode, src, dst], check=True)
     elif sdk == "ts":
         subprocess.run(["node", os.path.join(FUZZ, "fuzz_bridge.js"), mode, src, dst], check=True)
+    elif sdk in NATIVE:
+        subprocess.run([native_bridge(sdk, work), mode, src, dst], check=True)
     else:
         import time
         out = []
@@ -331,6 +372,26 @@ def is_byte_identical_candidate(v):
     return False
 
 
+def parse_sdks(ap, text):
+    sdks = tuple(s.strip() for s in text.split(",") if s.strip())
+    unknown = [s for s in sdks if s not in ALL_SDKS]
+    if unknown or not sdks:
+        ap.error(f"unknown SDK {', '.join(unknown)}: choose from {','.join(ALL_SDKS)}")
+    return sdks
+
+
+def has_whole_float(v):
+    """A float with no fraction (5.0) somewhere in v. JavaScript reads it as the integer 5, so TypeScript cannot
+    tell it from an equal integer next to it and may write a ditto mark where the others write the number."""
+    if isinstance(v, float):
+        return v == v and abs(v) != float("inf") and v == int(v)
+    if isinstance(v, list):
+        return any(has_whole_float(x) for x in v)
+    if isinstance(v, dict):
+        return any(has_whole_float(x) for x in v.values())
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--count", type=int, default=1000)
@@ -338,8 +399,10 @@ def main():
     ap.add_argument("--keep", help="Directory to keep the batch files and findings in")
     ap.add_argument("--show", type=int, default=3, help="Examples to print per encoder/decoder pair")
     ap.add_argument("--time-deltas", action="store_true", help="Encode with spec 2.2 time columns turned on")
+    ap.add_argument("--sdks", default=",".join(SDKS), help=f"SDKs to compare, from {','.join(ALL_SDKS)}")
     args = ap.parse_args()
-    encoders = ("java", "py", "ts") if args.time_deltas else SDKS
+    sdks = parse_sdks(ap, args.sdks)
+    encoders = tuple(s for s in sdks if s != "javab") if args.time_deltas else sdks
     enc_mode = "timeencode" if args.time_deltas else "encode"
 
     r = random.Random(args.seed)
@@ -347,7 +410,7 @@ def main():
     texts = [json.dumps(v, ensure_ascii=False) for v in values]
     work = args.keep or tempfile.mkdtemp(prefix="jdogo-fuzz-")
     os.makedirs(work, exist_ok=True)
-    cp = java_classpath(work)
+    cp = java_classpath(work) if {"java", "javab"} & set(sdks) else None
 
     enc = {sdk: run_bridge(sdk, enc_mode, texts, work, cp) for sdk in encoders}
     findings = {}
@@ -357,12 +420,14 @@ def main():
     for i, v in enumerate(values):
         if not is_byte_identical_candidate(v):
             continue
-        valid_encs = {sdk: enc[sdk][i]["text"] for sdk in encoders if enc[sdk][i].get("ok")}
-        if len(valid_encs) == len(encoders):
-            ref = valid_encs["java"]
-            for sdk in encoders[1:]:
+        compared = [sdk for sdk in encoders if not (sdk == "ts" and has_whole_float(v))]
+        valid_encs = {sdk: enc[sdk][i]["text"] for sdk in compared if enc[sdk][i].get("ok")}
+        if len(valid_encs) == len(compared):
+            ref_sdk = "java" if "java" in compared else compared[0]
+            ref = valid_encs[ref_sdk]
+            for sdk in compared:
                 if valid_encs[sdk] != ref:
-                    byte_diffs.append((i, f"encoder byte diff: {sdk} wrote {valid_encs[sdk][:80]!r} != java {ref[:80]!r}", ref))
+                    byte_diffs.append((i, f"encoder byte diff: {sdk} wrote {valid_encs[sdk][:80]!r} != {ref_sdk} {ref[:80]!r}", ref))
                     break
     if byte_diffs:
         findings[("encoders", "bytes")] = byte_diffs
@@ -387,7 +452,7 @@ def main():
 
     for e in encoders:
         items = [x["text"] if x["ok"] else None for x in enc[e]]
-        for d in SDKS:
+        for d in sdks:
             dec = run_bridge(d, "decode", items, work, cp)
             bad = []
             for i, (v, x, y) in enumerate(zip(values, enc[e], dec)):
@@ -407,7 +472,7 @@ def main():
     # the same value in every SDK, as compact JSON does.
     for label, fmt in (("indented", {"indent": 2}), ("spaced", {"separators": (", ", ": ")})):
         items = [json.dumps(v, ensure_ascii=False, **fmt) for v in values]
-        for d in SDKS:
+        for d in sdks:
             dec = run_bridge(d, "decode", items, work, cp)
             bad = []
             for i, (v, y) in enumerate(zip(values, dec)):

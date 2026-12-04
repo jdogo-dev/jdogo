@@ -1,0 +1,73 @@
+{
+ "json_bytes": 928025,
+ "compact_bytes": 325910,
+ "runs": 3,
+ "results": {
+  "java": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 105579746.0,
+    "decode": 30975790.0,
+    "readable": 34687009.0,
+    "json_encode": 10452487.090909092,
+    "json_decode": 11415064.266666668
+   }
+  },
+  "py": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 524843048.07148874,
+    "decode": 337397120.89300156,
+    "readable": 308498851.954937,
+    "json_encode": 22264967.23596938,
+    "json_decode": 18530652.921816166
+   }
+  },
+  "ts": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 70000489.5,
+    "decode": 30093049.285714287,
+    "readable": 70408643,
+    "json_encode": 8704391.217391305,
+    "json_decode": 10801981.611111112
+   }
+  },
+  "go": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 51811905.5,
+    "decode": 16445007.083333334,
+    "readable": 43030161.5,
+    "json_encode": 23647504.625,
+    "json_decode": 20376987.375
+   }
+  },
+  "dart": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 69553666.66666667,
+    "decode": 36732833.333333336,
+    "readable": 77467000.0,
+    "json_encode": 20995600.0,
+    "json_decode": 9773047.61904762
+   }
+  },
+  "swift": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 144998811,
+    "decode": 46492755.333333336,
+    "readable": 118782429,
+    "json_encode": 150094467,
+    "json_decode": 58032899.666666664
+   }
+  }
+ }
+}
