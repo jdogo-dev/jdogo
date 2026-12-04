@@ -1,0 +1,3996 @@
+{
+ "meta": {
+  "built": "2026-12-03T16:58:10+00:00",
+  "jdogo_python": "2.3.0",
+  "toon": "@toon-format/toon (TOON_MODULE)",
+  "counts": {
+   "reading": 74,
+   "e1": 50,
+   "d4": 90,
+   "ctx": 36,
+   "gen": 20
+  },
+  "calls_per_model": 1009
+ },
+ "cases": [
+  {
+   "id": "R_l3_pt_30",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "Find the transaction where tx_id is TX_796583. What is its amount? Respond with only the number.",
+   "expected": "977.81",
+   "answer_type": "number",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_pt_40",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "Find the transaction where tx_id is TX_422405. What is its amount? Respond with only the number.",
+   "expected": "300.01",
+   "answer_type": "number",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_pt_29",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "Find the transaction where tx_id is TX_363114. What is its amount? Respond with only the number.",
+   "expected": "1346.04",
+   "answer_type": "number",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_pt_19",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "Find the transaction where tx_id is TX_263582. What is its amount? Respond with only the number.",
+   "expected": "1337.61",
+   "answer_type": "number",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_rev_46",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "Find the transaction with amount 1805.61. What is its tx_id? Respond with only the tx_id.",
+   "expected": "TX_945101",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_rev_2",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "Find the transaction with amount 152.6. What is its tx_id? Respond with only the tx_id.",
+   "expected": "TX_712403",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_rev_4",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "Find the transaction with amount 4209.06. What is its tx_id? Respond with only the tx_id.",
+   "expected": "TX_321946",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_rev_10",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "Find the transaction with amount 3226.62. What is its tx_id? Respond with only the tx_id.",
+   "expected": "TX_245297",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_cnt_pending",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "How many transactions have status PENDING? Respond with only the count.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_cnt_flagged",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "How many transactions have status FLAGGED? Respond with only the count.",
+   "expected": "13",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_cnt_failed",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "How many transactions have status FAILED? Respond with only the count.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_cnt_reversed",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "How many transactions have status REVERSED? Respond with only the count.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_two_5_settled",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "How many transactions are from account ACC_5 with status SETTLED? Respond with only the count.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_two_10_settled",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "How many transactions are from account ACC_10 with status SETTLED? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_two_0_settled",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "How many transactions are from account ACC_0 with status SETTLED? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_l3_two_2_settled",
+   "block": "reading",
+   "dataset": "reading_ledger3",
+   "question": "How many transactions are from account ACC_2 with status SETTLED? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_pt_15",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "Find the user with email nora.62@corp.example. What is their department? Respond with only the department name.",
+   "expected": "Engineering",
+   "answer_type": "string",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_pt_58",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "Find the user with email pia.15@corp.example. What is their department? Respond with only the department name.",
+   "expected": "Engineering",
+   "answer_type": "string",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_pt_5",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "Find the user with email lea.19@corp.example. What is their department? Respond with only the department name.",
+   "expected": "Support",
+   "answer_type": "string",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_pt_11",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "Find the user with email nora.37@corp.example. What is their department? Respond with only the department name.",
+   "expected": "Engineering",
+   "answer_type": "string",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_rev_39",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "Find the user whose username is gita_15. What is their id? Respond with only the numeric id.",
+   "expected": "1281",
+   "answer_type": "number",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_rev_59",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "Find the user whose username is kemal_16. What is their id? Respond with only the numeric id.",
+   "expected": "1423",
+   "answer_type": "number",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_rev_24",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "Find the user whose username is bo_29. What is their id? Respond with only the numeric id.",
+   "expected": "1176",
+   "answer_type": "number",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_rev_7",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "Find the user whose username is omar_96. What is their id? Respond with only the numeric id.",
+   "expected": "1059",
+   "answer_type": "number",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_cnt_legal",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "How many users are in the Legal department? Respond with only the count.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_cnt_finance",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "How many users are in the Finance department? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_cnt_support",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "How many users are in the Support department? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_cnt_sales",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "How many users are in the Sales department? Respond with only the count.",
+   "expected": "16",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_two_sales_manager",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "How many users are in department Sales with role Manager? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_inact_support_manager",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "How many inactive users (active is false) are in department Support with role Manager? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_two_support_manager",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "How many users are in department Support with role Manager? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_u3_two_engineering_analyst",
+   "block": "reading",
+   "dataset": "reading_users3",
+   "question": "How many users are in department Engineering with role Analyst? Respond with only the count.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_pt_0",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "Find the item with sku SKU-9645. What is its quantity? Respond with only the number.",
+   "expected": "180",
+   "answer_type": "number",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_pt_42",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "Find the item with sku SKU-7444. What is its quantity? Respond with only the number.",
+   "expected": "340",
+   "answer_type": "number",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_pt_44",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "Find the item with sku SKU-3040. What is its quantity? Respond with only the number.",
+   "expected": "267",
+   "answer_type": "number",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_pt_45",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "Find the item with sku SKU-6610. What is its quantity? Respond with only the number.",
+   "expected": "112",
+   "answer_type": "number",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_rev_25",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "Find the item with unit_cost 203.59. What is its sku? Respond with only the sku.",
+   "expected": "SKU-6389",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_rev_38",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "Find the item with unit_cost 114.42. What is its sku? Respond with only the sku.",
+   "expected": "SKU-9968",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_rev_14",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "Find the item with unit_cost 254.88. What is its sku? Respond with only the sku.",
+   "expected": "SKU-9865",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_rev_30",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "Find the item with unit_cost 139.48. What is its sku? Respond with only the sku.",
+   "expected": "SKU-4567",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_cnt_audio",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "How many items are in category Audio? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_cnt_displays",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "How many items are in category Displays? Respond with only the count.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_cnt_storage",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "How many items are in category Storage? Respond with only the count.",
+   "expected": "14",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_cnt_cables",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "How many items are in category Cables? Respond with only the count.",
+   "expected": "19",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_two_hardware_lt50",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "How many items in category Hardware have quantity below 50? Respond with only the count.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_reo_cables_lt50",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "How many items in category Cables are marked for reorder and have quantity below 50? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_two_hardware_lt100",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "How many items in category Hardware have quantity below 100? Respond with only the count.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_i3_reo_hardware_lt200",
+   "block": "reading",
+   "dataset": "reading_inventory3",
+   "question": "How many items in category Hardware are marked for reorder and have quantity below 200? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_pt_4",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Find the order where order_id is ORD-5004. In which city is its customer's address? Respond with only the city name.",
+   "expected": "London",
+   "answer_type": "string",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_pt_17",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Find the order where order_id is ORD-5017. In which city is its customer's address? Respond with only the city name.",
+   "expected": "Madrid",
+   "answer_type": "string",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_pt_29",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Find the order where order_id is ORD-5029. In which city is its customer's address? Respond with only the city name.",
+   "expected": "Tokyo",
+   "answer_type": "string",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_pt_41",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Find the order where order_id is ORD-5041. In which city is its customer's address? Respond with only the city name.",
+   "expected": "Paris",
+   "answer_type": "string",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_pt_58",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Find the order where order_id is ORD-5058. In which city is its customer's address? Respond with only the city name.",
+   "expected": "Paris",
+   "answer_type": "string",
+   "question_type": "point_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_rev_4",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Which order belongs to the customer named Customer X92? Respond with only the order_id.",
+   "expected": "ORD-5004",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_rev_11",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Which order belongs to the customer named Customer U35? Respond with only the order_id.",
+   "expected": "ORD-5011",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_rev_18",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Which order belongs to the customer named Customer K83? Respond with only the order_id.",
+   "expected": "ORD-5018",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_rev_25",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Which order belongs to the customer named Customer K78? Respond with only the order_id.",
+   "expected": "ORD-5025",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_rev_32",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "Which order belongs to the customer named Customer S92? Respond with only the order_id.",
+   "expected": "ORD-5032",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_cnt_shipped",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders have status SHIPPED? Respond with only the count.",
+   "expected": "17",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_cnt_delivered",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders have status DELIVERED? Respond with only the count.",
+   "expected": "16",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_cnt_pending",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders have status PENDING? Respond with only the count.",
+   "expected": "14",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_cnt_cancelled",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders have status CANCELLED? Respond with only the count.",
+   "expected": "13",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_cnt_3plus_items",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders have 3 or more line items? Respond with only the count.",
+   "expected": "29",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_sum_sku1005",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "What is the total qty of line items with sku SKU-1005 across all orders? Respond with only the numeric sum.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "sum_or_avg",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_sum_sku1012",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "What is the total qty of line items with sku SKU-1012 across all orders? Respond with only the numeric sum.",
+   "expected": "14",
+   "answer_type": "number",
+   "question_type": "sum_or_avg",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_sum_sku1020",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "What is the total qty of line items with sku SKU-1020 across all orders? Respond with only the numeric sum.",
+   "expected": "10",
+   "answer_type": "number",
+   "question_type": "sum_or_avg",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_sum_sku1033",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "What is the total qty of line items with sku SKU-1033 across all orders? Respond with only the numeric sum.",
+   "expected": "13",
+   "answer_type": "number",
+   "question_type": "sum_or_avg",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_two_delivered_berlin",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders with status DELIVERED have a customer address in Berlin? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_two_shipped_tokyo",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders with status SHIPPED have a customer address in Tokyo? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_two_pending_paris",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders with status PENDING have a customer address in Paris? Respond with only the count.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_two_cancelled_london",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders with status CANCELLED have a customer address in London? Respond with only the count.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_null_name",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders have no customer name (missing or null)? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_handling",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_null_zip",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders have no zip code (missing or null)? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_handling",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "R_nest_null_status",
+   "block": "reading",
+   "dataset": "reading_nested_orders",
+   "question": "How many orders have no status (missing or null)? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_handling",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "E_l3_cnt_pending",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions have status PENDING? Respond with only the count.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_l3_cnt_flagged",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions have status FLAGGED? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_l3_cnt_failed",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions have status FAILED? Respond with only the count.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_l3_cnt_reversed",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions have status REVERSED? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_l3_two_8_settled",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions are from account ACC_8 with status SETTLED? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_l3_two_11_settled",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions are from account ACC_11 with status SETTLED? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_l3_two_3_settled",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions are from account ACC_3 with status SETTLED? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_l3_two_4_settled",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions are from account ACC_4 with status SETTLED? Respond with only the count.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_u3_cnt_legal",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in the Legal department? Respond with only the count.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_u3_cnt_finance",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in the Finance department? Respond with only the count.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_u3_cnt_support",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in the Support department? Respond with only the count.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_u3_cnt_sales",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in the Sales department? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_u3_inact_support_manager",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many inactive users (active is false) are in department Support with role Manager? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_u3_two_engineering_engineer",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in department Engineering with role Engineer? Respond with only the count.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_u3_two_engineering_analyst",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in department Engineering with role Analyst? Respond with only the count.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_u3_inact_engineering_manager",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many inactive users (active is false) are in department Engineering with role Manager? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_i3_cnt_audio",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items are in category Audio? Respond with only the count.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_i3_cnt_displays",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items are in category Displays? Respond with only the count.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_i3_cnt_storage",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items are in category Storage? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_i3_cnt_cables",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items are in category Cables? Respond with only the count.",
+   "expected": "18",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_i3_reo_hardware_lt100",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items in category Hardware are marked for reorder and have quantity below 100? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_i3_two_displays_lt100",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items in category Displays have quantity below 100? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_i3_two_displays_lt200",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items in category Displays have quantity below 200? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_i3_two_hardware_lt100",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items in category Hardware have quantity below 100? Respond with only the count.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_cnt_shipped",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have status SHIPPED? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_cnt_delivered",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have status DELIVERED? Respond with only the count.",
+   "expected": "22",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_cnt_pending",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have status PENDING? Respond with only the count.",
+   "expected": "10",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_cnt_cancelled",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have status CANCELLED? Respond with only the count.",
+   "expected": "16",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_cnt_3plus_items",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have 3 or more line items? Respond with only the count.",
+   "expected": "34",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_sum_sku1005",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "What is the total qty of line items with sku SKU-1005 across all orders? Respond with only the numeric sum.",
+   "expected": "15",
+   "answer_type": "number",
+   "question_type": "sum_or_avg",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_sum_sku1012",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "What is the total qty of line items with sku SKU-1012 across all orders? Respond with only the numeric sum.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "sum_or_avg",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_sum_sku1020",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "What is the total qty of line items with sku SKU-1020 across all orders? Respond with only the numeric sum.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "sum_or_avg",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_sum_sku1033",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "What is the total qty of line items with sku SKU-1033 across all orders? Respond with only the numeric sum.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "sum_or_avg",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_two_delivered_berlin",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders with status DELIVERED have a customer address in Berlin? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_two_shipped_tokyo",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders with status SHIPPED have a customer address in Tokyo? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_two_pending_paris",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders with status PENDING have a customer address in Paris? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_two_cancelled_london",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders with status CANCELLED have a customer address in London? Respond with only the count.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_null_name",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have no customer name (missing or null)? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_handling",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_null_zip",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have no zip code (missing or null)? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_handling",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_nest_null_status",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have no status (missing or null)? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_handling",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_500_l_cnt_rev",
+   "block": "e1",
+   "dataset": "e1_ledger_d166b72a",
+   "question": "How many transactions have status REVERSED? Respond with only the count.",
+   "expected": "35",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_500_u_cnt_legal",
+   "block": "e1",
+   "dataset": "e1_users_9c34b480",
+   "question": "How many users are in department Legal? Respond with only the count.",
+   "expected": "30",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_500_u_two_findir",
+   "block": "e1",
+   "dataset": "e1_users_9c34b480",
+   "question": "How many users in department Finance have role Director? Respond with only the count.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_500_i_two_audioreo",
+   "block": "e1",
+   "dataset": "e1_inventory_0e4320a1",
+   "question": "How many items in category Audio are marked for reorder? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_500_i_max_cost",
+   "block": "e1",
+   "dataset": "e1_inventory_0e4320a1",
+   "question": "What is the highest unit_cost among items in category Audio? Respond with only the number.",
+   "expected": "286.63",
+   "answer_type": "number",
+   "question_type": "max",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_2000_l_cnt_rev",
+   "block": "e1",
+   "dataset": "e1_ledger_44740cee",
+   "question": "How many transactions have status REVERSED? Respond with only the count.",
+   "expected": "114",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_2000_u_cnt_legal",
+   "block": "e1",
+   "dataset": "e1_users_3efa7fc7",
+   "question": "How many users are in department Legal? Respond with only the count.",
+   "expected": "94",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_2000_u_two_findir",
+   "block": "e1",
+   "dataset": "e1_users_3efa7fc7",
+   "question": "How many users in department Finance have role Director? Respond with only the count.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_2000_i_two_audioreo",
+   "block": "e1",
+   "dataset": "e1_inventory_81e463f6",
+   "question": "How many items in category Audio are marked for reorder? Respond with only the count.",
+   "expected": "30",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "E_scale_2000_i_max_cost",
+   "block": "e1",
+   "dataset": "e1_inventory_81e463f6",
+   "question": "What is the highest unit_cost among items in category Audio? Respond with only the number.",
+   "expected": "300.8",
+   "answer_type": "number",
+   "question_type": "max",
+   "arms": [
+    "ASK_SCHEMA",
+    "ASK_ROWS",
+    "JDOGO",
+    "TOON"
+   ]
+  },
+  {
+   "id": "D_event_log_1",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "How many events have a null error? Respond with only the number.",
+   "expected": "193",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_event_log_2",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "How many events have the error E_TIMEOUT? Respond with only the number.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_event_log_3",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "How many events have a ts at or after 2026-11-01T08:01:00.000Z and before 2026-11-01T08:04:00.000Z? Respond with only the number.",
+   "expected": "87",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_event_log_4",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "Which user had the event at 2026-11-01T08:02:28.925Z? Respond with only the value, exactly as written in the data.",
+   "expected": "u_014",
+   "answer_type": "string",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_event_log_5",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "What was the event type at 2026-11-01T08:05:05.527Z? Respond with only the value, exactly as written in the data.",
+   "expected": "search",
+   "answer_type": "string",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_event_log_6",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "What is the ts of the first event with the error E_AUTH? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:03:24.482Z",
+   "answer_type": "string",
+   "question_type": "time_reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_event_log_7",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "What is the ts of the last event in the data? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:06:46.680Z",
+   "answer_type": "string",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_event_log_8",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "How many checkout events have a non-null error? Respond with only the number.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_event_log_9",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "What is the latency_ms of the event at 2026-11-01T08:01:06.781Z? Respond with only the number.",
+   "expected": "864",
+   "answer_type": "number",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_event_log_10",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "How many events belong to the user u_055? Respond with only the number.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_event_log_11",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "How many login events have a ts at or after 2026-11-01T08:01:00.000Z and before 2026-11-01T08:04:00.000Z? Respond with only the number.",
+   "expected": "15",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_event_log_12",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "What is the largest latency_ms? Respond with only the number.",
+   "expected": "896",
+   "answer_type": "number",
+   "question_type": "max",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_event_log_13",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "How many whole seconds passed between the first and the last event (ignore milliseconds)? Respond with only the number.",
+   "expected": "404",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_event_log_14",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "Which error code occurs most often? Respond with only the value, exactly as written in the data.",
+   "expected": "E_RATE",
+   "answer_type": "string",
+   "question_type": "aggregate_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_event_log_15",
+   "block": "d4",
+   "dataset": "d4_event_log",
+   "question": "How many events have a non-null error? Respond with only the number.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_orders_1",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "How many orders are unpaid (paid_at is null)? Respond with only the number.",
+   "expected": "30",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_orders_2",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "How many orders have a shipped_at? Respond with only the number.",
+   "expected": "85",
+   "answer_type": "number",
+   "question_type": "absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_orders_3",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "How many orders are paid but have no shipped_at? Respond with only the number.",
+   "expected": "35",
+   "answer_type": "number",
+   "question_type": "null_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_orders_4",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "How many orders have a coupon that is not null? Respond with only the number.",
+   "expected": "30",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_orders_5",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "Which coupon is used most often? Respond with only the value, exactly as written in the data.",
+   "expected": "BF25",
+   "answer_type": "string",
+   "question_type": "aggregate_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_orders_6",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "What is the created_at of ORD-10042? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T13:42:20Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_orders_7",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "What is the paid_at of ORD-10060? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T16:10:17Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_orders_8",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "Which customer placed ORD-10099? Respond with only the value, exactly as written in the data.",
+   "expected": "C0299",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_orders_9",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "What is the total of ORD-10017? Respond with only the number.",
+   "expected": "637.06",
+   "answer_type": "number",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_orders_10",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "How many orders have a created_at at or after 2026-11-01T12:10:40Z and before 2026-11-01T20:08:36Z? Respond with only the number.",
+   "expected": "60",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_orders_11",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "What is the sum of total over the unpaid orders (paid_at is null)? Round to 2 decimals. Respond with only the number.",
+   "expected": "12942.48",
+   "answer_type": "number",
+   "question_type": "sum",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_orders_12",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "How many orders have a total above 500 and paid_at null? Respond with only the number.",
+   "expected": "13",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_orders_13",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "What is the latest shipped_at in the data? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-05T00:43:29Z",
+   "answer_type": "string",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_orders_14",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "How many whole hours passed between created_at and shipped_at for ORD-10110? Respond with only the number.",
+   "expected": "29",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_orders_15",
+   "block": "d4",
+   "dataset": "d4_orders",
+   "question": "How many distinct customers are there? Respond with only the number.",
+   "expected": "125",
+   "answer_type": "number",
+   "question_type": "distinct_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_1",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "How many readings have a null temp_c? Respond with only the number.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_2",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "How many readings have a null humidity? Respond with only the number.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_3",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "At what time is the first reading with a null temp_c? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:09:40Z",
+   "answer_type": "string",
+   "question_type": "time_reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_sensor_4",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "What is temp_c at 2026-11-01T08:08:20Z? Respond with only the number.",
+   "expected": "20.1",
+   "answer_type": "number",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_sensor_5",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "What is the humidity at 2026-11-01T08:30:00Z? Respond with only the number.",
+   "expected": "41",
+   "answer_type": "number",
+   "question_type": "time_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_sensor_6",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "How many readings have an at time at or after 2026-11-01T08:10:00Z and before 2026-11-01T08:25:00Z? Respond with only the number.",
+   "expected": "90",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_7",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "What is the highest temp_c? Respond with only the number.",
+   "expected": "22.9",
+   "answer_type": "number",
+   "question_type": "max",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_8",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "What is the lowest temp_c? Respond with only the number.",
+   "expected": "19.9",
+   "answer_type": "number",
+   "question_type": "min",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_9",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "What is the average humidity over the non-null readings, rounded to 2 decimals? Respond with only the number.",
+   "expected": "46.43",
+   "answer_type": "number",
+   "question_type": "avg",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_10",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "At what time does temp_c first reach its highest value? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:27:10Z",
+   "answer_type": "string",
+   "question_type": "time_reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_sensor_11",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "How many readings have temp_c above 20.6? Respond with only the number.",
+   "expected": "114",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_12",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "How many readings have both temp_c and humidity null? Respond with only the number.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_13",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "What is the at time of the last reading? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T08:39:50Z",
+   "answer_type": "string",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_sensor_14",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "How many readings have humidity of 50 or more and an at time at or after 2026-11-01T08:10:00Z and before 2026-11-01T08:25:00Z? Respond with only the number.",
+   "expected": "30",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_sensor_15",
+   "block": "d4",
+   "dataset": "d4_sensor",
+   "question": "What is the sensor name? Respond with only the value, exactly as written in the data.",
+   "expected": "hall-3",
+   "answer_type": "string",
+   "question_type": "constant",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_1",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "PATCH 5020 cleared exactly one field (set it to null). Which field? Respond with only the value, exactly as written in the data.",
+   "expected": "address",
+   "answer_type": "string",
+   "question_type": "null_vs_absent",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_2",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "PATCH 5061 set exactly one field to a new value. Which field? Respond with only the value, exactly as written in the data.",
+   "expected": "phone",
+   "answer_type": "string",
+   "question_type": "null_vs_absent",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_3",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "How many patches cleared the email (email is null, not just missing)? Respond with only the number.",
+   "expected": "38",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_patch_feed_4",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "How many patches set the email to a new value (email present and not null)? Respond with only the number.",
+   "expected": "17",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_patch_feed_5",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "How many patches left the phone unchanged (no phone field at all)? Respond with only the number.",
+   "expected": "83",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_6",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "What new email did PATCH 5085 set? Respond with only the value, exactly as written in the data.",
+   "expected": "user428@example.com",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_7",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "Which user_id does PATCH 5045 belong to? Respond with only the value, exactly as written in the data.",
+   "expected": "U00210",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_8",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "What is the changed_at of PATCH 5123? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-01T18:18:04Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_9",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "How many patches have a changed_at at or after 2026-11-01T10:03:25Z and before 2026-11-01T16:25:35Z? Respond with only the number.",
+   "expected": "75",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_patch_feed_10",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "How many patches cleared at least one field? Respond with only the number.",
+   "expected": "85",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_11",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "How many patches have none of email, phone or address (they change nothing)? Respond with only the number.",
+   "expected": "28",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_12",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "What is the seq of the last patch that cleared the address? Respond with only the number.",
+   "expected": "5144",
+   "answer_type": "number",
+   "question_type": "null_vs_absent",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_13",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "How many patches cleared the phone (phone is null, not just missing)? Respond with only the number.",
+   "expected": "36",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_patch_feed_14",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "What new phone did PATCH 5010 set? Respond with only the value, exactly as written in the data.",
+   "expected": "+49 30 8642946",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_patch_feed_15",
+   "block": "d4",
+   "dataset": "d4_patch_feed",
+   "question": "How many distinct user_id values are there? Respond with only the number.",
+   "expected": "143",
+   "answer_type": "number",
+   "question_type": "distinct_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_audit_trail_1",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "How many accounts are still open (closed_at is null)? Respond with only the number.",
+   "expected": "15",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_audit_trail_2",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "When was ACC-0107 opened? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-04T13:45:13Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_3",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "How many history entries does ACC-0111 have? Respond with only the number.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_4",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "Who made the first approve action on ACC-0101? Respond with only the value, exactly as written in the data.",
+   "expected": "staff_17",
+   "answer_type": "string",
+   "question_type": "nested_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_5",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "What is the last action in the history of ACC-0104? Respond with only the value, exactly as written in the data.",
+   "expected": "create",
+   "answer_type": "string",
+   "question_type": "nested_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_6",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "When did the last history entry of ACC-0115 happen? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2026-11-07T22:25:50Z",
+   "answer_type": "string",
+   "question_type": "nested_time_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_7",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "How many accounts have 10 or more history entries? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_audit_trail_8",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "How many history entries, across all accounts, have a note that is not null? Respond with only the number.",
+   "expected": "53",
+   "answer_type": "number",
+   "question_type": "nested_null_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_9",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "Which account was closed last? Respond with only the value, exactly as written in the data.",
+   "expected": "ACC-0118",
+   "answer_type": "string",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_10",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "How many accounts have an opened_at at or after 2026-11-02T10:36:57Z and before 2026-11-07T06:13:22Z? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_audit_trail_11",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "How many reject actions does ACC-0113 have? Respond with only the number.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_12",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "Which staff member made the first history entry of ACC-0109? Respond with only the value, exactly as written in the data.",
+   "expected": "staff_02",
+   "answer_type": "string",
+   "question_type": "nested_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_13",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "How many open accounts (closed_at null) were opened before 2026-11-07T06:13:22Z? Respond with only the number.",
+   "expected": "10",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_audit_trail_14",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "How many whole hours passed between opened_at and closed_at for ACC-0108? Respond with only the number.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_audit_trail_15",
+   "block": "d4",
+   "dataset": "d4_audit_trail",
+   "question": "How many accounts have at least one reject action in their history? Respond with only the number.",
+   "expected": "17",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_profiles_1",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "How many profiles have a company that is not null? Respond with only the number.",
+   "expected": "36",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_profiles_2",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "How many profiles have company set to null (the field is there, with a null value)? Respond with only the number.",
+   "expected": "17",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_profiles_3",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "How many profiles have no company field at all? Respond with only the number.",
+   "expected": "97",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_profiles_4",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "What is the title of the profile with id 1031? Respond with only the value, exactly as written in the data.",
+   "expected": "title_48",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_profiles_5",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "What is the last_login of the profile with id 1052? Respond with only the timestamp, exactly as written in the data (for example 2026-11-01T08:05:51Z).",
+   "expected": "2024-05-20T08:00:00Z",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_profiles_6",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "How many profiles have a last_login at or after 2025-07-21T08:00:00Z? Respond with only the number.",
+   "expected": "23",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_profiles_7",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "What is the city of the profile with id 1079? Respond with only the value, exactly as written in the data.",
+   "expected": "city_24",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_profiles_8",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "How many profiles have a non-null company but no non-null title? Respond with only the number.",
+   "expected": "23",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_profiles_9",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "How many profiles have nickname set to null (the field is there, with a null value)? Respond with only the number.",
+   "expected": "19",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_profiles_10",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "What is the id of the profile with the most recent last_login? Respond with only the number.",
+   "expected": "1033",
+   "answer_type": "number",
+   "question_type": "time_extreme",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_profiles_11",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "How many profiles have country country_32? Respond with only the number.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_profiles_12",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "What is the name of the profile whose website is website_39? Respond with only the value, exactly as written in the data.",
+   "expected": "Person 5",
+   "answer_type": "string",
+   "question_type": "reverse_lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_profiles_13",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "How many profiles have both a non-null nickname and a non-null bio? Respond with only the number.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO",
+    "ASK_SCHEMA"
+   ]
+  },
+  {
+   "id": "D_profiles_14",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "Besides id and name, how many fields does the profile with id 1088 have (count a field even if its value is null)? Respond with only the number.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "D_profiles_15",
+   "block": "d4",
+   "dataset": "d4_profiles",
+   "question": "What is the birthday of the profile with id 1101? Respond with only the value, exactly as written in the data.",
+   "expected": "birthday_8",
+   "answer_type": "string",
+   "question_type": "lookup",
+   "arms": [
+    "JSON",
+    "TOON",
+    "JDOGO",
+    "ASK_AUTO"
+   ]
+  },
+  {
+   "id": "X_0_0",
+   "block": "ctx",
+   "dataset": "ctx_case_0",
+   "question": "What is the ticket status after all updates? Respond with only the value.",
+   "expected": "resolved",
+   "answer_type": "string",
+   "question_type": "context_status",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_0_1",
+   "block": "ctx",
+   "dataset": "ctx_case_0",
+   "question": "Who is the ticket assignee after all updates? Respond with only the value.",
+   "expected": "raj",
+   "answer_type": "string",
+   "question_type": "context_assignee",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_0_2",
+   "block": "ctx",
+   "dataset": "ctx_case_0",
+   "question": "What is the ticket priority after all updates? Respond with only the value.",
+   "expected": "p1",
+   "answer_type": "string",
+   "question_type": "context_priority",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_0_3",
+   "block": "ctx",
+   "dataset": "ctx_case_0",
+   "question": "Who owns the account after all updates? Respond with only the value.",
+   "expected": "ana",
+   "answer_type": "string",
+   "question_type": "context_owner",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_0_4",
+   "block": "ctx",
+   "dataset": "ctx_case_0",
+   "question": "What is sla_hours after all updates? Respond with only the value.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "context_sla_hours",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_0_5",
+   "block": "ctx",
+   "dataset": "ctx_case_0",
+   "question": "What is the eta after all updates? If it is null, answer with the single word null. Respond with only the value.",
+   "expected": "null",
+   "answer_type": "string",
+   "question_type": "context_eta",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_0_6",
+   "block": "ctx",
+   "dataset": "ctx_case_0",
+   "question": "What are the notes after all updates? If the field was removed, answer with the single word missing. Respond with only the value.",
+   "expected": "missing",
+   "answer_type": "string",
+   "question_type": "context_notes",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_0_7",
+   "block": "ctx",
+   "dataset": "ctx_case_0",
+   "question": "Is the case escalated after all updates? Answer true or false. Respond with only the value.",
+   "expected": "true",
+   "answer_type": "string",
+   "question_type": "context_escalated",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_0_8",
+   "block": "ctx",
+   "dataset": "ctx_case_0",
+   "question": "How many steps are in steps_done after all updates? Respond with only the value.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "context_steps_done",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_1_0",
+   "block": "ctx",
+   "dataset": "ctx_case_1",
+   "question": "What is the ticket status after all updates? Respond with only the value.",
+   "expected": "resolved",
+   "answer_type": "string",
+   "question_type": "context_status",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_1_1",
+   "block": "ctx",
+   "dataset": "ctx_case_1",
+   "question": "Who is the ticket assignee after all updates? Respond with only the value.",
+   "expected": "bo",
+   "answer_type": "string",
+   "question_type": "context_assignee",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_1_2",
+   "block": "ctx",
+   "dataset": "ctx_case_1",
+   "question": "What is the ticket priority after all updates? Respond with only the value.",
+   "expected": "p1",
+   "answer_type": "string",
+   "question_type": "context_priority",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_1_3",
+   "block": "ctx",
+   "dataset": "ctx_case_1",
+   "question": "Who owns the account after all updates? Respond with only the value.",
+   "expected": "kim",
+   "answer_type": "string",
+   "question_type": "context_owner",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_1_4",
+   "block": "ctx",
+   "dataset": "ctx_case_1",
+   "question": "What is sla_hours after all updates? Respond with only the value.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "context_sla_hours",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_1_5",
+   "block": "ctx",
+   "dataset": "ctx_case_1",
+   "question": "What is the eta after all updates? If it is null, answer with the single word null. Respond with only the value.",
+   "expected": "null",
+   "answer_type": "string",
+   "question_type": "context_eta",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_1_6",
+   "block": "ctx",
+   "dataset": "ctx_case_1",
+   "question": "What are the notes after all updates? If the field was removed, answer with the single word missing. Respond with only the value.",
+   "expected": "missing",
+   "answer_type": "string",
+   "question_type": "context_notes",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_1_7",
+   "block": "ctx",
+   "dataset": "ctx_case_1",
+   "question": "Is the case escalated after all updates? Answer true or false. Respond with only the value.",
+   "expected": "true",
+   "answer_type": "string",
+   "question_type": "context_escalated",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_1_8",
+   "block": "ctx",
+   "dataset": "ctx_case_1",
+   "question": "How many steps are in steps_done after all updates? Respond with only the value.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "context_steps_done",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_2_0",
+   "block": "ctx",
+   "dataset": "ctx_case_2",
+   "question": "What is the ticket status after all updates? Respond with only the value.",
+   "expected": "resolved",
+   "answer_type": "string",
+   "question_type": "context_status",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_2_1",
+   "block": "ctx",
+   "dataset": "ctx_case_2",
+   "question": "Who is the ticket assignee after all updates? Respond with only the value.",
+   "expected": "eve",
+   "answer_type": "string",
+   "question_type": "context_assignee",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_2_2",
+   "block": "ctx",
+   "dataset": "ctx_case_2",
+   "question": "What is the ticket priority after all updates? Respond with only the value.",
+   "expected": "p1",
+   "answer_type": "string",
+   "question_type": "context_priority",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_2_3",
+   "block": "ctx",
+   "dataset": "ctx_case_2",
+   "question": "Who owns the account after all updates? Respond with only the value.",
+   "expected": "ana",
+   "answer_type": "string",
+   "question_type": "context_owner",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_2_4",
+   "block": "ctx",
+   "dataset": "ctx_case_2",
+   "question": "What is sla_hours after all updates? Respond with only the value.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "context_sla_hours",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_2_5",
+   "block": "ctx",
+   "dataset": "ctx_case_2",
+   "question": "What is the eta after all updates? If it is null, answer with the single word null. Respond with only the value.",
+   "expected": "null",
+   "answer_type": "string",
+   "question_type": "context_eta",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_2_6",
+   "block": "ctx",
+   "dataset": "ctx_case_2",
+   "question": "What are the notes after all updates? If the field was removed, answer with the single word missing. Respond with only the value.",
+   "expected": "missing",
+   "answer_type": "string",
+   "question_type": "context_notes",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_2_7",
+   "block": "ctx",
+   "dataset": "ctx_case_2",
+   "question": "Is the case escalated after all updates? Answer true or false. Respond with only the value.",
+   "expected": "true",
+   "answer_type": "string",
+   "question_type": "context_escalated",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_2_8",
+   "block": "ctx",
+   "dataset": "ctx_case_2",
+   "question": "How many steps are in steps_done after all updates? Respond with only the value.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "context_steps_done",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_3_0",
+   "block": "ctx",
+   "dataset": "ctx_case_3",
+   "question": "What is the ticket status after all updates? Respond with only the value.",
+   "expected": "waiting_customer",
+   "answer_type": "string",
+   "question_type": "context_status",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_3_1",
+   "block": "ctx",
+   "dataset": "ctx_case_3",
+   "question": "Who is the ticket assignee after all updates? Respond with only the value.",
+   "expected": "eve",
+   "answer_type": "string",
+   "question_type": "context_assignee",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_3_2",
+   "block": "ctx",
+   "dataset": "ctx_case_3",
+   "question": "What is the ticket priority after all updates? Respond with only the value.",
+   "expected": "p1",
+   "answer_type": "string",
+   "question_type": "context_priority",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_3_3",
+   "block": "ctx",
+   "dataset": "ctx_case_3",
+   "question": "Who owns the account after all updates? Respond with only the value.",
+   "expected": "kim",
+   "answer_type": "string",
+   "question_type": "context_owner",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_3_4",
+   "block": "ctx",
+   "dataset": "ctx_case_3",
+   "question": "What is sla_hours after all updates? Respond with only the value.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "context_sla_hours",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_3_5",
+   "block": "ctx",
+   "dataset": "ctx_case_3",
+   "question": "What is the eta after all updates? If it is null, answer with the single word null. Respond with only the value.",
+   "expected": "null",
+   "answer_type": "string",
+   "question_type": "context_eta",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_3_6",
+   "block": "ctx",
+   "dataset": "ctx_case_3",
+   "question": "What are the notes after all updates? If the field was removed, answer with the single word missing. Respond with only the value.",
+   "expected": "missing",
+   "answer_type": "string",
+   "question_type": "context_notes",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_3_7",
+   "block": "ctx",
+   "dataset": "ctx_case_3",
+   "question": "Is the case escalated after all updates? Answer true or false. Respond with only the value.",
+   "expected": "true",
+   "answer_type": "string",
+   "question_type": "context_escalated",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "X_3_8",
+   "block": "ctx",
+   "dataset": "ctx_case_3",
+   "question": "How many steps are in steps_done after all updates? Respond with only the value.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "context_steps_done",
+   "arms": [
+    "JSON_PATCH",
+    "JDOGO_CTX"
+   ]
+  },
+  {
+   "id": "G_0",
+   "block": "gen",
+   "dataset": "gen_0",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-100\", \"from\": \"Graz\", \"to\": \"Graz\", \"date\": \"2026-11-17\", \"weight_kg\": 34.3, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-101\", \"from\": \"Lyon\", \"to\": \"Bergen\", \"date\": \"2026-11-15\", \"weight_kg\": 12.5, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-102\", \"from\": \"Basel\", \"to\": \"Graz\", \"date\": \"2026-11-21\", \"weight_kg\": 29.7, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-103\", \"from\": \"Oslo\", \"to\": \"Oslo\", \"date\": \"2026-11-07\", \"weight_kg\": 35.2, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-104\", \"from\": \"Graz\", \"to\": \"Porto\", \"date\": \"2026-11-17\", \"weight_kg\": 9.7, \"fragile\": true, \"note\": null}, {\"id\": \"S-105\", \"from\": \"Bergen\", \"to\": \"Graz\", \"date\": \"2026-11-21\", \"weight_kg\": 11.5, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-106\", \"from\": \"Gent\", \"to\": \"Turku\", \"date\": \"2026-11-25\", \"weight_kg\": 9.6, \"fragile\": true, \"note\": null}, {\"id\": \"S-107\", \"from\": \"Bergen\", \"to\": \"Basel\", \"date\": \"2026-11-04\", \"weight_kg\": 33.9, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-108\", \"from\": \"Porto\", \"to\": \"Porto\", \"date\": \"2026-11-02\", \"weight_kg\": 19.1, \"fragile\": false, \"note\": null}, {\"id\": \"S-109\", \"from\": \"Bergen\", \"to\": \"Porto\", \"date\": \"2026-11-25\", \"weight_kg\": 27.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-110\", \"from\": \"Oslo\", \"to\": \"Basel\", \"date\": \"2026-11-25\", \"weight_kg\": 37.0, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-111\", \"from\": \"Oslo\", \"to\": \"Graz\", \"date\": \"2026-11-26\", \"weight_kg\": 19.7, \"fragile\": false, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_12_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_1",
+   "block": "gen",
+   "dataset": "gen_1",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-150\", \"from\": \"Porto\", \"to\": \"Lyon\", \"date\": \"2026-11-14\", \"weight_kg\": 25.9, \"fragile\": true, \"note\": null}, {\"id\": \"S-151\", \"from\": \"Porto\", \"to\": \"Oslo\", \"date\": \"2026-11-09\", \"weight_kg\": 34.6, \"fragile\": false, \"note\": null}, {\"id\": \"S-152\", \"from\": \"Oslo\", \"to\": \"Porto\", \"date\": \"2026-11-06\", \"weight_kg\": 16.1, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-153\", \"from\": \"Oslo\", \"to\": \"Lyon\", \"date\": \"2026-11-07\", \"weight_kg\": 17.9, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-154\", \"from\": \"Basel\", \"to\": \"Bergen\", \"date\": \"2026-11-03\", \"weight_kg\": 4.1, \"fragile\": false, \"note\": null}, {\"id\": \"S-155\", \"from\": \"Turku\", \"to\": \"Turku\", \"date\": \"2026-11-20\", \"weight_kg\": 18.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-156\", \"from\": \"Lyon\", \"to\": \"Basel\", \"date\": \"2026-11-06\", \"weight_kg\": 25.3, \"fragile\": false, \"note\": null}, {\"id\": \"S-157\", \"from\": \"Porto\", \"to\": \"Porto\", \"date\": \"2026-11-06\", \"weight_kg\": 29.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-158\", \"from\": \"Basel\", \"to\": \"Graz\", \"date\": \"2026-11-20\", \"weight_kg\": 3.6, \"fragile\": true, \"note\": null}, {\"id\": \"S-159\", \"from\": \"Gent\", \"to\": \"Porto\", \"date\": \"2026-11-24\", \"weight_kg\": 28.3, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-160\", \"from\": \"Gent\", \"to\": \"Lyon\", \"date\": \"2026-11-24\", \"weight_kg\": 39.1, \"fragile\": true, \"note\": null}, {\"id\": \"S-161\", \"from\": \"Bergen\", \"to\": \"Gent\", \"date\": \"2026-11-07\", \"weight_kg\": 36.7, \"fragile\": true, \"note\": null}, {\"id\": \"S-162\", \"from\": \"Gent\", \"to\": \"Basel\", \"date\": \"2026-11-15\", \"weight_kg\": 10.3, \"fragile\": true, \"note\": null}, {\"id\": \"S-163\", \"from\": \"Lyon\", \"to\": \"Bergen\", \"date\": \"2026-11-12\", \"weight_kg\": 6.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-164\", \"from\": \"Lyon\", \"to\": \"Oslo\", \"date\": \"2026-11-01\", \"weight_kg\": 19.3, \"fragile\": false, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_15_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_2",
+   "block": "gen",
+   "dataset": "gen_2",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-200\", \"from\": \"Oslo\", \"to\": \"Bergen\", \"date\": \"2026-11-16\", \"weight_kg\": 3.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-201\", \"from\": \"Bergen\", \"to\": \"Bergen\", \"date\": \"2026-11-15\", \"weight_kg\": 22.1, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-202\", \"from\": \"Turku\", \"to\": \"Turku\", \"date\": \"2026-11-03\", \"weight_kg\": 27.6, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-203\", \"from\": \"Oslo\", \"to\": \"Graz\", \"date\": \"2026-11-19\", \"weight_kg\": 1.1, \"fragile\": false, \"note\": null}, {\"id\": \"S-204\", \"from\": \"Oslo\", \"to\": \"Bergen\", \"date\": \"2026-11-03\", \"weight_kg\": 4.1, \"fragile\": true, \"note\": null}, {\"id\": \"S-205\", \"from\": \"Basel\", \"to\": \"Turku\", \"date\": \"2026-11-13\", \"weight_kg\": 37.4, \"fragile\": false, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_6_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_3",
+   "block": "gen",
+   "dataset": "gen_3",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-250\", \"from\": \"Bergen\", \"to\": \"Oslo\", \"date\": \"2026-11-10\", \"weight_kg\": 24.3, \"fragile\": false, \"note\": null}, {\"id\": \"S-251\", \"from\": \"Bergen\", \"to\": \"Graz\", \"date\": \"2026-11-25\", \"weight_kg\": 24.8, \"fragile\": false, \"note\": null}, {\"id\": \"S-252\", \"from\": \"Oslo\", \"to\": \"Turku\", \"date\": \"2026-11-10\", \"weight_kg\": 6.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-253\", \"from\": \"Turku\", \"to\": \"Graz\", \"date\": \"2026-11-16\", \"weight_kg\": 35.7, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-254\", \"from\": \"Basel\", \"to\": \"Porto\", \"date\": \"2026-11-07\", \"weight_kg\": 15.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-255\", \"from\": \"Lyon\", \"to\": \"Lyon\", \"date\": \"2026-11-16\", \"weight_kg\": 14.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-256\", \"from\": \"Bergen\", \"to\": \"Gent\", \"date\": \"2026-11-27\", \"weight_kg\": 7.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-257\", \"from\": \"Porto\", \"to\": \"Basel\", \"date\": \"2026-11-13\", \"weight_kg\": 25.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-258\", \"from\": \"Graz\", \"to\": \"Turku\", \"date\": \"2026-11-03\", \"weight_kg\": 33.2, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-259\", \"from\": \"Turku\", \"to\": \"Gent\", \"date\": \"2026-11-21\", \"weight_kg\": 31.8, \"fragile\": true, \"note\": null}, {\"id\": \"S-260\", \"from\": \"Graz\", \"to\": \"Porto\", \"date\": \"2026-11-01\", \"weight_kg\": 30.9, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-261\", \"from\": \"Bergen\", \"to\": \"Graz\", \"date\": \"2026-11-04\", \"weight_kg\": 25.4, \"fragile\": false, \"note\": \"leave at door\"}]",
+   "answer_type": "rows",
+   "question_type": "generate_12_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_4",
+   "block": "gen",
+   "dataset": "gen_4",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-300\", \"from\": \"Porto\", \"to\": \"Porto\", \"date\": \"2026-11-27\", \"weight_kg\": 19.3, \"fragile\": true, \"note\": null}, {\"id\": \"S-301\", \"from\": \"Graz\", \"to\": \"Oslo\", \"date\": \"2026-11-06\", \"weight_kg\": 9.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-302\", \"from\": \"Lyon\", \"to\": \"Basel\", \"date\": \"2026-11-28\", \"weight_kg\": 31.8, \"fragile\": false, \"note\": null}, {\"id\": \"S-303\", \"from\": \"Basel\", \"to\": \"Lyon\", \"date\": \"2026-11-15\", \"weight_kg\": 18.4, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-304\", \"from\": \"Turku\", \"to\": \"Graz\", \"date\": \"2026-11-11\", \"weight_kg\": 26.2, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-305\", \"from\": \"Porto\", \"to\": \"Porto\", \"date\": \"2026-11-13\", \"weight_kg\": 39.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-306\", \"from\": \"Turku\", \"to\": \"Gent\", \"date\": \"2026-11-23\", \"weight_kg\": 34.3, \"fragile\": false, \"note\": null}, {\"id\": \"S-307\", \"from\": \"Graz\", \"to\": \"Turku\", \"date\": \"2026-11-18\", \"weight_kg\": 17.1, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-308\", \"from\": \"Bergen\", \"to\": \"Basel\", \"date\": \"2026-11-26\", \"weight_kg\": 1.9, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-309\", \"from\": \"Graz\", \"to\": \"Lyon\", \"date\": \"2026-11-17\", \"weight_kg\": 36.1, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-310\", \"from\": \"Graz\", \"to\": \"Bergen\", \"date\": \"2026-11-25\", \"weight_kg\": 9.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-311\", \"from\": \"Lyon\", \"to\": \"Gent\", \"date\": \"2026-11-10\", \"weight_kg\": 27.0, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-312\", \"from\": \"Gent\", \"to\": \"Lyon\", \"date\": \"2026-11-18\", \"weight_kg\": 21.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-313\", \"from\": \"Bergen\", \"to\": \"Oslo\", \"date\": \"2026-11-20\", \"weight_kg\": 15.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-314\", \"from\": \"Basel\", \"to\": \"Bergen\", \"date\": \"2026-11-16\", \"weight_kg\": 4.2, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-315\", \"from\": \"Basel\", \"to\": \"Basel\", \"date\": \"2026-11-09\", \"weight_kg\": 10.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-316\", \"from\": \"Graz\", \"to\": \"Turku\", \"date\": \"2026-11-04\", \"weight_kg\": 8.1, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-317\", \"from\": \"Oslo\", \"to\": \"Oslo\", \"date\": \"2026-11-07\", \"weight_kg\": 6.6, \"fragile\": true, \"note\": null}, {\"id\": \"S-318\", \"from\": \"Turku\", \"to\": \"Porto\", \"date\": \"2026-11-20\", \"weight_kg\": 20.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-319\", \"from\": \"Gent\", \"to\": \"Porto\", \"date\": \"2026-11-23\", \"weight_kg\": 21.4, \"fragile\": false, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_20_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_5",
+   "block": "gen",
+   "dataset": "gen_5",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-350\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-28\", \"weight_kg\": 25.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-351\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-24\", \"weight_kg\": 25.3, \"fragile\": false, \"note\": null}, {\"id\": \"S-352\", \"from\": \"Turku\", \"to\": \"Porto\", \"date\": \"2026-11-07\", \"weight_kg\": 31.2, \"fragile\": true, \"note\": null}, {\"id\": \"S-353\", \"from\": \"Porto\", \"to\": \"Lyon\", \"date\": \"2026-11-24\", \"weight_kg\": 4.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-354\", \"from\": \"Basel\", \"to\": \"Lyon\", \"date\": \"2026-11-07\", \"weight_kg\": 16.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-355\", \"from\": \"Porto\", \"to\": \"Turku\", \"date\": \"2026-11-27\", \"weight_kg\": 38.8, \"fragile\": true, \"note\": null}, {\"id\": \"S-356\", \"from\": \"Turku\", \"to\": \"Porto\", \"date\": \"2026-11-26\", \"weight_kg\": 3.3, \"fragile\": true, \"note\": null}, {\"id\": \"S-357\", \"from\": \"Graz\", \"to\": \"Lyon\", \"date\": \"2026-11-07\", \"weight_kg\": 7.8, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-358\", \"from\": \"Bergen\", \"to\": \"Oslo\", \"date\": \"2026-11-05\", \"weight_kg\": 38.1, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-359\", \"from\": \"Basel\", \"to\": \"Graz\", \"date\": \"2026-11-14\", \"weight_kg\": 20.9, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-360\", \"from\": \"Oslo\", \"to\": \"Porto\", \"date\": \"2026-11-06\", \"weight_kg\": 16.6, \"fragile\": false, \"note\": null}, {\"id\": \"S-361\", \"from\": \"Porto\", \"to\": \"Lyon\", \"date\": \"2026-11-04\", \"weight_kg\": 20.7, \"fragile\": true, \"note\": \"call first\"}]",
+   "answer_type": "rows",
+   "question_type": "generate_12_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_6",
+   "block": "gen",
+   "dataset": "gen_6",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-400\", \"from\": \"Porto\", \"to\": \"Turku\", \"date\": \"2026-11-26\", \"weight_kg\": 30.6, \"fragile\": true, \"note\": null}, {\"id\": \"S-401\", \"from\": \"Lyon\", \"to\": \"Basel\", \"date\": \"2026-11-05\", \"weight_kg\": 35.9, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-402\", \"from\": \"Lyon\", \"to\": \"Basel\", \"date\": \"2026-11-07\", \"weight_kg\": 29.0, \"fragile\": true, \"note\": null}, {\"id\": \"S-403\", \"from\": \"Graz\", \"to\": \"Bergen\", \"date\": \"2026-11-01\", \"weight_kg\": 35.6, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-404\", \"from\": \"Porto\", \"to\": \"Gent\", \"date\": \"2026-11-22\", \"weight_kg\": 12.3, \"fragile\": true, \"note\": null}, {\"id\": \"S-405\", \"from\": \"Lyon\", \"to\": \"Bergen\", \"date\": \"2026-11-13\", \"weight_kg\": 20.8, \"fragile\": false, \"note\": null}, {\"id\": \"S-406\", \"from\": \"Bergen\", \"to\": \"Basel\", \"date\": \"2026-11-19\", \"weight_kg\": 1.4, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-407\", \"from\": \"Graz\", \"to\": \"Basel\", \"date\": \"2026-11-17\", \"weight_kg\": 2.5, \"fragile\": true, \"note\": null}, {\"id\": \"S-408\", \"from\": \"Bergen\", \"to\": \"Gent\", \"date\": \"2026-11-09\", \"weight_kg\": 11.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-409\", \"from\": \"Basel\", \"to\": \"Bergen\", \"date\": \"2026-11-21\", \"weight_kg\": 18.1, \"fragile\": false, \"note\": null}, {\"id\": \"S-410\", \"from\": \"Oslo\", \"to\": \"Basel\", \"date\": \"2026-11-06\", \"weight_kg\": 15.7, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-411\", \"from\": \"Basel\", \"to\": \"Graz\", \"date\": \"2026-11-14\", \"weight_kg\": 11.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-412\", \"from\": \"Gent\", \"to\": \"Graz\", \"date\": \"2026-11-21\", \"weight_kg\": 11.2, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-413\", \"from\": \"Oslo\", \"to\": \"Oslo\", \"date\": \"2026-11-25\", \"weight_kg\": 10.2, \"fragile\": true, \"note\": null}, {\"id\": \"S-414\", \"from\": \"Basel\", \"to\": \"Oslo\", \"date\": \"2026-11-11\", \"weight_kg\": 30.1, \"fragile\": true, \"note\": \"call first\"}]",
+   "answer_type": "rows",
+   "question_type": "generate_15_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_7",
+   "block": "gen",
+   "dataset": "gen_7",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-450\", \"from\": \"Porto\", \"to\": \"Basel\", \"date\": \"2026-11-24\", \"weight_kg\": 19.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-451\", \"from\": \"Bergen\", \"to\": \"Graz\", \"date\": \"2026-11-05\", \"weight_kg\": 39.2, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-452\", \"from\": \"Oslo\", \"to\": \"Basel\", \"date\": \"2026-11-15\", \"weight_kg\": 5.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-453\", \"from\": \"Lyon\", \"to\": \"Bergen\", \"date\": \"2026-11-12\", \"weight_kg\": 18.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-454\", \"from\": \"Gent\", \"to\": \"Basel\", \"date\": \"2026-11-12\", \"weight_kg\": 31.2, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-455\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-16\", \"weight_kg\": 5.0, \"fragile\": false, \"note\": \"call first\"}]",
+   "answer_type": "rows",
+   "question_type": "generate_6_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_8",
+   "block": "gen",
+   "dataset": "gen_8",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-500\", \"from\": \"Gent\", \"to\": \"Porto\", \"date\": \"2026-11-21\", \"weight_kg\": 11.5, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-501\", \"from\": \"Oslo\", \"to\": \"Oslo\", \"date\": \"2026-11-01\", \"weight_kg\": 11.2, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-502\", \"from\": \"Porto\", \"to\": \"Gent\", \"date\": \"2026-11-03\", \"weight_kg\": 30.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-503\", \"from\": \"Porto\", \"to\": \"Turku\", \"date\": \"2026-11-16\", \"weight_kg\": 19.4, \"fragile\": true, \"note\": null}, {\"id\": \"S-504\", \"from\": \"Lyon\", \"to\": \"Bergen\", \"date\": \"2026-11-26\", \"weight_kg\": 5.2, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-505\", \"from\": \"Graz\", \"to\": \"Basel\", \"date\": \"2026-11-24\", \"weight_kg\": 10.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-506\", \"from\": \"Turku\", \"to\": \"Gent\", \"date\": \"2026-11-18\", \"weight_kg\": 30.5, \"fragile\": false, \"note\": null}, {\"id\": \"S-507\", \"from\": \"Turku\", \"to\": \"Bergen\", \"date\": \"2026-11-15\", \"weight_kg\": 35.1, \"fragile\": true, \"note\": null}, {\"id\": \"S-508\", \"from\": \"Graz\", \"to\": \"Graz\", \"date\": \"2026-11-10\", \"weight_kg\": 33.0, \"fragile\": true, \"note\": null}, {\"id\": \"S-509\", \"from\": \"Bergen\", \"to\": \"Gent\", \"date\": \"2026-11-16\", \"weight_kg\": 29.1, \"fragile\": false, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_10_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_9",
+   "block": "gen",
+   "dataset": "gen_9",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-550\", \"from\": \"Porto\", \"to\": \"Turku\", \"date\": \"2026-11-22\", \"weight_kg\": 29.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-551\", \"from\": \"Graz\", \"to\": \"Gent\", \"date\": \"2026-11-15\", \"weight_kg\": 21.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-552\", \"from\": \"Porto\", \"to\": \"Basel\", \"date\": \"2026-11-24\", \"weight_kg\": 35.8, \"fragile\": true, \"note\": null}, {\"id\": \"S-553\", \"from\": \"Turku\", \"to\": \"Oslo\", \"date\": \"2026-11-12\", \"weight_kg\": 27.2, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-554\", \"from\": \"Basel\", \"to\": \"Lyon\", \"date\": \"2026-11-27\", \"weight_kg\": 23.9, \"fragile\": true, \"note\": null}, {\"id\": \"S-555\", \"from\": \"Graz\", \"to\": \"Gent\", \"date\": \"2026-11-26\", \"weight_kg\": 1.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-556\", \"from\": \"Gent\", \"to\": \"Oslo\", \"date\": \"2026-11-21\", \"weight_kg\": 33.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-557\", \"from\": \"Gent\", \"to\": \"Bergen\", \"date\": \"2026-11-11\", \"weight_kg\": 3.7, \"fragile\": false, \"note\": \"leave at door\"}]",
+   "answer_type": "rows",
+   "question_type": "generate_8_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_10",
+   "block": "gen",
+   "dataset": "gen_10",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-600\", \"from\": \"Lyon\", \"to\": \"Bergen\", \"date\": \"2026-11-24\", \"weight_kg\": 32.7, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-601\", \"from\": \"Turku\", \"to\": \"Graz\", \"date\": \"2026-11-13\", \"weight_kg\": 14.3, \"fragile\": false, \"note\": null}, {\"id\": \"S-602\", \"from\": \"Lyon\", \"to\": \"Graz\", \"date\": \"2026-11-16\", \"weight_kg\": 21.7, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-603\", \"from\": \"Basel\", \"to\": \"Turku\", \"date\": \"2026-11-28\", \"weight_kg\": 0.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-604\", \"from\": \"Graz\", \"to\": \"Oslo\", \"date\": \"2026-11-17\", \"weight_kg\": 14.8, \"fragile\": true, \"note\": null}, {\"id\": \"S-605\", \"from\": \"Basel\", \"to\": \"Lyon\", \"date\": \"2026-11-08\", \"weight_kg\": 29.8, \"fragile\": false, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_6_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_11",
+   "block": "gen",
+   "dataset": "gen_11",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-650\", \"from\": \"Turku\", \"to\": \"Porto\", \"date\": \"2026-11-13\", \"weight_kg\": 17.3, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-651\", \"from\": \"Graz\", \"to\": \"Gent\", \"date\": \"2026-11-24\", \"weight_kg\": 5.0, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-652\", \"from\": \"Oslo\", \"to\": \"Graz\", \"date\": \"2026-11-01\", \"weight_kg\": 23.6, \"fragile\": false, \"note\": null}, {\"id\": \"S-653\", \"from\": \"Bergen\", \"to\": \"Porto\", \"date\": \"2026-11-06\", \"weight_kg\": 14.7, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-654\", \"from\": \"Porto\", \"to\": \"Graz\", \"date\": \"2026-11-06\", \"weight_kg\": 35.8, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-655\", \"from\": \"Graz\", \"to\": \"Gent\", \"date\": \"2026-11-16\", \"weight_kg\": 35.6, \"fragile\": false, \"note\": null}, {\"id\": \"S-656\", \"from\": \"Bergen\", \"to\": \"Graz\", \"date\": \"2026-11-28\", \"weight_kg\": 9.2, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-657\", \"from\": \"Gent\", \"to\": \"Oslo\", \"date\": \"2026-11-22\", \"weight_kg\": 37.0, \"fragile\": false, \"note\": \"call first\"}]",
+   "answer_type": "rows",
+   "question_type": "generate_8_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_12",
+   "block": "gen",
+   "dataset": "gen_12",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-700\", \"from\": \"Porto\", \"to\": \"Basel\", \"date\": \"2026-11-20\", \"weight_kg\": 35.1, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-701\", \"from\": \"Gent\", \"to\": \"Lyon\", \"date\": \"2026-11-21\", \"weight_kg\": 29.8, \"fragile\": false, \"note\": null}, {\"id\": \"S-702\", \"from\": \"Oslo\", \"to\": \"Lyon\", \"date\": \"2026-11-19\", \"weight_kg\": 30.9, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-703\", \"from\": \"Lyon\", \"to\": \"Bergen\", \"date\": \"2026-11-12\", \"weight_kg\": 11.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-704\", \"from\": \"Graz\", \"to\": \"Graz\", \"date\": \"2026-11-03\", \"weight_kg\": 38.2, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-705\", \"from\": \"Oslo\", \"to\": \"Porto\", \"date\": \"2026-11-14\", \"weight_kg\": 8.1, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-706\", \"from\": \"Porto\", \"to\": \"Oslo\", \"date\": \"2026-11-18\", \"weight_kg\": 16.8, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-707\", \"from\": \"Turku\", \"to\": \"Gent\", \"date\": \"2026-11-13\", \"weight_kg\": 3.5, \"fragile\": false, \"note\": null}, {\"id\": \"S-708\", \"from\": \"Bergen\", \"to\": \"Turku\", \"date\": \"2026-11-03\", \"weight_kg\": 27.6, \"fragile\": true, \"note\": null}, {\"id\": \"S-709\", \"from\": \"Graz\", \"to\": \"Bergen\", \"date\": \"2026-11-21\", \"weight_kg\": 18.1, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-710\", \"from\": \"Porto\", \"to\": \"Gent\", \"date\": \"2026-11-19\", \"weight_kg\": 5.0, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-711\", \"from\": \"Lyon\", \"to\": \"Gent\", \"date\": \"2026-11-21\", \"weight_kg\": 15.4, \"fragile\": false, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_12_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_13",
+   "block": "gen",
+   "dataset": "gen_13",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-750\", \"from\": \"Basel\", \"to\": \"Bergen\", \"date\": \"2026-11-09\", \"weight_kg\": 8.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-751\", \"from\": \"Gent\", \"to\": \"Gent\", \"date\": \"2026-11-19\", \"weight_kg\": 19.1, \"fragile\": false, \"note\": null}, {\"id\": \"S-752\", \"from\": \"Basel\", \"to\": \"Bergen\", \"date\": \"2026-11-04\", \"weight_kg\": 6.1, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-753\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-13\", \"weight_kg\": 1.9, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-754\", \"from\": \"Porto\", \"to\": \"Oslo\", \"date\": \"2026-11-06\", \"weight_kg\": 39.5, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-755\", \"from\": \"Basel\", \"to\": \"Lyon\", \"date\": \"2026-11-21\", \"weight_kg\": 8.6, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-756\", \"from\": \"Turku\", \"to\": \"Basel\", \"date\": \"2026-11-20\", \"weight_kg\": 1.1, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-757\", \"from\": \"Oslo\", \"to\": \"Gent\", \"date\": \"2026-11-11\", \"weight_kg\": 8.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-758\", \"from\": \"Basel\", \"to\": \"Porto\", \"date\": \"2026-11-17\", \"weight_kg\": 13.6, \"fragile\": true, \"note\": null}, {\"id\": \"S-759\", \"from\": \"Lyon\", \"to\": \"Gent\", \"date\": \"2026-11-25\", \"weight_kg\": 21.8, \"fragile\": true, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_10_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_14",
+   "block": "gen",
+   "dataset": "gen_14",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-800\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-17\", \"weight_kg\": 39.9, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-801\", \"from\": \"Porto\", \"to\": \"Bergen\", \"date\": \"2026-11-05\", \"weight_kg\": 10.2, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-802\", \"from\": \"Bergen\", \"to\": \"Turku\", \"date\": \"2026-11-09\", \"weight_kg\": 18.8, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-803\", \"from\": \"Porto\", \"to\": \"Bergen\", \"date\": \"2026-11-18\", \"weight_kg\": 36.6, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-804\", \"from\": \"Lyon\", \"to\": \"Bergen\", \"date\": \"2026-11-27\", \"weight_kg\": 0.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-805\", \"from\": \"Turku\", \"to\": \"Lyon\", \"date\": \"2026-11-06\", \"weight_kg\": 24.1, \"fragile\": false, \"note\": null}, {\"id\": \"S-806\", \"from\": \"Basel\", \"to\": \"Lyon\", \"date\": \"2026-11-26\", \"weight_kg\": 39.5, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-807\", \"from\": \"Basel\", \"to\": \"Oslo\", \"date\": \"2026-11-06\", \"weight_kg\": 8.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-808\", \"from\": \"Basel\", \"to\": \"Bergen\", \"date\": \"2026-11-19\", \"weight_kg\": 16.5, \"fragile\": false, \"note\": null}, {\"id\": \"S-809\", \"from\": \"Porto\", \"to\": \"Turku\", \"date\": \"2026-11-02\", \"weight_kg\": 25.8, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-810\", \"from\": \"Basel\", \"to\": \"Graz\", \"date\": \"2026-11-20\", \"weight_kg\": 4.5, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-811\", \"from\": \"Gent\", \"to\": \"Graz\", \"date\": \"2026-11-15\", \"weight_kg\": 33.6, \"fragile\": false, \"note\": null}, {\"id\": \"S-812\", \"from\": \"Basel\", \"to\": \"Bergen\", \"date\": \"2026-11-19\", \"weight_kg\": 5.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-813\", \"from\": \"Basel\", \"to\": \"Basel\", \"date\": \"2026-11-01\", \"weight_kg\": 13.2, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-814\", \"from\": \"Basel\", \"to\": \"Turku\", \"date\": \"2026-11-25\", \"weight_kg\": 31.7, \"fragile\": false, \"note\": \"leave at door\"}]",
+   "answer_type": "rows",
+   "question_type": "generate_15_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_15",
+   "block": "gen",
+   "dataset": "gen_15",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-850\", \"from\": \"Graz\", \"to\": \"Porto\", \"date\": \"2026-11-17\", \"weight_kg\": 35.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-851\", \"from\": \"Bergen\", \"to\": \"Porto\", \"date\": \"2026-11-18\", \"weight_kg\": 12.6, \"fragile\": false, \"note\": null}, {\"id\": \"S-852\", \"from\": \"Bergen\", \"to\": \"Turku\", \"date\": \"2026-11-28\", \"weight_kg\": 22.1, \"fragile\": false, \"note\": null}, {\"id\": \"S-853\", \"from\": \"Basel\", \"to\": \"Bergen\", \"date\": \"2026-11-03\", \"weight_kg\": 4.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-854\", \"from\": \"Graz\", \"to\": \"Oslo\", \"date\": \"2026-11-10\", \"weight_kg\": 10.1, \"fragile\": true, \"note\": null}, {\"id\": \"S-855\", \"from\": \"Bergen\", \"to\": \"Graz\", \"date\": \"2026-11-15\", \"weight_kg\": 32.7, \"fragile\": false, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_6_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_16",
+   "block": "gen",
+   "dataset": "gen_16",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-900\", \"from\": \"Porto\", \"to\": \"Oslo\", \"date\": \"2026-11-10\", \"weight_kg\": 1.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-901\", \"from\": \"Graz\", \"to\": \"Lyon\", \"date\": \"2026-11-25\", \"weight_kg\": 39.1, \"fragile\": false, \"note\": null}, {\"id\": \"S-902\", \"from\": \"Gent\", \"to\": \"Oslo\", \"date\": \"2026-11-07\", \"weight_kg\": 13.0, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-903\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-18\", \"weight_kg\": 25.5, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-904\", \"from\": \"Bergen\", \"to\": \"Gent\", \"date\": \"2026-11-24\", \"weight_kg\": 32.8, \"fragile\": false, \"note\": null}, {\"id\": \"S-905\", \"from\": \"Basel\", \"to\": \"Lyon\", \"date\": \"2026-11-11\", \"weight_kg\": 28.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-906\", \"from\": \"Bergen\", \"to\": \"Lyon\", \"date\": \"2026-11-08\", \"weight_kg\": 34.5, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-907\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-17\", \"weight_kg\": 26.8, \"fragile\": false, \"note\": null}, {\"id\": \"S-908\", \"from\": \"Bergen\", \"to\": \"Porto\", \"date\": \"2026-11-10\", \"weight_kg\": 35.9, \"fragile\": true, \"note\": null}, {\"id\": \"S-909\", \"from\": \"Lyon\", \"to\": \"Bergen\", \"date\": \"2026-11-15\", \"weight_kg\": 39.3, \"fragile\": false, \"note\": null}, {\"id\": \"S-910\", \"from\": \"Oslo\", \"to\": \"Oslo\", \"date\": \"2026-11-20\", \"weight_kg\": 23.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-911\", \"from\": \"Bergen\", \"to\": \"Lyon\", \"date\": \"2026-11-10\", \"weight_kg\": 39.5, \"fragile\": true, \"note\": null}, {\"id\": \"S-912\", \"from\": \"Oslo\", \"to\": \"Lyon\", \"date\": \"2026-11-26\", \"weight_kg\": 35.9, \"fragile\": false, \"note\": null}, {\"id\": \"S-913\", \"from\": \"Graz\", \"to\": \"Basel\", \"date\": \"2026-11-01\", \"weight_kg\": 37.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-914\", \"from\": \"Turku\", \"to\": \"Turku\", \"date\": \"2026-11-22\", \"weight_kg\": 19.6, \"fragile\": true, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_15_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_17",
+   "block": "gen",
+   "dataset": "gen_17",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-950\", \"from\": \"Lyon\", \"to\": \"Lyon\", \"date\": \"2026-11-04\", \"weight_kg\": 24.5, \"fragile\": true, \"note\": null}, {\"id\": \"S-951\", \"from\": \"Gent\", \"to\": \"Porto\", \"date\": \"2026-11-09\", \"weight_kg\": 19.8, \"fragile\": true, \"note\": null}, {\"id\": \"S-952\", \"from\": \"Graz\", \"to\": \"Gent\", \"date\": \"2026-11-02\", \"weight_kg\": 8.5, \"fragile\": false, \"note\": null}, {\"id\": \"S-953\", \"from\": \"Graz\", \"to\": \"Lyon\", \"date\": \"2026-11-11\", \"weight_kg\": 6.5, \"fragile\": true, \"note\": null}, {\"id\": \"S-954\", \"from\": \"Basel\", \"to\": \"Graz\", \"date\": \"2026-11-24\", \"weight_kg\": 10.9, \"fragile\": false, \"note\": null}, {\"id\": \"S-955\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-20\", \"weight_kg\": 6.3, \"fragile\": false, \"note\": null}, {\"id\": \"S-956\", \"from\": \"Turku\", \"to\": \"Gent\", \"date\": \"2026-11-25\", \"weight_kg\": 23.8, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-957\", \"from\": \"Basel\", \"to\": \"Gent\", \"date\": \"2026-11-08\", \"weight_kg\": 6.8, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-958\", \"from\": \"Oslo\", \"to\": \"Turku\", \"date\": \"2026-11-14\", \"weight_kg\": 18.9, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-959\", \"from\": \"Lyon\", \"to\": \"Graz\", \"date\": \"2026-11-25\", \"weight_kg\": 30.6, \"fragile\": false, \"note\": null}, {\"id\": \"S-960\", \"from\": \"Graz\", \"to\": \"Oslo\", \"date\": \"2026-11-01\", \"weight_kg\": 10.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-961\", \"from\": \"Basel\", \"to\": \"Gent\", \"date\": \"2026-11-16\", \"weight_kg\": 17.3, \"fragile\": true, \"note\": null}, {\"id\": \"S-962\", \"from\": \"Porto\", \"to\": \"Gent\", \"date\": \"2026-11-09\", \"weight_kg\": 5.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-963\", \"from\": \"Bergen\", \"to\": \"Porto\", \"date\": \"2026-11-12\", \"weight_kg\": 12.7, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-964\", \"from\": \"Oslo\", \"to\": \"Lyon\", \"date\": \"2026-11-13\", \"weight_kg\": 23.6, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-965\", \"from\": \"Graz\", \"to\": \"Basel\", \"date\": \"2026-11-27\", \"weight_kg\": 8.9, \"fragile\": false, \"note\": null}, {\"id\": \"S-966\", \"from\": \"Basel\", \"to\": \"Turku\", \"date\": \"2026-11-08\", \"weight_kg\": 7.8, \"fragile\": false, \"note\": null}, {\"id\": \"S-967\", \"from\": \"Porto\", \"to\": \"Basel\", \"date\": \"2026-11-07\", \"weight_kg\": 24.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-968\", \"from\": \"Graz\", \"to\": \"Lyon\", \"date\": \"2026-11-28\", \"weight_kg\": 19.7, \"fragile\": false, \"note\": null}, {\"id\": \"S-969\", \"from\": \"Oslo\", \"to\": \"Gent\", \"date\": \"2026-11-12\", \"weight_kg\": 38.0, \"fragile\": false, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_20_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_18",
+   "block": "gen",
+   "dataset": "gen_18",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-1000\", \"from\": \"Gent\", \"to\": \"Basel\", \"date\": \"2026-11-19\", \"weight_kg\": 37.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-1001\", \"from\": \"Turku\", \"to\": \"Oslo\", \"date\": \"2026-11-05\", \"weight_kg\": 29.3, \"fragile\": false, \"note\": null}, {\"id\": \"S-1002\", \"from\": \"Porto\", \"to\": \"Bergen\", \"date\": \"2026-11-01\", \"weight_kg\": 39.9, \"fragile\": false, \"note\": null}, {\"id\": \"S-1003\", \"from\": \"Basel\", \"to\": \"Turku\", \"date\": \"2026-11-09\", \"weight_kg\": 30.9, \"fragile\": false, \"note\": null}, {\"id\": \"S-1004\", \"from\": \"Basel\", \"to\": \"Porto\", \"date\": \"2026-11-16\", \"weight_kg\": 2.1, \"fragile\": true, \"note\": null}, {\"id\": \"S-1005\", \"from\": \"Oslo\", \"to\": \"Porto\", \"date\": \"2026-11-10\", \"weight_kg\": 16.7, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-1006\", \"from\": \"Turku\", \"to\": \"Graz\", \"date\": \"2026-11-22\", \"weight_kg\": 15.4, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-1007\", \"from\": \"Basel\", \"to\": \"Lyon\", \"date\": \"2026-11-13\", \"weight_kg\": 20.9, \"fragile\": false, \"note\": null}, {\"id\": \"S-1008\", \"from\": \"Turku\", \"to\": \"Turku\", \"date\": \"2026-11-20\", \"weight_kg\": 9.0, \"fragile\": true, \"note\": null}, {\"id\": \"S-1009\", \"from\": \"Graz\", \"to\": \"Oslo\", \"date\": \"2026-11-26\", \"weight_kg\": 30.6, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-1010\", \"from\": \"Porto\", \"to\": \"Turku\", \"date\": \"2026-11-22\", \"weight_kg\": 5.3, \"fragile\": false, \"note\": null}, {\"id\": \"S-1011\", \"from\": \"Gent\", \"to\": \"Bergen\", \"date\": \"2026-11-26\", \"weight_kg\": 17.4, \"fragile\": false, \"note\": null}, {\"id\": \"S-1012\", \"from\": \"Basel\", \"to\": \"Turku\", \"date\": \"2026-11-10\", \"weight_kg\": 20.1, \"fragile\": true, \"note\": null}, {\"id\": \"S-1013\", \"from\": \"Basel\", \"to\": \"Porto\", \"date\": \"2026-11-16\", \"weight_kg\": 30.8, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-1014\", \"from\": \"Turku\", \"to\": \"Basel\", \"date\": \"2026-11-26\", \"weight_kg\": 6.5, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-1015\", \"from\": \"Oslo\", \"to\": \"Basel\", \"date\": \"2026-11-04\", \"weight_kg\": 14.9, \"fragile\": true, \"note\": null}, {\"id\": \"S-1016\", \"from\": \"Oslo\", \"to\": \"Basel\", \"date\": \"2026-11-16\", \"weight_kg\": 33.9, \"fragile\": true, \"note\": \"call first\"}, {\"id\": \"S-1017\", \"from\": \"Bergen\", \"to\": \"Oslo\", \"date\": \"2026-11-02\", \"weight_kg\": 14.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-1018\", \"from\": \"Gent\", \"to\": \"Lyon\", \"date\": \"2026-11-21\", \"weight_kg\": 19.0, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-1019\", \"from\": \"Oslo\", \"to\": \"Porto\", \"date\": \"2026-11-25\", \"weight_kg\": 3.5, \"fragile\": true, \"note\": null}]",
+   "answer_type": "rows",
+   "question_type": "generate_20_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  },
+  {
+   "id": "G_19",
+   "block": "gen",
+   "dataset": "gen_19",
+   "question": "Return every shipment as a table with the columns id, from, to, date, weight_kg, fragile, note (note is null when there is none), in the order given.",
+   "expected": "[{\"id\": \"S-1050\", \"from\": \"Basel\", \"to\": \"Bergen\", \"date\": \"2026-11-09\", \"weight_kg\": 3.2, \"fragile\": false, \"note\": null}, {\"id\": \"S-1051\", \"from\": \"Basel\", \"to\": \"Oslo\", \"date\": \"2026-11-26\", \"weight_kg\": 5.9, \"fragile\": false, \"note\": null}, {\"id\": \"S-1052\", \"from\": \"Turku\", \"to\": \"Graz\", \"date\": \"2026-11-01\", \"weight_kg\": 6.4, \"fragile\": true, \"note\": null}, {\"id\": \"S-1053\", \"from\": \"Porto\", \"to\": \"Porto\", \"date\": \"2026-11-17\", \"weight_kg\": 0.5, \"fragile\": false, \"note\": null}, {\"id\": \"S-1054\", \"from\": \"Porto\", \"to\": \"Graz\", \"date\": \"2026-11-28\", \"weight_kg\": 26.2, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-1055\", \"from\": \"Gent\", \"to\": \"Turku\", \"date\": \"2026-11-04\", \"weight_kg\": 35.5, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-1056\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-27\", \"weight_kg\": 6.9, \"fragile\": false, \"note\": \"call first\"}, {\"id\": \"S-1057\", \"from\": \"Turku\", \"to\": \"Basel\", \"date\": \"2026-11-10\", \"weight_kg\": 15.0, \"fragile\": false, \"note\": null}, {\"id\": \"S-1058\", \"from\": \"Porto\", \"to\": \"Turku\", \"date\": \"2026-11-11\", \"weight_kg\": 28.4, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-1059\", \"from\": \"Bergen\", \"to\": \"Bergen\", \"date\": \"2026-11-23\", \"weight_kg\": 12.8, \"fragile\": false, \"note\": null}, {\"id\": \"S-1060\", \"from\": \"Graz\", \"to\": \"Oslo\", \"date\": \"2026-11-06\", \"weight_kg\": 25.1, \"fragile\": false, \"note\": null}, {\"id\": \"S-1061\", \"from\": \"Turku\", \"to\": \"Gent\", \"date\": \"2026-11-13\", \"weight_kg\": 20.5, \"fragile\": false, \"note\": null}, {\"id\": \"S-1062\", \"from\": \"Gent\", \"to\": \"Turku\", \"date\": \"2026-11-23\", \"weight_kg\": 27.5, \"fragile\": true, \"note\": \"leave at door\"}, {\"id\": \"S-1063\", \"from\": \"Lyon\", \"to\": \"Basel\", \"date\": \"2026-11-21\", \"weight_kg\": 28.4, \"fragile\": false, \"note\": \"leave at door\"}, {\"id\": \"S-1064\", \"from\": \"Lyon\", \"to\": \"Porto\", \"date\": \"2026-11-13\", \"weight_kg\": 25.0, \"fragile\": true, \"note\": \"leave at door\"}]",
+   "answer_type": "rows",
+   "question_type": "generate_15_rows",
+   "arms": [
+    "JSON_OUT",
+    "JDOGO_OUT"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# unpacked by scripts/unpack.py, or rebuilt by build_cases.py; the compressed files are the record
+runs*/*.jsonl
+cases/source_*.json
+results/openrouter_models_*.json
+results/playground_cases.json
+prompts/
+__pycache__/

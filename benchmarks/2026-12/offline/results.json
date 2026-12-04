@@ -1,0 +1,347 @@
+{
+  "seed": 42,
+  "sdks": [
+    "py",
+    "ts",
+    "java"
+  ],
+  "toon": "@toon-format/toon 4.4.0",
+  "datasets": {
+    "event_log_ms": {
+      "rows": 1000,
+      "formats": {
+        "json": {
+          "o200k": 38283,
+          "cl100k": 38283,
+          "bytes": 96676,
+          "gzip": 11298,
+          "exact": true,
+          "encodeMs": 1.03,
+          "decodeMs": 0.84
+        },
+        "jdogo": {
+          "o200k": 14093,
+          "cl100k": 14092,
+          "bytes": 23304,
+          "gzip": 9259,
+          "exact": true,
+          "encodeMs": 54.07,
+          "decodeMs": 15.46
+        },
+        "jdogo_time": {
+          "o200k": 9855,
+          "cl100k": 9854,
+          "bytes": 17050,
+          "gzip": 7157,
+          "exact": true,
+          "encodeMs": 29.59,
+          "decodeMs": 19.49,
+          "timeColumns": 1
+        },
+        "toon": {
+          "o200k": 27294,
+          "cl100k": 27293,
+          "bytes": 51608,
+          "gzip": 10448,
+          "exact": true
+        }
+      },
+      "prompt": {
+        "chosen": "jdogo",
+        "instructionTokens": 30,
+        "savedTokens": 24160,
+        "savedPercent": 63.1
+      },
+      "crossSdk": {
+        "jdogo": {
+          "sameBytes": true,
+          "allRead": true
+        },
+        "jdogo_time": {
+          "sameBytes": true,
+          "allRead": true
+        }
+      }
+    },
+    "order_lifecycle": {
+      "rows": 500,
+      "formats": {
+        "json": {
+          "o200k": 35151,
+          "cl100k": 35181,
+          "bytes": 86274,
+          "gzip": 11578,
+          "exact": true,
+          "encodeMs": 0.87,
+          "decodeMs": 0.67
+        },
+        "jdogo": {
+          "o200k": 20161,
+          "cl100k": 20172,
+          "bytes": 31091,
+          "gzip": 9123,
+          "exact": true,
+          "encodeMs": 42.76,
+          "decodeMs": 15.78
+        },
+        "jdogo_time": {
+          "o200k": 16660,
+          "cl100k": 16671,
+          "bytes": 26554,
+          "gzip": 8379,
+          "exact": true,
+          "encodeMs": 22.82,
+          "decodeMs": 18.54,
+          "timeColumns": 1
+        },
+        "toon": {
+          "o200k": 40901,
+          "cl100k": 40901,
+          "bytes": 93445,
+          "gzip": 11742,
+          "exact": true
+        }
+      },
+      "prompt": {
+        "chosen": "jdogo",
+        "instructionTokens": 22,
+        "savedTokens": 14968,
+        "savedPercent": 42.6
+      },
+      "crossSdk": {
+        "jdogo": {
+          "sameBytes": true,
+          "allRead": true
+        },
+        "jdogo_time": {
+          "sameBytes": true,
+          "allRead": true
+        }
+      }
+    },
+    "sensor_stream_10s": {
+      "rows": 2000,
+      "formats": {
+        "json": {
+          "o200k": 65888,
+          "cl100k": 65888,
+          "bytes": 152135,
+          "gzip": 10979,
+          "exact": true,
+          "encodeMs": 1.92,
+          "decodeMs": 1.45
+        },
+        "jdogo": {
+          "o200k": 24063,
+          "cl100k": 24586,
+          "bytes": 34084,
+          "gzip": 8923,
+          "exact": true,
+          "encodeMs": 60.58,
+          "decodeMs": 25.21
+        },
+        "jdogo_time": {
+          "o200k": 14059,
+          "cl100k": 14582,
+          "bytes": 20082,
+          "gzip": 4503,
+          "exact": true,
+          "encodeMs": 28.19,
+          "decodeMs": 32.48,
+          "timeColumns": 1
+        },
+        "toon": {
+          "o200k": 51388,
+          "cl100k": 51388,
+          "bytes": 79782,
+          "gzip": 9881,
+          "exact": true
+        }
+      },
+      "prompt": {
+        "chosen": "jdogo",
+        "instructionTokens": 90,
+        "savedTokens": 41735,
+        "savedPercent": 63.3
+      },
+      "crossSdk": {
+        "jdogo": {
+          "sameBytes": true,
+          "allRead": true
+        },
+        "jdogo_time": {
+          "sameBytes": true,
+          "allRead": true
+        }
+      }
+    },
+    "patch_feed_null_vs_absent": {
+      "rows": 300,
+      "formats": {
+        "json": {
+          "o200k": 10987,
+          "cl100k": 10987,
+          "bytes": 28064,
+          "gzip": 4203,
+          "exact": true,
+          "encodeMs": 0.26,
+          "decodeMs": 0.24
+        },
+        "jdogo": {
+          "o200k": 5615,
+          "cl100k": 5616,
+          "bytes": 10330,
+          "gzip": 3230,
+          "exact": true,
+          "encodeMs": 16.03,
+          "decodeMs": 4.87
+        },
+        "jdogo_time": {
+          "o200k": 3513,
+          "cl100k": 3514,
+          "bytes": 7575,
+          "gzip": 2590,
+          "exact": true,
+          "encodeMs": 5.58,
+          "decodeMs": 5.76,
+          "timeColumns": 1
+        },
+        "toon": {
+          "o200k": 13299,
+          "cl100k": 13299,
+          "bytes": 30429,
+          "gzip": 4271,
+          "exact": true
+        }
+      },
+      "prompt": {
+        "chosen": "jdogo",
+        "instructionTokens": 22,
+        "savedTokens": 5350,
+        "savedPercent": 48.7
+      },
+      "crossSdk": {
+        "jdogo": {
+          "sameBytes": true,
+          "allRead": true
+        },
+        "jdogo_time": {
+          "sameBytes": true,
+          "allRead": true
+        }
+      }
+    },
+    "audit_trail_nested": {
+      "rows": 40,
+      "formats": {
+        "json": {
+          "o200k": 13570,
+          "cl100k": 13530,
+          "bytes": 34960,
+          "gzip": 4088,
+          "exact": true,
+          "encodeMs": 0.36,
+          "decodeMs": 0.31
+        },
+        "jdogo": {
+          "o200k": 6748,
+          "cl100k": 6792,
+          "bytes": 9788,
+          "gzip": 3387,
+          "exact": true,
+          "encodeMs": 37.65,
+          "decodeMs": 4.89
+        },
+        "jdogo_time": {
+          "o200k": 4033,
+          "cl100k": 4077,
+          "bytes": 6224,
+          "gzip": 2513,
+          "exact": true,
+          "encodeMs": 20.53,
+          "decodeMs": 6.19,
+          "timeColumns": 2
+        },
+        "toon": {
+          "o200k": 11474,
+          "cl100k": 11474,
+          "bytes": 25372,
+          "gzip": 3979,
+          "exact": true
+        }
+      },
+      "prompt": {
+        "chosen": "jdogo",
+        "instructionTokens": 30,
+        "savedTokens": 6792,
+        "savedPercent": 50.1
+      },
+      "crossSdk": {
+        "jdogo": {
+          "sameBytes": true,
+          "allRead": true
+        },
+        "jdogo_time": {
+          "sameBytes": true,
+          "allRead": true
+        }
+      }
+    },
+    "sparse_profiles": {
+      "rows": 400,
+      "formats": {
+        "json": {
+          "o200k": 14610,
+          "cl100k": 14610,
+          "bytes": 45589,
+          "gzip": 6041,
+          "exact": true,
+          "encodeMs": 0.54,
+          "decodeMs": 0.44
+        },
+        "jdogo": {
+          "o200k": 9263,
+          "cl100k": 9245,
+          "bytes": 21448,
+          "gzip": 4780,
+          "exact": true,
+          "encodeMs": 9.63,
+          "decodeMs": 10.3
+        },
+        "jdogo_time": {
+          "o200k": 9263,
+          "cl100k": 9245,
+          "bytes": 21448,
+          "gzip": 4780,
+          "exact": true,
+          "encodeMs": 8.96,
+          "decodeMs": 11.34,
+          "timeColumns": 0
+        },
+        "toon": {
+          "o200k": 17938,
+          "cl100k": 17938,
+          "bytes": 49064,
+          "gzip": 6092,
+          "exact": true
+        }
+      },
+      "prompt": {
+        "chosen": "jdogo",
+        "instructionTokens": 22,
+        "savedTokens": 5325,
+        "savedPercent": 36.4
+      },
+      "crossSdk": {
+        "jdogo": {
+          "sameBytes": true,
+          "allRead": true
+        },
+        "jdogo_time": {
+          "sameBytes": true,
+          "allRead": true
+        }
+      }
+    }
+  }
+}
