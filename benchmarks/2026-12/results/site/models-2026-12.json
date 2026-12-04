@@ -1,0 +1,1281 @@
+{
+ "title": "Model benchmark, December 2026",
+ "measuredOn": "2026-12-03",
+ "sdk": "JDogo 2.4.0 (spec 2.3): Java, Python and TypeScript write identical bytes",
+ "settings": {
+  "callsPerModel": 1009,
+  "reasoningEffort": "low",
+  "maxTokens": 2000,
+  "providerPinned": true,
+  "scoring": "strict: an answer must match exactly; no answer counts as wrong",
+  "router": "OpenRouter",
+  "tokenizer": "provider-reported prompt tokens",
+  "rowNumbering": "on, the SDK default (number_rows); results with numbering off are in rowNumbering"
+ },
+ "blocks": [
+  {
+   "id": "reading",
+   "label": "Reading tables",
+   "questions": 74
+  },
+  {
+   "id": "e1",
+   "label": "Counting and totals",
+   "questions": 50
+  },
+  {
+   "id": "d4",
+   "label": "Timestamps and nulls",
+   "questions": 90
+  },
+  {
+   "id": "ctx",
+   "label": "Agent context sync",
+   "questions": 36
+  },
+  {
+   "id": "gen",
+   "label": "Writing a table",
+   "questions": 20
+  }
+ ],
+ "arms": {
+  "JSON": "JSON",
+  "TOON": "TOON 4.4",
+  "JDOGO": "JDogo prompt",
+  "ASK_AUTO": "ask(), auto route",
+  "ASK_SCHEMA": "ask(), schema card",
+  "ASK_ROWS": "ask(), with rows",
+  "JSON_PATCH": "JSON + JSON Patch",
+  "JDOGO_CTX": "JDogo context",
+  "JSON_OUT": "Model writes JSON",
+  "JDOGO_OUT": "Model writes JDogo"
+ },
+ "completeModels": [
+  "openai/gpt-6-luna",
+  "anthropic/claude-haiku-5.5",
+  "qwen/qwen3.8-flash",
+  "google/gemini-3.8-flash",
+  "anthropic/claude-sonnet-5.5"
+ ],
+ "models": [
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "name": "DeepSeek V4.1 Flash",
+   "vendor": "DeepSeek",
+   "provider": "Wafer",
+   "inputUsdPerM": 0.051,
+   "outputUsdPerM": 0.48,
+   "status": "excluded",
+   "inPooledResults": false,
+   "inHeldOut": false,
+   "calls": 2441,
+   "billedUsd": 0.86,
+   "note": "Run in full, then left out of the published results by the owner's decision."
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "vendor": "OpenAI",
+   "provider": "OpenAI",
+   "inputUsdPerM": 0.1,
+   "outputUsdPerM": 0.5,
+   "status": "complete",
+   "inPooledResults": true,
+   "inHeldOut": true,
+   "calls": 3225,
+   "billedUsd": 1.68,
+   "note": ""
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "vendor": "Anthropic",
+   "provider": "Anthropic",
+   "inputUsdPerM": 0.1,
+   "outputUsdPerM": 0.5,
+   "status": "complete",
+   "inPooledResults": true,
+   "inHeldOut": true,
+   "calls": 3057,
+   "billedUsd": 1.35,
+   "note": ""
+  },
+  {
+   "id": "qwen/qwen3.8-flash",
+   "name": "Qwen3.8 Flash",
+   "vendor": "Alibaba",
+   "provider": "Alibaba",
+   "inputUsdPerM": 0.15,
+   "outputUsdPerM": 0.47,
+   "status": "complete",
+   "inPooledResults": true,
+   "inHeldOut": true,
+   "calls": 2205,
+   "billedUsd": 1.45,
+   "note": ""
+  },
+  {
+   "id": "mistralai/mistral-large-4-0",
+   "name": "Mistral Large 4",
+   "vendor": "Mistral",
+   "provider": "Mistral",
+   "inputUsdPerM": 0.7,
+   "outputUsdPerM": 2.1,
+   "status": "excluded",
+   "inPooledResults": false,
+   "inHeldOut": false,
+   "calls": 167,
+   "billedUsd": 0.8,
+   "note": "Stopped after 167 calls: about $4.90 for a full run."
+  },
+  {
+   "id": "meta-llama/llama-4-maverick",
+   "name": "Llama 4 Maverick",
+   "vendor": "Meta",
+   "provider": "Parasail",
+   "inputUsdPerM": 0.35,
+   "outputUsdPerM": 1.0,
+   "status": "excluded",
+   "inPooledResults": false,
+   "inHeldOut": false,
+   "calls": 366,
+   "billedUsd": 0.38,
+   "note": "Stopped after 366 calls: it explains its answers at length in every format, which strict scoring marks wrong, so it says nothing about formats."
+  },
+  {
+   "id": "google/gemini-3.8-flash",
+   "name": "Gemini 3.8 Flash",
+   "vendor": "Google",
+   "provider": "Google AI Studio",
+   "inputUsdPerM": 0.825,
+   "outputUsdPerM": 4.125,
+   "status": "complete",
+   "inPooledResults": true,
+   "inHeldOut": true,
+   "calls": 1856,
+   "billedUsd": 10.66,
+   "note": ""
+  },
+  {
+   "id": "anthropic/claude-sonnet-5.5",
+   "name": "Claude Sonnet 5.5",
+   "vendor": "Anthropic",
+   "provider": "Anthropic",
+   "inputUsdPerM": 2.0,
+   "outputUsdPerM": 10.0,
+   "status": "complete",
+   "inPooledResults": true,
+   "inHeldOut": true,
+   "calls": 1807,
+   "billedUsd": 8.32,
+   "note": ""
+  },
+  {
+   "id": "openai/gpt-6.2-sol-pro",
+   "name": "GPT-6.2 Sol Pro",
+   "vendor": "OpenAI",
+   "provider": "OpenAI",
+   "inputUsdPerM": 2.0,
+   "outputUsdPerM": 10.0,
+   "status": "partial",
+   "inPooledResults": false,
+   "inHeldOut": false,
+   "calls": 148,
+   "billedUsd": 4.69,
+   "note": "Partial: 100 of 1,009 cases. A full run costs about $30."
+  },
+  {
+   "id": "google/gemini-4-hydrogen",
+   "name": "Gemini 4 Hydrogen",
+   "vendor": "Google",
+   "provider": "Google AI Studio",
+   "inputUsdPerM": 1.5,
+   "outputUsdPerM": 7.5,
+   "status": "held-out only",
+   "inPooledResults": false,
+   "inHeldOut": true,
+   "calls": 270,
+   "billedUsd": 3.65,
+   "note": "Held-out set only (90 questions)."
+  }
+ ],
+ "pooled": {
+  "reading": {
+   "TOON": {
+    "correct": 365,
+    "of": 370,
+    "avgInputTokens": 3414,
+    "costPerCorrectUsd": 0.00125
+   },
+   "ASK_AUTO": {
+    "correct": 369,
+    "of": 370,
+    "avgInputTokens": 1806,
+    "costPerCorrectUsd": 0.000287
+   },
+   "JSON": {
+    "correct": 369,
+    "of": 370,
+    "avgInputTokens": 4194,
+    "costPerCorrectUsd": 0.001268
+   },
+   "JDOGO": {
+    "correct": 364,
+    "of": 370,
+    "avgInputTokens": 2493,
+    "costPerCorrectUsd": 0.000998
+   }
+  },
+  "e1": {
+   "ASK_SCHEMA": {
+    "correct": 250,
+    "of": 250,
+    "avgInputTokens": 513,
+    "costPerCorrectUsd": 0.000301
+   },
+   "TOON": {
+    "correct": 222,
+    "of": 250,
+    "avgInputTokens": 9758,
+    "costPerCorrectUsd": 0.006187
+   },
+   "JDOGO": {
+    "correct": 222,
+    "of": 250,
+    "avgInputTokens": 8546,
+    "costPerCorrectUsd": 0.005515
+   },
+   "ASK_ROWS": {
+    "correct": 244,
+    "of": 250,
+    "avgInputTokens": 8767,
+    "costPerCorrectUsd": 0.004376
+   }
+  },
+  "d4": {
+   "TOON": {
+    "correct": 390,
+    "of": 450,
+    "avgInputTokens": 8613,
+    "costPerCorrectUsd": 0.003925
+   },
+   "JSON": {
+    "correct": 384,
+    "of": 450,
+    "avgInputTokens": 9263,
+    "costPerCorrectUsd": 0.004059
+   },
+   "ASK_AUTO": {
+    "correct": 420,
+    "of": 450,
+    "avgInputTokens": 3790,
+    "costPerCorrectUsd": 0.000492
+   },
+   "ASK_SCHEMA": {
+    "correct": 198,
+    "of": 205,
+    "avgInputTokens": 775,
+    "costPerCorrectUsd": 0.000461
+   },
+   "JDOGO": {
+    "correct": 382,
+    "of": 450,
+    "avgInputTokens": 7019,
+    "costPerCorrectUsd": 0.003551
+   }
+  },
+  "ctx": {
+   "JSON_PATCH": {
+    "correct": 180,
+    "of": 180,
+    "avgInputTokens": 479,
+    "costPerCorrectUsd": 0.00022
+   },
+   "JDOGO_CTX": {
+    "correct": 180,
+    "of": 180,
+    "avgInputTokens": 399,
+    "costPerCorrectUsd": 0.000344
+   }
+  },
+  "gen": {
+   "JDOGO_OUT": {
+    "correct": 100,
+    "of": 100,
+    "avgInputTokens": 665,
+    "costPerCorrectUsd": 0.001674
+   },
+   "JSON_OUT": {
+    "correct": 97,
+    "of": 100,
+    "avgInputTokens": 588,
+    "costPerCorrectUsd": 0.00271
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "block": "reading",
+   "a": "JDOGO",
+   "b": "JSON",
+   "label": "JDogo prompt vs JSON",
+   "aCorrect": 364,
+   "bCorrect": 369,
+   "of": 370,
+   "diffPts": -1.4,
+   "ci95": [
+    -2.7,
+    0.0
+   ],
+   "p": 0.125,
+   "significant": false,
+   "inputTokensPct": -40.5
+  },
+  {
+   "block": "reading",
+   "a": "JDOGO",
+   "b": "TOON",
+   "label": "JDogo prompt vs TOON 4.4",
+   "aCorrect": 364,
+   "bCorrect": 365,
+   "of": 370,
+   "diffPts": -0.3,
+   "ci95": [
+    -2.0,
+    1.5
+   ],
+   "p": 1.0,
+   "significant": false,
+   "inputTokensPct": -27.0
+  },
+  {
+   "block": "reading",
+   "a": "ASK_AUTO",
+   "b": "JSON",
+   "label": "ask(), auto route vs JSON",
+   "aCorrect": 369,
+   "bCorrect": 369,
+   "of": 370,
+   "diffPts": 0.0,
+   "ci95": [
+    -0.7,
+    0.7
+   ],
+   "p": 1.0,
+   "significant": false,
+   "inputTokensPct": -56.9
+  },
+  {
+   "block": "e1",
+   "a": "ASK_SCHEMA",
+   "b": "TOON",
+   "label": "ask(), schema card vs TOON 4.4",
+   "aCorrect": 250,
+   "bCorrect": 222,
+   "of": 250,
+   "diffPts": 11.2,
+   "ci95": [
+    7.3,
+    15.1
+   ],
+   "p": 0.0,
+   "significant": true,
+   "inputTokensPct": -94.7
+  },
+  {
+   "block": "e1",
+   "a": "ASK_SCHEMA",
+   "b": "JDOGO",
+   "label": "ask(), schema card vs JDogo prompt",
+   "aCorrect": 250,
+   "bCorrect": 222,
+   "of": 250,
+   "diffPts": 11.2,
+   "ci95": [
+    7.3,
+    15.1
+   ],
+   "p": 0.0,
+   "significant": true,
+   "inputTokensPct": -94.0
+  },
+  {
+   "block": "e1",
+   "a": "JDOGO",
+   "b": "TOON",
+   "label": "JDogo prompt vs TOON 4.4",
+   "aCorrect": 222,
+   "bCorrect": 222,
+   "of": 250,
+   "diffPts": 0.0,
+   "ci95": [
+    -2.7,
+    2.7
+   ],
+   "p": 1.0,
+   "significant": false,
+   "inputTokensPct": -12.4
+  },
+  {
+   "block": "d4",
+   "a": "JDOGO",
+   "b": "JSON",
+   "label": "JDogo prompt vs JSON",
+   "aCorrect": 382,
+   "bCorrect": 384,
+   "of": 450,
+   "diffPts": -0.4,
+   "ci95": [
+    -3.9,
+    3.0
+   ],
+   "p": 0.8991,
+   "significant": false,
+   "inputTokensPct": -24.2
+  },
+  {
+   "block": "d4",
+   "a": "JDOGO",
+   "b": "TOON",
+   "label": "JDogo prompt vs TOON 4.4",
+   "aCorrect": 382,
+   "bCorrect": 390,
+   "of": 450,
+   "diffPts": -1.8,
+   "ci95": [
+    -5.1,
+    1.5
+   ],
+   "p": 0.3581,
+   "significant": false,
+   "inputTokensPct": -18.5
+  },
+  {
+   "block": "d4",
+   "a": "ASK_AUTO",
+   "b": "JSON",
+   "label": "ask(), auto route vs JSON",
+   "aCorrect": 420,
+   "bCorrect": 384,
+   "of": 450,
+   "diffPts": 8.0,
+   "ci95": [
+    4.3,
+    11.7
+   ],
+   "p": 0.0,
+   "significant": true,
+   "inputTokensPct": -59.1
+  },
+  {
+   "block": "d4",
+   "a": "ASK_AUTO",
+   "b": "TOON",
+   "label": "ask(), auto route vs TOON 4.4",
+   "aCorrect": 420,
+   "bCorrect": 390,
+   "of": 450,
+   "diffPts": 6.7,
+   "ci95": [
+    3.2,
+    10.1
+   ],
+   "p": 0.0002,
+   "significant": true,
+   "inputTokensPct": -56.0
+  },
+  {
+   "block": "ctx",
+   "a": "JDOGO_CTX",
+   "b": "JSON_PATCH",
+   "label": "JDogo context vs JSON + JSON Patch",
+   "aCorrect": 180,
+   "bCorrect": 180,
+   "of": 180,
+   "diffPts": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "significant": false,
+   "inputTokensPct": -16.8
+  },
+  {
+   "block": "gen",
+   "a": "JDOGO_OUT",
+   "b": "JSON_OUT",
+   "label": "Model writes JDogo vs Model writes JSON",
+   "aCorrect": 100,
+   "bCorrect": 97,
+   "of": 100,
+   "diffPts": 3.0,
+   "ci95": [
+    -0.3,
+    6.3
+   ],
+   "p": 0.25,
+   "significant": false,
+   "inputTokensPct": 13.1
+  }
+ ],
+ "perModel": {
+  "openai/gpt-6-luna": {
+   "reading": {
+    "TOON": {
+     "correct": 73,
+     "of": 74,
+     "avgInputTokens": 2740,
+     "costPerCorrectUsd": 0.000372
+    },
+    "ASK_AUTO": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 1339,
+     "costPerCorrectUsd": 6.2e-05
+    },
+    "JSON": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 3181,
+     "costPerCorrectUsd": 0.000422
+    },
+    "JDOGO": {
+     "correct": 72,
+     "of": 74,
+     "avgInputTokens": 1900,
+     "costPerCorrectUsd": 0.000265
+    }
+   },
+   "e1": {
+    "ASK_SCHEMA": {
+     "correct": 50,
+     "of": 50,
+     "avgInputTokens": 414,
+     "costPerCorrectUsd": 5.6e-05
+    },
+    "TOON": {
+     "correct": 45,
+     "of": 50,
+     "avgInputTokens": 7569,
+     "costPerCorrectUsd": 0.001142
+    },
+    "JDOGO": {
+     "correct": 45,
+     "of": 50,
+     "avgInputTokens": 6459,
+     "costPerCorrectUsd": 0.000972
+    },
+    "ASK_ROWS": {
+     "correct": 50,
+     "of": 50,
+     "avgInputTokens": 6645,
+     "costPerCorrectUsd": 0.000847
+    }
+   },
+   "d4": {
+    "TOON": {
+     "correct": 80,
+     "of": 90,
+     "avgInputTokens": 7162,
+     "costPerCorrectUsd": 0.001121
+    },
+    "JSON": {
+     "correct": 76,
+     "of": 90,
+     "avgInputTokens": 7305,
+     "costPerCorrectUsd": 0.001199
+    },
+    "ASK_AUTO": {
+     "correct": 83,
+     "of": 90,
+     "avgInputTokens": 3112,
+     "costPerCorrectUsd": 0.000108
+    },
+    "ASK_SCHEMA": {
+     "correct": 39,
+     "of": 41,
+     "avgInputTokens": 638,
+     "costPerCorrectUsd": 9.2e-05
+    },
+    "JDOGO": {
+     "correct": 77,
+     "of": 90,
+     "avgInputTokens": 5598,
+     "costPerCorrectUsd": 0.000937
+    }
+   },
+   "ctx": {
+    "JSON_PATCH": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 380,
+     "costPerCorrectUsd": 4.2e-05
+    },
+    "JDOGO_CTX": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 323,
+     "costPerCorrectUsd": 3.5e-05
+    }
+   },
+   "gen": {
+    "JDOGO_OUT": {
+     "correct": 20,
+     "of": 20,
+     "avgInputTokens": 521,
+     "costPerCorrectUsd": 0.000202
+    },
+    "JSON_OUT": {
+     "correct": 20,
+     "of": 20,
+     "avgInputTokens": 454,
+     "costPerCorrectUsd": 0.00036
+    }
+   }
+  },
+  "anthropic/claude-haiku-5.5": {
+   "reading": {
+    "TOON": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 3672,
+     "costPerCorrectUsd": 0.000179
+    },
+    "JSON": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 5032,
+     "costPerCorrectUsd": 0.000196
+    },
+    "ASK_AUTO": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 1856,
+     "costPerCorrectUsd": 2.5e-05
+    },
+    "JDOGO": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 2636,
+     "costPerCorrectUsd": 0.00016
+    }
+   },
+   "e1": {
+    "ASK_SCHEMA": {
+     "correct": 50,
+     "of": 50,
+     "avgInputTokens": 574,
+     "costPerCorrectUsd": 4.4e-05
+    },
+    "TOON": {
+     "correct": 46,
+     "of": 50,
+     "avgInputTokens": 10552,
+     "costPerCorrectUsd": 0.001009
+    },
+    "ASK_ROWS": {
+     "correct": 47,
+     "of": 50,
+     "avgInputTokens": 9026,
+     "costPerCorrectUsd": 0.000658
+    },
+    "JDOGO": {
+     "correct": 47,
+     "of": 50,
+     "avgInputTokens": 8770,
+     "costPerCorrectUsd": 0.000859
+    }
+   },
+   "d4": {
+    "TOON": {
+     "correct": 82,
+     "of": 90,
+     "avgInputTokens": 8307,
+     "costPerCorrectUsd": 0.000467
+    },
+    "ASK_AUTO": {
+     "correct": 84,
+     "of": 90,
+     "avgInputTokens": 3762,
+     "costPerCorrectUsd": 6e-05
+    },
+    "ASK_SCHEMA": {
+     "correct": 37,
+     "of": 41,
+     "avgInputTokens": 816,
+     "costPerCorrectUsd": 6.2e-05
+    },
+    "JSON": {
+     "correct": 83,
+     "of": 90,
+     "avgInputTokens": 9836,
+     "costPerCorrectUsd": 0.000484
+    },
+    "JDOGO": {
+     "correct": 77,
+     "of": 90,
+     "avgInputTokens": 6596,
+     "costPerCorrectUsd": 0.000473
+    }
+   },
+   "ctx": {
+    "JSON_PATCH": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 577,
+     "costPerCorrectUsd": 2.1e-05
+    },
+    "JDOGO_CTX": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 457,
+     "costPerCorrectUsd": 4.8e-05
+    }
+   },
+   "gen": {
+    "JDOGO_OUT": {
+     "correct": 20,
+     "of": 20,
+     "avgInputTokens": 761,
+     "costPerCorrectUsd": 0.000269
+    },
+    "JSON_OUT": {
+     "correct": 20,
+     "of": 20,
+     "avgInputTokens": 672,
+     "costPerCorrectUsd": 0.000429
+    }
+   }
+  },
+  "qwen/qwen3.8-flash": {
+   "reading": {
+    "TOON": {
+     "correct": 71,
+     "of": 74,
+     "avgInputTokens": 3450,
+     "costPerCorrectUsd": 0.000426
+    },
+    "JSON": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 3801,
+     "costPerCorrectUsd": 0.000335
+    },
+    "ASK_AUTO": {
+     "correct": 73,
+     "of": 74,
+     "avgInputTokens": 1775,
+     "costPerCorrectUsd": 0.000163
+    },
+    "JDOGO": {
+     "correct": 73,
+     "of": 74,
+     "avgInputTokens": 2620,
+     "costPerCorrectUsd": 0.000279
+    }
+   },
+   "e1": {
+    "ASK_SCHEMA": {
+     "correct": 50,
+     "of": 50,
+     "avgInputTokens": 520,
+     "costPerCorrectUsd": 0.00013
+    },
+    "TOON": {
+     "correct": 39,
+     "of": 50,
+     "avgInputTokens": 9839,
+     "costPerCorrectUsd": 0.002148
+    },
+    "ASK_ROWS": {
+     "correct": 47,
+     "of": 50,
+     "avgInputTokens": 9408,
+     "costPerCorrectUsd": 0.00094
+    },
+    "JDOGO": {
+     "correct": 40,
+     "of": 50,
+     "avgInputTokens": 9212,
+     "costPerCorrectUsd": 0.001517
+    }
+   },
+   "d4": {
+    "ASK_AUTO": {
+     "correct": 81,
+     "of": 90,
+     "avgInputTokens": 4279,
+     "costPerCorrectUsd": 0.000262
+    },
+    "ASK_SCHEMA": {
+     "correct": 40,
+     "of": 41,
+     "avgInputTokens": 820,
+     "costPerCorrectUsd": 0.000219
+    },
+    "JSON": {
+     "correct": 60,
+     "of": 90,
+     "avgInputTokens": 9604,
+     "costPerCorrectUsd": 0.001239
+    },
+    "TOON": {
+     "correct": 63,
+     "of": 90,
+     "avgInputTokens": 9563,
+     "costPerCorrectUsd": 0.001165
+    },
+    "JDOGO": {
+     "correct": 62,
+     "of": 90,
+     "avgInputTokens": 8128,
+     "costPerCorrectUsd": 0.00113
+    }
+   },
+   "ctx": {
+    "JSON_PATCH": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 452,
+     "costPerCorrectUsd": 0.000135
+    },
+    "JDOGO_CTX": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 403,
+     "costPerCorrectUsd": 0.000119
+    }
+   },
+   "gen": {
+    "JSON_OUT": {
+     "correct": 17,
+     "of": 20,
+     "avgInputTokens": 606,
+     "costPerCorrectUsd": 0.000894
+    },
+    "JDOGO_OUT": {
+     "correct": 20,
+     "of": 20,
+     "avgInputTokens": 675,
+     "costPerCorrectUsd": 0.000605
+    }
+   }
+  },
+  "google/gemini-3.8-flash": {
+   "reading": {
+    "ASK_AUTO": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 1975,
+     "costPerCorrectUsd": 0.000774
+    },
+    "JSON": {
+     "correct": 73,
+     "of": 74,
+     "avgInputTokens": 3924,
+     "costPerCorrectUsd": 0.003585
+    },
+    "TOON": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 3532,
+     "costPerCorrectUsd": 0.00367
+    },
+    "JDOGO": {
+     "correct": 72,
+     "of": 74,
+     "avgInputTokens": 2673,
+     "costPerCorrectUsd": 0.002893
+    }
+   },
+   "e1": {
+    "ASK_SCHEMA": {
+     "correct": 50,
+     "of": 50,
+     "avgInputTokens": 485,
+     "costPerCorrectUsd": 0.000458
+    },
+    "TOON": {
+     "correct": 46,
+     "of": 50,
+     "avgInputTokens": 10279,
+     "costPerCorrectUsd": 0.010745
+    },
+    "ASK_ROWS": {
+     "correct": 50,
+     "of": 50,
+     "avgInputTokens": 9732,
+     "costPerCorrectUsd": 0.007411
+    },
+    "JDOGO": {
+     "correct": 45,
+     "of": 50,
+     "avgInputTokens": 9522,
+     "costPerCorrectUsd": 0.009992
+    }
+   },
+   "d4": {
+    "ASK_AUTO": {
+     "correct": 88,
+     "of": 90,
+     "avgInputTokens": 4097,
+     "costPerCorrectUsd": 0.001115
+    },
+    "ASK_SCHEMA": {
+     "correct": 41,
+     "of": 41,
+     "avgInputTokens": 784,
+     "costPerCorrectUsd": 0.000809
+    },
+    "JSON": {
+     "correct": 81,
+     "of": 90,
+     "avgInputTokens": 9735,
+     "costPerCorrectUsd": 0.010773
+    },
+    "TOON": {
+     "correct": 84,
+     "of": 90,
+     "avgInputTokens": 9726,
+     "costPerCorrectUsd": 0.010616
+    },
+    "JDOGO": {
+     "correct": 86,
+     "of": 90,
+     "avgInputTokens": 8175,
+     "costPerCorrectUsd": 0.009267
+    }
+   },
+   "ctx": {
+    "JDOGO_CTX": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 353,
+     "costPerCorrectUsd": 0.000569
+    },
+    "JSON_PATCH": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 409,
+     "costPerCorrectUsd": 0.000599
+    }
+   },
+   "gen": {
+    "JDOGO_OUT": {
+     "correct": 20,
+     "of": 20,
+     "avgInputTokens": 607,
+     "costPerCorrectUsd": 0.001923
+    },
+    "JSON_OUT": {
+     "correct": 20,
+     "of": 20,
+     "avgInputTokens": 535,
+     "costPerCorrectUsd": 0.003017
+    }
+   }
+  },
+  "anthropic/claude-sonnet-5.5": {
+   "reading": {
+    "ASK_AUTO": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 2085,
+     "costPerCorrectUsd": 0.000408
+    },
+    "TOON": {
+     "correct": 73,
+     "of": 74,
+     "avgInputTokens": 3672,
+     "costPerCorrectUsd": 0.001565
+    },
+    "JSON": {
+     "correct": 74,
+     "of": 74,
+     "avgInputTokens": 5032,
+     "costPerCorrectUsd": 0.001833
+    },
+    "JDOGO": {
+     "correct": 73,
+     "of": 74,
+     "avgInputTokens": 2636,
+     "costPerCorrectUsd": 0.001419
+    }
+   },
+   "e1": {
+    "ASK_SCHEMA": {
+     "correct": 50,
+     "of": 50,
+     "avgInputTokens": 574,
+     "costPerCorrectUsd": 0.000819
+    },
+    "TOON": {
+     "correct": 46,
+     "of": 50,
+     "avgInputTokens": 10552,
+     "costPerCorrectUsd": 0.015169
+    },
+    "ASK_ROWS": {
+     "correct": 50,
+     "of": 50,
+     "avgInputTokens": 9026,
+     "costPerCorrectUsd": 0.011592
+    },
+    "JDOGO": {
+     "correct": 45,
+     "of": 50,
+     "avgInputTokens": 8770,
+     "costPerCorrectUsd": 0.013996
+    }
+   },
+   "d4": {
+    "ASK_AUTO": {
+     "correct": 84,
+     "of": 90,
+     "avgInputTokens": 3697,
+     "costPerCorrectUsd": 0.000873
+    },
+    "ASK_SCHEMA": {
+     "correct": 41,
+     "of": 41,
+     "avgInputTokens": 816,
+     "costPerCorrectUsd": 0.001059
+    },
+    "TOON": {
+     "correct": 81,
+     "of": 90,
+     "avgInputTokens": 8307,
+     "costPerCorrectUsd": 0.005403
+    },
+    "JSON": {
+     "correct": 84,
+     "of": 90,
+     "avgInputTokens": 9836,
+     "costPerCorrectUsd": 0.005721
+    },
+    "JDOGO": {
+     "correct": 80,
+     "of": 90,
+     "avgInputTokens": 6596,
+     "costPerCorrectUsd": 0.004762
+    }
+   },
+   "ctx": {
+    "JSON_PATCH": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 577,
+     "costPerCorrectUsd": 0.0003
+    },
+    "JDOGO_CTX": {
+     "correct": 36,
+     "of": 36,
+     "avgInputTokens": 457,
+     "costPerCorrectUsd": 0.000951
+    }
+   },
+   "gen": {
+    "JSON_OUT": {
+     "correct": 20,
+     "of": 20,
+     "avgInputTokens": 672,
+     "costPerCorrectUsd": 0.008577
+    },
+    "JDOGO_OUT": {
+     "correct": 20,
+     "of": 20,
+     "avgInputTokens": 761,
+     "costPerCorrectUsd": 0.005372
+    }
+   }
+  }
+ },
+ "heldOut": {
+  "note": "90 new timestamp and null questions, regenerated from new seeds; no prompt was tuned on them.",
+  "models": {
+   "openai/gpt-6-luna": {
+    "JSON": {
+     "correct": 73,
+     "of": 90
+    },
+    "JDOGO": {
+     "correct": 84,
+     "of": 90
+    },
+    "ASK_AUTO": {
+     "correct": 86,
+     "of": 90
+    }
+   },
+   "anthropic/claude-haiku-5.5": {
+    "JSON": {
+     "correct": 86,
+     "of": 90
+    },
+    "JDOGO": {
+     "correct": 81,
+     "of": 90
+    },
+    "ASK_AUTO": {
+     "correct": 85,
+     "of": 90
+    }
+   },
+   "qwen/qwen3.8-flash": {
+    "JSON": {
+     "correct": 61,
+     "of": 90
+    },
+    "JDOGO": {
+     "correct": 57,
+     "of": 90
+    },
+    "ASK_AUTO": {
+     "correct": 82,
+     "of": 90
+    }
+   },
+   "google/gemini-3.8-flash": {
+    "JSON": {
+     "correct": 80,
+     "of": 90
+    },
+    "JDOGO": {
+     "correct": 85,
+     "of": 90
+    },
+    "ASK_AUTO": {
+     "correct": 86,
+     "of": 90
+    }
+   },
+   "anthropic/claude-sonnet-5.5": {
+    "JSON": {
+     "correct": 85,
+     "of": 90
+    },
+    "JDOGO": {
+     "correct": 76,
+     "of": 90
+    },
+    "ASK_AUTO": {
+     "correct": 81,
+     "of": 90
+    }
+   },
+   "google/gemini-4-hydrogen": {
+    "JSON": {
+     "correct": 78,
+     "of": 90
+    },
+    "JDOGO": {
+     "correct": 80,
+     "of": 90
+    },
+    "ASK_AUTO": {
+     "correct": 87,
+     "of": 90
+    }
+   }
+  },
+  "comparisons": [
+   {
+    "a": "JDOGO",
+    "b": "JSON",
+    "label": "JDogo prompt vs JSON",
+    "aCorrect": 463,
+    "bCorrect": 463,
+    "of": 540,
+    "diffPts": 0.0,
+    "ci95": [
+     -3.1,
+     3.1
+    ],
+    "p": 1.0,
+    "significant": false
+   },
+   {
+    "a": "ASK_AUTO",
+    "b": "JSON",
+    "label": "ask(), auto route vs JSON",
+    "aCorrect": 507,
+    "bCorrect": 463,
+    "of": 540,
+    "diffPts": 8.1,
+    "ci95": [
+     4.9,
+     11.4
+    ],
+    "p": 0.0,
+    "significant": true
+   }
+  ]
+ },
+ "noise": {
+  "note": "Byte-identical counting prompts sent twice flipped between right and wrong on 13 to 23 of 140 questions (Haiku, Luna). Differences of a few points between formats are within run-to-run noise."
+ },
+ "rowNumbering": {
+  "note": "Numbering the rows of long tables (number_rows, on by default) helps small models count: Qwen3.8 Flash answers more questions with it, because without it answers are cut off while counting. Claude Sonnet 5.5 does better without it: numbered rows lead it to explain and cite rows. It costs 5-10% more input tokens; turn it off for Sonnet-class models.",
+  "models": {
+   "openai/gpt-6-luna": {
+    "pairs": 304,
+    "numbered": 278,
+    "plain": 276,
+    "diffPts": 0.7,
+    "ci95": [
+     -2.5,
+     3.8
+    ],
+    "p": 0.8388
+   },
+   "anthropic/claude-haiku-5.5": {
+    "pairs": 304,
+    "numbered": 279,
+    "plain": 278,
+    "diffPts": 0.3,
+    "ci95": [
+     -3.0,
+     3.7
+    ],
+    "p": 1.0
+   },
+   "qwen/qwen3.8-flash": {
+    "pairs": 304,
+    "numbered": 232,
+    "plain": 214,
+    "diffPts": 5.9,
+    "ci95": [
+     2.3,
+     9.5
+    ],
+    "p": 0.0021
+   },
+   "google/gemini-3.8-flash": {
+    "pairs": 260,
+    "numbered": 245,
+    "plain": 241,
+    "diffPts": 1.5,
+    "ci95": [
+     -1.7,
+     4.7
+    ],
+    "p": 0.4807
+   },
+   "anthropic/claude-sonnet-5.5": {
+    "pairs": 214,
+    "numbered": 198,
+    "plain": 204,
+    "diffPts": -2.8,
+    "ci95": [
+     -5.7,
+     0.1
+    ],
+    "p": 0.1094
+   }
+  }
+ },
+ "billedUsd": 37.5,
+ "source": "jdogo benchmark-2026-12: scripts/export_site.py from runs_v2/, runs_holdout/, runs_power/"
+}

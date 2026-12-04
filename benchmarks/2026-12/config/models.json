@@ -1,0 +1,161 @@
+{
+ "note": "Run 2 (spec 2.3 fixes): current models only (2026-08..11), cheapest first, each pinned to one provider so prompt caching can hit. Budgets sum to $36.30: the $40 the owner approved minus the $3.66 run 1 spent. The cap is checked before every call; a 401/402 stops the whole run. max_tokens 2000, reasoning effort low.",
+ "models": [
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "why": "current; reruns the disputed DeepSeek V4.1 Flash TOON arm",
+   "budget_usd": 1.0,
+   "tokenizer_factor": 1.07,
+   "est_output_tokens": 450,
+   "provider": {
+    "only": [
+     "Wafer"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000,
+   "exclude": true,
+   "why_excluded": "Excluded from results on 2026-12-03 by the owner's decision; its logs are kept in runs/, runs_v2/ and runs_holdout/"
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "why": "OpenAI, low cost",
+   "budget_usd": 1.2,
+   "tokenizer_factor": 1.0,
+   "est_output_tokens": 100,
+   "provider": {
+    "only": [
+     "OpenAI"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "why": "Anthropic, low cost",
+   "budget_usd": 1.0,
+   "tokenizer_factor": 1.25,
+   "est_output_tokens": 450,
+   "provider": {
+    "only": [
+     "Anthropic"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000
+  },
+  {
+   "id": "qwen/qwen3.8-flash",
+   "why": "open weights",
+   "budget_usd": 1.6,
+   "tokenizer_factor": 1.15,
+   "est_output_tokens": 450,
+   "provider": {
+    "only": [
+     "Alibaba"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000
+  },
+  {
+   "id": "mistralai/mistral-large-4-0",
+   "why": "replaces DeepSeek V4.1 Flash: a famous flagship from a vendor not yet covered (Mistral)",
+   "budget_usd": 6.0,
+   "tokenizer_factor": 1.1,
+   "est_output_tokens": 450,
+   "provider": {
+    "only": [
+     "Mistral"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000,
+   "exclude": true,
+   "why_excluded": "Stopped after 164 calls ($0.79): about $4.90 for a full run (long answers, little caching). Replaced by Llama 4 Maverick"
+  },
+  {
+   "id": "meta-llama/llama-4-maverick",
+   "why": "replaces DeepSeek V4.1 Flash: a famous model from a vendor not yet covered (Meta), and cheap ($0.35/M in)",
+   "budget_usd": 3.0,
+   "tokenizer_factor": 1.1,
+   "est_output_tokens": 150,
+   "provider": {
+    "only": [
+     "Parasail"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000,
+   "exclude": true,
+   "why_excluded": "Stopped after 366 calls: it explains its answers at length in every format, which strict scoring marks wrong"
+  },
+  {
+   "id": "google/gemini-3.8-flash",
+   "why": "Google Flash",
+   "budget_usd": 11.5,
+   "tokenizer_factor": 1.25,
+   "est_output_tokens": 450,
+   "provider": {
+    "only": [
+     "Google AI Studio"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000
+  },
+  {
+   "id": "anthropic/claude-sonnet-5.5",
+   "why": "Anthropic frontier",
+   "budget_usd": 10.0,
+   "tokenizer_factor": 1.25,
+   "est_output_tokens": 450,
+   "provider": {
+    "only": [
+     "Anthropic"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000
+  },
+  {
+   "id": "openai/gpt-6.2-sol-pro",
+   "why": "OpenAI frontier",
+   "budget_usd": 20.0,
+   "tokenizer_factor": 1.0,
+   "est_output_tokens": 450,
+   "provider": {
+    "only": [
+     "OpenAI"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000
+  },
+  {
+   "id": "google/gemini-4-hydrogen",
+   "why": "Google frontier",
+   "budget_usd": 9.0,
+   "tokenizer_factor": 1.25,
+   "est_output_tokens": 450,
+   "provider": {
+    "only": [
+     "Google AI Studio"
+    ],
+    "sort": "price",
+    "allow_fallbacks": false
+   },
+   "max_tokens": 2000
+  }
+ ]
+}

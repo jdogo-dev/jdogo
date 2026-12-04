@@ -1,0 +1,1 @@
+{"run": "20261203T122808Z", "status": {"deepseek/deepseek-v4.1-flash": "complete", "openai/gpt-6-luna": "complete", "anthropic/claude-haiku-5.5": "complete", "qwen/qwen3.8-flash": "complete", "google/gemini-3.8-flash": "complete", "google/gemini-4-hydrogen": "complete", "openai/gpt-6.2-sol-pro": "STOP file"}, "spent": 3.658336347}

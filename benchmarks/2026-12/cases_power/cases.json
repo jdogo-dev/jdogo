@@ -1,0 +1,2396 @@
+{
+ "meta": {
+  "purpose": "powered row-numbering test",
+  "d4_seeds": [
+   2042,
+   5042
+  ],
+  "counts": {
+   "d4": 96,
+   "e1": 44
+  },
+  "calls_per_model": 840
+ },
+ "cases": [
+  {
+   "id": "P2042_D_event_log_1",
+   "block": "d4",
+   "dataset": "d4_event_log_s2042",
+   "question": "How many events have a null error? Respond with only the number.",
+   "expected": "191",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_event_log_2",
+   "block": "d4",
+   "dataset": "d4_event_log_s2042",
+   "question": "How many events have the error E_TIMEOUT? Respond with only the number.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_event_log_3",
+   "block": "d4",
+   "dataset": "d4_event_log_s2042",
+   "question": "How many events have a ts at or after 2026-11-01T08:01:00.000Z and before 2026-11-01T08:04:00.000Z? Respond with only the number.",
+   "expected": "79",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_event_log_8",
+   "block": "d4",
+   "dataset": "d4_event_log_s2042",
+   "question": "How many checkout events have a non-null error? Respond with only the number.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_event_log_10",
+   "block": "d4",
+   "dataset": "d4_event_log_s2042",
+   "question": "How many events belong to the user u_058? Respond with only the number.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_event_log_11",
+   "block": "d4",
+   "dataset": "d4_event_log_s2042",
+   "question": "How many login events have a ts at or after 2026-11-01T08:01:00.000Z and before 2026-11-01T08:04:00.000Z? Respond with only the number.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_event_log_13",
+   "block": "d4",
+   "dataset": "d4_event_log_s2042",
+   "question": "How many whole seconds passed between the first and the last event (ignore milliseconds)? Respond with only the number.",
+   "expected": "415",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_event_log_15",
+   "block": "d4",
+   "dataset": "d4_event_log_s2042",
+   "question": "How many events have a non-null error? Respond with only the number.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_orders_1",
+   "block": "d4",
+   "dataset": "d4_orders_s2042",
+   "question": "How many orders are unpaid (paid_at is null)? Respond with only the number.",
+   "expected": "28",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_orders_2",
+   "block": "d4",
+   "dataset": "d4_orders_s2042",
+   "question": "How many orders have a shipped_at? Respond with only the number.",
+   "expected": "93",
+   "answer_type": "number",
+   "question_type": "absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_orders_3",
+   "block": "d4",
+   "dataset": "d4_orders_s2042",
+   "question": "How many orders are paid but have no shipped_at? Respond with only the number.",
+   "expected": "29",
+   "answer_type": "number",
+   "question_type": "null_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_orders_4",
+   "block": "d4",
+   "dataset": "d4_orders_s2042",
+   "question": "How many orders have a coupon that is not null? Respond with only the number.",
+   "expected": "32",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_orders_10",
+   "block": "d4",
+   "dataset": "d4_orders_s2042",
+   "question": "How many orders have a created_at at or after 2026-11-01T11:26:45Z and before 2026-11-01T18:44:40Z? Respond with only the number.",
+   "expected": "60",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_orders_12",
+   "block": "d4",
+   "dataset": "d4_orders_s2042",
+   "question": "How many orders have a total above 500 and paid_at null? Respond with only the number.",
+   "expected": "10",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_orders_14",
+   "block": "d4",
+   "dataset": "d4_orders_s2042",
+   "question": "How many whole hours passed between created_at and shipped_at for ORD-10112? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_orders_15",
+   "block": "d4",
+   "dataset": "d4_orders_s2042",
+   "question": "How many distinct customers are there? Respond with only the number.",
+   "expected": "128",
+   "answer_type": "number",
+   "question_type": "distinct_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_sensor_1",
+   "block": "d4",
+   "dataset": "d4_sensor_s2042",
+   "question": "How many readings have a null temp_c? Respond with only the number.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_sensor_2",
+   "block": "d4",
+   "dataset": "d4_sensor_s2042",
+   "question": "How many readings have a null humidity? Respond with only the number.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_sensor_6",
+   "block": "d4",
+   "dataset": "d4_sensor_s2042",
+   "question": "How many readings have an at time at or after 2026-11-01T08:10:00Z and before 2026-11-01T08:25:00Z? Respond with only the number.",
+   "expected": "90",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_sensor_11",
+   "block": "d4",
+   "dataset": "d4_sensor_s2042",
+   "question": "How many readings have temp_c above 21.2? Respond with only the number.",
+   "expected": "110",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_sensor_12",
+   "block": "d4",
+   "dataset": "d4_sensor_s2042",
+   "question": "How many readings have both temp_c and humidity null? Respond with only the number.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_sensor_14",
+   "block": "d4",
+   "dataset": "d4_sensor_s2042",
+   "question": "How many readings have humidity of 50 or more and an at time at or after 2026-11-01T08:10:00Z and before 2026-11-01T08:25:00Z? Respond with only the number.",
+   "expected": "34",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_patch_feed_3",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s2042",
+   "question": "How many patches cleared the email (email is null, not just missing)? Respond with only the number.",
+   "expected": "41",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_patch_feed_4",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s2042",
+   "question": "How many patches set the email to a new value (email present and not null)? Respond with only the number.",
+   "expected": "31",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_patch_feed_5",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s2042",
+   "question": "How many patches left the phone unchanged (no phone field at all)? Respond with only the number.",
+   "expected": "86",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_patch_feed_9",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s2042",
+   "question": "How many patches have a changed_at at or after 2026-11-01T09:54:38Z and before 2026-11-01T16:23:51Z? Respond with only the number.",
+   "expected": "75",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_patch_feed_10",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s2042",
+   "question": "How many patches cleared at least one field? Respond with only the number.",
+   "expected": "90",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_patch_feed_11",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s2042",
+   "question": "How many patches have none of email, phone or address (they change nothing)? Respond with only the number.",
+   "expected": "21",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_patch_feed_13",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s2042",
+   "question": "How many patches cleared the phone (phone is null, not just missing)? Respond with only the number.",
+   "expected": "36",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_patch_feed_15",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s2042",
+   "question": "How many distinct user_id values are there? Respond with only the number.",
+   "expected": "141",
+   "answer_type": "number",
+   "question_type": "distinct_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_audit_trail_1",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s2042",
+   "question": "How many accounts are still open (closed_at is null)? Respond with only the number.",
+   "expected": "14",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_audit_trail_3",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s2042",
+   "question": "How many history entries does ACC-0111 have? Respond with only the number.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_audit_trail_7",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s2042",
+   "question": "How many accounts have 10 or more history entries? Respond with only the number.",
+   "expected": "13",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_audit_trail_8",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s2042",
+   "question": "How many history entries, across all accounts, have a note that is not null? Respond with only the number.",
+   "expected": "54",
+   "answer_type": "number",
+   "question_type": "nested_null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_audit_trail_10",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s2042",
+   "question": "How many accounts have an opened_at at or after 2026-11-02T19:24:26Z and before 2026-11-07T03:20:38Z? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_audit_trail_11",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s2042",
+   "question": "How many reject actions does ACC-0100 have? Respond with only the number.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_audit_trail_13",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s2042",
+   "question": "How many open accounts (closed_at null) were opened before 2026-11-07T03:20:38Z? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_audit_trail_14",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s2042",
+   "question": "How many whole hours passed between opened_at and closed_at for ACC-0115? Respond with only the number.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_audit_trail_15",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s2042",
+   "question": "How many accounts have at least one reject action in their history? Respond with only the number.",
+   "expected": "17",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_profiles_1",
+   "block": "d4",
+   "dataset": "d4_profiles_s2042",
+   "question": "How many profiles have a company that is not null? Respond with only the number.",
+   "expected": "41",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_profiles_2",
+   "block": "d4",
+   "dataset": "d4_profiles_s2042",
+   "question": "How many profiles have company set to null (the field is there, with a null value)? Respond with only the number.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_profiles_3",
+   "block": "d4",
+   "dataset": "d4_profiles_s2042",
+   "question": "How many profiles have no company field at all? Respond with only the number.",
+   "expected": "97",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_profiles_6",
+   "block": "d4",
+   "dataset": "d4_profiles_s2042",
+   "question": "How many profiles have a last_login at or after 2025-11-28T08:00:00Z? Respond with only the number.",
+   "expected": "26",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_profiles_8",
+   "block": "d4",
+   "dataset": "d4_profiles_s2042",
+   "question": "How many profiles have a non-null company but no non-null title? Respond with only the number.",
+   "expected": "32",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_profiles_9",
+   "block": "d4",
+   "dataset": "d4_profiles_s2042",
+   "question": "How many profiles have nickname set to null (the field is there, with a null value)? Respond with only the number.",
+   "expected": "21",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_profiles_11",
+   "block": "d4",
+   "dataset": "d4_profiles_s2042",
+   "question": "How many profiles have country country_31? Respond with only the number.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_profiles_13",
+   "block": "d4",
+   "dataset": "d4_profiles_s2042",
+   "question": "How many profiles have both a non-null nickname and a non-null bio? Respond with only the number.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P2042_D_profiles_14",
+   "block": "d4",
+   "dataset": "d4_profiles_s2042",
+   "question": "Besides id and name, how many fields does the profile with id 1088 have (count a field even if its value is null)? Respond with only the number.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_event_log_1",
+   "block": "d4",
+   "dataset": "d4_event_log_s5042",
+   "question": "How many events have a null error? Respond with only the number.",
+   "expected": "190",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_event_log_2",
+   "block": "d4",
+   "dataset": "d4_event_log_s5042",
+   "question": "How many events have the error E_TIMEOUT? Respond with only the number.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_event_log_3",
+   "block": "d4",
+   "dataset": "d4_event_log_s5042",
+   "question": "How many events have a ts at or after 2026-11-01T08:01:00.000Z and before 2026-11-01T08:04:00.000Z? Respond with only the number.",
+   "expected": "88",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_event_log_8",
+   "block": "d4",
+   "dataset": "d4_event_log_s5042",
+   "question": "How many checkout events have a non-null error? Respond with only the number.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_event_log_10",
+   "block": "d4",
+   "dataset": "d4_event_log_s5042",
+   "question": "How many events belong to the user u_043? Respond with only the number.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_event_log_11",
+   "block": "d4",
+   "dataset": "d4_event_log_s5042",
+   "question": "How many login events have a ts at or after 2026-11-01T08:01:00.000Z and before 2026-11-01T08:04:00.000Z? Respond with only the number.",
+   "expected": "18",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_event_log_13",
+   "block": "d4",
+   "dataset": "d4_event_log_s5042",
+   "question": "How many whole seconds passed between the first and the last event (ignore milliseconds)? Respond with only the number.",
+   "expected": "400",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_event_log_15",
+   "block": "d4",
+   "dataset": "d4_event_log_s5042",
+   "question": "How many events have a non-null error? Respond with only the number.",
+   "expected": "10",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_orders_1",
+   "block": "d4",
+   "dataset": "d4_orders_s5042",
+   "question": "How many orders are unpaid (paid_at is null)? Respond with only the number.",
+   "expected": "25",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_orders_2",
+   "block": "d4",
+   "dataset": "d4_orders_s5042",
+   "question": "How many orders have a shipped_at? Respond with only the number.",
+   "expected": "102",
+   "answer_type": "number",
+   "question_type": "absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_orders_3",
+   "block": "d4",
+   "dataset": "d4_orders_s5042",
+   "question": "How many orders are paid but have no shipped_at? Respond with only the number.",
+   "expected": "23",
+   "answer_type": "number",
+   "question_type": "null_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_orders_4",
+   "block": "d4",
+   "dataset": "d4_orders_s5042",
+   "question": "How many orders have a coupon that is not null? Respond with only the number.",
+   "expected": "26",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_orders_10",
+   "block": "d4",
+   "dataset": "d4_orders_s5042",
+   "question": "How many orders have a created_at at or after 2026-11-01T11:56:07Z and before 2026-11-01T19:35:41Z? Respond with only the number.",
+   "expected": "60",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_orders_12",
+   "block": "d4",
+   "dataset": "d4_orders_s5042",
+   "question": "How many orders have a total above 500 and paid_at null? Respond with only the number.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_orders_14",
+   "block": "d4",
+   "dataset": "d4_orders_s5042",
+   "question": "How many whole hours passed between created_at and shipped_at for ORD-10112? Respond with only the number.",
+   "expected": "63",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_orders_15",
+   "block": "d4",
+   "dataset": "d4_orders_s5042",
+   "question": "How many distinct customers are there? Respond with only the number.",
+   "expected": "127",
+   "answer_type": "number",
+   "question_type": "distinct_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_sensor_1",
+   "block": "d4",
+   "dataset": "d4_sensor_s5042",
+   "question": "How many readings have a null temp_c? Respond with only the number.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_sensor_2",
+   "block": "d4",
+   "dataset": "d4_sensor_s5042",
+   "question": "How many readings have a null humidity? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_sensor_6",
+   "block": "d4",
+   "dataset": "d4_sensor_s5042",
+   "question": "How many readings have an at time at or after 2026-11-01T08:10:00Z and before 2026-11-01T08:25:00Z? Respond with only the number.",
+   "expected": "90",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_sensor_11",
+   "block": "d4",
+   "dataset": "d4_sensor_s5042",
+   "question": "How many readings have temp_c above 20.5? Respond with only the number.",
+   "expected": "107",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_sensor_12",
+   "block": "d4",
+   "dataset": "d4_sensor_s5042",
+   "question": "How many readings have both temp_c and humidity null? Respond with only the number.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_sensor_14",
+   "block": "d4",
+   "dataset": "d4_sensor_s5042",
+   "question": "How many readings have humidity of 50 or more and an at time at or after 2026-11-01T08:10:00Z and before 2026-11-01T08:25:00Z? Respond with only the number.",
+   "expected": "32",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_patch_feed_3",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s5042",
+   "question": "How many patches cleared the email (email is null, not just missing)? Respond with only the number.",
+   "expected": "52",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_patch_feed_4",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s5042",
+   "question": "How many patches set the email to a new value (email present and not null)? Respond with only the number.",
+   "expected": "19",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_patch_feed_5",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s5042",
+   "question": "How many patches left the phone unchanged (no phone field at all)? Respond with only the number.",
+   "expected": "72",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_patch_feed_9",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s5042",
+   "question": "How many patches have a changed_at at or after 2026-11-01T10:15:23Z and before 2026-11-01T16:37:24Z? Respond with only the number.",
+   "expected": "75",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_patch_feed_10",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s5042",
+   "question": "How many patches cleared at least one field? Respond with only the number.",
+   "expected": "93",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_patch_feed_11",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s5042",
+   "question": "How many patches have none of email, phone or address (they change nothing)? Respond with only the number.",
+   "expected": "23",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_patch_feed_13",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s5042",
+   "question": "How many patches cleared the phone (phone is null, not just missing)? Respond with only the number.",
+   "expected": "40",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_patch_feed_15",
+   "block": "d4",
+   "dataset": "d4_patch_feed_s5042",
+   "question": "How many distinct user_id values are there? Respond with only the number.",
+   "expected": "147",
+   "answer_type": "number",
+   "question_type": "distinct_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_audit_trail_1",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s5042",
+   "question": "How many accounts are still open (closed_at is null)? Respond with only the number.",
+   "expected": "15",
+   "answer_type": "number",
+   "question_type": "null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_audit_trail_3",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s5042",
+   "question": "How many history entries does ACC-0111 have? Respond with only the number.",
+   "expected": "15",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_audit_trail_7",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s5042",
+   "question": "How many accounts have 10 or more history entries? Respond with only the number.",
+   "expected": "8",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_audit_trail_8",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s5042",
+   "question": "How many history entries, across all accounts, have a note that is not null? Respond with only the number.",
+   "expected": "55",
+   "answer_type": "number",
+   "question_type": "nested_null_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_audit_trail_10",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s5042",
+   "question": "How many accounts have an opened_at at or after 2026-11-02T11:02:48Z and before 2026-11-07T07:33:01Z? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_audit_trail_11",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s5042",
+   "question": "How many reject actions does ACC-0108 have? Respond with only the number.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_audit_trail_13",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s5042",
+   "question": "How many open accounts (closed_at null) were opened before 2026-11-07T07:33:01Z? Respond with only the number.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_audit_trail_14",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s5042",
+   "question": "How many whole hours passed between opened_at and closed_at for ACC-0109? Respond with only the number.",
+   "expected": "14",
+   "answer_type": "number",
+   "question_type": "time_difference",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_audit_trail_15",
+   "block": "d4",
+   "dataset": "d4_audit_trail_s5042",
+   "question": "How many accounts have at least one reject action in their history? Respond with only the number.",
+   "expected": "18",
+   "answer_type": "number",
+   "question_type": "nested_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_profiles_1",
+   "block": "d4",
+   "dataset": "d4_profiles_s5042",
+   "question": "How many profiles have a company that is not null? Respond with only the number.",
+   "expected": "36",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_profiles_2",
+   "block": "d4",
+   "dataset": "d4_profiles_s5042",
+   "question": "How many profiles have company set to null (the field is there, with a null value)? Respond with only the number.",
+   "expected": "15",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_profiles_3",
+   "block": "d4",
+   "dataset": "d4_profiles_s5042",
+   "question": "How many profiles have no company field at all? Respond with only the number.",
+   "expected": "99",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_profiles_6",
+   "block": "d4",
+   "dataset": "d4_profiles_s5042",
+   "question": "How many profiles have a last_login at or after 2025-07-30T08:00:00Z? Respond with only the number.",
+   "expected": "20",
+   "answer_type": "number",
+   "question_type": "time_window_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_profiles_8",
+   "block": "d4",
+   "dataset": "d4_profiles_s5042",
+   "question": "How many profiles have a non-null company but no non-null title? Respond with only the number.",
+   "expected": "23",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_profiles_9",
+   "block": "d4",
+   "dataset": "d4_profiles_s5042",
+   "question": "How many profiles have nickname set to null (the field is there, with a null value)? Respond with only the number.",
+   "expected": "26",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_profiles_11",
+   "block": "d4",
+   "dataset": "d4_profiles_s5042",
+   "question": "How many profiles have country country_26? Respond with only the number.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_profiles_13",
+   "block": "d4",
+   "dataset": "d4_profiles_s5042",
+   "question": "How many profiles have both a non-null nickname and a non-null bio? Respond with only the number.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P5042_D_profiles_14",
+   "block": "d4",
+   "dataset": "d4_profiles_s5042",
+   "question": "Besides id and name, how many fields does the profile with id 1088 have (count a field even if its value is null)? Respond with only the number.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "null_vs_absent_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_l3_cnt_pending",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions have status PENDING? Respond with only the count.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_l3_cnt_flagged",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions have status FLAGGED? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_l3_cnt_failed",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions have status FAILED? Respond with only the count.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_l3_cnt_reversed",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions have status REVERSED? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_l3_two_8_settled",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions are from account ACC_8 with status SETTLED? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_l3_two_11_settled",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions are from account ACC_11 with status SETTLED? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_l3_two_3_settled",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions are from account ACC_3 with status SETTLED? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_l3_two_4_settled",
+   "block": "e1",
+   "dataset": "e1_ledger3_63358df7",
+   "question": "How many transactions are from account ACC_4 with status SETTLED? Respond with only the count.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_u3_cnt_legal",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in the Legal department? Respond with only the count.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_u3_cnt_finance",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in the Finance department? Respond with only the count.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_u3_cnt_support",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in the Support department? Respond with only the count.",
+   "expected": "11",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_u3_cnt_sales",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in the Sales department? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_u3_inact_support_manager",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many inactive users (active is false) are in department Support with role Manager? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_u3_two_engineering_engineer",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in department Engineering with role Engineer? Respond with only the count.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_u3_two_engineering_analyst",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many users are in department Engineering with role Analyst? Respond with only the count.",
+   "expected": "6",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_u3_inact_engineering_manager",
+   "block": "e1",
+   "dataset": "e1_users3_a932ad39",
+   "question": "How many inactive users (active is false) are in department Engineering with role Manager? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_i3_cnt_audio",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items are in category Audio? Respond with only the count.",
+   "expected": "7",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_i3_cnt_displays",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items are in category Displays? Respond with only the count.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_i3_cnt_storage",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items are in category Storage? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_i3_cnt_cables",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items are in category Cables? Respond with only the count.",
+   "expected": "18",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_i3_reo_hardware_lt100",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items in category Hardware are marked for reorder and have quantity below 100? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_i3_two_displays_lt100",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items in category Displays have quantity below 100? Respond with only the count.",
+   "expected": "2",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_i3_two_displays_lt200",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items in category Displays have quantity below 200? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_i3_two_hardware_lt100",
+   "block": "e1",
+   "dataset": "e1_inventory3_46133c81",
+   "question": "How many items in category Hardware have quantity below 100? Respond with only the count.",
+   "expected": "5",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_cnt_shipped",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have status SHIPPED? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_cnt_delivered",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have status DELIVERED? Respond with only the count.",
+   "expected": "22",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_cnt_pending",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have status PENDING? Respond with only the count.",
+   "expected": "10",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_cnt_cancelled",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have status CANCELLED? Respond with only the count.",
+   "expected": "16",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_cnt_3plus_items",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have 3 or more line items? Respond with only the count.",
+   "expected": "34",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_two_delivered_berlin",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders with status DELIVERED have a customer address in Berlin? Respond with only the count.",
+   "expected": "1",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_two_shipped_tokyo",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders with status SHIPPED have a customer address in Tokyo? Respond with only the count.",
+   "expected": "3",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_two_pending_paris",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders with status PENDING have a customer address in Paris? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_two_cancelled_london",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders with status CANCELLED have a customer address in London? Respond with only the count.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_null_name",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have no customer name (missing or null)? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_handling",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_null_zip",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have no zip code (missing or null)? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_handling",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_nest_null_status",
+   "block": "e1",
+   "dataset": "e1_nested_orders_5c5846fd",
+   "question": "How many orders have no status (missing or null)? Respond with only the count.",
+   "expected": "0",
+   "answer_type": "number",
+   "question_type": "null_handling",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_scale_500_l_cnt_rev",
+   "block": "e1",
+   "dataset": "e1_ledger_d166b72a",
+   "question": "How many transactions have status REVERSED? Respond with only the count.",
+   "expected": "35",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_scale_500_u_cnt_legal",
+   "block": "e1",
+   "dataset": "e1_users_9c34b480",
+   "question": "How many users are in department Legal? Respond with only the count.",
+   "expected": "30",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_scale_500_u_two_findir",
+   "block": "e1",
+   "dataset": "e1_users_9c34b480",
+   "question": "How many users in department Finance have role Director? Respond with only the count.",
+   "expected": "4",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_scale_500_i_two_audioreo",
+   "block": "e1",
+   "dataset": "e1_inventory_0e4320a1",
+   "question": "How many items in category Audio are marked for reorder? Respond with only the count.",
+   "expected": "12",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_scale_2000_l_cnt_rev",
+   "block": "e1",
+   "dataset": "e1_ledger_44740cee",
+   "question": "How many transactions have status REVERSED? Respond with only the count.",
+   "expected": "114",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_scale_2000_u_cnt_legal",
+   "block": "e1",
+   "dataset": "e1_users_3efa7fc7",
+   "question": "How many users are in department Legal? Respond with only the count.",
+   "expected": "94",
+   "answer_type": "number",
+   "question_type": "filter_count",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_scale_2000_u_two_findir",
+   "block": "e1",
+   "dataset": "e1_users_3efa7fc7",
+   "question": "How many users in department Finance have role Director? Respond with only the count.",
+   "expected": "9",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  },
+  {
+   "id": "P_E_scale_2000_i_two_audioreo",
+   "block": "e1",
+   "dataset": "e1_inventory_81e463f6",
+   "question": "How many items in category Audio are marked for reorder? Respond with only the count.",
+   "expected": "30",
+   "answer_type": "number",
+   "question_type": "two_condition_filter",
+   "arms": [
+    "NUM_A",
+    "NUM_B",
+    "NUM_C",
+    "PLAIN_A",
+    "PLAIN_B",
+    "PLAIN_C"
+   ]
+  }
+ ]
+}
