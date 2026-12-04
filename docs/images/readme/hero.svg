@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="JSON 121 tokens, TOON 83 tokens, JDogo 67 tokens for the same five records">
 <title>JSON 121 tokens, TOON 83 tokens, JDogo 67 tokens for the same five records</title>
 <rect width="1280" height="560" rx="16" fill="#f4f6f9"/>
-<text x="56" y="92" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="800" fill="#151a28" text-anchor="start">JDogo</text>
+<g transform="translate(42.1 46) scale(1.718) translate(0.7 0)"><path d="M9.5 5c3.8 0 5.3 1.7 5.3 4.8v1.7M14.8 20.5v1.7c0 3.1-1.5 4.8-5.3 4.8" fill="none" stroke="#151a28" stroke-width="4.2" stroke-linecap="round"/><path d="M13.4 10.2 22.4 17.3h-5.2l1.6 5.6-9.4-7.6h5.4z" fill="#f5b700" stroke="#f5b700" stroke-width="0.8" stroke-linejoin="round"/></g>
+<text x="85" y="92" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="800" fill="#151a28" text-anchor="start">Dogo</text>
 <text x="56" y="134" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#151a28" text-anchor="start">Half the tokens. Every value back.</text>
 <text x="56" y="166" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#5b6478" text-anchor="start">A compact, lossless text format for structured data, built for language models.</text>
 <rect x="56" y="204" width="376" height="246" rx="12" fill="#ffffff" stroke="#dce1ea" stroke-width="1"/>
