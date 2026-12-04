@@ -5,6 +5,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **New logo**: the forward bolt, a closing brace whose point is a lightning bolt. Where the name is the logo, the mark stands in for its J ("[mark]Dogo"), as in the README hero; the website's `scripts/brand.py` draws every other logo file, the favicons and the social cards.
+
 ## [2.4.1] - 2026-12-04
 
 - **Java 2.4.1** (Java only): the MCP proxy no longer drops text after a JSON value in a tool result (affected 2.1.0 to 2.4.0). `sdk/java` points to v2.4.1; the playground API, its OpenAPI description, the Docker image (with `jdogo-cli-2.4.1.jar`) and the Kubernetes manifests use 2.4.1. Python, TypeScript and the spec are unchanged.

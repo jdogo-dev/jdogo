@@ -55,6 +55,17 @@ HERO_JDOGO = [
     "1,Edsger Dijkstra,viewer,Austin,false",
 ]
 HERO_TOKENS = {"JSON": 121, "TOON 4.4": 83, "JDogo": 67}
+# The JDogo mark on a 32 x 32 grid: a closing brace whose point is a lightning bolt. Where the name is the logo, the
+# mark stands in for its J ("[mark]Dogo"), with the brace drawn heavier so it weighs like a letter. The website's
+# scripts/brand.py holds the same geometry and draws every other logo file.
+MARK_BRACE = "M9.5 5c3.8 0 5.3 1.7 5.3 4.8v1.7M14.8 20.5v1.7c0 3.1-1.5 4.8-5.3 4.8"
+MARK_BOLT = "M13.4 10.2 22.4 17.3h-5.2l1.6 5.6-9.4-7.6h5.4z"
+
+
+def mark(x, y, scale):
+    return (f'<g transform="translate({x} {y}) scale({scale}) translate(0.7 0)">'
+            f'<path d="{MARK_BRACE}" fill="none" stroke="{INK}" stroke-width="4.2" stroke-linecap="round"/>'
+            f'<path d="{MARK_BOLT}" fill="{MARK}" stroke="{MARK}" stroke-width="0.8" stroke-linejoin="round"/></g>\n')
 
 
 def svg(w, h, body, title):
@@ -74,7 +85,7 @@ def fmt(n):
 
 def hero():
     w, h = 1280, 560
-    b = text(56, 92, "JDogo", 56, INK, 800)
+    b = mark(42.1, 46, 1.718) + text(85, 92, "Dogo", 56, INK, 800)  # the mark is the J
     b += text(56, 134, "Half the tokens. Every value back.", 26, INK, 600)
     b += text(56, 166, "A compact, lossless text format for structured data, built for language models.", 17, MUTED)
     panes = [("JSON", HERO_JSON, SURFACE, LINE, WASTE), ("TOON 4.4", HERO_TOON, SURFACE, LINE, MUTED),
