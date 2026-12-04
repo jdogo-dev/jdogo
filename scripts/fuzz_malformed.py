@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Malformed-input fuzzer for the JDogo decoders in Java, Python and TypeScript.
+"""Malformed-input fuzzer for the JDogo decoders in Java, Python and TypeScript (and Go, Dart and Swift with --sdks).
 
 Feeds every decoder broken and hostile text: mutations of valid encodings (truncation, deletions,
 inserted delimiters, swapped bytes) plus hand-written attacks (very deep nesting, huge collections,
@@ -11,6 +11,7 @@ normal parse error. Anything else is a finding:
   differ - (informational) the decoders disagree on whether the text is valid
 
     python3 scripts/fuzz_malformed.py --count 3000 --seed 1
+    python3 scripts/fuzz_malformed.py --count 3000 --sdks java,py,ts,go,dart,swift   # see fuzz_codecs.py
 """
 import argparse
 import json
@@ -20,7 +21,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fuzz_codecs import SDKS, java_classpath, run_bridge, rvalue  # noqa: E402
+from fuzz_codecs import ALL_SDKS, SDKS, java_classpath, parse_sdks, run_bridge, rvalue  # noqa: E402
 from jdogo import doc_encode  # noqa: E402  (path set up by fuzz_codecs)
 
 # The parse error each SDK is expected to raise for bad input. Subclasses count (NumberFormatException).
@@ -30,6 +31,9 @@ EXPECTED = {
     "javab": {"IllegalArgumentException", "NumberFormatException", "JDogoDeserializationException"},
     "py": {"ValueError", "JSONDecodeError"},
     "ts": {"Error", "SyntaxError"},
+    "go": {"SyntaxError", "LimitError"},
+    "dart": {"JDogoFormatException", "JDogoLimitException", "FormatException"},
+    "swift": {"JDogoError"},
 }
 
 ATTACKS = [
@@ -69,7 +73,9 @@ def main():
     ap.add_argument("--slow-ms", type=float, default=1000.0)
     ap.add_argument("--show", type=int, default=4)
     ap.add_argument("--dump", help="Write each disagreement, with every decoder's result or error, to this JSON file")
+    ap.add_argument("--sdks", default=",".join(SDKS), help=f"SDKs to compare, from {','.join(ALL_SDKS)}")
     args = ap.parse_args()
+    sdks = parse_sdks(ap, args.sdks)
 
     r = random.Random(args.seed)
     bases = []
@@ -80,15 +86,15 @@ def main():
             pass
     inputs = ATTACKS + [mutate(r, r.choice(bases)) for _ in range(args.count)]
     work = tempfile.mkdtemp(prefix="jdogo-malformed-")
-    cp = java_classpath(work)
-    results = {sdk: run_bridge(sdk, "decode", inputs, work, cp) for sdk in SDKS}
+    cp = java_classpath(work) if {"java", "javab"} & set(sdks) else None
+    results = {sdk: run_bridge(sdk, "decode", inputs, work, cp) for sdk in sdks}
 
-    crashes = {sdk: [] for sdk in SDKS}
-    slow = {sdk: [] for sdk in SDKS}
+    crashes = {sdk: [] for sdk in sdks}
+    slow = {sdk: [] for sdk in sdks}
     differ = []
     for i, text in enumerate(inputs):
         oks = {}
-        for sdk in SDKS:
+        for sdk in sdks:
             res = results[sdk][i]
             oks[sdk] = res["ok"]
             if not res["ok"] and res.get("errorType") not in EXPECTED[sdk]:
@@ -101,7 +107,7 @@ def main():
     show = lambda t: repr(t[:120]) + (f" … ({len(t):,} chars)" if len(t) > 120 else "")  # noqa: E731
     print(f"{len(inputs):,} inputs ({len(ATTACKS)} attacks + {args.count:,} mutations), seed {args.seed}\n")
     total = 0
-    for sdk in SDKS:
+    for sdk in sdks:
         total += len(crashes[sdk]) + len(slow[sdk])
         print(f"{sdk:<4} crashes: {len(crashes[sdk])}   slow (> {args.slow_ms:.0f} ms): {len(slow[sdk])}")
         seen = set()
@@ -119,7 +125,7 @@ def main():
     if args.dump:
         with open(args.dump, "w", encoding="utf-8") as f:
             json.dump([{"input": inputs[i], **{sdk: results[sdk][i].get("json", "ERR " + results[sdk][i].get("error", ""))
-                                               for sdk in SDKS}} for i, _ in differ], f, ensure_ascii=False, indent=1)
+                                               for sdk in sdks}} for i, _ in differ], f, ensure_ascii=False, indent=1)
     print(f"\n{'No crashes or slow inputs.' if not total else f'{total} finding(s).'}")
     return 1 if total else 0
 
