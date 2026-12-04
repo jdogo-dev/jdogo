@@ -22,7 +22,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: jdogo-studio
-          image: ghcr.io/jdogo-dev/jdogo-studio:2.4.0  # published by the release workflow
+          image: ghcr.io/jdogo-dev/jdogo-studio:2.4.1  # published by the release workflow
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8090

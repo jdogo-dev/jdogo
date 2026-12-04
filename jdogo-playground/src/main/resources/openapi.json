@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "JDogo playground API",
-    "version": "2.4.0",
+    "version": "2.4.1",
     "description": "The JSON API behind the JDogo playground: encode and decode, compare formats, count tokens, build prompts, run compute expressions and grammars. Every endpoint takes and returns JSON unless noted, accepts bodies up to 1 MB and shares a per-client limit (a burst of 40 calls, then 10 a second). Browsers may call it only from the website's origin (CORS).",
     "license": {
       "name": "Apache-2.0",
@@ -16,7 +16,7 @@
     },
     {
       "url": "http://localhost:8090",
-      "description": "Local (java -jar jdogo-playground-2.4.0.jar 8090)"
+      "description": "Local (java -jar jdogo-playground-2.4.1.jar 8090)"
     }
   ],
   "tags": [
