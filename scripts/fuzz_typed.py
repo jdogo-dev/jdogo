@@ -20,12 +20,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fuzz_codecs  # noqa: E402
 from fuzz_codecs import java_classpath, js_exact, rvalue, same  # noqa: E402
 import jdogo  # noqa: E402
-from jdogo.typed import encode as typed_encode, decode as typed_decode  # noqa: E402
+from jdogo._typed import encode as typed_encode, decode as typed_decode  # noqa: E402
 
 PY = {"typedencode": lambda t: {"text": typed_encode(json.loads(t))},
       "typeddecode": lambda t: {"json": json.dumps(typed_decode(t), ensure_ascii=False)},
-      "legacyencode": lambda t: {"text": jdogo.dumps(json.loads(t))},
-      "legacydecode": lambda t: {"json": json.dumps(jdogo.loads(t), ensure_ascii=False)}}
+      "legacyencode": lambda t: {"text": jdogo.encode(json.loads(t))},
+      "legacydecode": lambda t: {"json": json.dumps(jdogo.decode(t), ensure_ascii=False)}}
 
 
 def run(sdk, mode, items, work, cp):

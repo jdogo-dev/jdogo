@@ -13,10 +13,10 @@ const path = require("path");
 let context;
 let pkgSource;
 try {
-  ({ context } = require("jdogo"));
+  ({ context } = require("jdogo/experimental"));
   pkgSource = "installed package";
 } catch (e) {
-  ({ context } = require(path.resolve(__dirname, "../../sdk/typescript/dist/index.js")));
+  ({ context } = require(path.resolve(__dirname, "../../sdk/typescript/dist/api/experimental.js")));
   pkgSource = "repository";
 }
 // Say exactly which SDK ran, so an old installed version is never mistaken for this checkout.

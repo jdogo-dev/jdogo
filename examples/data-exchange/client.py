@@ -34,7 +34,7 @@ def main(base):
     assert jdogo_type.startswith("application/jdogo"), jdogo_type
 
     from_json = json.loads(json_bytes)
-    from_jdogo = jdogo.loads(jdogo_bytes.decode("utf-8"))
+    from_jdogo = jdogo.decode(jdogo_bytes.decode("utf-8"))
     assert from_json == from_jdogo, "JSON and JDogo responses decode to different values"
 
     saved = len(json_bytes) - len(jdogo_bytes)
@@ -44,7 +44,7 @@ def main(base):
     print(f"  {saved:,} bytes saved ({saved * 100 / len(json_bytes):.1f}%), and both decode to the same orders")
 
     # Send the orders back as JDogo; Spring binds them to List<Order> through the starter.
-    body = jdogo.dumps(from_jdogo).encode("utf-8")
+    body = jdogo.encode(from_jdogo).encode("utf-8")
     req = urllib.request.Request(f"{base}/orders/summary", data=body, method="POST",
                                  headers={"Content-Type": "application/jdogo", "Accept": "application/json"})
     with urllib.request.urlopen(req) as resp:

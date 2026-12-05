@@ -6,8 +6,12 @@
 // BigInt values from the decoder are written back as plain JSON numbers.
 const fs = require("fs");
 const path = require("path");
-const sdk = require(path.join(__dirname, "..", "..", "sdk", "typescript", "dist", "index.js"));
-const { docEncode, docDecode, DocStreamReader, DocStreamWriter, typedEncode, typedDecode, stringify, parse, context: cx } = sdk;
+// The fuzzers test the codec byte for byte, so they reach its internal modules directly.
+const dist = path.join(__dirname, "..", "..", "sdk", "typescript", "dist");
+const { encode: docEncode, decode: docDecode, DocStreamReader, DocStreamWriter } = require(path.join(dist, "doc.js"));
+const { typedEncode, typedDecode } = require(path.join(dist, "typed.js"));
+const { encode: stringify, decode: parse } = require(path.join(dist, "index.js")); // the public encode / decode
+const { context: cx } = require(path.join(dist, "api", "experimental.js"));
 
 const [mode, inFile, outFile] = process.argv.slice(2);
 const input = JSON.parse(fs.readFileSync(inFile, "utf8"));

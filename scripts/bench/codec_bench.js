@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const sdk = require(path.join(__dirname, "..", "..", "sdk", "typescript", "dist", "index.js"));
 const doc = sdk.docEncode ? { encode: sdk.docEncode, decode: sdk.docDecode } : require(path.join(__dirname, "..", "..", "sdk", "typescript", "dist", "doc.js"));
-const readable = sdk.encodeReadable;
+const readable = (v) => sdk.encode(v, { mode: "readable" });
 
 const [inFile, outFile] = process.argv.slice(2);
 const vectors = JSON.parse(fs.readFileSync(inFile, "utf8"));

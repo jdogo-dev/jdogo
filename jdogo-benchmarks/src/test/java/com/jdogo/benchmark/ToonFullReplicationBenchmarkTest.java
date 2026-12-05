@@ -485,7 +485,7 @@ public class ToonFullReplicationBenchmarkTest {
     }
 
     public static String encodeJDogoAuto(Object data) {
-        OptimizationResult opt = JDogoAI.optimize(data, OptimizationOptions.builder()
+        OptimizationResult opt = JDogoAI.analyze(data, OptimizationOptions.builder()
                 .policy(OptimizationPolicy.ACCURACY_FIRST)
                 .build());
         return opt.rawPayload();
@@ -509,7 +509,7 @@ public class ToonFullReplicationBenchmarkTest {
                 yield instr + "\n\n" + query + "\n\nData:\n" + opt;
             }
             case "jdogo-auto" -> {
-                OptimizationResult opt = JDogoAI.optimize(data, OptimizationOptions.builder()
+                OptimizationResult opt = JDogoAI.analyze(data, OptimizationOptions.builder()
                         .policy(OptimizationPolicy.ACCURACY_FIRST)
                         .build());
                 yield opt.formatPrompt(query);
@@ -584,7 +584,7 @@ public class ToonFullReplicationBenchmarkTest {
             Object orig = ds.rawData();
             String std = encodeJDogoStandard(orig);
             String opt = encodeJDogoOptimized(orig);
-            OptimizationResult autoRes = JDogoAI.optimize(orig, OptimizationOptions.builder()
+            OptimizationResult autoRes = JDogoAI.analyze(orig, OptimizationOptions.builder()
                     .policy(OptimizationPolicy.ACCURACY_FIRST).build());
 
             Object stdDec = DocCodec.decode(std);
@@ -605,7 +605,7 @@ public class ToonFullReplicationBenchmarkTest {
         List<DatasetEntry> datasets = buildCanonicalDatasets();
         for (DatasetEntry ds : datasets) {
             if (ds.rows() >= 20 && ds.rawData() instanceof List<?>) {
-                OptimizationResult autoRes = JDogoAI.optimize(ds.rawData(), OptimizationOptions.builder()
+                OptimizationResult autoRes = JDogoAI.analyze(ds.rawData(), OptimizationOptions.builder()
                         .policy(OptimizationPolicy.ACCURACY_FIRST).build());
                 // In ACCURACY_FIRST mode, tables with >= 20 rows MUST NOT deploy numeric dictionary indexing
                 assertThat(autoRes.explanation()).containsAnyOf("JDOGO_STANDARD", "JDOGO_LEGIBLE");
@@ -683,7 +683,7 @@ public class ToonFullReplicationBenchmarkTest {
             promptTokens.put("jdogo-auto", countTokens(buildPrompt("jdogo-auto", data)));
             promptMatrix.put(ds.id(), promptTokens);
 
-            OptimizationResult optRes = JDogoAI.optimize(data, OptimizationOptions.builder()
+            OptimizationResult optRes = JDogoAI.analyze(data, OptimizationOptions.builder()
                     .policy(OptimizationPolicy.ACCURACY_FIRST)
                     .build());
             System.out.printf("Dataset [%-26s]: Payload -> JSON: %5d, TOON: %5d, JD-Std: %5d, JD-Opt: %5d, JD-Auto: %5d || Prompt -> JSON: %5d, TOON: %5d, JD-Auto: %5d (%s)%n",

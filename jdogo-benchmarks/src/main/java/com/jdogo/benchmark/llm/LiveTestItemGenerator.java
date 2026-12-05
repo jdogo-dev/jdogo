@@ -198,7 +198,7 @@ public class LiveTestItemGenerator {
 
         Map<String, String> autoByModel = new LinkedHashMap<>();
         for (String modelId : CANARY_MODELS) {
-            OptimizationResult res = JDogoAI.optimize(dataset, OptimizationOptions.builder()
+            OptimizationResult res = JDogoAI.analyze(dataset, OptimizationOptions.builder()
                     .model(modelId)
                     .policy(OptimizationPolicy.ACCURACY_FIRST)
                     .mode(OptimizationMode.AUTO)

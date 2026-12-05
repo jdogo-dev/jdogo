@@ -225,7 +225,7 @@ public class PlaygroundService {
                 return chosenMock;
             };
 
-            com.jdogo.ai.JDogoAI.AskResult askResult = com.jdogo.ai.JDogoAI.ask(question, rows, mockLlm, true, allowGroupBy);
+            com.jdogo.ai.JDogoAI.AskResult askResult = com.jdogo.ai.JDogoAI.ask(question, rows, mockLlm, new com.jdogo.ai.JDogoAI.AskOptions(true, allowGroupBy));
             long elapsedNs = System.nanoTime() - startNs;
             long elapsedUs = Math.max(1, elapsedNs / 1000);
 

@@ -152,7 +152,7 @@ public class LivePromptExporter {
         // 5. JDogo AUTO per model
         Map<String, String> autoByModel = new LinkedHashMap<>();
         for (String modelId : targetModels) {
-            OptimizationResult res = JDogoAI.optimize(dataset, OptimizationOptions.builder()
+            OptimizationResult res = JDogoAI.analyze(dataset, OptimizationOptions.builder()
                     .model(modelId)
                     .policy(OptimizationPolicy.ACCURACY_FIRST)
                     .mode(OptimizationMode.AUTO)

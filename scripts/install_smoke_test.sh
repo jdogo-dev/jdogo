@@ -44,17 +44,18 @@ import jdogo
 
 data = [{"id": 1, "name": "Item A", "active": True},
         {"id": 2, "name": "Item B", "active": False}]
-text = jdogo.dumps(data)
-assert jdogo.loads(text) == data, text
+text = jdogo.encode(data)
+assert jdogo.decode(text) == data, text
 
-res = jdogo.run_compute("count where active = true", data)
+import jdogo.compute
+res = jdogo.compute.run_compute("count where active = true", data)
 assert res["ok"] and res["value"] == 1, res
 
 ask = jdogo.ask("How many are active?", data, llm=lambda p: "COMPUTE: count where active = true")
 assert ask.answer == 1 and ask.check == "passed", ask
 
 opt = jdogo.optimize(data * 20)
-assert jdogo.loads(opt.text) == data * 20, opt.receipt   # JSON is valid JDogo too
+assert jdogo.decode(opt.text) == data * 20, opt.receipt   # JSON is valid JDogo too
 print("Python wheel: encode, decode, compute, ask and optimize work")
 EOF
     ;;
@@ -68,9 +69,10 @@ EOF
 const jdogo = require("jdogo");
 const assert = require("assert");
 const data = [{ id: 1, name: "Item A", active: true }, { id: 2, name: "Item B", active: false }];
-const text = jdogo.stringify(data);
-assert.deepStrictEqual(jdogo.parse(text), data);
-const res = jdogo.runCompute("count where active = true", data);
+const { runCompute } = require("jdogo/compute");
+const text = jdogo.encode(data);
+assert.deepStrictEqual(jdogo.decode(text), data);
+const res = runCompute("count where active = true", data);
 assert.ok(res.ok && res.value === 1, JSON.stringify(res));
 const opt = jdogo.optimize(Array(20).fill(data).flat());
 assert.ok(["jdogo", "json"].includes(opt.receipt.chosen), JSON.stringify(opt.receipt));
