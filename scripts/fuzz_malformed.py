@@ -34,6 +34,10 @@ EXPECTED = {
     "go": {"SyntaxError", "LimitError"},
     "dart": {"JDogoFormatException", "JDogoLimitException", "FormatException"},
     "swift": {"JDogoError"},
+    "csharp": {"JDogoSyntaxException", "JDogoLimitException"},
+    "rust": {"SyntaxError", "LimitError"},
+    "php": {"SyntaxError", "LimitError"},
+    "ruby": {"ParseError", "LimitError"},
 }
 
 ATTACKS = [
