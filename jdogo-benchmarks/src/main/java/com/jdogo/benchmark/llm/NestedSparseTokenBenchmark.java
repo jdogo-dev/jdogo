@@ -146,7 +146,7 @@ public final class NestedSparseTokenBenchmark {
             fmts.put("JDOGO_STANDARD", new String[]{JDogoAI.JDOGO_INSTRUCTION_CONCISE, std});
             String keys = DocCodec.encodeLegibleKeys(data);
             fmts.put("JDOGO_LEGIBLE_KEYS", new String[]{JDogoAI.instructionFor(keys), keys});
-            OptimizationResult auto = JDogoAI.optimize(data, OptimizationOptions.builder()
+            OptimizationResult auto = JDogoAI.analyze(data, OptimizationOptions.builder()
                     .model(model).policy(OptimizationPolicy.ACCURACY_FIRST).mode(OptimizationMode.AUTO).build());
             String autoPayload = auto.rawPayload() != null && !auto.rawPayload().isEmpty() ? auto.rawPayload() : auto.encodedPayload();
             String autoPrompt = auto.formatPrompt("");

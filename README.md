@@ -140,18 +140,18 @@ TOON pioneered a token-oriented notation for LLM prompts, and on uniform tables 
 
 ```python
 import jdogo
-text = jdogo.dumps(rows)            # send this to the model
-assert jdogo.loads(text) == rows    # every value back
+text = jdogo.encode(rows)            # send this to the model
+assert jdogo.decode(text) == rows    # every value back
 ```
 
 ```typescript
-import { stringify, parse } from "jdogo";
-const back = parse(stringify(rows));
+import { encode, decode } from "jdogo";
+const back = decode(encode(rows));
 ```
 
 ```java
-String text = DocCodec.encode(rows);
-Object back = DocCodec.decode(text);
+String text = JDogo.encode(rows);
+Object back = JDogo.decode(text);
 ```
 
 `optimize()` goes one step further: it counts the short instruction a model needs to read JDogo and sends plain JSON when that is cheaper, with a receipt of every measurement.

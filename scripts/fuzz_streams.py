@@ -21,8 +21,8 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fuzz_codecs import ROOT, js_exact, java_classpath, rtable, same  # noqa: E402
 import fuzz_codecs  # noqa: E402
-from jdogo import doc_decode  # noqa: E402
-from jdogo.streaming import JDogoStreamReader, JDogoStreamWriter  # noqa: E402
+from jdogo._doc import decode as doc_decode  # noqa: E402
+from jdogo.stream import StreamReader as JDogoStreamReader, StreamWriter as JDogoStreamWriter  # noqa: E402
 
 SDKS = ("java", "py", "ts")
 

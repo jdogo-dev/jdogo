@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if hasattr(sys, "set_int_max_str_digits"):
     sys.set_int_max_str_digits(0)
 sys.path.insert(0, os.path.join(ROOT, "sdk", "python"))
-from jdogo import context as cx  # noqa: E402
+from jdogo.experimental import context as cx  # noqa: E402
 
 FUZZ = os.path.join(ROOT, "scripts", "fuzz")
 

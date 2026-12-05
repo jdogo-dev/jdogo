@@ -151,7 +151,7 @@ public class LatestModelsCrossEvaluationBenchmarkTest {
                         }
                         case "JDOGO_STANDARD" -> JDogoAI.JDOGO_INSTRUCTION_CONCISE + "\n\n" + c.question() + "\n\nData:\n" + DocCodec.encodeStandard(c.dataset());
                         case "JDOGO_AUTO" -> {
-                            OptimizationResult optRes = JDogoAI.optimize(c.dataset(), OptimizationOptions.builder()
+                            OptimizationResult optRes = JDogoAI.analyze(c.dataset(), OptimizationOptions.builder()
                                     .model(mp.id())
                                     .policy(OptimizationPolicy.ACCURACY_FIRST)
                                     .build());
