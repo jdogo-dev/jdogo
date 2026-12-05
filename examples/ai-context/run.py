@@ -44,7 +44,7 @@ print(f"  + instruction for the model{receipt['instructionTokens']:>6}")
 print(f"  = JDogo total              {jdogo_total:>6}")
 print(f"optimize() sends {receipt['chosen'].upper()}: {receipt['reason']}, "
       f"saving {receipt['savedTokens']} tokens ({receipt['savedPercent']}%) after the instruction.")
-assert jdogo.loads(text) == servers, "the text sent must decode back to the records"
+assert jdogo.decode(text) == servers, "the text sent must decode back to the records"
 print("The text sent decodes back to the same 50 records.\n")
 
 # 2. ask(): the model writes an expression, JDogo computes the answer locally and checks it

@@ -33,12 +33,11 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The harness writes results with json.dumps, which needs this for integers past 4,300 digits (the SDK itself
-# does not: jdogo.doc reads and writes them without changing the process-wide limit).
+# does not: jdogo._doc reads and writes them without changing the process-wide limit).
 if hasattr(sys, "set_int_max_str_digits"):
     sys.set_int_max_str_digits(0)
 sys.path.insert(0, os.path.join(ROOT, "sdk", "python"))
-from jdogo import doc_decode, doc_encode  # noqa: E402
-from jdogo.doc import format_timestamp  # noqa: E402
+from jdogo._doc import decode as doc_decode, encode as doc_encode, format_timestamp  # noqa: E402
 
 FUZZ = os.path.join(ROOT, "scripts", "fuzz")
 # "javab" is Java through its byte-stream API (DocCodec.encode(value, OutputStream) / decode(InputStream)).

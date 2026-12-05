@@ -377,7 +377,7 @@ public class PermanentNonInferiorityBenchmark {
                 yield optInstr + "\n\n" + task.question() + "\n\nData:\n" + optPayload;
             }
             case "JDOGO_AUTO" -> {
-                OptimizationResult optRes = JDogoAI.optimize(task.dataset(), OptimizationOptions.builder()
+                OptimizationResult optRes = JDogoAI.analyze(task.dataset(), OptimizationOptions.builder()
                         .model(modelId)
                         .policy(OptimizationPolicy.ACCURACY_FIRST)
                         .build());

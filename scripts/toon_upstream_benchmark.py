@@ -70,7 +70,7 @@ def measure(server, value):
     by = {f["id"]: f for f in cmp["formats"]}
     pretty = json.dumps(value, indent=2, ensure_ascii=False)          # JSON.stringify(v, null, 2)
     compact = json.dumps(value, separators=(",", ":"), ensure_ascii=False)
-    py_doc = jdogo.dumps(value)
+    py_doc = jdogo.encode(value)
     prompt = jdogo.encode_legible_keys(value)
     return {
         "json_pretty": tok(pretty),
@@ -81,7 +81,7 @@ def measure(server, value):
         "jdogo_java": by["jdogo"]["tokensO200k"],
         "jdogo_java_exact": bool(by["jdogo"]["lossless"] and by["jdogo"]["orderKept"]),
         "jdogo_python": tok(py_doc),
-        "jdogo_python_exact": jdogo.loads(py_doc) == value,
+        "jdogo_python_exact": jdogo.decode(py_doc) == value,
         "jdogo_prompt": tok(prompt),
     }
 

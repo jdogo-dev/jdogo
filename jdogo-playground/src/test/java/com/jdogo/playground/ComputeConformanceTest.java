@@ -106,7 +106,7 @@ public class ComputeConformanceTest {
                 return "NEED_ROWS";
             };
 
-            com.jdogo.ai.JDogoAI.ask(question, data, mockLlm, false);
+            com.jdogo.ai.JDogoAI.ask(question, data, mockLlm, com.jdogo.ai.JDogoAI.AskOptions.DEFAULT.withFallback(false));
             assertThat(sentPrompts.get(0)).as("Byte parity mismatch on " + tc.get("id"))
                     .isEqualTo(com.jdogo.ai.compute.JDogoCompute.formatRoutingPrompt(question, data));
         }

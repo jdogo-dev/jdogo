@@ -275,7 +275,7 @@ public class ToonCompetitiveBenchmarkTest {
         String jdogoOptimizedPayload = DocCodec.encodeOptimized(data);
         int jdogoOptimizedTokens = ModelTokenizer.countTokensForModel(jdogoOptimizedPayload, "gpt-4o").tokenCount();
 
-        OptimizationResult optResult = JDogoAI.optimize(data, OptimizationOptions.builder()
+        OptimizationResult optResult = JDogoAI.analyze(data, OptimizationOptions.builder()
                 .mode(OptimizationMode.AUTO)
                 .objective(OptimizationObjective.MIN_TOKENS)
                 .includeFormatInstructions(false) // compare raw payload tokens against TOON raw payload

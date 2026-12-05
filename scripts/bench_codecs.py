@@ -26,7 +26,8 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fuzz_codecs import ALL_SDKS, ROOT, java_classpath, parse_sdks, sdk_dir  # noqa: E402
 import jdogo  # noqa: E402  (path set up by fuzz_codecs)
-from jdogo.legible import encode_legible_keys  # noqa: E402
+from jdogo._legible import encode_legible_keys  # noqa: E402
+from jdogo._doc import encode as doc_encode, decode as doc_decode  # noqa: E402
 
 BENCH = os.path.join(ROOT, "scripts", "bench")
 VECTORS = os.path.join(ROOT, "spec", "fixtures", "conformance_encode_vectors.json")
@@ -67,9 +68,9 @@ def bench_python(vectors_path):
     def each(f, items):
         return lambda: sink.append([f(x) for x in items]) or sink.clear()
     return {"sdk": "py", "values": len(values),
-            "mismatches": sum(jdogo.doc_encode(v) != c for v, c in zip(values, compact)),
-            "ns": {"encode": median_ns(each(jdogo.doc_encode, values)),
-                   "decode": median_ns(each(jdogo.doc_decode, compact)),
+            "mismatches": sum(doc_encode(v) != c for v, c in zip(values, compact)),
+            "ns": {"encode": median_ns(each(doc_encode, values)),
+                   "decode": median_ns(each(doc_decode, compact)),
                    "readable": median_ns(each(encode_legible_keys, values)),
                    "json_encode": median_ns(each(lambda v: json.dumps(v, ensure_ascii=False), values)),
                    "json_decode": median_ns(each(json.loads, texts))}}
