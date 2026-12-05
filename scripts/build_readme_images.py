@@ -5,7 +5,8 @@
     python3 scripts/build_readme_images.py --check   # fail if they are out of date
 
 Reads benchmarks/evidence/evidence.json (built by
-scripts/build_studio_evidence.py) and writes SVGs to
+scripts/build_studio_evidence.py) and, for the model answers, the newest model run
+(benchmarks/evidence/models-2026-12.json), and writes SVGs to
 docs/images/readme/. The jdogo-website repo syncs them, so they are served at
 https://jdogo.dev/assets/readme/<name>.svg and every README (GitHub, PyPI, npm) can show them.
 Every number in the images comes from the evidence file, except the hero example, whose
@@ -20,6 +21,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "benchmarks/evidence/evidence.json"
+MODELS = ROOT / "benchmarks/evidence/models-2026-12.json"
 OUT = ROOT / "docs/images/readme"
 
 # Brand palette (site.css)
@@ -158,21 +160,25 @@ def lossless(ev):
                      rows, f" / {n}", "Includes 50-digit decimals, 200-bit integers, IEEE-754 extremes, recursive trees, emoji and control characters. jdogo.dev/benchmarks")
 
 
-def answers(ev):
-    arms = {a["id"]: a for a in ev["experiments"]["E1"]["arms"]}
-    rows = [("JDogo ask()", arms["JDOGO_COMPUTE_SCHEMA"]["correct"], "JDogo computes"),
-            ("Model reads JDogo", arms["JDOGO_AUTO"]["correct"], "model counts"),
+def answers(models):
+    """Counting and totals block of the newest model run (benchmarks/evidence/models-2026-12.json)."""
+    arms = models["pooled"]["e1"]
+    names = [m["name"] for m in models["models"] if m["id"] in models["completeModels"]]
+    questions = next(b["questions"] for b in models["blocks"] if b["id"] == "e1")
+    rows = [("JDogo ask()", arms["ASK_SCHEMA"]["correct"], "JDogo computes"),
+            ("Model reads JDogo", arms["JDOGO"]["correct"], "model counts"),
             ("Model reads TOON", arms["TOON"]["correct"], "model counts")]
-    of = arms["JDOGO_COMPUTE_SCHEMA"]["of"]
-    return bar_chart(f"Counting and aggregate questions answered right, of {of}",
-                     "50 questions × 3 models (Gemini 2.5 Flash, GPT-4o-mini, DeepSeek V4.1 Flash).",
+    of = arms["ASK_SCHEMA"]["of"]
+    return bar_chart(f"Counting and totals questions answered right, of {of}",
+                     f"{questions} questions × {len(names)} models ({', '.join(names)}).",
                      rows, f" / {of}", "ask(): the model writes a short expression from a schema card; JDogo runs it over every row and checks it twice.",
                      highlight="JDogo ask()")
 
 
 def build():
     ev = json.loads(EVIDENCE.read_text())
-    return {"hero.svg": hero(), "tokens.svg": tokens(ev), "lossless.svg": lossless(ev), "answers.svg": answers(ev)}
+    models = json.loads(MODELS.read_text())
+    return {"hero.svg": hero(), "tokens.svg": tokens(ev), "lossless.svg": lossless(ev), "answers.svg": answers(models)}
 
 
 def main():
