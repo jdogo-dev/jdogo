@@ -26,3 +26,19 @@
 	path = sdk/swift
 	url = https://github.com/jdogo-dev/jdogo-swift.git
 	branch = main
+[submodule "sdk/csharp"]
+	path = sdk/csharp
+	url = https://github.com/jdogo-dev/jdogo-csharp.git
+	branch = main
+[submodule "sdk/rust"]
+	path = sdk/rust
+	url = https://github.com/jdogo-dev/jdogo-rust.git
+	branch = main
+[submodule "sdk/php"]
+	path = sdk/php
+	url = https://github.com/jdogo-dev/jdogo-php.git
+	branch = main
+[submodule "sdk/ruby"]
+	path = sdk/ruby
+	url = https://github.com/jdogo-dev/jdogo-ruby.git
+	branch = main
