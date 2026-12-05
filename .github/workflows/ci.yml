@@ -83,7 +83,9 @@ jobs:
         run: |
           want="$(git -C spec rev-parse HEAD)"
           for s in sdk/java sdk/python sdk/typescript sdk/go sdk/dart sdk/swift sdk/csharp sdk/rust sdk/php sdk/ruby; do
-            got="$(git -C $s/spec rev-parse HEAD)"
+            # An SDK without a spec submodule names its spec commit in SPEC_COMMIT (jdogo-swift: SwiftPM clones
+            # submodules, and jdogo-spec is private).
+            if [ -f $s/SPEC_COMMIT ]; then got="$(tr -d '[:space:]' < $s/SPEC_COMMIT)"; else got="$(git -C $s/spec rev-parse HEAD)"; fi
             [ "$got" = "$want" ] || { echo "$s pins spec $got, this repository pins $want"; exit 1; }
           done
       - name: Install Java modules, build the TypeScript SDK and install Python SDK
