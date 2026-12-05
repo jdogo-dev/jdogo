@@ -94,10 +94,18 @@ jobs:
         run: |
           pip install tiktoken
           python scripts/build_optimizer_vectors.py --check
+      - name: The Dockerfile's version is the pom's version
+        run: |
+          POM="$(grep -A1 '<artifactId>jdogo-hub</artifactId>' pom.xml | sed -n 's:.*<version>\(.*\)</version>.*:\1:p')"
+          ARG="$(sed -n 's/^ARG JDOGO_VERSION=//p' Dockerfile)"
+          echo "pom $POM, Dockerfile $ARG"; test -n "$POM" && test "$POM" = "$ARG"
       - name: Every pinned action points to its tag's commit
         run: python scripts/check_action_pins.py
       - name: README images match the benchmark evidence
         run: python scripts/build_readme_images.py --check
+      # Add --sdks once the SDK pins include the December README figures (jdogo 3.0 README PRs)
+      - name: README figures match the benchmark evidence
+        run: python scripts/check_readme_figures.py
       # The website (jdogo-dev/jdogo-website) syncs benchmarks/evidence/ and renders its pages from it
       - name: Grounded-compute evidence matches the ledger data
         run: python scripts/generate_grounded_compute_docs.py --check
