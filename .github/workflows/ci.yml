@@ -64,9 +64,6 @@ jobs:
         with:
           go-version: '1.23'
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
-      - uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
-        with:
-          swift-version: '6.0'
       - name: Use the latest main of every repository (scheduled runs only)
         if: github.event_name == 'schedule'
         run: git submodule update --remote --recursive
@@ -86,6 +83,11 @@ jobs:
           npm run build --prefix sdk/typescript
           pip install -e sdk/python
           (cd sdk/dart && dart pub get)
+      - name: Build the Swift fuzz bridge (static, in the official Swift image; setup-swift has no Ubuntu 26.04 yet)
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/sdk/swift:/pkg" -w /pkg swift:6.0 \
+            swift build -c release --static-swift-stdlib --product JDogoFuzzBridge
+          echo "JDOGO_SWIFT_BRIDGE=$PWD/sdk/swift/.build/release/JDogoFuzzBridge" >> "$GITHUB_ENV"
       - name: Script tests
         run: python -m unittest discover -s scripts/tests
       - name: Optimizer vectors match what the SDK measures
