@@ -14,9 +14,9 @@
 
 JDogo is a compact, lossless text format for structured data, built for language models. It writes JSON as a table, each key once and then rows of values, compresses columns that repeat or count up, and decodes every value back exactly in Java, Python and TypeScript.
 
-- **Cheaper prompts:** −54% tokens against JSON and −31% against TOON on 60 production payloads (o200k).
+- **Cheaper prompts:** −53% tokens against JSON and −30% against TOON on 60 production payloads (o200k).
 - **Nothing lost:** 200 of 200 round trips exact, including 50-digit decimals and 200-bit integers.
-- **Right answers:** with `ask()`, models got 150 of 150 counting questions right, against 74 when they read the rows.
+- **Right answers:** with `ask()`, five current models got 250 of 250 counting questions right, against 222 when they read the rows.
 - **No migration:** any JSON is valid JDogo, so you can switch one service at a time.
 
 ```bash
@@ -85,26 +85,25 @@ The 200 cases include the ones formats get wrong: number extremes, 50-digit deci
 
 ### Reading accuracy
 
-Six models answered the same 74 questions about tables, nested records and sparse data, once with the data in each format.
+In the December 2026 run, five current models answered the same 74 questions about tables, nested records and sparse data, once with the data in each format.
 
 | Model | JDogo | JSON | TOON |
 |---|---:|---:|---:|
-| Gemini 2.5 Flash | 52 | 51 | 51 |
-| GPT-4o | 53 | 48 | 49 |
-| GPT-4o-mini | 43 | 43 | 46 |
-| Qwen 2.5 72B | 43 | 42 | 41 |
-| DeepSeek V3 | 50 | 52 | 55 |
-| DeepSeek V4.1 Flash | 72 | 73 | 73 |
-| **All six, of 444** | **313** | **309** | **315** |
-| **Prompt tokens** | **−42% vs JSON** | | −14% vs JSON |
+| GPT-6 Luna | 72 | 74 | 73 |
+| Claude Haiku 5.5 | 74 | 74 | 74 |
+| Qwen3.8 Flash | 73 | 74 | 71 |
+| Gemini 3.8 Flash | 72 | 73 | 74 |
+| Claude Sonnet 5.5 | 73 | 74 | 73 |
+| **All five, of 370** | **364** | **369** | **365** |
+| **Input tokens per question** | **2,493 (−40% vs JSON)** | 4,194 | 3,414 (−18% vs JSON) |
 
-Models read the three formats about equally well: no per-model difference against JSON is statistically significant (McNemar p ≥ 0.22). The gain is cost: the same accuracy for 42% fewer prompt tokens than JSON and 33% fewer than TOON.
+Models read the three formats about equally well: neither difference is statistically significant (McNemar p = 0.125 against JSON, p = 1.0 against TOON). The gain is cost: the same accuracy for 40% fewer input tokens than JSON and 27% fewer than TOON.
 
 ### Exact answers
 
-<img src="docs/images/readme/answers.svg" alt="Counting questions answered right of 150: JDogo ask() 150, model reading JDogo 74, model reading TOON 72" width="100%">
+<img src="docs/images/readme/answers.svg" alt="Counting and totals questions answered right of 250: JDogo ask() 250, model reading JDogo 222, model reading TOON 222" width="100%">
 
-Reading rows, any format, models miscount. With `ask()` the model only writes a short expression from a schema card, and JDogo computes the answer over every row: 150 of 150, with the schema card costing about 20× fewer prompt tokens than the rows.
+Reading rows, any format, models miscount. With `ask()` the model only writes a short expression from a schema card, and JDogo computes the answer over every row: 250 of 250, from 94% fewer input tokens than the rows (513 per question against 8,546).
 
 ### Speed
 

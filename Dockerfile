@@ -6,9 +6,13 @@
 
 FROM eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289fa1128f2f0a3
 
+# The version of the jars to copy, in one place: the release workflow passes the tag's version, and CI
+# checks that this default equals the pom's version, so a release cannot ship with stale paths or labels.
+ARG JDOGO_VERSION=3.0.0-SNAPSHOT
+
 LABEL org.opencontainers.image.title="JDogo Playground API" \
       org.opencontainers.image.description="Efficient Structured Data Serialization & Versioned AI Context Studio" \
-      org.opencontainers.image.version="3.0.0-SNAPSHOT" \
+      org.opencontainers.image.version="${JDOGO_VERSION}" \
       org.opencontainers.image.authors="JDogo Team" \
       org.opencontainers.image.licenses="Apache-2.0"
 
@@ -22,12 +26,10 @@ RUN addgroup -g 1001 jdogo && \
 
 WORKDIR /app
 
-# Copy executable uber-jars
-COPY jdogo-playground/target/jdogo-playground-3.0.0-SNAPSHOT.jar /app/jdogo-playground.jar
-COPY sdk/java/jdogo-cli/target/jdogo-cli-3.0.0-SNAPSHOT.jar /app/jdogo-cli.jar
-
-# Setup permissions
-RUN chown -R jdogo:jdogo /app
+# Copy executable uber-jars. They stay owned by root and readable by all: the jdogo user runs them but
+# cannot replace them (it used to own /app). The server writes nothing under /app.
+COPY jdogo-playground/target/jdogo-playground-${JDOGO_VERSION}.jar /app/jdogo-playground.jar
+COPY sdk/java/jdogo-cli/target/jdogo-cli-${JDOGO_VERSION}.jar /app/jdogo-cli.jar
 
 USER jdogo
 
