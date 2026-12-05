@@ -15,12 +15,12 @@ import os
 import sys
 
 try:
-    from jdogo import context
+    from jdogo.experimental import context
     pkg_source = "installed package"
 except ImportError:
     repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     sys.path.insert(0, os.path.join(repo_root, "sdk", "python"))
-    from jdogo import context  # noqa: E402
+    from jdogo.experimental import context  # noqa: E402
     pkg_source = "repository"
 
 import jdogo as _jdogo  # noqa: E402

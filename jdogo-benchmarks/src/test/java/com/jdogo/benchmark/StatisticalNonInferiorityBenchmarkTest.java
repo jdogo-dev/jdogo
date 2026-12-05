@@ -160,7 +160,7 @@ public class StatisticalNonInferiorityBenchmarkTest {
                         prompt = optInstr + "\n\n" + c.question() + "\n\nData:\n" + optPayload;
                     }
                     case "JDOGO_AUTO" -> {
-                        OptimizationResult optRes = JDogoAI.optimize(c.dataset(), OptimizationOptions.builder()
+                        OptimizationResult optRes = JDogoAI.analyze(c.dataset(), OptimizationOptions.builder()
                                 .model(modelId)
                                 .policy(OptimizationPolicy.ACCURACY_FIRST)
                                 .build());

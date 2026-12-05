@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "sdk", "python"))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import jdogo  # noqa: E402
-from jdogo import doc_decode, doc_encode  # noqa: E402
+from jdogo._doc import decode as doc_decode, encode as doc_encode  # noqa: E402
 import fuzz_codecs as fc  # noqa: E402  (Java and TypeScript bridges, strict comparison)
 import tiktoken  # noqa: E402
 

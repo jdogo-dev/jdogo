@@ -137,7 +137,7 @@ public final class LiveTestItemGeneratorLong {
 
         Map<String, String> autoByModel = new LinkedHashMap<>();
         for (String modelId : LiveTestItemGenerator.CANARY_MODELS) {
-            OptimizationResult res = JDogoAI.optimize(dataset, OptimizationOptions.builder()
+            OptimizationResult res = JDogoAI.analyze(dataset, OptimizationOptions.builder()
                     .model(modelId)
                     .policy(OptimizationPolicy.ACCURACY_FIRST)
                     .mode(OptimizationMode.AUTO)
@@ -155,7 +155,7 @@ public final class LiveTestItemGeneratorLong {
             String gQuestion = JDogoAI.ground(question, idCol);
             Map<String, String> groundedByModel = new LinkedHashMap<>();
             for (String modelId : LiveTestItemGenerator.CANARY_MODELS) {
-                OptimizationResult res = JDogoAI.optimize(dataset, OptimizationOptions.builder()
+                OptimizationResult res = JDogoAI.analyze(dataset, OptimizationOptions.builder()
                         .model(modelId)
                         .policy(OptimizationPolicy.ACCURACY_FIRST)
                         .mode(OptimizationMode.AUTO)

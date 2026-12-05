@@ -18,8 +18,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "sdk", "python"))
 import jdogo  # noqa: E402
-from jdogo.legible import instruction_for  # noqa: E402
-from jdogo.optimizer import count_tokens, get_bpe_encoding  # noqa: E402
+from jdogo.prompt import instruction_for  # noqa: E402
+from jdogo._optimizer import count_tokens, get_bpe_encoding  # noqa: E402
 
 OUT = os.path.join(ROOT, "spec", "fixtures", "optimizer_receipt_vectors.json")
 NEAR = 0.15
@@ -59,9 +59,9 @@ def build():
     cases = []
     for name, description, data in CASES:
         r = jdogo.optimize(data).receipt
-        if jdogo.loads(jdogo.optimize(data).text) != data:
+        if jdogo.decode(jdogo.optimize(data).text) != data:
             sys.exit(f"{name}: optimize() returned text that does not decode back to the data")
-        jdogo_text = jdogo.dumps(data)
+        jdogo_text = jdogo.encode(data)
         tokens = {"jdogo": count_tokens(jdogo_text), "instruction": count_tokens(instruction_for(jdogo_text)),
                   "json": count_tokens(json.dumps(data, separators=(",", ":"), ensure_ascii=False))}
         total = tokens["jdogo"] + tokens["instruction"]

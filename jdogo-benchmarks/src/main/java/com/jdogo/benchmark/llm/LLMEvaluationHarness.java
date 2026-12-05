@@ -360,7 +360,7 @@ public class LLMEvaluationHarness {
             }
 
             // 5. JDogo AUTO Mode
-            OptimizationResult autoRes = JDogoAI.optimize(task.dataset(), OptimizationOptions.builder()
+            OptimizationResult autoRes = JDogoAI.analyze(task.dataset(), OptimizationOptions.builder()
                     .model(model)
                     .mode(OptimizationMode.AUTO)
                     .objective(OptimizationObjective.BALANCED)

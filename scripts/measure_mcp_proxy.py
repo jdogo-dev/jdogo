@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CLI_JAR = os.path.join(REPO_ROOT, "sdk", "java", "jdogo-cli", "target", "jdogo-cli-2.4.1.jar")
+CLI_JAR = os.path.join(REPO_ROOT, "sdk", "java", "jdogo-cli", "target", "jdogo-cli-3.0.0-SNAPSHOT.jar")
 
 
 def get_classpath():
@@ -86,7 +86,7 @@ def measure_jdogo_mcp_server():
     for c in data.get("cases", []):
         case_data = c.get("data")
         if isinstance(case_data, (list, dict)):
-            encoded = jdogo.dumps(case_data)
+            encoded = jdogo.encode(case_data)
             tool_calls.append(("jdogo_decode", {"jdogo": encoded}))
 
     target_cmd = ["java", "-jar", CLI_JAR, "mcp", "start"]
