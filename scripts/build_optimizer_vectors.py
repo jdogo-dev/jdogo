@@ -9,6 +9,8 @@ decodes back to the data.
 
     python3 scripts/build_optimizer_vectors.py           # rewrite the file
     python3 scripts/build_optimizer_vectors.py --check   # fail if the file is out of date
+
+JDOGO_PYTHON_SDK and JDOGO_SPEC_FIXTURES point it at another Python SDK or spec checkout (a branch under review).
 """
 import argparse
 import json
@@ -16,12 +18,18 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "sdk", "python"))
+sys.path.insert(0, os.environ.get("JDOGO_PYTHON_SDK") or os.path.join(ROOT, "sdk", "python"))
 import jdogo  # noqa: E402
 from jdogo.prompt import instruction_for  # noqa: E402
 from jdogo._optimizer import count_tokens, get_bpe_encoding  # noqa: E402
 
-OUT = os.path.join(ROOT, "spec", "fixtures", "optimizer_receipt_vectors.json")
+OUT = os.path.join(os.environ.get("JDOGO_SPEC_FIXTURES") or os.path.join(ROOT, "spec", "fixtures"),
+                   "optimizer_receipt_vectors.json")
+RECEIPT_FIELDS = ["chosen", "reason", "tokenizer", "candidates", "instructionTokens", "savedTokens", "savedPercent",
+                  "fallback", "encodeMs", "rejected"]
+BUDGET_FIELDS = ["budgetTokens", "overBudget"]
+# (case name, token budget): the same data measured against a budget it misses and one it meets
+BUDGET_CASES = [("orders_10_rows", 50), ("orders_10_rows", 10_000)]
 NEAR = 0.15
 
 # Integers and short decimals only, so every SDK writes the same numbers.
@@ -59,6 +67,8 @@ def build():
     cases = []
     for name, description, data in CASES:
         r = jdogo.optimize(data).receipt
+        if list(r) != RECEIPT_FIELDS:
+            sys.exit(f"{name}: receipt fields {list(r)} != {RECEIPT_FIELDS}")
         if jdogo.decode(jdogo.optimize(data).text) != data:
             sys.exit(f"{name}: optimize() returned text that does not decode back to the data")
         jdogo_text = jdogo.encode(data)
@@ -71,16 +81,31 @@ def build():
             "data": data,
             "expected_chosen": r["chosen"],
             "expected_reason": r["reason"],
+            "expected_rejected": r["rejected"],
             "tokens_o200k": tokens,
             "near_line": abs(tokens["json"] - total) < NEAR * max(1, tokens["json"]),
         })
+    budget_cases = []
+    data_by_name = {n: d for n, _, d in CASES}
+    for name, budget in BUDGET_CASES:
+        r = jdogo.optimize(data_by_name[name], token_budget=budget).receipt
+        if list(r) != RECEIPT_FIELDS + BUDGET_FIELDS:
+            sys.exit(f"{name} with a budget: receipt fields {list(r)}")
+        budget_cases.append({"name": f"{name}_budget_{budget}", "case": name, "token_budget": budget,
+                             "expected_chosen": r["chosen"], "expected_budgetTokens": r["budgetTokens"],
+                             "expected_overBudget": r["overBudget"]})
     return {
         "note": ("Shared cases for optimize(). Java and Python (with tiktoken) must match expected_chosen, "
-                 "expected_reason and tokens_o200k exactly. TypeScript estimates tokens: it must match the "
-                 "choice and reason unless near_line, and its counts must be within 25% of tokens_o200k. "
-                 "Every SDK's returned text must decode back to data. Regenerate with "
+                 "expected_reason, expected_rejected and tokens_o200k exactly. TypeScript estimates tokens: it must "
+                 "match the choice and reason unless near_line, and its counts must be within 25% of tokens_o200k. "
+                 "Every SDK's returned text must decode back to data. Every receipt has exactly receipt_fields, in any "
+                 "order; with a token budget it also has budget_fields (budget_cases: the case's data measured "
+                 "against token_budget; the choice does not change). Regenerate with "
                  "scripts/build_optimizer_vectors.py."),
+        "receipt_fields": RECEIPT_FIELDS,
+        "budget_fields": BUDGET_FIELDS,
         "cases": cases,
+        "budget_cases": budget_cases,
     }
 
 
