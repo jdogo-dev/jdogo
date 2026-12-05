@@ -13,10 +13,11 @@ SDKs (Java twice: its text API and its byte-stream API) and every encoding is de
 With --time-deltas the encoders write time columns (+t, +t3), so Java's byte-stream API, which has no such
 option, sits out the encode side; every SDK still decodes every encoding.
 
---sdks picks the SDKs (default java,javab,py,ts). The Go, Dart and Swift SDKs join when named, for example
---sdks java,py,ts,go,dart,swift: each is found in sdk/<lang>, else in a sibling checkout ../jdogo-<lang>, or
-where JDOGO_GO_DIR, JDOGO_DART_DIR or JDOGO_SWIFT_DIR points, and its fuzz bridge is built once per run
-(needs go, dart or swift on PATH; JDOGO_SWIFT_BRIDGE may name a prebuilt Swift bridge instead).
+--sdks picks the SDKs (default java,javab,py,ts). The Go, Dart, Swift, C#, Rust, PHP and Ruby SDKs join when
+named, for example --sdks java,py,ts,go,dart,swift,csharp,rust,php,ruby: each is found in sdk/<lang>, else in a
+sibling checkout ../jdogo-<lang>, or where JDOGO_<LANG>_DIR points (JDOGO_GO_DIR, JDOGO_CSHARP_DIR, ...). The
+compiled bridges are built once per run (needs go, dart, swift, dotnet or cargo on PATH); PHP and Ruby run their
+bridge script (needs php or ruby). JDOGO_<LANG>_BRIDGE may name a prebuilt bridge program instead.
 
 Needs: built TypeScript SDK (sdk/typescript/dist), Java modules installed in ~/.m2 (mvn -o install),
 node and a JDK on PATH. Exit code 1 if any pair changed or failed to read a value.
@@ -42,11 +43,16 @@ from jdogo._doc import decode as doc_decode, encode as doc_encode, format_timest
 FUZZ = os.path.join(ROOT, "scripts", "fuzz")
 # "javab" is Java through its byte-stream API (DocCodec.encode(value, OutputStream) / decode(InputStream)).
 SDKS = ("java", "javab", "py", "ts")
-# SDKs with a compiled fuzz bridge in their own repository: how to build it, and where the program lands.
+# SDKs with a fuzz bridge in their own repository: how to build it (None for an interpreted script), and the
+# command that runs it. {out} is a path in the run's work folder, {dir} the SDK's checkout.
 NATIVE = {
-    "go": (["go", "build", "-o", "{out}", "./internal/cmd/fuzzbridge"], "{out}"),
-    "dart": (["dart", "compile", "exe", "tool/fuzz_bridge.dart", "-o", "{out}"], "{out}"),
-    "swift": (["swift", "build", "-c", "release", "--product", "JDogoFuzzBridge"], ".build/release/JDogoFuzzBridge"),
+    "go": (["go", "build", "-o", "{out}", "./internal/cmd/fuzzbridge"], ["{out}"]),
+    "dart": (["dart", "compile", "exe", "tool/fuzz_bridge.dart", "-o", "{out}"], ["{out}"]),
+    "swift": (["swift", "build", "-c", "release", "--product", "JDogoFuzzBridge"], ["{dir}/.build/release/JDogoFuzzBridge"]),
+    "csharp": (["dotnet", "build", "tools/JDogo.FuzzBridge", "-c", "Release", "-o", "{out}"], ["{out}/jdogo-fuzzbridge"]),
+    "rust": (["cargo", "build", "--release", "--example", "fuzzbridge"], ["{dir}/target/release/examples/fuzzbridge"]),
+    "php": (None, ["php", "{dir}/bin/fuzzbridge.php"]),
+    "ruby": (None, ["ruby", "{dir}/tools/fuzzbridge.rb"]),
 }
 ALL_SDKS = SDKS + tuple(NATIVE)
 
@@ -302,17 +308,18 @@ _bridges = {}
 
 
 def native_bridge(sdk, work):
-    """Builds the SDK's fuzz bridge once per run and returns the program's path."""
+    """Builds the SDK's fuzz bridge once per run (compiled SDKs) and returns the command that runs it."""
     if sdk not in _bridges:
         prebuilt = os.environ.get(f"JDOGO_{sdk.upper()}_BRIDGE")
         if prebuilt:
-            _bridges[sdk] = prebuilt
+            _bridges[sdk] = [prebuilt]
         else:
-            cmd, program = NATIVE[sdk]
+            build, program = NATIVE[sdk]
             out = os.path.join(work, f"{sdk}-bridge")
             cwd = sdk_dir(sdk)
-            subprocess.run([c.format(out=out) for c in cmd], cwd=cwd, check=True)
-            _bridges[sdk] = os.path.join(cwd, program.format(out=out))
+            if build:
+                subprocess.run([c.format(out=out, dir=cwd) for c in build], cwd=cwd, check=True)
+            _bridges[sdk] = [c.format(out=out, dir=cwd) for c in program]
     return _bridges[sdk]
 
 
@@ -327,7 +334,7 @@ def run_bridge(sdk, mode, items, work, cp):
     elif sdk == "ts":
         subprocess.run(["node", os.path.join(FUZZ, "fuzz_bridge.js"), mode, src, dst], check=True)
     elif sdk in NATIVE:
-        subprocess.run([native_bridge(sdk, work), mode, src, dst], check=True)
+        subprocess.run([*native_bridge(sdk, work), mode, src, dst], check=True)
     else:
         import time
         out = []
