@@ -57,7 +57,7 @@ Then, in [jdogo-website](https://github.com/jdogo-dev/jdogo-website), bump the v
 
 Done once per registry; listed here so it can be checked or redone.
 
-**PyPI.** pypi.org → the `jdogo` project → Settings → Publishing: a GitHub trusted publisher with owner `jdogo-dev`, repository `jdogo-python`, workflow `release.yml`, no environment.
+**PyPI.** pypi.org → the `jdogo` project → Settings → Publishing: a GitHub trusted publisher with owner `jdogo-dev`, repository `jdogo-python`, workflow `release.yml`, no environment. Once `release.yml` runs its publish job in the `release` environment (it does from 3.0), set the publisher's environment to `release` too, so no other job can publish.
 
 **npm.** npmjs.com → `jdogo` → Settings:
 - **Trusted Publisher:** GitHub Actions, organization `jdogo-dev`, repository `jdogo-js`, workflow `release.yml`, no environment, with **`npm publish`** among the allowed actions. Every field is case-sensitive, and npm does not check the entry when it is saved: a mistake shows up as `404 Not Found - PUT https://registry.npmjs.org/jdogo` when the workflow publishes. An entry cannot be edited; delete it and add it again.
@@ -77,3 +77,14 @@ gh secret set GPG_PASSPHRASE -R jdogo-dev/jdogo-java
 ```
 
 **Private repositories.** The SDK workflows fetch the private `jdogo-spec` submodule with the `SUBMODULES_TOKEN` secret (a fine-grained token with Contents: read on the `jdogo-dev` repositories).
+
+## The release environment
+
+Every publishing job (PyPI, npm, Maven Central, and this repository's GitHub release and container image) runs in a GitHub environment named `release`. GitHub creates it on the first run. To finish the setup in each repository's Settings → Environments → `release`:
+
+1. **Required reviewers:** add yourself, so every tag waits for your approval before anything is published. Private repositories need GitHub Pro (or the repository public) for this.
+2. **Secrets:** move `CENTRAL_USERNAME`, `CENTRAL_PASSWORD`, `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` (jdogo-java) from the repository secrets to the environment's secrets, so only the publishing job can read them. Make the Central token publish-only, and rotate it with the 3.0.0 release.
+3. **Trusted publishers:** set the environment to `release` on the PyPI and npm trusted publishers.
+
+The hub's release also scans the container image with Trivy (HIGH and CRITICAL vulnerabilities that have a fix stop it), the same gate as Jenkins.
+
