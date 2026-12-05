@@ -8,7 +8,7 @@ FROM eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670c
 
 # The version of the jars to copy, in one place: the release workflow passes the tag's version, and CI
 # checks that this default equals the pom's version, so a release cannot ship with stale paths or labels.
-ARG JDOGO_VERSION=3.0.0-SNAPSHOT
+ARG JDOGO_VERSION=3.0.0
 
 LABEL org.opencontainers.image.title="JDogo Playground API" \
       org.opencontainers.image.description="Efficient Structured Data Serialization & Versioned AI Context Studio" \
