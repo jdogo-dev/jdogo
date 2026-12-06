@@ -5,6 +5,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **Spec 2.3.2 and the 3.0.1 SDKs (local, unreleased):** every SDK and the spec are pinned to their `fix/3.0.1` commits: the expansion limit (spec 2.3.2 section 8) in all ten SDKs, public decode limits in Python, TypeScript and Java, the PHP fix for objects inside arrays, and the rest listed in each SDK's changelog.
+- `scripts/fuzz_malformed.py` accepts Java's `DocLimitException` (an `IllegalArgumentException`) as the reader's normal limit error.
+
 ## [3.0.0] - 2026-12-05
 
 - **3.0 SDKs:** `sdk/python`, `sdk/typescript` and `sdk/java` point to their v3.0.0 releases (PyPI `jdogo` 3.0.0, npm `jdogo` 3.0.0, Maven Central `dev.jdogo:*` 3.0.0): the five-call core (`encode`, `decode`, `optimize`, `ask`, `on_receipt` / `onReceipt`) and modules with a stability level. Go, Dart and Swift stay on 2.4.0. The fuzzers, scripts, examples, the install smoke test and the README use the 3.0 names; the fuzzers reach the codec internals (`jdogo._doc`, `dist/doc.js`) on purpose, to test bytes. The playground and benchmarks call `JDogoAI.analyze` (the 2.x `JDogoAI.optimize`) and `AskOptions`. The hub, the playground, its OpenAPI description, the Docker image (`ghcr.io/jdogo-dev/jdogo-studio:3.0.0`) and the Kubernetes manifests are 3.0.0. The December benchmark scripts (`benchmarks/2026-12/`) are left as run, on SDK 2.4.
