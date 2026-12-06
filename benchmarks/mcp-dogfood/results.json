@@ -1,0 +1,306 @@
+{
+  "filesystem": {
+    "server": "filesystem",
+    "command": "docker run -i",
+    "tools": 16,
+    "total": {
+      "calls": 9,
+      "errors": 0,
+      "blocks": 9,
+      "jsonBlocks": 4,
+      "rewritten": 4,
+      "origTokens": 27128,
+      "sentTokens": 13295,
+      "rwOrig": 23017,
+      "rwSent": 9184,
+      "decodeOk": 4,
+      "decodeFail": 0,
+      "savedPctAllOutput": 51,
+      "savedPctRewritten": 60.1
+    },
+    "perTool": {
+      "list_allowed_directories": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 59,
+        "sentTokens": 59
+      },
+      "directory_tree": {
+        "calls": 2,
+        "errors": 0,
+        "blocks": 2,
+        "jsonBlocks": 2,
+        "rewritten": 2,
+        "origTokens": 1092,
+        "sentTokens": 412
+      },
+      "list_directory_with_sizes": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 173,
+        "sentTokens": 173
+      },
+      "search_files": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 3562,
+        "sentTokens": 3562
+      },
+      "get_file_info": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 105,
+        "sentTokens": 105
+      },
+      "read_text_file": {
+        "calls": 3,
+        "errors": 0,
+        "blocks": 3,
+        "jsonBlocks": 2,
+        "rewritten": 2,
+        "origTokens": 22137,
+        "sentTokens": 8984
+      }
+    },
+    "proxyReport": "=== JDogo MCP Proxy Report ===\nTool                   |    Calls |  Rewritten |  JSON Tokens |   JDogo + Instr | Saved Tokens |  Saved %\ndirectory_tree         |        2 |          2 |        1,092 |             412 |          680 |    62.3%\nget_file_info          |        1 |          0 |            0 |               0 |            0 |     0.0%\nlist_allowed_directories |        1 |          0 |            0 |               0 |            0 |     0.0%\nlist_directory_with_sizes |        1 |          0 |            0 |               0 |            0 |     0.0%\nread_text_file         |        3 |          2 |       21,925 |           8,772 |       13,153 |    60.0%\nsearch_files           |        1 |          0 |            0 |               0 |            0 |     0.0%\nTotal                  |        9 |          4 |       23,017 |           9,184 |       13,833 |    60.1%\n=============================="
+  },
+  "memory": {
+    "server": "memory",
+    "command": "npx -y @modelcontextprotocol/server-memory@2.2.3",
+    "tools": 9,
+    "total": {
+      "calls": 7,
+      "errors": 0,
+      "blocks": 7,
+      "jsonBlocks": 7,
+      "rewritten": 6,
+      "origTokens": 9984,
+      "sentTokens": 4196,
+      "rwOrig": 9933,
+      "rwSent": 4145,
+      "decodeOk": 6,
+      "decodeFail": 0,
+      "savedPctAllOutput": 58,
+      "savedPctRewritten": 58.3
+    },
+    "perTool": {
+      "create_entities": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 1,
+        "rewritten": 1,
+        "origTokens": 2177,
+        "sentTokens": 1026
+      },
+      "create_relations": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 1,
+        "rewritten": 1,
+        "origTokens": 1534,
+        "sentTokens": 502
+      },
+      "add_observations": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 1,
+        "rewritten": 0,
+        "origTokens": 51,
+        "sentTokens": 51
+      },
+      "read_graph": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 1,
+        "rewritten": 1,
+        "origTokens": 3749,
+        "sentTokens": 1526
+      },
+      "search_nodes": {
+        "calls": 2,
+        "errors": 0,
+        "blocks": 2,
+        "jsonBlocks": 2,
+        "rewritten": 2,
+        "origTokens": 1454,
+        "sentTokens": 684
+      },
+      "open_nodes": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 1,
+        "rewritten": 1,
+        "origTokens": 1019,
+        "sentTokens": 407
+      }
+    },
+    "proxyReport": "=== JDogo MCP Proxy Report ===\nTool                   |    Calls |  Rewritten |  JSON Tokens |   JDogo + Instr | Saved Tokens |  Saved %\nadd_observations       |        1 |          0 |            0 |               0 |            0 |     0.0%\ncreate_entities        |        1 |          1 |        2,177 |           1,026 |        1,151 |    52.9%\ncreate_relations       |        1 |          1 |        1,534 |             502 |        1,032 |    67.3%\nopen_nodes             |        1 |          1 |        1,019 |             407 |          612 |    60.1%\nread_graph             |        1 |          1 |        3,749 |           1,526 |        2,223 |    59.3%\nsearch_nodes           |        2 |          2 |        1,454 |             684 |          770 |    53.0%\nTotal                  |        7 |          6 |        9,933 |           4,145 |        5,788 |    58.3%\n=============================="
+  },
+  "git": {
+    "server": "git",
+    "command": "uvx mcp-server-git --repository",
+    "tools": 14,
+    "total": {
+      "calls": 5,
+      "errors": 0,
+      "blocks": 5,
+      "jsonBlocks": 0,
+      "rewritten": 0,
+      "origTokens": 19094,
+      "sentTokens": 19094,
+      "rwOrig": 0,
+      "rwSent": 0,
+      "decodeOk": 0,
+      "decodeFail": 0,
+      "savedPctAllOutput": 0,
+      "savedPctRewritten": 0
+    },
+    "perTool": {
+      "git_status": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 25,
+        "sentTokens": 25
+      },
+      "git_log": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 4252,
+        "sentTokens": 4252
+      },
+      "git_branch": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 14,
+        "sentTokens": 14
+      },
+      "git_show": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 727,
+        "sentTokens": 727
+      },
+      "git_diff": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 14076,
+        "sentTokens": 14076
+      }
+    },
+    "proxyReport": "=== JDogo MCP Proxy Report ===\nTool                   |    Calls |  Rewritten |  JSON Tokens |   JDogo + Instr | Saved Tokens |  Saved %\ngit_branch             |        1 |          0 |            0 |               0 |            0 |     0.0%\ngit_diff               |        1 |          0 |            0 |               0 |            0 |     0.0%\ngit_log                |        1 |          0 |            0 |               0 |            0 |     0.0%\ngit_show               |        1 |          0 |            0 |               0 |            0 |     0.0%\ngit_status             |        1 |          0 |            0 |               0 |            0 |     0.0%\nTotal                  |        5 |          0 |            0 |               0 |            0 |     0.0%\n=============================="
+  },
+  "sqlite": {
+    "server": "sqlite",
+    "command": "uvx --with mcp<2",
+    "tools": 6,
+    "total": {
+      "calls": 6,
+      "errors": 0,
+      "blocks": 6,
+      "jsonBlocks": 0,
+      "rewritten": 0,
+      "origTokens": 7924,
+      "sentTokens": 7924,
+      "rwOrig": 0,
+      "rwSent": 0,
+      "decodeOk": 0,
+      "decodeFail": 0,
+      "savedPctAllOutput": 0,
+      "savedPctRewritten": 0
+    },
+    "perTool": {
+      "list_tables": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 14,
+        "sentTokens": 14
+      },
+      "describe_table": {
+        "calls": 1,
+        "errors": 0,
+        "blocks": 1,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 293,
+        "sentTokens": 293
+      },
+      "read_query": {
+        "calls": 4,
+        "errors": 0,
+        "blocks": 4,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 7617,
+        "sentTokens": 7617
+      }
+    },
+    "proxyReport": "=== JDogo MCP Proxy Report ===\nTool                   |    Calls |  Rewritten |  JSON Tokens |   JDogo + Instr | Saved Tokens |  Saved %\ndescribe_table         |        1 |          0 |            0 |               0 |            0 |     0.0%\nlist_tables            |        1 |          0 |            0 |               0 |            0 |     0.0%\nread_query             |        4 |          0 |            0 |               0 |            0 |     0.0%\nTotal                  |        6 |          0 |            0 |               0 |            0 |     0.0%\n=============================="
+  },
+  "fetch": {
+    "server": "fetch",
+    "command": "uvx mcp-server-fetch",
+    "tools": 1,
+    "total": {
+      "calls": 3,
+      "errors": 1,
+      "blocks": 3,
+      "jsonBlocks": 0,
+      "rewritten": 0,
+      "origTokens": 60750,
+      "sentTokens": 60750,
+      "rwOrig": 0,
+      "rwSent": 0,
+      "decodeOk": 0,
+      "decodeFail": 0,
+      "savedPctAllOutput": 0,
+      "savedPctRewritten": 0
+    },
+    "perTool": {
+      "fetch": {
+        "calls": 3,
+        "errors": 1,
+        "blocks": 3,
+        "jsonBlocks": 0,
+        "rewritten": 0,
+        "origTokens": 60750,
+        "sentTokens": 60750
+      }
+    },
+    "proxyReport": "=== JDogo MCP Proxy Report ===\nTool                   |    Calls |  Rewritten |  JSON Tokens |   JDogo + Instr | Saved Tokens |  Saved %\nfetch                  |        3 |          0 |            0 |               0 |            0 |     0.0%\nTotal                  |        3 |          0 |            0 |               0 |            0 |     0.0%\n=============================="
+  }
+}
