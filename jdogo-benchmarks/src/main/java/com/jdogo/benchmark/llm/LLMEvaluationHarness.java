@@ -559,8 +559,9 @@ public class LLMEvaluationHarness {
         private final String cliPath;
         private final String defaultModel;
 
+        /** Uses the OpenCode CLI named by the opencode.cli system property or the OPENCODE_CLI environment variable. */
         public OpenCodeCliAdapter(String model) {
-            this("/home/genius/.config/ai.opencode.desktop/cli/2.3.2-x64/opencode-cli", model);
+            this(System.getProperty("opencode.cli", System.getenv().getOrDefault("OPENCODE_CLI", "")), model);
         }
 
         public OpenCodeCliAdapter(String cliPath, String defaultModel) {
@@ -569,7 +570,7 @@ public class LLMEvaluationHarness {
         }
 
         @Override public String providerName() { return "OpenCode (" + defaultModel + ")"; }
-        @Override public boolean isAvailable() { return new java.io.File(cliPath).exists(); }
+        @Override public boolean isAvailable() { return !cliPath.isBlank() && new java.io.File(cliPath).exists(); }
 
         @Override
         public LLMResponse executePrompt(String prompt, String targetModel) throws Exception {
