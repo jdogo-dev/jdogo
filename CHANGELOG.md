@@ -3,7 +3,10 @@
 All notable changes to the JDogo ecosystem are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [3.0.1] - 2026-12-06
+
+- **Spec 2.3.2 and the 3.0.1 SDKs (local, unreleased):** every SDK and the spec are pinned to their `fix/3.0.1` commits: the expansion limit (spec 2.3.2 section 8) in all ten SDKs, public decode limits in Python, TypeScript and Java, the PHP fix for objects inside arrays, and the rest listed in each SDK's changelog.
+- `scripts/fuzz_malformed.py` accepts Java's `DocLimitException` (an `IllegalArgumentException`) as the reader's normal limit error.
 
 ## [3.0.0] - 2026-12-05
 

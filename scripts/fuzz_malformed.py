@@ -26,9 +26,9 @@ from jdogo._doc import encode as doc_encode  # noqa: E402  (path set up by fuzz_
 
 # The parse error each SDK is expected to raise for bad input. Subclasses count (NumberFormatException).
 EXPECTED = {
-    "java": {"IllegalArgumentException", "NumberFormatException", "JDogoDeserializationException"},
+    "java": {"IllegalArgumentException", "DocLimitException", "NumberFormatException", "JDogoDeserializationException"},
     # Java through DocCodec.decode(InputStream): the same parse errors
-    "javab": {"IllegalArgumentException", "NumberFormatException", "JDogoDeserializationException"},
+    "javab": {"IllegalArgumentException", "DocLimitException", "NumberFormatException", "JDogoDeserializationException"},
     "py": {"ValueError", "JSONDecodeError", "DecodeError", "LimitError"},  # 3.0: DecodeError and LimitError are ValueErrors
     "ts": {"Error", "SyntaxError", "DecodeError", "LimitError"},  # 3.0: both extend JDogoError, an Error
     "go": {"SyntaxError", "LimitError"},
