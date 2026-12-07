@@ -24,10 +24,18 @@
 
 <p align="center">
   <a href="https://jdogo.dev/playground"><strong>Playground</strong></a> ·
+  <a href="https://youtu.be/r4_eN3yPzdk"><strong>▶ Watch Film (1:47)</strong></a> ·
   <a href="https://jdogo.dev/docs">Docs</a> ·
   <a href="https://jdogo.dev/benchmarks">Benchmarks</a> ·
   <a href="https://jdogo.dev/docs/sdks">All 11 Languages</a> ·
   <a href="https://jdogo.dev/docs/mcp">MCP Proxy</a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/r4_eN3yPzdk">
+    <img src="docs/images/readme/launch-film-thumb.jpg" alt="Watch JDogo 3.0 Official Launch Film on YouTube (−53.6% tokens, smaller than Avro, zero code changes)" width="88%">
+  </a><br>
+  <sub><a href="https://youtu.be/r4_eN3yPzdk">▶ Watch the official JDogo 3.0 launch film on YouTube (1:47)</a></sub>
 </p>
 
 <p align="center">
