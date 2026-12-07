@@ -1,0 +1,18 @@
+{
+ "method": "least squares on single-read Claude Code runs: uncached input = base + k[format] * o200k tokens of the result",
+ "runs": 61,
+ "base_tokens": 9073,
+ "mean_abs_error_tokens": 308,
+ "claude_tokens_per_o200k_token": {
+  "json": 1.49,
+  "minjson": 1.84,
+  "toon": 1.36,
+  "jdogo": 1.28
+ },
+ "runs_per_format": {
+  "json": 17,
+  "minjson": 17,
+  "toon": 15,
+  "jdogo": 12
+ }
+}
