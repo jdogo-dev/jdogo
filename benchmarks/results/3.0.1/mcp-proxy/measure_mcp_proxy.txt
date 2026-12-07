@@ -1,0 +1,28 @@
+=================================================================
+1. Measuring JDogo MCP Optimization Proxy in front of JDogoMcpServer
+=================================================================
+=== JDogo MCP Proxy Report ===
+Token columns cover the rewritten blocks only; other results passed through unchanged.
+Tool                   |    Calls |  Rewritten |  JSON Tokens |   JDogo + Instr | Saved Tokens |  Saved %
+-----------------------+----------+------------+--------------+-----------------+--------------+---------
+jdogo_decode           |       11 |          5 |        2,098 |           1,123 |          975 |    46.5%
+-----------------------+----------+------------+--------------+-----------------+--------------+---------
+Total                  |       11 |          5 |        2,098 |           1,123 |          975 |    46.5%
+==============================
+
+=================================================================
+2. Measuring JDogo MCP Optimization Proxy in front of FakeMcpServer
+=================================================================
+=== JDogo MCP Proxy Report ===
+Token columns cover the rewritten blocks only; other results passed through unchanged.
+Tool                   |    Calls |  Rewritten |  JSON Tokens |   JDogo + Instr | Saved Tokens |  Saved %
+-----------------------+----------+------------+--------------+-----------------+--------------+---------
+is_error               |        1 |          0 |            0 |               0 |            0 |     0.0%
+large_array            |        2 |          2 |        2,254 |           1,338 |          916 |    40.6%
+non_json               |        1 |          0 |            0 |               0 |            0 |     0.0%
+notify_and_call        |        1 |          1 |        1,127 |             669 |          458 |    40.6%
+small_array            |        1 |          0 |            0 |               0 |            0 |     0.0%
+-----------------------+----------+------------+--------------+-----------------+--------------+---------
+Total                  |        6 |          3 |        3,381 |           2,007 |        1,374 |    40.6%
+==============================
+

@@ -1,0 +1,13 @@
+Dataset,Format,OpsPerSec,AvgLatencyUs,Bytes
+Flat_Customers_100,JDogo_Compact,859.98,1162.82,4198
+Flat_Customers_100,JDogo_Typed,1955.73,511.32,5912
+Flat_Customers_100,TOON,191.45,5223.26,5919
+Flat_Customers_100,Minified_JSON,3225.10,310.07,11179
+Financial_UUID_Dec_100,JDogo_Compact,291.86,3426.30,7640
+Financial_UUID_Dec_100,JDogo_Typed,573.59,1743.39,11805
+Financial_UUID_Dec_100,TOON,527.64,1895.22,11891
+Financial_UUID_Dec_100,Minified_JSON,1135.10,880.98,22605
+Uniform_Table_500,JDogo_Compact,198.50,5037.75,26872
+Uniform_Table_500,JDogo_Typed,407.27,2455.35,28423
+Uniform_Table_500,TOON,186.16,5371.73,29022
+Uniform_Table_500,Minified_JSON,491.05,2036.46,52290
