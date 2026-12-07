@@ -1,0 +1,96 @@
+
+==================== SHORT-STRING ARCHETYPES SUITE ====================
+Dataset                        | Compact JSON | TOON       | JDogo Standard | JDogo Optimized  | JDogo vs TOON
+-------------------------------------------------------------------------------------------------------
+Short User Dir (100 rows)      | 1722         | 930        | 727            | 718              | +22.8%
+Short E-Commerce (100 rows)    | 2402         | 1207       | 1110           | 1004             | +16.8%
+Short Financial (100 rows)     | 2223         | 1212       | 1209           | 1009             | +16.7%
+Short IoT (100 rows)           | 2002         | 1190       | 1107           | 901              | +24.3%
+-------------------------------------------------------------------------------------------------------
+TOTAL SHORT AGGREGATE          | 8349         | 4539       | 4153           | 3632             | +20.0%
+=======================================================================================================
+
+
+=== TESTING OPTIMIZED DICTIONARY HAZARDS & ROUNDTRIP FIDELITY ===
+Optimized Encoded Sample:
+[@id,literalRef1=$0,literalRef2=$1,literalDict="@dict=foo,bar",complexDelims="Hello, world; col:1 @sign",quotesAndSlashes="Quote \"here\", backslash \\ and newline \n tab \t",status@PENDING;ACTIVE;SUSPENDED,amount=123456789.987654321,bigInt=98765432109876543210,nullField, 0,0,~, 1,1,present, 2,0,~, 3,1,present, 4,2,~]
+PASS: All 20 hazard rows with literal $0/$1 and complex delimiters survived with 100% lossless fidelity!
+=================================================================
+
+
+==================== JDOGO 2.1 vs TOON COMPETITIVE RESULTS ====================
+Dataset                        | Compact JSON | TOON       | JDogo Standard | JDogo Optimized  | JDogo vs TOON
+-------------------------------------------------------------------------------------------------------
+User Directory (100 rows)      | 2622         | 1631       | 1428           | 1123             | +31.1%
+E-Commerce Catalog (100 rows)  | 2942         | 2053       | 1850           | 944              | +54.0%
+Financial Ledger (100 rows)    | 3882         | 2694       | 2591           | 1358             | +49.6%
+IoT Telemetry (100 rows)       | 2877         | 1863       | 1760           | 1133             | +39.2%
+-------------------------------------------------------------------------------------------------------
+TOTAL AGGREGATE                | 12323        | 8241       | 7629           | 4558             | +44.7%
+=======================================================================================================
+
+=== SAMPLE USER DIRECTORY PAYLOADS ===
+--- JSON ---:
+[{"id":1,"name":"User_1","email":"user1@company.com","role":"Engineer","active":false},{"id":2,"name":"User_2","email":"user2@company.com","role":"Manager","active":true},{"id":3,"name":"User_3","email":"user3@company.com","role":"Analyst","active":false}]
+--- TOON ---:
+[3]{id,name,email,role,active}:
+  1,User_1,user1@company.com,Engineer,false
+  2,User_2,user2@company.com,Manager,true
+  3,User_3,user3@company.com,Analyst,false
+--- JDOGO OPTIMIZED ---:
+@id,name,email$@company.com,role,active
+1,User_1,user1,Engineer,false
+2,User_2,user2,Manager,true
+3,User_3,user3,Analyst,false
+--- JDOGO STANDARD ---:
+@id,name,email,role,active
+1,User_1,user1@company.com,Engineer,false
+2,User_2,user2@company.com,Manager,true
+3,User_3,user3@company.com,Analyst,false
+=== 100 USERS HEADER & SAMPLE ===
+TOON (first 3 lines):
+[[100]{id,name,email,role,active}:,   1,User_1,user1@company.com,Engineer,false,   2,User_2,user2@company.com,Manager,true]
+JDOGO OPT (first 3 lines):
+[@id,name,email$@company.com,role@Engineer;Manager;Analyst;Support;Admin,active, 1,User_1,user1,0,false, 2,User_2,user2,1,true]
+JDOGO STANDARD (first 3 lines):
+[@id,name,email,role,active, 1,User_1,user1@company.com,Engineer,false, 2,User_2,user2@company.com,Manager,true]
+JSON tokens: 2622
+TOON tokens: 1631
+JDOGO OPT tokens: 1123
+JDOGO STANDARD tokens: 1428
+
+==================== TOON CONFIGURABILITY & FULL-PAYLOAD ABLATION ====================
+Configuration                            | Tokens (100 rows) | vs TOON Default
+-----------------------------------------------------------------------------------
+TOON Default (indent=2, comma)           | 930          | Baseline (0%)
+TOON Option (indent=1, comma)            | 830          | -10.8%
+TOON Option (indent=0, comma)            | 830          | -10.8%
+TOON Option (delimiter=TAB)              | 909          | -2.3%
+TOON Option (delimiter=PIPE)             | 1132         | +21.7%
+JDogo Standard (newline, comma)          | 727          | -21.8%
+JDogo Optimized (prefix/dict)            | 718          | -22.8%
+===================================================================================
+
+
+==================== EXACT TOKEN ATTRIBUTION BREAKDOWN ====================
+Header Tokens: TOON '[100]{id,name,role,active}:' = 11 tokens | JDogo '@id,name,role,active' = 8 tokens (Delta: 3 tokens)
+Single Row Tokens: TOON '1,Alice,Admin,false' = 9 tokens | JDogo '1,Alice,Admin,false' = 7 tokens (Delta: 2 token/row)
+100 Data Rows (No Header): TOON = 900 tokens | JDogo = 700 tokens | Delta: 200 tokens (22.2% saving)
+===========================================================================
+
+===================================================================================
+   EXECUTING PINNED TOON-METHODOLOGY COMPARATIVE BENCHMARK BATTERY                
+===================================================================================
+Dataset [Uniform employee records  ]: Payload -> JSON:  3772, TOON:  2331, JD-Std:  2128, JD-Opt:  1944, JD-Auto:  1932 || Prompt -> JSON:  3784, TOON:  2353, JD-Auto:  2334 (Selected COMPACT (JDOGO_LEGIBLE_KEYS): 1932 tokens + 54 instruction tokens vs 3772 JSON tokens (+47.3% net savings))
+Dataset [Time-series analytics data]: Payload -> JSON:  2340, TOON:  1504, JD-Std:  1393, JD-Opt:   927, JD-Auto:  1381 || Prompt -> JSON:  2352, TOON:  1526, JD-Auto:  1636 (Selected COMPACT (JDOGO_LEGIBLE_KEYS): 1381 tokens + 27 instruction tokens vs 2340 JSON tokens (+39.8% net savings))
+Dataset [Top 100 GitHub repositories]: Payload -> JSON: 10937, TOON:  8242, JD-Std:  8038, JD-Opt:  3689, JD-Auto:  3880 || Prompt -> JSON: 10949, TOON:  8264, JD-Auto:  4276 (Selected COMPACT (JDOGO_LEGIBLE_KEYS): 3880 tokens + 48 instruction tokens vs 10937 JSON tokens (+64.1% net savings))
+Dataset [E-commerce orders with nested structures]: Payload -> JSON:  6334, TOON:  6759, JD-Std:  5127, JD-Opt:  2960, JD-Auto:  3849 || Prompt -> JSON:  6346, TOON:  6781, JD-Auto:  4098 (Selected COMPACT (JDOGO_LEGIBLE_KEYS): 3849 tokens + 101 instruction tokens vs 6334 JSON tokens (+37.6% net savings))
+Dataset [Semi-uniform event logs   ]: Payload -> JSON:  4046, TOON:  4958, JD-Std:  2692, JD-Opt:  1412, JD-Auto:  2719 || Prompt -> JSON:  4058, TOON:  4980, JD-Auto:  3056 (Selected COMPACT (JDOGO_LEGIBLE_KEYS): 2719 tokens + 64 instruction tokens vs 4046 JSON tokens (+31.2% net savings))
+Dataset [Deeply nested configuration]: Payload -> JSON:   136, TOON:   135, JD-Std:   130, JD-Opt:   119, JD-Auto:   136 || Prompt -> JSON:   148, TOON:   157, JD-Auto:   150 (Auto selected JSON: format instructions overhead (22 tokens) negated payload token savings (119 vs 136 JSON))
+Dataset [Feature flags keyed by name]: Payload -> JSON:  1179, TOON:   775, JD-Std:  1085, JD-Opt:  1084, JD-Auto:  1084 || Prompt -> JSON:  1191, TOON:   797, JD-Auto:  1147 (Selected COMPACT (JDOGO_LEGIBLE_KEYS): 1084 tokens + 48 instruction tokens vs 1179 JSON tokens (+4.0% net savings))
+Dataset [Contacts with nested address and plan groups]: Payload -> JSON:  2071, TOON:  1149, JD-Std:  1478, JD-Opt:   898, JD-Auto:   950 || Prompt -> JSON:  2083, TOON:  1171, JD-Auto:  1166 (Selected COMPACT (JDOGO_LEGIBLE_KEYS): 950 tokens + 68 instruction tokens vs 2071 JSON tokens (+50.8% net savings))
+
+SUCCESS: Comparative report successfully written to: target/TOON_BENCHMARK_REPLICATION_AND_JDOGO_COMPARISON.md
+⚡ [100,000 Rows Encode]: 488 ms (204918 records/sec, 2.21 MB payload)
+⚡ [100,000 Rows Decode]: 626 ms (159744 records/sec)
+TESTS found=13 ok=13 failed=0

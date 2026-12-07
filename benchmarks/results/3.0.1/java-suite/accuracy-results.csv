@@ -1,0 +1,13 @@
+Dataset,Format,LosslessRoundTrip,RecordsEqual
+Flat_Customers_100,JDogo_Compact,true,100/100
+Flat_Customers_100,JDogo_Typed,true,100/100
+Flat_Customers_100,TOON,true,100/100
+Flat_Customers_100,Minified_JSON,true,100/100
+Financial_UUID_Dec_100,JDogo_Compact,true,100/100
+Financial_UUID_Dec_100,JDogo_Typed,true,100/100
+Financial_UUID_Dec_100,TOON,true,100/100
+Financial_UUID_Dec_100,Minified_JSON,true,100/100
+Uniform_Table_500,JDogo_Compact,true,500/500
+Uniform_Table_500,JDogo_Typed,true,500/500
+Uniform_Table_500,TOON,true,500/500
+Uniform_Table_500,Minified_JSON,true,500/500

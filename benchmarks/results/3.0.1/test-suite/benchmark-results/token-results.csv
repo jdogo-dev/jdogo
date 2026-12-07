@@ -1,0 +1,13 @@
+Dataset,Format,TokenCount,DiffVsJsonPct,DiffVsToonPct
+Flat_Customers_100,JDogo_Compact,1723,-48.61%,-22.53%
+Flat_Customers_100,JDogo_Typed,2189,-34.72%,-1.57%
+Flat_Customers_100,TOON,2224,-33.67%,0.00%
+Flat_Customers_100,Minified_JSON,3353,0.00%,50.76%
+Financial_UUID_Dec_100,JDogo_Compact,4724,-46.74%,-31.06%
+Financial_UUID_Dec_100,JDogo_Typed,6819,-23.11%,-0.48%
+Financial_UUID_Dec_100,TOON,6852,-22.74%,0.00%
+Financial_UUID_Dec_100,Minified_JSON,8869,0.00%,29.44%
+Uniform_Table_500,JDogo_Compact,12643,-51.60%,-8.64%
+Uniform_Table_500,JDogo_Typed,14672,-43.83%,6.03%
+Uniform_Table_500,TOON,13838,-47.02%,0.00%
+Uniform_Table_500,Minified_JSON,26120,0.00%,88.76%
