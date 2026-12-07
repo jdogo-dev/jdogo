@@ -1,0 +1,210 @@
+[
+ {
+  "case": "scn/shipments_1500.json: tail 2000 lines",
+  "cut_by": "lines",
+  "pieces": 1,
+  "tokens": {
+   "json": 17203,
+   "minjson": 11562,
+   "toon": 7473,
+   "jdogo": 6991
+  },
+  "rewritten": {
+   "minjson": 1,
+   "toon": 1,
+   "jdogo": 1
+  }
+ },
+ {
+  "case": "scn/shipments_1500.json: head 2000 lines",
+  "cut_by": "lines",
+  "pieces": 1,
+  "tokens": {
+   "json": 17190,
+   "minjson": 11550,
+   "toon": 7481,
+   "jdogo": 6998
+  },
+  "rewritten": {
+   "minjson": 1,
+   "toon": 1,
+   "jdogo": 1
+  }
+ },
+ {
+  "case": "scn/shipments_600.json: tail 2000 lines",
+  "cut_by": "lines",
+  "pieces": 1,
+  "tokens": {
+   "json": 17205,
+   "minjson": 11564,
+   "toon": 7467,
+   "jdogo": 6995
+  },
+  "rewritten": {
+   "minjson": 1,
+   "toon": 1,
+   "jdogo": 1
+  }
+ },
+ {
+  "case": "scn/shipments_600.json: head 2000 lines",
+  "cut_by": "lines",
+  "pieces": 1,
+  "tokens": {
+   "json": 17216,
+   "minjson": 11576,
+   "toon": 7506,
+   "jdogo": 7023
+  },
+  "rewritten": {
+   "minjson": 1,
+   "toon": 1,
+   "jdogo": 1
+  }
+ },
+ {
+  "case": "scn/tickets_300.json: tail 2000 lines",
+  "cut_by": "lines",
+  "pieces": 1,
+  "tokens": {
+   "json": 14637,
+   "minjson": 9781,
+   "toon": 10895,
+   "jdogo": 8598
+  },
+  "rewritten": {
+   "minjson": 1,
+   "toon": 1,
+   "jdogo": 1
+  }
+ },
+ {
+  "case": "scn/tickets_300.json: head 2000 lines",
+  "cut_by": "lines",
+  "pieces": 1,
+  "tokens": {
+   "json": 14674,
+   "minjson": 9775,
+   "toon": 10830,
+   "jdogo": 8534
+  },
+  "rewritten": {
+   "minjson": 1,
+   "toon": 1,
+   "jdogo": 1
+  }
+ },
+ {
+  "case": "scn/tickets_150.json: tail 2000 lines",
+  "cut_by": "lines",
+  "pieces": 1,
+  "tokens": {
+   "json": 14737,
+   "minjson": 9875,
+   "toon": 10974,
+   "jdogo": 8701
+  },
+  "rewritten": {
+   "minjson": 1,
+   "toon": 1,
+   "jdogo": 1
+  }
+ },
+ {
+  "case": "scn/tickets_150.json: head 2000 lines",
+  "cut_by": "lines",
+  "pieces": 1,
+  "tokens": {
+   "json": 14785,
+   "minjson": 9901,
+   "toon": 11053,
+   "jdogo": 8758
+  },
+  "rewritten": {
+   "minjson": 1,
+   "toon": 1,
+   "jdogo": 1
+  }
+ },
+ {
+  "case": "orders.json: all 7 pages of 5,000 characters",
+  "cut_by": "characters",
+  "pieces": 7,
+  "tokens": {
+   "json": 14469,
+   "minjson": 10770,
+   "toon": 12500,
+   "jdogo": 8785
+  },
+  "rewritten": {
+   "minjson": 7,
+   "toon": 7,
+   "jdogo": 7
+  }
+ },
+ {
+  "case": "events.json: all 6 pages of 5,000 characters",
+  "cut_by": "characters",
+  "pieces": 6,
+  "tokens": {
+   "json": 11495,
+   "minjson": 8192,
+   "toon": 6277,
+   "jdogo": 5915
+  },
+  "rewritten": {
+   "minjson": 5,
+   "toon": 5,
+   "jdogo": 5
+  }
+ },
+ {
+  "case": "audit.json: all 6 pages of 5,000 characters",
+  "cut_by": "characters",
+  "pieces": 6,
+  "tokens": {
+   "json": 10496,
+   "minjson": 8753,
+   "toon": 8248,
+   "jdogo": 8322
+  },
+  "rewritten": {
+   "minjson": 6,
+   "toon": 6,
+   "jdogo": 6
+  }
+ },
+ {
+  "case": "profiles.json: all 5 pages of 5,000 characters",
+  "cut_by": "characters",
+  "pieces": 5,
+  "tokens": {
+   "json": 8779,
+   "minjson": 5714,
+   "toon": 6994,
+   "jdogo": 5034
+  },
+  "rewritten": {
+   "minjson": 5,
+   "toon": 5,
+   "jdogo": 5
+  }
+ },
+ {
+  "case": "sensor.json: all 6 pages of 5,000 characters",
+  "cut_by": "characters",
+  "pieces": 6,
+  "tokens": {
+   "json": 11967,
+   "minjson": 8300,
+   "toon": 6716,
+   "jdogo": 5640
+  },
+  "rewritten": {
+   "minjson": 5,
+   "toon": 5,
+   "jdogo": 5
+  }
+ }
+]

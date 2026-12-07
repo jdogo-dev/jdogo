@@ -1,0 +1,613 @@
+{
+ "tokenizer": "o200k_base",
+ "toon": "4.4.0",
+ "note": "JDogo as @jdogo/mcp-proxy sends it, instruction line included; TOON with its one-line note",
+ "datasets": [
+  {
+   "name": "day_01",
+   "source": "scn",
+   "rows": 60,
+   "tokens": {
+    "json": 4440,
+    "minjson": 2923,
+    "toon": 3589,
+    "jdogo": 2039
+   }
+  },
+  {
+   "name": "day_02",
+   "source": "scn",
+   "rows": 60,
+   "tokens": {
+    "json": 4436,
+    "minjson": 2919,
+    "toon": 3586,
+    "jdogo": 2035
+   }
+  },
+  {
+   "name": "day_03",
+   "source": "scn",
+   "rows": 60,
+   "tokens": {
+    "json": 4480,
+    "minjson": 2951,
+    "toon": 3615,
+    "jdogo": 2063
+   }
+  },
+  {
+   "name": "day_04",
+   "source": "scn",
+   "rows": 60,
+   "tokens": {
+    "json": 4519,
+    "minjson": 2978,
+    "toon": 3644,
+    "jdogo": 2086
+   }
+  },
+  {
+   "name": "day_05",
+   "source": "scn",
+   "rows": 60,
+   "tokens": {
+    "json": 4448,
+    "minjson": 2928,
+    "toon": 3596,
+    "jdogo": 2043
+   }
+  },
+  {
+   "name": "day_06",
+   "source": "scn",
+   "rows": 60,
+   "tokens": {
+    "json": 4487,
+    "minjson": 2955,
+    "toon": 3621,
+    "jdogo": 2066
+   }
+  },
+  {
+   "name": "day_07",
+   "source": "scn",
+   "rows": 60,
+   "tokens": {
+    "json": 4455,
+    "minjson": 2932,
+    "toon": 3599,
+    "jdogo": 2046
+   }
+  },
+  {
+   "name": "day_08",
+   "source": "scn",
+   "rows": 60,
+   "tokens": {
+    "json": 4440,
+    "minjson": 2923,
+    "toon": 3592,
+    "jdogo": 2039
+   }
+  },
+  {
+   "name": "shipments_1500",
+   "source": "scn",
+   "rows": 1500,
+   "tokens": {
+    "json": 154675,
+    "minjson": 103676,
+    "toon": 66737,
+    "jdogo": 61920
+   }
+  },
+  {
+   "name": "shipments_190",
+   "source": "scn",
+   "rows": 190,
+   "tokens": {
+    "json": 19591,
+    "minjson": 13132,
+    "toon": 8494,
+    "jdogo": 7931
+   }
+  },
+  {
+   "name": "shipments_200",
+   "source": "scn",
+   "rows": 200,
+   "tokens": {
+    "json": 20607,
+    "minjson": 13808,
+    "toon": 8922,
+    "jdogo": 8327
+   }
+  },
+  {
+   "name": "shipments_400",
+   "source": "scn",
+   "rows": 400,
+   "tokens": {
+    "json": 41249,
+    "minjson": 27650,
+    "toon": 17809,
+    "jdogo": 16564
+   }
+  },
+  {
+   "name": "shipments_590",
+   "source": "scn",
+   "rows": 590,
+   "tokens": {
+    "json": 60781,
+    "minjson": 40722,
+    "toon": 26272,
+    "jdogo": 24408
+   }
+  },
+  {
+   "name": "tickets_120",
+   "source": "scn",
+   "rows": 120,
+   "tokens": {
+    "json": 29958,
+    "minjson": 19945,
+    "toon": 22151,
+    "jdogo": 17469
+   }
+  },
+  {
+   "name": "tickets_300",
+   "source": "scn",
+   "rows": 300,
+   "tokens": {
+    "json": 72065,
+    "minjson": 47943,
+    "toon": 53509,
+    "jdogo": 41713
+   }
+  },
+  {
+   "name": "tickets_60",
+   "source": "scn",
+   "rows": 60,
+   "tokens": {
+    "json": 14906,
+    "minjson": 9937,
+    "toon": 11065,
+    "jdogo": 8741
+   }
+  },
+  {
+   "name": "tickets_80",
+   "source": "scn",
+   "rows": 80,
+   "tokens": {
+    "json": 18559,
+    "minjson": 12344,
+    "toon": 13699,
+    "jdogo": 10761
+   }
+  },
+  {
+   "name": "d4_audit_trail",
+   "source": "datasets",
+   "rows": 20,
+   "tokens": {
+    "json": 10260,
+    "minjson": 6849,
+    "toon": 5782,
+    "jdogo": 5063
+   }
+  },
+  {
+   "name": "d4_audit_trail_h",
+   "source": "datasets",
+   "rows": 20,
+   "tokens": {
+    "json": 10184,
+    "minjson": 6800,
+    "toon": 5750,
+    "jdogo": 5031
+   }
+  },
+  {
+   "name": "d4_audit_trail_s2042",
+   "source": "datasets",
+   "rows": 20,
+   "tokens": {
+    "json": 10184,
+    "minjson": 6800,
+    "toon": 5750,
+    "jdogo": 5031
+   }
+  },
+  {
+   "name": "d4_audit_trail_s5042",
+   "source": "datasets",
+   "rows": 20,
+   "tokens": {
+    "json": 9632,
+    "minjson": 6430,
+    "toon": 5462,
+    "jdogo": 4755
+   }
+  },
+  {
+   "name": "d4_event_log",
+   "source": "datasets",
+   "rows": 200,
+   "tokens": {
+    "json": 11264,
+    "minjson": 7657,
+    "toon": 5477,
+    "jdogo": 4907
+   }
+  },
+  {
+   "name": "d4_event_log_h",
+   "source": "datasets",
+   "rows": 200,
+   "tokens": {
+    "json": 11280,
+    "minjson": 7671,
+    "toon": 5491,
+    "jdogo": 4921
+   }
+  },
+  {
+   "name": "d4_event_log_s2042",
+   "source": "datasets",
+   "rows": 200,
+   "tokens": {
+    "json": 11280,
+    "minjson": 7671,
+    "toon": 5491,
+    "jdogo": 4921
+   }
+  },
+  {
+   "name": "d4_event_log_s5042",
+   "source": "datasets",
+   "rows": 200,
+   "tokens": {
+    "json": 11278,
+    "minjson": 7668,
+    "toon": 5488,
+    "jdogo": 4918
+   }
+  },
+  {
+   "name": "d4_orders",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 14196,
+    "minjson": 10341,
+    "toon": 12064,
+    "jdogo": 7635
+   }
+  },
+  {
+   "name": "d4_orders_h",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 14386,
+    "minjson": 10504,
+    "toon": 12235,
+    "jdogo": 7789
+   }
+  },
+  {
+   "name": "d4_orders_s2042",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 14386,
+    "minjson": 10504,
+    "toon": 12235,
+    "jdogo": 7789
+   }
+  },
+  {
+   "name": "d4_orders_s5042",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 14608,
+    "minjson": 10702,
+    "toon": 12449,
+    "jdogo": 7977
+   }
+  },
+  {
+   "name": "d4_patch_feed",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 7796,
+    "minjson": 5400,
+    "toon": 6553,
+    "jdogo": 3867
+   }
+  },
+  {
+   "name": "d4_patch_feed_h",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 8036,
+    "minjson": 5565,
+    "toon": 6754,
+    "jdogo": 3996
+   }
+  },
+  {
+   "name": "d4_patch_feed_s2042",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 8036,
+    "minjson": 5565,
+    "toon": 6754,
+    "jdogo": 3996
+   }
+  },
+  {
+   "name": "d4_patch_feed_s5042",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 8022,
+    "minjson": 5562,
+    "toon": 6754,
+    "jdogo": 4014
+   }
+  },
+  {
+   "name": "d4_profiles",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 8582,
+    "minjson": 5445,
+    "toon": 6702,
+    "jdogo": 4416
+   }
+  },
+  {
+   "name": "d4_profiles_h",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 8555,
+    "minjson": 5437,
+    "toon": 6687,
+    "jdogo": 4427
+   }
+  },
+  {
+   "name": "d4_profiles_s2042",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 8555,
+    "minjson": 5437,
+    "toon": 6687,
+    "jdogo": 4427
+   }
+  },
+  {
+   "name": "d4_profiles_s5042",
+   "source": "datasets",
+   "rows": 150,
+   "tokens": {
+    "json": 8582,
+    "minjson": 5418,
+    "toon": 6681,
+    "jdogo": 4376
+   }
+  },
+  {
+   "name": "d4_sensor",
+   "source": "datasets",
+   "rows": 240,
+   "tokens": {
+    "json": 11672,
+    "minjson": 7846,
+    "toon": 6171,
+    "jdogo": 4785
+   }
+  },
+  {
+   "name": "d4_sensor_h",
+   "source": "datasets",
+   "rows": 240,
+   "tokens": {
+    "json": 11700,
+    "minjson": 7878,
+    "toon": 6199,
+    "jdogo": 4813
+   }
+  },
+  {
+   "name": "d4_sensor_s2042",
+   "source": "datasets",
+   "rows": 240,
+   "tokens": {
+    "json": 11700,
+    "minjson": 7878,
+    "toon": 6199,
+    "jdogo": 4813
+   }
+  },
+  {
+   "name": "d4_sensor_s5042",
+   "source": "datasets",
+   "rows": 240,
+   "tokens": {
+    "json": 11691,
+    "minjson": 7868,
+    "toon": 6190,
+    "jdogo": 4804
+   }
+  },
+  {
+   "name": "e1_inventory3_46133c81",
+   "source": "datasets",
+   "rows": 60,
+   "tokens": {
+    "json": 3260,
+    "minjson": 2000,
+    "toon": 1166,
+    "jdogo": 915
+   }
+  },
+  {
+   "name": "e1_inventory_0e4320a1",
+   "source": "datasets",
+   "rows": 500,
+   "tokens": {
+    "json": 27139,
+    "minjson": 16639,
+    "toon": 9508,
+    "jdogo": 7057
+   }
+  },
+  {
+   "name": "e1_inventory_81e463f6",
+   "source": "datasets",
+   "rows": 2000,
+   "tokens": {
+    "json": 108575,
+    "minjson": 66575,
+    "toon": 37969,
+    "jdogo": 28018
+   }
+  },
+  {
+   "name": "e1_ledger3_63358df7",
+   "source": "datasets",
+   "rows": 60,
+   "tokens": {
+    "json": 3194,
+    "minjson": 2055,
+    "toon": 1346,
+    "jdogo": 1310
+   }
+  },
+  {
+   "name": "e1_ledger_44740cee",
+   "source": "datasets",
+   "rows": 2000,
+   "tokens": {
+    "json": 106398,
+    "minjson": 68399,
+    "toon": 43915,
+    "jdogo": 41939
+   }
+  },
+  {
+   "name": "e1_ledger_d166b72a",
+   "source": "datasets",
+   "rows": 500,
+   "tokens": {
+    "json": 26617,
+    "minjson": 17118,
+    "toon": 11024,
+    "jdogo": 10548
+   }
+  },
+  {
+   "name": "e1_nested_orders_5c5846fd",
+   "source": "datasets",
+   "rows": 60,
+   "tokens": {
+    "json": 9506,
+    "minjson": 5361,
+    "toon": 5564,
+    "jdogo": 3031
+   }
+  },
+  {
+   "name": "e1_users3_a932ad39",
+   "source": "datasets",
+   "rows": 60,
+   "tokens": {
+    "json": 3258,
+    "minjson": 1998,
+    "toon": 1310,
+    "jdogo": 1214
+   }
+  },
+  {
+   "name": "e1_users_3efa7fc7",
+   "source": "datasets",
+   "rows": 2000,
+   "tokens": {
+    "json": 108458,
+    "minjson": 66458,
+    "toon": 43005,
+    "jdogo": 39029
+   }
+  },
+  {
+   "name": "e1_users_9c34b480",
+   "source": "datasets",
+   "rows": 500,
+   "tokens": {
+    "json": 27092,
+    "minjson": 16592,
+    "toon": 10746,
+    "jdogo": 9770
+   }
+  },
+  {
+   "name": "reading_inventory3",
+   "source": "datasets",
+   "rows": 60,
+   "tokens": {
+    "json": 3259,
+    "minjson": 1999,
+    "toon": 1164,
+    "jdogo": 913
+   }
+  },
+  {
+   "name": "reading_ledger3",
+   "source": "datasets",
+   "rows": 60,
+   "tokens": {
+    "json": 3190,
+    "minjson": 2051,
+    "toon": 1342,
+    "jdogo": 1306
+   }
+  },
+  {
+   "name": "reading_nested_orders",
+   "source": "datasets",
+   "rows": 60,
+   "tokens": {
+    "json": 9028,
+    "minjson": 5078,
+    "toon": 5359,
+    "jdogo": 2838
+   }
+  },
+  {
+   "name": "reading_users3",
+   "source": "datasets",
+   "rows": 60,
+   "tokens": {
+    "json": 3240,
+    "minjson": 1980,
+    "toon": 1312,
+    "jdogo": 1216
+   }
+  }
+ ],
+ "budget": []
+}
