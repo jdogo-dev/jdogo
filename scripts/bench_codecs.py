@@ -9,9 +9,11 @@ MB/s of the equivalent minified JSON, so formats and languages compare directly.
 compact output equals the shared bytes ("mismatches"; TypeScript checks the values JavaScript holds exactly).
 
     python3 scripts/bench_codecs.py                                     # java,py,ts
-    python3 scripts/bench_codecs.py --sdks java,py,ts,go,dart,swift --runs 3 --out bench.md
+    python3 scripts/bench_codecs.py --sdks java,py,ts,go,dart,swift,csharp,rust,php,ruby --runs 3 --out bench.md
 
-SDKs are found as for scripts/fuzz_codecs.py. JDOGO_SWIFT_BENCH may name a prebuilt Swift bench program.
+SDKs are found as for scripts/fuzz_codecs.py. JDOGO_<SDK>_BENCH (JDOGO_SWIFT_BENCH, JDOGO_CSHARP_BENCH, ...) may name
+a prebuilt bench program, or a script that runs one, for a toolchain this machine does not have; it gets the same
+two arguments.
 Run it on an otherwise idle machine: timings move by 10% or more between runs.
 """
 import argparse
@@ -32,13 +34,21 @@ from jdogo._doc import encode as doc_encode, decode as doc_decode  # noqa: E402
 BENCH = os.path.join(ROOT, "scripts", "bench")
 VECTORS = os.path.join(ROOT, "spec", "fixtures", "conformance_encode_vectors.json")
 OPS = ("encode", "decode", "readable", "json_encode", "json_decode")
-LABELS = {"java": "Java", "py": "Python", "ts": "TypeScript", "go": "Go", "dart": "Dart", "swift": "Swift"}
+LABELS = {"java": "Java", "py": "Python", "ts": "TypeScript", "go": "Go", "dart": "Dart", "swift": "Swift",
+          "csharp": "C#", "rust": "Rust", "php": "PHP", "ruby": "Ruby"}
 BASELINE = {"java": "Jackson", "py": "json", "ts": "JSON.*", "go": "encoding/json", "dart": "dart:convert",
-            "swift": "JSONSerialization"}
-NATIVE = {  # how to build each compiled bench program, and where it lands
-    "go": (["go", "build", "-o", "{out}", "./internal/cmd/bench"], "{out}"),
-    "dart": (["dart", "compile", "exe", "tool/bench.dart", "-o", "{out}"], "{out}"),
-    "swift": (["swift", "build", "-c", "release", "--product", "JDogoBench"], ".build/release/JDogoBench"),
+            "swift": "JSONSerialization", "csharp": "System.Text.Json", "rust": "serde_json", "php": "json_encode",
+            "ruby": "JSON"}
+# How to build each bench program in its own repository (None for an interpreted script), and the command that
+# runs it. {out} is a path in the run's work folder, {dir} the SDK's checkout.
+NATIVE = {
+    "go": (["go", "build", "-o", "{out}", "./internal/cmd/bench"], ["{out}"]),
+    "dart": (["dart", "compile", "exe", "tool/bench.dart", "-o", "{out}"], ["{out}"]),
+    "swift": (["swift", "build", "-c", "release", "--product", "JDogoBench"], ["{dir}/.build/release/JDogoBench"]),
+    "csharp": (["dotnet", "build", "tools/JDogo.Bench", "-c", "Release", "-o", "{out}"], ["{out}/jdogo-bench"]),
+    "rust": (["cargo", "build", "--release", "--example", "bench"], ["{dir}/target/release/examples/bench"]),
+    "php": (None, ["php", "{dir}/bin/bench.php"]),
+    "ruby": (None, ["ruby", "{dir}/tools/bench.rb"]),
 }
 
 
@@ -84,14 +94,16 @@ def program(sdk, work, cp):
         return ["java", "-cp", cp, "CodecBench"]
     if sdk == "ts":
         return ["node", os.path.join(BENCH, "codec_bench.js")]
+    # A prebuilt program, or a wrapper script (for example one that runs the bench in a container)
     prebuilt = os.environ.get(f"JDOGO_{sdk.upper()}_BENCH")
     if prebuilt:
         return [prebuilt]
-    cmd, out = NATIVE[sdk]
+    build, run = NATIVE[sdk]
     path = os.path.join(work, f"{sdk}-bench")
     cwd = sdk_dir(sdk)
-    subprocess.run([c.format(out=path) for c in cmd], cwd=cwd, check=True)
-    return [os.path.join(cwd, out.format(out=path))]
+    if build:
+        subprocess.run([c.format(out=path, dir=cwd) for c in build], cwd=cwd, check=True)
+    return [c.format(out=path, dir=cwd) for c in run]
 
 
 def main():

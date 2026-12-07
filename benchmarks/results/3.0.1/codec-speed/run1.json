@@ -1,0 +1,117 @@
+{
+ "json_bytes": 928025,
+ "compact_bytes": 325910,
+ "runs": 3,
+ "results": {
+  "java": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 53129828.5,
+    "decode": 21613109.714285713,
+    "readable": 20188915.0,
+    "json_encode": 9518190.368421054,
+    "json_decode": 9627793.05882353
+   }
+  },
+  "py": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 290124582.9998516,
+    "decode": 213481267.99421152,
+    "readable": 231788842.00024185,
+    "json_encode": 19030038.445230782,
+    "json_decode": 15445457.71425224
+   }
+  },
+  "ts": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 52980000,
+    "decode": 25044009.125,
+    "readable": 60400334.666666664,
+    "json_encode": 7482024.523809524,
+    "json_decode": 8592474
+   }
+  },
+  "go": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 48310301.5,
+    "decode": 14834408.214285715,
+    "readable": 40226836.25,
+    "json_encode": 22047841.444444444,
+    "json_decode": 18692096.727272727
+   }
+  },
+  "dart": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 65638750.0,
+    "decode": 34637666.666666664,
+    "readable": 75144333.33333333,
+    "json_encode": 20029090.90909091,
+    "json_decode": 9663650.0
+   }
+  },
+  "swift": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 75426066.5,
+    "decode": 31723724.166666668,
+    "readable": 64102448,
+    "json_encode": 287659691,
+    "json_decode": 55052595
+   }
+  },
+  "csharp": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 36005966.7,
+    "decode": 12548457.1,
+    "readable": 32355016.7,
+    "json_encode": 4287364,
+    "json_decode": 5152784.2
+   }
+  },
+  "rust": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 33497539.166666668,
+    "decode": 14978571.307692308,
+    "readable": 21966549.75,
+    "json_encode": 2861575.2790697673,
+    "json_decode": 10396910.94736842
+   }
+  },
+  "php": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 162340261,
+    "decode": 85041062,
+    "readable": 118440334,
+    "json_encode": 8656630.086956521,
+    "json_decode": 9020964.954545455
+   }
+  },
+  "ruby": {
+   "mismatches": 0,
+   "values": 206,
+   "ns": {
+    "encode": 272501351.0,
+    "decode": 205109947.0,
+    "readable": 280287105.0,
+    "json_encode": 23644864.5,
+    "json_decode": 18920413.875
+   }
+  }
+ }
+}
