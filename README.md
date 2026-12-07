@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/jdogo/"><img src="https://img.shields.io/pypi/v/jdogo.svg?style=flat-square&label=PyPI&color=2563eb" alt="PyPI"></a>
-  <a href="https://www.npmjs.com/package/jdogo"><img src="https://img.shields.io/npm/v/jdogo.svg?style=flat-square&label=npm&color=2563eb" alt="npm"></a>
-  <a href="https://central.sonatype.com/artifact/dev.jdogo/jdogo-core"><img src="https://img.shields.io/badge/Maven%20Central-3.0.1-2563eb?style=flat-square" alt="Maven Central"></a>
+  <a href="https://pypi.org/project/jdogo/"><img src="https://img.shields.io/pypi/v/jdogo.svg?style=flat-square&logo=pypi&logoColor=white&label=PyPI&color=3776ab" alt="PyPI"></a>
+  <a href="https://www.npmjs.com/package/jdogo"><img src="https://img.shields.io/npm/v/jdogo.svg?style=flat-square&logo=npm&logoColor=white&label=npm&color=cb3837" alt="npm"></a>
+  <a href="https://central.sonatype.com/artifact/dev.jdogo/jdogo-core"><img src="https://img.shields.io/badge/Maven%20Central-3.0.1-c71a36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven Central"></a>
   <a href="https://github.com/jdogo-dev/jdogo-spec"><img src="https://img.shields.io/badge/spec-2.3.2-0f172a?style=flat-square" alt="Spec 2.3.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-10b981?style=flat-square" alt="Apache-2.0"></a>
   <a href="https://jdogo.dev/playground"><img src="https://img.shields.io/badge/playground-try%20live-f5b700?style=flat-square" alt="Playground"></a>
