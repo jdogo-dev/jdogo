@@ -1,19 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-label="Counting and totals questions answered right, of 250">
-<title>Counting and totals questions answered right, of 250</title>
-<rect width="1000" height="320" rx="16" fill="#f4f6f9"/>
-<text x="40" y="52" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#151a28" text-anchor="start">Counting and totals questions answered right, of 250</text>
-<text x="40" y="82" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="start">50 questions × 5 models (GPT-6 Luna, Claude Haiku 5.5, Qwen3.8 Flash, Gemini 3.8 Flash, Claude Sonnet 5.5).</text>
-<text x="214" y="134" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#151a28" text-anchor="end">JDogo ask()</text>
-<rect x="230" y="118" width="440" height="24" rx="6" fill="#f5b700"/>
-<text x="682.0" y="135" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#151a28" text-anchor="start">250 / 250</text>
-<text x="960" y="135" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#136a45" text-anchor="end">JDogo computes</text>
-<text x="214" y="180" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#151a28" text-anchor="end">Model reads JDogo</text>
-<rect x="230" y="164" width="391" height="24" rx="6" fill="#dfe4ff"/>
-<text x="632.72" y="181" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#151a28" text-anchor="start">222 / 250</text>
-<text x="960" y="181" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="end">model counts</text>
-<text x="214" y="226" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#151a28" text-anchor="end">Model reads TOON</text>
-<rect x="230" y="210" width="391" height="24" rx="6" fill="#dfe4ff"/>
-<text x="632.72" y="227" font-family="'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#151a28" text-anchor="start">222 / 250</text>
-<text x="960" y="227" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6478" text-anchor="end">model counts</text>
-<text x="40" y="292" font-family="'Bricolage Grotesque', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">ask(): the model writes a short expression from a schema card; JDogo runs it over every row and checks it twice.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="326" viewBox="0 0 1040 326" role="img" aria-label="Counting &amp; totals answered right (of 250)">
+<title>Counting &amp; totals answered right (of 250)</title>
+<rect width="1040" height="326" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="40" y="50" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">Counting &amp; totals answered right (of 250)</text>
+<rect x="832" y="28" width="168" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="916.0" y="45" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle" letter-spacing="0.05em">ASK() · 100% EXACT</text>
+<text x="40" y="80" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">50 questions × 5 models (GPT-6 Luna, Claude Haiku 5.5, Qwen3.8 Flash, Gemini 3.8 Flash, Claude Sonnet 5.5).</text>
+<line x1="40" y1="98" x2="1000" y2="98" stroke="#e2e8f0" stroke-width="1"/>
+<text x="212" y="141" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">JDogo ask()</text>
+<rect x="230" y="124" width="470" height="24" rx="6" fill="#2563eb"/>
+<text x="712.0" y="141" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start">250 / 250</text>
+<text x="1000" y="141" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#059669" text-anchor="end">exact compute · −94% tokens</text>
+<text x="212" y="189" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#475569" text-anchor="end">Model reads JDogo</text>
+<rect x="230" y="172" width="417" height="24" rx="6" fill="#cbd5e1"/>
+<text x="659.36" y="189" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#475569" text-anchor="start">222 / 250</text>
+<text x="1000" y="189" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#64748b" text-anchor="end">model counts rows</text>
+<text x="212" y="237" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#475569" text-anchor="end">Model reads TOON</text>
+<rect x="230" y="220" width="417" height="24" rx="6" fill="#cbd5e1"/>
+<text x="659.36" y="237" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#475569" text-anchor="start">222 / 250</text>
+<text x="1000" y="237" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#64748b" text-anchor="end">model counts rows</text>
+<text x="40" y="302" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">ask(): the model writes a short query from a schema card; JDogo evaluates every row locally and double-checks.</text>
 </svg>

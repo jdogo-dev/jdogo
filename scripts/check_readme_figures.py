@@ -27,6 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "benchmarks" / "evidence"
 MODELS = EVIDENCE / "models-2026-12.json"
+# The chat benchmark in coding agents (Claude Code, Codex, Antigravity): its token and cost savings
+AGENTS = ROOT / "benchmarks" / "agent-tasks" / "results" / "benchmark.json"
 STALE_SIZES = {150: "the November run's counting block (3 models x 50)",
                444: "the November reading block (6 models x 74)"}
 
@@ -57,7 +59,7 @@ def model_counts(models: dict) -> dict[int, set[int]]:
     return counts
 
 
-def savings(evidence: dict, models: dict) -> set[str]:
+def savings(evidence: dict, models: dict, agents: dict | None = None) -> set[str]:
     """Every token saving the evidence supports, as written: '53.6' and its round-down '53'."""
     pct: list[float] = []
     for total in evidence["totals"].values():
@@ -77,6 +79,10 @@ def savings(evidence: dict, models: dict) -> set[str]:
                 for a in arms.values():
                     if a["avgInputTokens"] < arms[base]["avgInputTokens"]:
                         pct.append((1 - a["avgInputTokens"] / arms[base]["avgInputTokens"]) * 100)
+    for r in (agents or {}).get("chat", {}).get("jdogo_against", []):
+        for key in ("input_pct", "cost_pct"):
+            if isinstance(r.get(key), (int, float)):
+                pct.append(-r[key])
     out = set()
     for p in pct:
         if p > 0:
@@ -133,7 +139,8 @@ def main() -> int:
     known: set[int] = set()
     for f in EVIDENCE.glob("*.json"):
         ints(json.loads(f.read_text()), known)
-    counts, saved = model_counts(models), savings(evidence, models)
+    agents = json.loads(AGENTS.read_text()) if AGENTS.exists() else None
+    counts, saved = model_counts(models), savings(evidence, models, agents)
 
     problems = [p for path in paths for p in check(path, known, counts, saved)]
     for p in problems:

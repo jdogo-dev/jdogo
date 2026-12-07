@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="326" viewBox="0 0 1040 326" role="img" aria-label="Wire size after gzip across all 200 payloads">
+<title>Wire size after gzip across all 200 payloads</title>
+<rect width="1040" height="326" rx="16" fill="#08090d" stroke="#1e293b" stroke-width="1"/>
+<text x="40" y="50" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#f8fafc" text-anchor="start">Wire size after gzip across all 200 payloads</text>
+<rect x="848" y="28" width="152" height="26" rx="6" fill="#161922" stroke="#334155" stroke-width="1"/>
+<text x="924.0" y="45" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="0.05em">GZIP · NO SCHEMA</text>
+<text x="40" y="80" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#94a3b8" text-anchor="start">Compressed KB over HTTP, Kafka, logs, and object storage. No schema registry required.</text>
+<line x1="40" y1="98" x2="1000" y2="98" stroke="#1e293b" stroke-width="1"/>
+<text x="212" y="141" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#94a3b8" text-anchor="end">JSON, minified</text>
+<rect x="230" y="124" width="470" height="24" rx="6" fill="#334155"/>
+<text x="712.0" y="141" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#94a3b8" text-anchor="start">480 KB</text>
+<text x="1000" y="141" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#64748b" text-anchor="end">3,331 KB raw · 200/200 exact</text>
+<text x="212" y="189" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#94a3b8" text-anchor="end">Avro (binary)</text>
+<rect x="230" y="172" width="408" height="24" rx="6" fill="#334155"/>
+<text x="650.3125" y="189" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#94a3b8" text-anchor="start">417 KB</text>
+<text x="1000" y="189" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#64748b" text-anchor="end">1,576 KB raw · 161/200 exact</text>
+<text x="212" y="237" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="end">JDogo</text>
+<rect x="230" y="220" width="325" height="24" rx="6" fill="#2563eb"/>
+<text x="567.0833333333333" y="237" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="start">332 KB</text>
+<text x="1000" y="237" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#10b981" text-anchor="end">−30.8% vs JSON · −20.5% vs Avro</text>
+<text x="40" y="302" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start">Raw bytes: JSON 3,331 KB · Avro 1,576 KB · JDogo 1,133 KB (−66.0%). Measured on 3.0.1.</text>
+</svg>

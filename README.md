@@ -1,182 +1,73 @@
 <p align="center">
-  <a href="https://jdogo.dev"><img src="docs/images/readme/hero.svg" alt="JDogo: the same five records cost 121 tokens as JSON, 83 as TOON and 67 as JDogo" width="100%"></a>
+  <a href="https://jdogo.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/hero-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/hero-light.svg">
+      <img alt="JDogo: 67 tokens vs TOON 83 and JSON 121 for the same five records" src="docs/images/readme/hero.svg" width="100%">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/jdogo/"><img src="https://img.shields.io/pypi/v/jdogo.svg?label=PyPI" alt="PyPI"></a>
-  <a href="https://www.npmjs.com/package/jdogo"><img src="https://img.shields.io/npm/v/jdogo.svg?label=npm" alt="npm"></a>
-  <a href="https://github.com/jdogo-dev/jdogo-spec"><img src="https://img.shields.io/badge/spec-2.3.2-2e44d6.svg" alt="Spec 2.3.2"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-136a45.svg" alt="Apache-2.0"></a>
-  <a href="https://jdogo.dev/playground"><img src="https://img.shields.io/badge/try%20it-playground-f5b700.svg" alt="Playground"></a>
+  <a href="https://pypi.org/project/jdogo/"><img src="https://img.shields.io/pypi/v/jdogo.svg?style=flat-square&label=PyPI&color=2563eb" alt="PyPI"></a>
+  <a href="https://www.npmjs.com/package/jdogo"><img src="https://img.shields.io/npm/v/jdogo.svg?style=flat-square&label=npm&color=2563eb" alt="npm"></a>
+  <a href="https://central.sonatype.com/artifact/dev.jdogo/jdogo-core"><img src="https://img.shields.io/badge/Maven%20Central-3.0.1-2563eb?style=flat-square" alt="Maven Central"></a>
+  <a href="https://github.com/jdogo-dev/jdogo-spec"><img src="https://img.shields.io/badge/spec-2.3.2-0f172a?style=flat-square" alt="Spec 2.3.2"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-10b981?style=flat-square" alt="Apache-2.0"></a>
+  <a href="https://jdogo.dev/playground"><img src="https://img.shields.io/badge/playground-try%20live-f5b700?style=flat-square" alt="Playground"></a>
 </p>
 
-# JDogo
+<p align="center">
+  <strong>Stop paying for punctuation.</strong><br>
+  A compact, lossless, JSON-compatible data format for LLMs, MCP agents, and high-transfer services—byte-identical across 11 languages.
+</p>
 
-JDogo is a compact, lossless text format for structured data, built for language models and for the services that exchange data with them. It writes JSON as a table, each key once and then rows of values, compresses columns that repeat or count up, and decodes every value back exactly, with the same bytes in eleven languages: Python, TypeScript, Java, Kotlin, Go, Rust, C#, Dart, Swift, PHP and Ruby.
+<p align="center">
+  <a href="https://jdogo.dev/playground"><strong>Playground</strong></a> ·
+  <a href="https://jdogo.dev/docs">Docs</a> ·
+  <a href="https://jdogo.dev/benchmarks">Benchmarks</a> ·
+  <a href="https://jdogo.dev/docs/sdks">All 11 Languages</a> ·
+  <a href="https://jdogo.dev/docs/mcp">MCP Proxy</a>
+</p>
 
-- **Cheaper prompts:** −53% tokens against JSON and −30% against TOON on 60 production payloads (o200k).
-- **Nothing lost:** 200 of 200 round trips exact, including 50-digit decimals and 200-bit integers.
-- **Smaller on the wire:** two thirds fewer bytes than minified JSON on 200 test payloads, a third fewer after gzip, and smaller than Avro after gzip, with no schema to share.
-- **Right answers:** with `ask()`, five current models got 250 of 250 counting questions right, against 222 when they read the rows.
-- **No migration:** any JSON is valid JDogo, so you can switch one service at a time.
-
-```bash
-pip install jdogo      # Python 3.9+
-npm install jdogo      # TypeScript / JavaScript
-```
-
-Java and Kotlin, Go, Rust, C#, Dart, Swift, PHP and Ruby: see [every SDK](https://jdogo.dev/docs/sdks).
-
-**[Try it on your own data →](https://jdogo.dev/playground)** · [Docs](https://jdogo.dev/docs/) · [Benchmarks](https://jdogo.dev/benchmarks)
+<p align="center">
+  <sub>Jump to: <a href="#try-it-in-10-seconds">Quick start</a> · <a href="#how-it-works">How it works</a> · <a href="#measured-not-promised">Benchmarks</a> · <a href="#jdogo-vs-json-vs-toon">vs TOON</a> · <a href="#11-languages-byte-identical">11 Languages</a> · <a href="#when-not-to-use-jdogo">When NOT to use</a></sub>
+</p>
 
 ---
 
-## Contents
+### Why JDogo?
 
-- [How it works](#how-it-works)
-- [Benchmarks](#benchmarks)
-- [JDogo, JSON and TOON](#jdogo-json-and-toon)
-- [Between services](#between-services)
-- [Install and quick start](#install-and-quick-start)
-- [Exact answers with `ask()`](#exact-answers-with-ask)
-- [Agents and MCP](#agents-and-mcp)
-- [When JDogo is not the best fit](#when-jdogo-is-not-the-best-fit)
-- [Repositories](#repositories) · [Develop](#develop) · [License](#license)
+- **Half the LLM tokens:** **−53.6%** prompt tokens vs. minified JSON and **−30.9%** vs. TOON 4.4 across 60 production payloads (`o200k`).
+- **Exact answers with `ask()`:** Models miscount rows in any format. `ask()` computes answers locally over every row—**250/250** exact (vs. 222 reading rows) with **94% fewer tokens**.
+- **Smaller than gzipped Avro between services:** **−66.0%** raw bytes and **−30.8%** after gzip vs. minified JSON, and **20.5%** smaller than gzipped Avro, with **no schema registry**.
+- **200/200 lossless & zero migration:** Every key, order, 50-digit decimal, and 200-bit integer round-trips exactly. Any valid JSON is valid JDogo, so you can adopt one endpoint at a time.
+- **Zero-code for agents:** put `npx -y @jdogo/mcp-proxy` in front of an MCP server. With the data in one message, written as the proxy writes it, coding agents answered every question in every format, and JDogo cost **29.0% less** than minified JSON in Claude Code and used **18.6%** and **12.1%** fewer input tokens in Codex and Antigravity.
 
-## How it works
+---
 
-```text
-@id+,name,role,city,active
-1001,Ada Lovelace,admin,London,true
-1,Grace Hopper,editor,New York,true
-1,Alan Turing,viewer,London,false
+## Try it in 10 seconds
+
+**Zero-code MCP proxy** (Claude Code, Cursor, Claude Desktop, Codex):
+
+```bash
+npx -y @jdogo/mcp-proxy -- <your MCP server command>
 ```
 
-| Part | What it does |
-|---|---|
-| `@id+,name,role,…` | One header names each column once, instead of repeating every key in every object. |
-| `id+` | A step column: `1001`, then `+1`, `+1`. Sequences, timestamps and counters shrink to a digit. |
-| Column forms | Shared prefixes and suffixes, constants, dictionaries of repeated values, and nested objects are written once per column, not once per row. |
-| Plain values | Strings stay readable and types survive the trip: `"007"` stays text, `true` stays a boolean, `null` stays null. |
-| JSON inside | Any JSON is also a valid JDogo document, so every reader accepts both. |
-
-The rules are in the open [specification](https://github.com/jdogo-dev/jdogo-spec), and every rule is checked by shared fixtures that all three implementations run.
-
-## Benchmarks
-
-All numbers are recorded runs; each case, format and model call is on [jdogo.dev/benchmarks](https://jdogo.dev/benchmarks), and `scripts/build_studio_evidence.py` rebuilds the page from the recorded data. TOON is written by JToon 2.0.9 (TOON spec 4.4), whose output CI checks against the reference encoder `@toon-format/toon` 4.4.0: byte for byte on 192 of 200 cases, the other 8 not comparable.
-
-### Tokens
-
-<img src="docs/images/readme/tokens.svg" alt="Prompt tokens for 60 production payloads: JDogo 111,674, TOON 161,677, JSON 240,541" width="100%">
-
-| 60 production payloads | o200k (GPT-4o and newer) | cl100k (GPT-4, GPT-3.5) | gzip bytes |
-|---|---:|---:|---:|
-| JSON, pretty | 397,764 | 399,832 | 107,294 |
-| XML | 355,853 | 355,334 | 109,241 |
-| YAML | 303,072 | 304,396 | 101,621 |
-| JSON, minified | 240,541 | 241,937 | 101,099 |
-| TOON 4.4 | 161,677 | 163,049 | 84,797 |
-| **JDogo** | **111,674** (−53.6% vs JSON, −30.9% vs TOON) | **113,654** (−53.0%, −30.3%) | **71,784** (−29.0%, −15.3%) |
-
-JDogo is also smaller than binary Avro once both are gzipped (−21.6%).
-
-### Every value back
-
-<img src="docs/images/readme/lossless.svg" alt="Exact round trips out of 200: JDogo 200, JSON 200, YAML 198, TOON 192, Avro 161" width="100%">
-
-The 200 cases include the ones formats get wrong: number extremes, 50-digit decimals, 200-bit integers, IEEE-754 edge floats, recursive trees, strings that look like numbers, emoji, control characters and delimiter storms. Round trips run in Java; TOON's are decoded by JToon, which returns some very large numbers as text.
-
-### Reading accuracy
-
-In the December 2026 run, five current models answered the same 74 questions about tables, nested records and sparse data, once with the data in each format.
-
-| Model | JDogo | JSON | TOON |
-|---|---:|---:|---:|
-| GPT-6 Luna | 72 | 74 | 73 |
-| Claude Haiku 5.5 | 74 | 74 | 74 |
-| Qwen3.8 Flash | 73 | 74 | 71 |
-| Gemini 3.8 Flash | 72 | 73 | 74 |
-| Claude Sonnet 5.5 | 73 | 74 | 73 |
-| **All five, of 370** | **364** | **369** | **365** |
-| **Input tokens per question** | **2,493 (−40% vs JSON)** | 4,194 | 3,414 (−18% vs JSON) |
-
-Models read the three formats about equally well: neither difference is statistically significant (McNemar p = 0.125 against JSON, p = 1.0 against TOON). The gain is cost: the same accuracy for 40% fewer input tokens than JSON and 27% fewer than TOON.
-
-### Exact answers
-
-<img src="docs/images/readme/answers.svg" alt="Counting and totals questions answered right of 250: JDogo ask() 250, model reading JDogo 222, model reading TOON 222" width="100%">
-
-Reading rows, any format, models miscount. With `ask()` the model only writes a short expression from a schema card, and JDogo computes the answer over every row: 250 of 250, from 94% fewer input tokens than the rows (513 per question against 8,546).
-
-### Speed
-
-| One 2,000-row table, Java | Size | Encode | Decode |
-|---|---:|---:|---:|
-| JSON, minified | 286,690 B | 1.42 ms | 1.97 ms |
-| TOON 4.4 (JToon) | 152,706 B | 4.61 ms | 12.93 ms |
-| **JDogo** | **98,011 B** | **1.41 ms** | **1.83 ms** |
-
-Smaller output at JSON speed; a compiled schema encodes in 0.90 ms. Median of 3 runs in the jdogo.dev server (Java).
-
-## JDogo, JSON and TOON
-
-TOON pioneered a token-oriented notation for LLM prompts, and on uniform tables it is a large step over JSON. JDogo goes further on the same idea and adds what production pipelines need:
-
-| | JSON | TOON 4.4 | **JDogo** |
-|---|:---:|:---:|:---:|
-| Tokens, 60 production payloads | 240,541 | 161,677 | **111,674** |
-| Exact round trips, 200 cases | 200 | 192 | **200** |
-| Keys written once per table | | ✓ | ✓ |
-| Compresses step, prefix, constant and repeated-value columns | | | ✓ |
-| Sends JSON when that is cheaper (`optimize()`) | | | ✓ |
-| Computes answers locally and checks them (`ask()`) | | | ✓ |
-| Official implementations | everywhere | TypeScript reference and many ports | Eleven languages, writing identical bytes |
-
-## Between services
-
-The text that saves tokens is also a compact wire format for APIs, queues, event streams and files. Bytes for the same 200 test payloads, measured on 3.0.1:
-
-| | JSON | Avro (binary) | **JDogo** |
-|---|---:|---:|---:|
-| Raw | 3,331 KB | 1,577 KB | **1,133 KB** |
-| After gzip | 480 KB | 417 KB | **332 KB** |
-| Exact round trips | 200 | 161 | **200** |
-| Schema both sides must share | no | yes | **no** |
-
-- **No schema to agree.** A document carries its own header, so a new field is a new column. Avro, with an inferred schema, loses data whose shape changes from row to row.
-- **Opt-in per client.** The FastAPI, Express and Spring Boot integrations answer `Accept: application/jdogo` with JDogo and every other client with JSON, so you switch one consumer at a time.
-- **Any producer, any consumer.** All eleven languages write the same bytes and read each other's output, so a Go service can feed a Python one.
-- **Speed.** On a 2,000-row table in Java, decoding takes 2.06 ms (JSON 1.88 ms) and encoding 2.93 ms (JSON 1.41 ms). Tables too large for memory stream row by row in Java, Python and TypeScript.
-
-Setup, more payloads and the rollout: [Service-to-service transfer](https://jdogo.dev/docs/use-transfer).
-
-## Install and quick start
-
-| Language | Install | Repository |
-|---|---|---|
-| Python 3.9+ | `pip install jdogo` | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) |
-| TypeScript / JavaScript | `npm install jdogo` | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) |
-| Java 17+ and Kotlin | `dev.jdogo:jdogo-core:3.0.1` on [Maven Central](https://central.sonatype.com/artifact/dev.jdogo/jdogo-core) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
-| Go 1.22+ | `go get github.com/jdogo-dev/jdogo-go/v3` | [jdogo-go](https://github.com/jdogo-dev/jdogo-go) |
-| Rust 1.75+ | `cargo add jdogo` | [jdogo-rust](https://github.com/jdogo-dev/jdogo-rust) |
-| C# / .NET 8+ | `dotnet add package JDogo` | [jdogo-csharp](https://github.com/jdogo-dev/jdogo-csharp) |
-| Dart 3.5+ and Flutter | `dart pub add jdogo` | [jdogo-dart](https://github.com/jdogo-dev/jdogo-dart) |
-| Swift 5.9+ | Swift Package Manager, `jdogo-swift` from 3.0.1 | [jdogo-swift](https://github.com/jdogo-dev/jdogo-swift) |
-| PHP 8.1+ | `composer require jdogo/jdogo` | [jdogo-php](https://github.com/jdogo-dev/jdogo-php) |
-| Ruby 3.1+ | `gem install jdogo` | [jdogo-ruby](https://github.com/jdogo-dev/jdogo-ruby) |
-
-Python, TypeScript and Java are the full SDKs, with `optimize()`, `ask()`, streaming and the integrations below. The other eight are the codec: `encode` and `decode` with every mode and limit.
+**Or in your codebase** (Python · TypeScript · Java · Kotlin · Go · Rust · C# · Dart · Swift · PHP · Ruby):
 
 ```python
 import jdogo
-text = jdogo.encode(rows)            # send this to the model
-assert jdogo.decode(text) == rows    # every value back
+
+text = jdogo.encode(rows)            # send this to your LLM or service
+assert jdogo.decode(text) == rows    # every value back, byte-exact
 ```
 
 ```typescript
 import { encode, decode } from "jdogo";
-const back = decode(encode(rows));
+
+const text = encode(rows);
+const back = decode(text);           // deep-equal to rows
 ```
 
 ```java
@@ -184,72 +75,208 @@ String text = JDogo.encode(rows);
 Object back = JDogo.decode(text);
 ```
 
-`optimize()` goes one step further: it counts the short instruction a model needs to read JDogo and sends plain JSON when that is cheaper, with a receipt of every measurement.
+---
 
-## Exact answers with `ask()`
+## How it works
+
+<p align="center">
+  <img src="docs/images/readme/demo-compress.gif" alt="Animated demo: JSON collapsing into compact JDogo from 121 tokens down to 67 tokens" width="100%">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/how-it-works-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/how-it-works-light.svg">
+    <img alt="How JDogo works: JSON to column-compressed JDogo for LLMs and services" src="docs/images/readme/how-it-works.svg" width="100%">
+  </picture>
+</p>
+
+Instead of repeating every key, quote, and brace on every object, JDogo writes the shape once in a header and compresses repetitive columns automatically. Five records, as `encode` writes them:
+
+```text
+@id+,name,role,city,active
+1001,Ada Lovelace,admin,London,true
+1,Grace Hopper,editor,New York,true
+1,Alan Turing,viewer,London,false
+1,Katherine Johnson,editor,Hampton,true
+1,Edsger Dijkstra,viewer,Austin,false
+```
+
+| Feature | What it does |
+|---|---|
+| `@id+,name,…` | Writes every key once per table instead of once per object. |
+| `id+` / `ts+t3` | Delta-encodes sequences (from five rows on) and UTC timestamps (`+t` seconds, `+t3` milliseconds) into tiny steps. |
+| Column forms | Hoists constants (`env=prod`), dictionaries (`level[INFO\|WARN]`), shared prefixes/suffixes, and nested objects into the header. |
+| Lossless values | Preserves exact types and precision: `"007"` stays text, `true` stays boolean, `null` stays distinct from missing. |
+| JSON-compatible | Any valid JSON is already valid JDogo—every decoder accepts both. |
+
+---
+
+## Measured, not promised
+
+Every chart below is generated directly from recorded 3.0.1 runs ([reproduce or inspect every case →](https://jdogo.dev/benchmarks)).
+
+### 1. Prompt tokens (60 production payloads)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/tokens-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/tokens-light.svg">
+    <img alt="Prompt tokens across 60 production payloads: JDogo 111,674 vs TOON 161,677 vs JSON 240,541" src="docs/images/readme/tokens.svg" width="100%">
+  </picture>
+</p>
+
+### 2. Between services: wire size & lossless round trips
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/wire-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/wire-light.svg">
+    <img alt="Wire size after gzip across 200 payloads: JDogo 332 KB vs Avro 417 KB vs JSON 480 KB" src="docs/images/readme/wire.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/lossless-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/lossless-light.svg">
+    <img alt="Exact round trips across 200 torture cases: JDogo 200, JSON 200, YAML 200, TOON 192, Avro 161" src="docs/images/readme/lossless.svg" width="100%">
+  </picture>
+</p>
+
+Serve JDogo to clients that ask for it and JSON to everyone else, one endpoint at a time:
+
+| Framework | Setup |
+|---|---|
+| FastAPI | `app.add_middleware(FastAPIMiddleware)` from `jdogo.integrations` |
+| Express | `app.use(expressMiddleware())` from `jdogo/integrations` |
+| Spring Boot | add `dev.jdogo:jdogo-spring-boot-starter` |
+
+Clients send `Accept: application/jdogo`; full guide: [jdogo.dev/docs/use-transfer](https://jdogo.dev/docs/use-transfer).
+
+### 3. Exact answers with `ask()`
+
+Models read JDogo about as accurately as JSON and TOON (**364 vs. 369 and 365 of 370**, no significant difference) from **40% fewer input tokens** than JSON. For counting and totals, `ask()` lets the model write a short expression from a schema card and evaluates it locally:
+
+<p align="center">
+  <img src="docs/images/readme/demo-ask.gif" alt="Animated demo: jdogo.ask() using a schema card and local compute to get 250/250 exact answers at 94% fewer tokens" width="100%">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/answers-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/answers-light.svg">
+    <img alt="Counting and totals answered right: JDogo ask() 250/250 vs models reading rows 222/250" src="docs/images/readme/answers.svg" width="100%">
+  </picture>
+</p>
 
 ```python
 res = jdogo.ask("How many orders are pending?", orders, llm=call_model)
 res.answer      # 3
 res.expression  # count where status = "pending"
 res.row_refs    # [1002, 1004, 1006]
-res.check       # "passed": a second, independent evaluator agrees
+res.check       # "passed" (verified by a second independent evaluator)
 ```
 
-The model writes the expression; JDogo runs it over every row, names the rows behind the answer and checks the result with a second evaluator. Group-by, top N, rank, percent, ratio and median are built in (opt-in). The same API exists in Java, Python and TypeScript.
+### 4. Coding agents (supporting evidence)
 
-## Agents and MCP
+With the data in one message, written exactly as `@jdogo/mcp-proxy` writes it, every format solved every question in all three agents, and JDogo cost or used less than every other format. Records and method: [`benchmarks/agent-tasks/RESULTS-chat.md`](benchmarks/agent-tasks/RESULTS-chat.md).
 
-```bash
-java -jar jdogo-cli-3.0.1.jar mcp start                              # an MCP server with eight tools
-java -jar jdogo-cli-3.0.1.jar mcp proxy -- <command of any MCP server>   # shrink another server's results
-```
+<p align="center">
+  <img src="docs/images/readme/demo-mcp-proxy.gif" alt="Animated demo: @jdogo/mcp-proxy rewriting MCP tool results into JDogo with live savings report" width="100%">
+</p>
 
-`mcp start` gives Claude Desktop, Cursor or any MCP client eight tools, including `jdogo_compute` for exact counts and totals. `mcp proxy` sits in front of any stdio MCP server and rewrites only the model-facing text of large JSON results into JDogo, when that is cheaper with the instruction included; `structuredContent`, errors and every other message pass through byte for byte. The CLI jar is `dev.jdogo:jdogo-cli`, and it is attached to each [release of this repository](https://github.com/jdogo-dev/jdogo/releases).
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/agents-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/agents-light.svg">
+    <img alt="Chat benchmark in coding agents, JDogo against minified JSON: Claude Code -29.0% cost, Codex -18.6% and Antigravity -12.1% input tokens; every format solved every question" src="docs/images/readme/agents.svg" width="100%">
+  </picture>
+</p>
 
-Also included: tool helpers for the OpenAI and Anthropic SDKs, FastAPI, Flask, Express, Next.js and Spring Boot content negotiation (`application/jdogo`), streaming readers and writers, the Vercel AI SDK, pandas, and experimental context sync with signed snapshots and deltas.
+---
 
-## When JDogo is not the best fit
+## JDogo vs. JSON vs. TOON
 
-- **A single small object.** The instruction a model needs to read JDogo costs a few dozen tokens; for one row, JSON is cheaper. `optimize()` detects this and sends JSON.
-- **Model output.** JDogo is for data you send to a model. For structured output, ask for JSON with your provider's schema support.
-- **Latency-critical binary RPC.** When both sides already share a schema and encode time matters most, Protobuf or Avro with generated code encodes faster. JDogo trades some encode time for no schema, a readable payload and a smaller size after gzip.
+| Capability | JSON | TOON 4.4 | **JDogo 3.0** |
+|---|:---:|:---:|:---:|
+| Tokens (60 production payloads, `o200k`) | 240,541 | 161,677 | **111,674** |
+| Exact round trips (200 torture cases) | 200 | 192 | **200** |
+| Keys written once per table | — | ✓ | **✓** |
+| Step, timestamp (`+t3`), prefix, constant & dict columns | — | — | **✓** |
+| Auto-fallback to JSON when cheaper (`optimize()`) | — | — | **✓** |
+| Exact local compute with double-check (`ask()`) | — | — | **✓** |
+| Drop-in MCP proxy (`npx @jdogo/mcp-proxy`) | — | — | **✓** |
 
-## Repositories
+---
 
-| Repository | What |
-|---|---|
-| **[jdogo](https://github.com/jdogo-dev/jdogo)** (this one) | The playground API, benchmarks, demos, deployment and the cross-language fuzzers |
-| [jdogo-website](https://github.com/jdogo-dev/jdogo-website) | jdogo.dev: the website, docs and playground |
-| [jdogo-spec](https://github.com/jdogo-dev/jdogo-spec) | The specification and the shared fixtures every implementation runs |
-| [jdogo-python](https://github.com/jdogo-dev/jdogo-python) | Python: `pip install jdogo` |
-| [jdogo-js](https://github.com/jdogo-dev/jdogo-js) | TypeScript / JavaScript: `npm install jdogo` |
-| [jdogo-java](https://github.com/jdogo-dev/jdogo-java) | Java, the reference: core, AI, Spring Boot, Jackson, Kotlin, MCP, CLI |
-| [jdogo-go](https://github.com/jdogo-dev/jdogo-go), [jdogo-rust](https://github.com/jdogo-dev/jdogo-rust), [jdogo-csharp](https://github.com/jdogo-dev/jdogo-csharp), [jdogo-dart](https://github.com/jdogo-dev/jdogo-dart), [jdogo-swift](https://github.com/jdogo-dev/jdogo-swift), [jdogo-php](https://github.com/jdogo-dev/jdogo-php), [jdogo-ruby](https://github.com/jdogo-dev/jdogo-ruby) | The codec in Go, Rust, C#, Dart and Flutter, Swift, PHP and Ruby |
+## 11 languages, byte-identical
 
-This repository includes the spec and all ten SDK repositories as git submodules (`spec/` and `sdk/<language>`), pinned to the versions it is tested with. CI checks that every implementation pins the same spec, fuzzes all ten SDKs against each other, and runs weekly against the latest `main` of each.
+Every SDK implements **Spec 2.3.2** (including expansion-bomb limits) and is cross-fuzzed against every other SDK on every build.
 
-| Path | What |
-|---|---|
-| `jdogo-playground` | The api.jdogo.dev server: the playground's API (the website is in [jdogo-website](https://github.com/jdogo-dev/jdogo-website)) |
-| `jdogo-benchmarks` | Benchmark harness |
-| `examples/` | Runnable demos: Spring Boot data exchange, AI context, two-agent context sync |
-| `docs/images/` | The README images, built from the benchmark evidence |
-| `scripts/` | Cross-language fuzzers, evidence and README image builders, release script, CI checks |
-| `deploy/`, `docker/`, `Jenkinsfile` | Kubernetes, Docker Compose with HTTPS, and the jdogo.dev pipeline |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/sdk-speed-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/readme/sdk-speed-light.svg">
+    <img alt="JDogo 3.0.1 codec throughput across all 10 SDKs" src="docs/images/readme/sdk-speed.svg" width="100%">
+  </picture>
+</p>
 
-## Develop
+| Language | Install | Scope | Repo |
+|---|---|---|---|
+| **Python** 3.9+ | `pip install jdogo` | Full (`encode`, `decode`, `optimize`, `ask`, stream, pandas, FastAPI/Flask) | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) |
+| **TypeScript / JS** | `npm install jdogo` | Full (`encode`, `decode`, `optimize`, `ask`, stream, Express, Vercel AI) | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) |
+| **Java 17+ / Kotlin** | `dev.jdogo:jdogo-core:3.0.1` | Full (Core, AI, Spring Boot, Jackson, Kotlin, MCP, CLI) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
+| **MCP Proxy** | `npx -y @jdogo/mcp-proxy` | Zero-code proxy for Claude Code, Cursor, Claude Desktop, Codex | [mcp-proxy](https://github.com/jdogo-dev/jdogo-js/tree/main/mcp-proxy) |
+| **Rust** 1.75+ | `cargo add jdogo` | Codec + `serde` + limits | [jdogo-rust](https://github.com/jdogo-dev/jdogo-rust) |
+| **C# / .NET** 8+ | `dotnet add package JDogo` | Codec + limits | [jdogo-csharp](https://github.com/jdogo-dev/jdogo-csharp) |
+| **Go** 1.22+ | `go get github.com/jdogo-dev/jdogo-go/v3` | Codec + limits | [jdogo-go](https://github.com/jdogo-dev/jdogo-go) |
+| **Dart / Flutter** | `dart pub add jdogo` | Codec + limits | [jdogo-dart](https://github.com/jdogo-dev/jdogo-dart) |
+| **Swift** 5.9+ | SPM `jdogo-swift` `3.0.1` | Codec + limits | [jdogo-swift](https://github.com/jdogo-dev/jdogo-swift) |
+| **PHP** 8.1+ | `composer require jdogo/jdogo` | Codec + limits | [jdogo-php](https://github.com/jdogo-dev/jdogo-php) |
+| **Ruby** 3.1+ | `gem install jdogo` | Codec + limits | [jdogo-ruby](https://github.com/jdogo-dev/jdogo-ruby) |
+
+---
+
+## When NOT to use JDogo
+
+- **Single tiny objects (< ~100 tokens):** The one-line prompt instruction costs more than the keys saved. Use `optimize()`—it measures both and automatically sends JSON when JSON is cheaper.
+- **Structured LLM output:** Use JDogo for data you send *to* models. For model responses, keep your provider's native JSON Schema mode.
+- **Schema-governed binary RPC:** If both sides already share `.proto` / Avro schemas and sub-millisecond encode latency matters more than wire size or readability, stick with Protobuf or Arrow.
+
+---
+
+<details>
+<summary><strong>Contributing, hub layout & local development</strong></summary>
+
+This hub repository pins [jdogo-spec](https://github.com/jdogo-dev/jdogo-spec) and all 10 SDK repositories as git submodules, and houses the cross-language fuzzers, benchmark harnesses, playground API (`api.jdogo.dev`), and README image generator.
 
 ```bash
 git clone --recurse-submodules https://github.com/jdogo-dev/jdogo
 cd jdogo
-mvn -q install                                   # the Java implementation, the server and their tests
+mvn -q install
 npm ci --prefix sdk/typescript && npm run build --prefix sdk/typescript
-python3 scripts/fuzz_codecs.py --count 200       # cross-language fuzzing (Python 3, Node 18+)
-java -jar jdogo-playground/target/jdogo-playground-3.0.1.jar 8090   # the playground API at http://localhost:8090/api/health
+python3 scripts/fuzz_codecs.py --count 200
+python3 scripts/build_readme_images.py --check
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md); releases follow [RELEASING.md](RELEASING.md). The website, docs and playground UI live in [jdogo-website](https://github.com/jdogo-dev/jdogo-website); this repository ships the playground API they call (`https://api.jdogo.dev`). To self-host both, see [jdogo.dev/docs/playground](https://jdogo.dev/docs/playground). Report vulnerabilities privately through [GitHub security advisories](https://github.com/jdogo-dev/jdogo/security/advisories/new).
+- Website, docs, and playground UI: [jdogo-website](https://github.com/jdogo-dev/jdogo-website)
+- Format specification & conformance vectors: [jdogo-spec](https://github.com/jdogo-dev/jdogo-spec)
+- Contributing & releases: [CONTRIBUTING.md](CONTRIBUTING.md) · [RELEASING.md](RELEASING.md)
+- Security advisories: [Report a vulnerability](https://github.com/jdogo-dev/jdogo/security/advisories/new)
+
+What is in this repository:
+
+| Path | What |
+|---|---|
+| `spec/`, `sdk/<language>` | The spec and all ten SDKs as submodules, pinned to the versions CI tests together |
+| `jdogo-playground` | The api.jdogo.dev server behind the website's playground |
+| `jdogo-benchmarks`, `benchmarks/` | Benchmark harness and every recorded result |
+| `examples/` | Runnable demos: Spring Boot data exchange, AI context, two-agent context sync |
+| `scripts/` | Cross-language fuzzers, evidence and README image builders, release script, CI checks |
+| `deploy/`, `docker/`, `Jenkinsfile` | Kubernetes, Docker Compose with HTTPS, and the jdogo.dev pipeline |
+
+</details>
 
 ## License
 
