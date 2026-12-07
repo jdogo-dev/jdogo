@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="24" role="img" aria-label="Maven Central: 3.0.1">
+  <clipPath id="r"><rect width="166" height="24" rx="5" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="118" height="24" fill="#1e293b"/>
+    <rect x="118" width="48" height="24" fill="#c71a36"/>
+  </g>
+  <g transform="translate(7,5)"><path d="M2 12L4.5 2h2l1.5 6L9.5 2h2L14 12h-2l-1.2-5.5L9.2 12H7.8L6.2 6.5 5 12H2z" fill="#f97316"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11.5" font-weight="700">
+    <text x="71.0" y="16">Maven Central</text>
+    <text x="142.0" y="16">3.0.1</text>
+  </g>
+</svg>
