@@ -8,6 +8,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # New versions wait a week, so a bad or hijacked release is usually pulled first (security updates are not delayed)
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -16,6 +19,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     ignore:
       - dependency-name: "eclipse-temurin"
         update-types: ["version-update:semver-major"]
@@ -29,6 +34,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       docker-compose:
         patterns: ["*"]
@@ -37,6 +44,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     ignore:
       # JToon 3.x is the Java 21 build of the same TOON 4.4 encoder (identical output on all 200
