@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="586" viewBox="0 0 1040 586" role="img" aria-label="JDogo 3.0.1 codec throughput across all 10 SDKs">
+<title>JDogo 3.0.1 codec throughput across all 10 SDKs</title>
+<rect width="1040" height="586" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="40" y="50" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">Codec throughput across all 10 SDKs (3.0.1)</text>
+<rect x="792" y="28" width="208" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="896.0" y="45" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle" letter-spacing="0.05em">BYTE-IDENTICAL · 10 SDKS</text>
+<text x="40" y="80" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#475569" text-anchor="start">MB/s of equivalent minified JSON across 206 shared values (higher is faster). Every SDK writes identical bytes.</text>
+<line x1="40" y1="98" x2="1000" y2="98" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="40" y="106" width="12" height="10" rx="3" fill="#2563eb"/>
+<text x="58" y="115" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="start">Encode MB/s</text>
+<rect x="160" y="106" width="12" height="10" rx="3" fill="#059669"/>
+<text x="178" y="115" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569" text-anchor="start">Decode MB/s</text>
+<text x="164" y="154" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="end">Rust</text>
+<rect x="180" y="138" width="243" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="151" width="545" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="154" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">27.7 enc · 62.0 dec MB/s</text>
+<text x="164" y="194" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="end">C# (.NET)</text>
+<rect x="180" y="178" width="227" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="191" width="650" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="194" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">25.8 enc · 74.0 dec MB/s</text>
+<text x="164" y="234" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="end">Go</text>
+<rect x="180" y="218" width="169" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="231" width="550" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="234" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="end">19.2 enc · 62.6 dec MB/s</text>
+<text x="164" y="274" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569" text-anchor="end">TypeScript</text>
+<rect x="180" y="258" width="154" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="271" width="326" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="274" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#475569" text-anchor="end">17.5 enc · 37.1 dec MB/s</text>
+<text x="164" y="314" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569" text-anchor="end">Java / Kotlin</text>
+<rect x="180" y="298" width="154" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="311" width="377" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="314" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#475569" text-anchor="end">17.5 enc · 42.9 dec MB/s</text>
+<text x="164" y="354" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569" text-anchor="end">Dart / Flutter</text>
+<rect x="180" y="338" width="124" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="351" width="235" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="354" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#475569" text-anchor="end">14.1 enc · 26.8 dec MB/s</text>
+<text x="164" y="394" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569" text-anchor="end">Swift</text>
+<rect x="180" y="378" width="108" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="391" width="257" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="394" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#475569" text-anchor="end">12.3 enc · 29.3 dec MB/s</text>
+<text x="164" y="434" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569" text-anchor="end">PHP</text>
+<rect x="180" y="418" width="50" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="431" width="96" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="434" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#475569" text-anchor="end"> 5.7 enc · 10.9 dec MB/s</text>
+<text x="164" y="474" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569" text-anchor="end">Ruby</text>
+<rect x="180" y="458" width="30" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="471" width="40" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="474" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#475569" text-anchor="end"> 3.4 enc ·  4.5 dec MB/s</text>
+<text x="164" y="514" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#475569" text-anchor="end">Python</text>
+<rect x="180" y="498" width="28" height="10" rx="4" fill="#2563eb"/>
+<rect x="180" y="511" width="38" height="10" rx="4" fill="#059669"/>
+<text x="1000" y="514" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#475569" text-anchor="end"> 3.2 enc ·  4.3 dec MB/s</text>
+<text x="40" y="566" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">Median of 3 runs on one Linux laptop (scripts/bench_codecs.py, 2026-12-07). Full table with JSON baselines: jdogo.dev/docs/languages</text>
+</svg>

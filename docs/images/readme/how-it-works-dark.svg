@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img" aria-label="How JDogo works: JSON to column-compressed JDogo for LLMs and services">
+<title>How JDogo works: JSON to column-compressed JDogo for LLMs and services</title>
+<rect width="1040" height="390" rx="16" fill="#08090d" stroke="#1e293b" stroke-width="1"/>
+<text x="40" y="48" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#f8fafc" text-anchor="start">How JDogo works — from JSON to LLM prompts &amp; wire transfer</text>
+<rect x="822" y="26" width="178" height="26" rx="6" fill="#0a221c" stroke="#10b981" stroke-width="1"/>
+<text x="911.0" y="43" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle" letter-spacing="0.05em">100% LOSSLESS PIPELINE</text>
+<text x="40" y="76" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#94a3b8" text-anchor="start">One lossless encoder removes structural bloat once; every decoder in 11 languages restores exact values.</text>
+<line x1="40" y1="94" x2="1000" y2="94" stroke="#1e293b" stroke-width="1"/>
+<rect x="40" y="118" width="210" height="218" rx="12" fill="#0f1117" stroke="#1e293b" stroke-width="1"/>
+<rect x="56" y="134" width="86" height="26" rx="6" fill="#161922" stroke="#1e293b" stroke-width="1"/>
+<text x="99.0" y="151" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#94a3b8" text-anchor="middle" letter-spacing="0.05em">1. INPUT</text>
+<text x="56" y="184" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="start">JSON / Structs / Logs</text>
+<text x="56" y="212" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#ef4444" text-anchor="start">{"id":1001,"env":"prod",</text>
+<text x="56" y="234" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#ef4444" text-anchor="start"> "ts":"...T08:05:51Z",</text>
+<text x="56" y="256" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#ef4444" text-anchor="start"> "status":"ok","ms":14}</text>
+<text x="56" y="278" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#64748b" text-anchor="start">× 2,000 rows...</text>
+<text x="56" y="318" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b" text-anchor="start">Keys repeated every row</text>
+<line x1="254" y1="227" x2="292" y2="227" stroke="#38bdf8" stroke-width="2"/>
+<polygon points="296,227 286,221 286,233" fill="#38bdf8"/>
+<rect x="300" y="118" width="336" height="218" rx="12" fill="#0f1117" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="316" y="134" width="262" height="26" rx="6" fill="#161922" stroke="#334155" stroke-width="1"/>
+<text x="447.0" y="151" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="0.05em">2. COLUMN COMPRESSION (SPEC 2.3.2)</text>
+<text x="316" y="178" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="start">@header</text>
+<text x="404" y="178" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#f8fafc" text-anchor="start">Write each key once per table</text>
+<text x="316" y="203" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="start">id+  ts+t3</text>
+<text x="404" y="203" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#f8fafc" text-anchor="start">Delta-encode IDs &amp; UTC timestamps</text>
+<text x="316" y="228" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="start">env=prod</text>
+<text x="404" y="228" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#f8fafc" text-anchor="start">Hoist constant columns into header</text>
+<text x="316" y="253" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="start">lvl[I|W|E]</text>
+<text x="404" y="253" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#f8fafc" text-anchor="start">Dictionary-encode repeated enums</text>
+<text x="316" y="278" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="start">path"/v2/"</text>
+<text x="404" y="278" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#f8fafc" text-anchor="start">Hoist shared prefixes &amp; suffixes</text>
+<text x="316" y="303" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="start">^  &amp;  {}</text>
+<text x="404" y="303" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#f8fafc" text-anchor="start">Ditto repeats &amp; inline nested shapes</text>
+<path d="M 636 200 L 664 200 L 664 166 L 690 166" fill="none" stroke="#2563eb" stroke-width="2"/>
+<polygon points="694,166 684,160 684,172" fill="#2563eb"/>
+<path d="M 636 254 L 664 254 L 664 286 L 690 286" fill="none" stroke="#10b981" stroke-width="2"/>
+<polygon points="694,286 684,280 684,292" fill="#10b981"/>
+<rect x="698" y="118" width="302" height="102" rx="12" fill="#0f1117" stroke="#2563eb" stroke-width="1"/>
+<rect x="714" y="130" width="178" height="26" rx="6" fill="#161922" stroke="#334155" stroke-width="1"/>
+<text x="803.0" y="147" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="0.05em">3A. LLMS &amp; MCP AGENTS</text>
+<text x="714" y="174" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">−53.6% prompt tokens vs JSON</text>
+<text x="714" y="198" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#94a3b8" text-anchor="start">optimize() · ask() 250/250 · mcp-proxy</text>
+<rect x="698" y="234" width="302" height="102" rx="12" fill="#0f1117" stroke="#10b981" stroke-width="1"/>
+<rect x="714" y="246" width="188" height="26" rx="6" fill="#0a221c" stroke="#10b981" stroke-width="1"/>
+<text x="808.0" y="263" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle" letter-spacing="0.05em">3B. APIS, QUEUES &amp; LOGS</text>
+<text x="714" y="290" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc" text-anchor="start">−66% raw · −30.8% gzip · no schema</text>
+<text x="714" y="314" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#94a3b8" text-anchor="start">Accept: application/jdogo · 11 langs</text>
+<text x="40" y="368" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748b" text-anchor="start">Any valid JSON is valid JDogo · Safe by default with Spec 2.3.2 depth, collection &amp; 50M expansion limits · jdogo.dev</text>
+</svg>

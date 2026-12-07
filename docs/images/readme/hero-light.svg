@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="JDogo: 67 tokens vs TOON 83 and JSON 121 for the same five records">
+<title>JDogo: 67 tokens vs TOON 83 and JSON 121 for the same five records</title>
+<rect width="1280" height="560" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<g transform="translate(44 42) scale(1.72) translate(0.7 0)"><path d="M9.5 5c3.8 0 5.3 1.7 5.3 4.8v1.7M14.8 20.5v1.7c0 3.1-1.5 4.8-5.3 4.8" fill="none" stroke="#0f172a" stroke-width="4.2" stroke-linecap="round"/><path d="M13.4 10.2 22.4 17.3h-5.2l1.6 5.6-9.4-7.6h5.4z" fill="#d99b00" stroke="#d99b00" stroke-width="0.8" stroke-linejoin="round"/></g>
+<text x="88" y="88" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" fill="#0f172a" text-anchor="start">Dogo</text>
+<rect x="252" y="56" width="216" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="360.0" y="73" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0284c7" text-anchor="middle" letter-spacing="0.05em">SPEC 2.3.2 · 11 LANGUAGES</text>
+<text x="56" y="134" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#0f172a" text-anchor="start">Stop paying for punctuation. Half the tokens, every value back.</text>
+<text x="56" y="166" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start">Lossless, JSON-compatible format for LLM prompts, MCP agents, and high-transfer services.</text>
+<rect x="56" y="200" width="376" height="250" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76" y="234" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">JSON</text>
+<text x="412" y="234" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#dc2626" text-anchor="end">121 tokens</text>
+<line x1="76" y1="248" x2="412" y2="248" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76" y="274" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">[{"id":1001,"name":"Ada Lovelace",</text>
+<text x="76" y="299" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">  "role":"admin","city":"London",</text>
+<text x="76" y="324" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">  "active":true},</text>
+<text x="76" y="349" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"> {"id":1002,"name":"Grace Hopper",</text>
+<text x="76" y="374" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">  "role":"editor","city":"New York",</text>
+<text x="76" y="399" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">  "active":true},</text>
+<text x="76" y="424" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"> … 3 more objects like these]</text>
+<rect x="452" y="200" width="376" height="250" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="472" y="234" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">TOON 4.4</text>
+<text x="808" y="234" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#475569" text-anchor="end">83 tokens</text>
+<line x1="472" y1="248" x2="808" y2="248" stroke="#e2e8f0" stroke-width="1"/>
+<text x="472" y="274" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">[5]{id,name,role,city,active}:</text>
+<text x="472" y="299" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">  1001,Ada Lovelace,admin,London,true</text>
+<text x="472" y="324" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">  1002,Grace Hopper,editor,New York,true</text>
+<text x="472" y="349" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">  1003,Alan Turing,viewer,London,false</text>
+<text x="472" y="374" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">  1004,Katherine Johnson,editor,Hampton,true</text>
+<text x="472" y="399" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">  1005,Edsger Dijkstra,viewer,Austin,false</text>
+<rect x="848" y="200" width="376" height="250" rx="12" fill="#fffbeb" stroke="#d99b00" stroke-width="2"/>
+<text x="868" y="234" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">JDogo</text>
+<text x="1204" y="234" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#059669" text-anchor="end">67 tokens</text>
+<line x1="868" y1="248" x2="1204" y2="248" stroke="#e2e8f0" stroke-width="1"/>
+<text x="868" y="274" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0284c7" text-anchor="start">@id+,name,role,city,active</text>
+<text x="868" y="299" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">1001,Ada Lovelace,admin,London,true</text>
+<text x="868" y="324" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">1,Grace Hopper,editor,New York,true</text>
+<text x="868" y="349" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">1,Alan Turing,viewer,London,false</text>
+<text x="868" y="374" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">1,Katherine Johnson,editor,Hampton,true</text>
+<text x="868" y="399" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">1,Edsger Dijkstra,viewer,Austin,false</text>
+<rect x="56" y="486" width="1168" height="12" rx="6" fill="#e2e8f0"/>
+<rect x="56" y="486" width="801" height="12" rx="6" fill="#cbd5e1"/>
+<rect x="56" y="486" width="647" height="12" rx="6" fill="#2563eb"/>
+<text x="56" y="526" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Same five records (o200k): JDogo 67 · TOON 83 · JSON 121  (−45% vs JSON, −19% vs TOON). Decodes back byte-exact.</text>
+</svg>
