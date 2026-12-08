@@ -4,9 +4,9 @@
     <rect width="96" height="24" fill="#1e293b"/>
     <rect x="96" width="66" height="24" fill="#d98b16"/>
   </g>
-  <g transform="translate(7,5)"><path d="M3.5 2.5l8 4.5-8 4.5V2.5z" fill="#fde047"/></g>
+  <g transform="translate(6,5)"><path d="M3.5 2.5l8 4.5-8 4.5V2.5z" fill="#fde047"/></g>
   <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11.5" font-weight="700">
-    <text x="60.0" y="16">Playground</text>
+    <text x="59.5" y="16">Playground</text>
     <text x="129.0" y="16">Try Live</text>
   </g>
 </svg>

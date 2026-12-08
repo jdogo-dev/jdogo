@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="24" role="img" aria-label="Dart: 3.5+ | Flutter">
+  <clipPath id="r"><rect width="150" height="24" rx="5" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="54" height="24" fill="#1e293b"/>
+    <rect x="54" width="96" height="24" fill="#02569b"/>
+  </g>
+  <g transform="translate(6,5)"><polygon points="2,7 7,2 12,7 7,12" fill="#38bdf8"/><polygon points="7,2 12,7 7,7" fill="#0284c7"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11.5" font-weight="700">
+    <text x="38.5" y="16">Dart</text>
+    <text x="102.0" y="16">3.5+ | Flutter</text>
+  </g>
+</svg>

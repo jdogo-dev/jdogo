@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="24" role="img" aria-label="Rust: 1.75+">
+  <clipPath id="r"><rect width="106" height="24" rx="5" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="56" height="24" fill="#1e293b"/>
+    <rect x="56" width="50" height="24" fill="#ce422b"/>
+  </g>
+  <g transform="translate(6,5)"><circle cx="7" cy="7" r="5" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="2.2 1.1"/><circle cx="7" cy="7" r="2" fill="#fb923c"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11.5" font-weight="700">
+    <text x="39.5" y="16">Rust</text>
+    <text x="81.0" y="16">1.75+</text>
+  </g>
+</svg>
