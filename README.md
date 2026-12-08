@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/jdogo/"><img src="docs/images/readme/badges/pypi.svg" alt="PyPI v3.0.1"></a>
-  <a href="https://www.npmjs.com/package/jdogo"><img src="docs/images/readme/badges/npm.svg" alt="npm v3.0.1"></a>
-  <a href="https://central.sonatype.com/artifact/dev.jdogo/jdogo-core"><img src="docs/images/readme/badges/maven.svg" alt="Maven Central 3.0.1"></a>
+  <a href="https://pypi.org/project/jdogo/"><img src="docs/images/readme/badges/pypi.svg" alt="PyPI v3.0.2"></a>
+  <a href="https://www.npmjs.com/package/jdogo"><img src="docs/images/readme/badges/npm.svg" alt="npm v3.0.2"></a>
+  <a href="https://central.sonatype.com/artifact/dev.jdogo/jdogo-core"><img src="docs/images/readme/badges/maven.svg" alt="Maven Central 3.0.2"></a>
   <a href="https://github.com/jdogo-dev/jdogo-spec"><img src="docs/images/readme/badges/spec.svg" alt="Spec 2.3.2"></a>
   <a href="LICENSE"><img src="docs/images/readme/badges/license.svg" alt="License Apache-2.0"></a>
   <a href="https://jdogo.dev/playground"><img src="docs/images/readme/badges/playground.svg" alt="Playground Try Live"></a>
@@ -235,13 +235,13 @@ Every SDK implements **Spec 2.3.2** (including expansion-bomb limits) and is cro
 |---|---|---|---|
 | **Python** 3.9+ | `pip install jdogo` | Full (`encode`, `decode`, `optimize`, `ask`, stream, pandas, FastAPI/Flask) | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) |
 | **TypeScript / JS** | `npm install jdogo` | Full (`encode`, `decode`, `optimize`, `ask`, stream, Express, Vercel AI) | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) |
-| **Java 17+ / Kotlin** | `dev.jdogo:jdogo-core:3.0.1` | Full (Core, AI, Spring Boot, Jackson, Kotlin, MCP, CLI) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
+| **Java 17+ / Kotlin** | `dev.jdogo:jdogo-core:3.0.2` | Full (Core, AI, Spring Boot, Jackson, Kotlin, MCP, CLI) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
 | **MCP Proxy** | `npx -y @jdogo/mcp-proxy` | Zero-code proxy for Claude Code, Cursor, Claude Desktop, Codex | [mcp-proxy](https://github.com/jdogo-dev/jdogo-js/tree/main/mcp-proxy) |
 | **Rust** 1.75+ | `cargo add jdogo` | Codec + `serde` + limits | [jdogo-rust](https://github.com/jdogo-dev/jdogo-rust) |
 | **C# / .NET** 8+ | `dotnet add package JDogo` | Codec + limits | [jdogo-csharp](https://github.com/jdogo-dev/jdogo-csharp) |
 | **Go** 1.22+ | `go get github.com/jdogo-dev/jdogo-go/v3` | Codec + limits | [jdogo-go](https://github.com/jdogo-dev/jdogo-go) |
 | **Dart / Flutter** | `dart pub add jdogo` | Codec + limits | [jdogo-dart](https://github.com/jdogo-dev/jdogo-dart) |
-| **Swift** 5.9+ | SPM `jdogo-swift` `3.0.1` | Codec + limits | [jdogo-swift](https://github.com/jdogo-dev/jdogo-swift) |
+| **Swift** 5.9+ | SPM `jdogo-swift` `3.0.2` | Codec + limits | [jdogo-swift](https://github.com/jdogo-dev/jdogo-swift) |
 | **PHP** 8.1+ | `composer require jdogo/jdogo` | Codec + limits | [jdogo-php](https://github.com/jdogo-dev/jdogo-php) |
 | **Ruby** 3.1+ | `gem install jdogo` | Codec + limits | [jdogo-ruby](https://github.com/jdogo-dev/jdogo-ruby) |
 
