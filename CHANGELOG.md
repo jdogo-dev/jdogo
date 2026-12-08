@@ -3,6 +3,14 @@
 All notable changes to the JDogo ecosystem are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.2] - 2026-12-08
+
+- **The 3.0.2 SDKs:** all eleven `sdk/*` submodules point to their v3.0.2 releases, and every repository pins spec commit `89e5317` (spec 2.4 proxy rules 3.7 to 3.12 and the session note 5.1; the format is still spec 2.3.2, with the same bytes). Java: Redis over TLS and the proxy rules; Python, TypeScript and Java: the new readable instruction wording; Go: 1.26 or later; Rust: serde_json 1.0.157. `@jdogo/mcp-proxy` 3.2.0 has the same proxy rules as Java.
+- The playground, its OpenAPI description, the Docker image (`ghcr.io/jdogo-dev/jdogo-studio:3.0.2`) and the Kubernetes manifests are 3.0.2.
+- **Kubernetes:** the Redis container runs without privilege escalation, with a read-only root file system, no capabilities, the RuntimeDefault seccomp profile and no service account token; the studio pod uses RuntimeDefault seccomp too.
+- **README:** the MCP proxy demo shows measured figures (the filesystem server's orders files, 22,137 to 8,984 tokens, and proxy 3.1.0 on five official servers, 33.2% of all tool output) instead of an example; version badges at 3.0.2 and `@jdogo/mcp-proxy` 3.2.0.
+- Dependabot waits 7 days before proposing a new version.
+
 ## [3.0.1] - 2026-12-06
 
 - **Spec 2.3.2 and the 3.0.1 SDKs (local, unreleased):** every SDK and the spec are pinned to their `fix/3.0.1` commits: the expansion limit (spec 2.3.2 section 8) in all ten SDKs, public decode limits in Python, TypeScript and Java, the PHP fix for objects inside arrays, and the rest listed in each SDK's changelog.

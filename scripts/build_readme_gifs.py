@@ -196,16 +196,22 @@ def build_compress_gif():
 
 
 def build_mcp_gif():
-    """Animated @jdogo/mcp-proxy terminal walkthrough."""
+    """Animated @jdogo/mcp-proxy terminal walkthrough.
+
+    Every figure is measured (o200k_base, all tool output): benchmarks/mcp-dogfood/README.md for memory,
+    filesystem and git, and the lead example (the filesystem server reading the two orders JSON files,
+    22,137 -> 8,984 tokens); SQLite, fetch and the 33.2% total are the @jdogo/mcp-proxy 3.1.0 run in the
+    spec 2.4.1 changelog (jdogo-spec CHANGELOG.md).
+    """
     def frame(step):
         b = window_chrome("npx -y @jdogo/mcp-proxy  —  zero-code MCP savings", ("SPEC 2.4 · ZERO CODE", ELEV, CYAN, BORDER_HI))
-        b += txt(42, 86, "$ claude mcp add db -- npx -y @jdogo/mcp-proxy -- npx -y @modelcontextprotocol/server-sqlite", 12, CYAN, 600, MONO)
+        b += txt(42, 86, "$ claude mcp add fs -- npx -y @jdogo/mcp-proxy -- npx -y @modelcontextprotocol/server-filesystem ./data", 12, CYAN, 600, MONO)
 
         # Architecture boxes
         boxes = [
-            (42, 110, 230, "MCP Server (SQLite)", "tools/call -> 200 rows", "14,820 tokens (JSON)", step >= 1, WASTE),
-            (365, 110, 230, "@jdogo/mcp-proxy", "verify lossless & net-cheaper", "re-encodes in 1.4 ms", step >= 2, CYAN),
-            (688, 110, 230, "Claude / Cursor / Codex", "reads exact JDogo table", "6,965 tokens (−53%)", step >= 3, OK),
+            (42, 110, 230, "MCP Server (filesystem)", "read_file orders JSON x2", "22,137 tokens (JSON)", step >= 1, WASTE),
+            (365, 110, 230, "@jdogo/mcp-proxy", "verify lossless & net-cheaper", "10 of 10 exact round trips", step >= 2, CYAN),
+            (688, 110, 230, "Claude / Cursor / Codex", "reads exact JDogo table", "8,984 tokens (−59%)", step >= 3, OK),
         ]
         for bx, by, bw, t1, t2, t3, active, acc in boxes:
             bd = acc if active else BORDER
@@ -222,13 +228,13 @@ def build_mcp_gif():
 
         # Report panel
         b += f'<rect x="42" y="236" width="{W - 84}" height="206" rx="10" fill="{BG}" stroke="{BORDER}" stroke-width="1"/>\n'
-        b += txt(60, 264, "SESSION REPORT (--dry-run --report)  ·  5 OFFICIAL MCP SERVERS", 11.5, FAINT, 700, MONO, extra=' letter-spacing="0.05em"')
+        b += txt(60, 264, "PROXY 3.1.0 ON 5 OFFICIAL MCP SERVERS  ·  ALL TOOL OUTPUT  ·  33.2% SAVED", 11.5, FAINT, 700, MONO, extra=' letter-spacing="0.05em"')
         rows = [
-            ("Memory (knowledge graph)", 58, "JSON graph rewritten -> lossless", OK),
-            ("SQLite (row queries)", 53, "Python-style rows -> JDogo (3.1.0+)", OK),
-            ("Filesystem (trees & JSON)", 51, "JSON shrunk; code files untouched", OK),
-            ("Fetch (JSON downloads)", 29, "Leading text kept; JSON body shrunk", CYAN),
-            ("Git (logs & diffs)", 0, "Plain text -> passed through byte-for-byte", FAINT),
+            ("Memory (knowledge graph)", 58.0, "JSON graph rewritten, lossless", OK),
+            ("SQLite (row queries)", 53.5, "Python-style rows read exactly", OK),
+            ("Filesystem (trees & JSON)", 51.0, "JSON shrunk; code files untouched", OK),
+            ("Fetch (JSON downloads)", 28.9, "Leading text kept; JSON body shrunk", CYAN),
+            ("Git (logs & diffs)", 0, "Plain text: passed through byte for byte", FAINT),
         ]
         visible = min(len(rows), max(0, step - 3))
         for i in range(visible):
@@ -238,7 +244,7 @@ def build_mcp_gif():
             b += f'<rect x="330" y="{ry + 4}" width="180" height="12" rx="4" fill="{ELEV}"/>\n'
             if pct > 0:
                 b += f'<rect x="330" y="{ry + 4}" width="{180 * pct / 65:.0f}" height="12" rx="4" fill="{col}"/>\n'
-            b += txt(525, ry + 14, f"−{pct}%" if pct else "0%", 12.5, col, 700, MONO)
+            b += txt(525, ry + 14, f"−{pct:.1f}%" if pct else "0%", 12.5, col, 700, MONO)
             b += txt(585, ry + 14, note, 11.5, MUTED, 400, MONO)
 
         if step < 4:
