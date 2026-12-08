@@ -4,9 +4,9 @@
     <rect width="78" height="24" fill="#1e293b"/>
     <rect x="78" width="82" height="24" fill="#dc2626"/>
   </g>
-  <g transform="translate(7,5)"><rect x="1" y="2.5" width="12" height="9" rx="2.5" fill="#ef4444"/><path d="M5.5 5l3.5 2-3.5 2V5z" fill="#fff"/></g>
+  <g transform="translate(6,5)"><rect x="1" y="2.5" width="12" height="9" rx="2.5" fill="#ef4444"/><path d="M5.5 5l3.5 2-3.5 2V5z" fill="#fff"/></g>
   <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11.5" font-weight="700">
-    <text x="51.0" y="16">YouTube</text>
+    <text x="50.5" y="16">YouTube</text>
     <text x="119.0" y="16">Watch Film</text>
   </g>
 </svg>

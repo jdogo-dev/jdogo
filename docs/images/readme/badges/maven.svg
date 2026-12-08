@@ -4,9 +4,9 @@
     <rect width="118" height="24" fill="#1e293b"/>
     <rect x="118" width="48" height="24" fill="#c71a36"/>
   </g>
-  <g transform="translate(7,5)"><path d="M2 12L4.5 2h2l1.5 6L9.5 2h2L14 12h-2l-1.2-5.5L9.2 12H7.8L6.2 6.5 5 12H2z" fill="#f97316"/></g>
+  <g transform="translate(6,5)"><path d="M1.5 12L4 2h2l1 5.5L8 2h2l2.5 10h-2L9.4 6.5 8 12H6L4.6 6.5 3.5 12H1.5z" fill="#f97316"/></g>
   <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11.5" font-weight="700">
-    <text x="71.0" y="16">Maven Central</text>
+    <text x="70.5" y="16">Maven Central</text>
     <text x="142.0" y="16">3.0.1</text>
   </g>
 </svg>

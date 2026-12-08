@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="24" role="img" aria-label="Node: 18+">
+  <clipPath id="r"><rect width="96" height="24" rx="5" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="56" height="24" fill="#1e293b"/>
+    <rect x="56" width="40" height="24" fill="#339933"/>
+  </g>
+  <g transform="translate(6,5)"><polygon points="7,1 13,4.2 13,9.8 7,13 1,9.8 1,4.2" fill="#68a063"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11.5" font-weight="700">
+    <text x="39.5" y="16">Node</text>
+    <text x="76.0" y="16">18+</text>
+  </g>
+</svg>
