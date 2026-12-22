@@ -578,6 +578,10 @@ def main():
     ap.add_argument("--only", default="", help="comma-separated task ids")
     ap.add_argument("--budget-usd", type=float, default=None)
     ap.add_argument("--repeats", type=int, default=1)
+    ap.add_argument("--rotate-arms", action="store_true",
+                    help="start each task and repeat with a different arm, so every arm runs first equally often. "
+                         "A CLI's prompt cache stays warm between runs, so the arm that runs right after another "
+                         "pays less for the same input; a fixed order biases cost (seen on Claude Haiku).")
     ap.add_argument("--set", choices=["dev", "heldout"], default="dev")
     ap.add_argument("--round", default="", help="keep records in results/rounds/<round>/ (default: results/raw_runs.jsonl)")
     a = ap.parse_args()
@@ -604,7 +608,11 @@ def main():
     excl = RAW.parent / "excluded_runs.jsonl"
     if excl.exists():  # excluded runs were paid for too
         spent += sum(json.loads(l).get("cost") or 0 for l in excl.read_text().splitlines() if l.strip())
-    todo = [(m, t, arm, rep) for rep in range(1, a.repeats + 1) for t in tasks for m in models for arm in arms if (m, arm, t["id"], rep) not in done]
+    def arm_order(ti, rep):
+        k = (ti + rep - 1) % len(arms) if a.rotate_arms else 0
+        return arms[k:] + arms[:k]
+    todo = [(m, t, arm, rep) for rep in range(1, a.repeats + 1) for ti, t in enumerate(tasks) for m in models
+            for arm in arm_order(ti, rep) if (m, arm, t["id"], rep) not in done]
     print(f"{len(todo)} runs to do; spent so far ${spent:.4f} of ${a.budget_usd:.2f}", flush=True)
     for m, t, arm, rep in todo:
         if spent >= a.budget_usd:
