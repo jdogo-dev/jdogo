@@ -220,6 +220,14 @@ def tasks():
     add(id="shop_out_of_stock", scenario="ecommerce", workload="h_shop", type="idset", id_pattern=r"SKU-\d{4}",
         turns=shop_turns + ["Which SKUs went out of stock (stock 0) since your first check? Reply on the last line as: ANSWER: <skus, comma-separated>."],
         turn_expect=[sum(1 for r in s if r["stock"] == 0) for s in shop[:3]], expect=["SKU-0017", "SKU-0203", "SKU-0311"])
+    # v2 (added 2026-12-08 after rounds 2 and 4): the same data and answer, but the last turn says to check again. In v1 the
+    # last change (SKU-0311) appears only if the model calls list_products again unasked, so v1 mostly measured that choice.
+    # v1 stays for comparison with the earlier rounds.
+    add(id="shop_out_of_stock_v2", scenario="ecommerce", workload="h_shop", type="idset", id_pattern=r"SKU-\d{4}",
+        turns=shop_turns + ["Check 4: call list_products once more. Which SKUs are out of stock now that were not out of stock at "
+                            "your first check? Reply on the last line as: ANSWER: <skus, comma-separated>."],
+        turn_expect=[sum(1 for r in s if r["stock"] == 0) for s in shop[:3]], expect=sorted(
+            {p["sku"] for p in shop[3] if p["stock"] == 0} - {p["sku"] for p in shop[0] if p["stock"] == 0}))
     cand = [p for p in shop[0] if p["category"] == "audio" and p["rating"] >= 4.5]
     add(id="shop_cheapest_audio", scenario="ecommerce", workload="h_shop", type="string",
         turns=["Which product in category audio with a rating of at least 4.5 has the lowest price? Give its SKU."],
@@ -252,7 +260,7 @@ def tasks():
     add(id="adv_malformed_avg", scenario="adversarial", workload="h_sensors", type="number",
         turns=["What is the average value for sensor S-07, counting only readings whose value is a JSON number? Give 2 decimals."],
         expect=r2(sum(s7) / len(s7)))
-    assert len(t) == 20, len(t)
+    assert len(t) == 21, len(t)  # 20 original tasks + shop_out_of_stock_v2
     return t
 
 

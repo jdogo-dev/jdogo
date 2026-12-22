@@ -71,7 +71,12 @@ for k in ("OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_A
     ENV.pop(k, None)  # the CLIs use the user's own logins, never an API key
 TIMEOUT = 600
 ARMS = ["raw_json", "fair_json_query", "toon", "jdogo_3_0", "jdogo_4_0_rc", "gcf",
-        "json_query_delta", "json_unified", "json_unified_delta", "jdogo_no_delta", "jdogo_no_lazy"]
+        "json_query_delta", "json_unified", "json_unified_delta", "jdogo_no_delta", "jdogo_no_lazy", "headroom"]
+# headroom: the raw_json MCP stack, with the CLI's model traffic sent through a local Headroom proxy (headroom-ai 0.45.0,
+# HEADROOM_DESIGN.md), which compresses the request before each model call. Started separately on HEADROOM_URL; Claude Code via
+# ANTHROPIC_BASE_URL, Codex via one-off -c provider overrides (~/.codex/config.toml is never written). No route for agy.
+MODEL_LAYER_ARMS = {"headroom"}
+HEADROOM_URL = os.environ.get("HEADROOM_URL", "http://127.0.0.1:8787")
 JDOGO_ARMS = {"jdogo_3_0": [], "jdogo_4_0_rc": ["--adaptive"], "jdogo_no_delta": ["--lazy-threshold", "4000", "--lazy-min-rows", "20"],
               "jdogo_no_lazy": ["--delta-sync"]}
 FAIR_MODES = {"fair_json_query": "fair_json", "json_query_delta": "fair_json_delta", "json_unified": "fair_unified",
@@ -136,11 +141,11 @@ LONG_PROMPT = 100_000  # Linux caps one argv string at 128 KiB: longer prompts (
 AGY_STDIN_MAX = 185_000  # bytes; agy truncates one stdin message at about 191 KB
 
 
-def sh(cmd, run_dir, name, stdin_text=None):
+def sh(cmd, run_dir, name, stdin_text=None, env=None):
     t = time.time()
     io = {"input": stdin_text} if stdin_text is not None else {"stdin": subprocess.DEVNULL}
     try:
-        p = subprocess.run(cmd, cwd=run_dir / "cwd", env=ENV, capture_output=True, text=True, timeout=TIMEOUT, **io)
+        p = subprocess.run(cmd, cwd=run_dir / "cwd", env=env or ENV, capture_output=True, text=True, timeout=TIMEOUT, **io)
         out, err, rc = p.stdout, p.stderr, p.returncode
     except subprocess.TimeoutExpired as e:
         out = e.stdout.decode() if isinstance(e.stdout, bytes) else (e.stdout or "")
@@ -172,7 +177,8 @@ def claude(cfg, run_dir, prompt, srv, resume, name):
            "--strict-mcp-config", "--allowedTools", "mcp__data", "--disallowedTools", CLAUDE_BUILTINS]
     if resume:
         cmd += ["--resume", resume]
-    out, err, rc, ms = sh(cmd, run_dir, name, prompt if long_ else None)
+    env = {**ENV, "ANTHROPIC_BASE_URL": HEADROOM_URL} if cfg.get("arm") == "headroom" else None
+    out, err, rc, ms = sh(cmd, run_dir, name, prompt if long_ else None, env)
     try:
         d = json.loads(out)
     except json.JSONDecodeError:
@@ -198,6 +204,9 @@ def codex(cfg, run_dir, prompt, srv, resume, name):
          "-c", "mcp_servers.data.startup_timeout_sec=180", "-c", 'web_search="disabled"']
     for feat in CODEX_OFF:
         f += ["-c", f"features.{feat}=false"]
+    if cfg.get("arm") == "headroom":  # the provider block `headroom wrap codex` would write, passed for this call only
+        f += ["-c", "model_providers.headroom={name=\"headroom\",base_url=" + json.dumps(HEADROOM_URL + "/v1") +
+              ",wire_api=\"responses\",requires_openai_auth=true,supports_websockets=true}", "-c", "model_provider=headroom"]
     conf = Path.home() / ".codex" / "config.toml"
     for other in sorted(set(re.findall(r"^\[mcp_servers\.([A-Za-z0-9_-]+)\]", conf.read_text(), re.M))) if conf.exists() else []:
         if other != "data":
@@ -270,6 +279,8 @@ def agy(cfg, run_dir, prompt, srv, resume, name):
     """Antigravity reads MCP servers only from its one global file: it is set for the call and emptied again after
     (it must stay empty between runs). One agy call at a time."""
     cmd_, env_ = srv
+    if cfg.get("arm") in MODEL_LAYER_ARMS:
+        raise RuntimeError("agy: no way to route Antigravity's model traffic through a local proxy")
     # Long prompts go on stdin as one stream-json message (checked 2026-12-08). agy cuts a single stdin message at about
     # 191 KB and tells the model so; refuse anything near that rather than benchmark a truncated prompt.
     long_ = len(prompt) > LONG_PROMPT
@@ -369,9 +380,24 @@ def run_turns(cfg, task, run_dir, daemon, rec, n):
                 break
 
 
-def run_task(model_id, task, arm, rep, out_dir):
-    cfg = MODELS[model_id]
-    key = f"{model_id}|{arm}|{task['id']}|{rep}"
+# Runs in which the agent called no tool at all are re-run (found 2026-12-09: Claude Haiku sometimes answered the
+# first turn saying it had only coding tools, on every arm and build). Hand-off tasks are exempt: their data is in the
+# prompt. After NO_TOOL_ATTEMPTS the run is kept, scored as a miss and flagged no_tool_call.
+NO_TOOL_ATTEMPTS = int(os.environ.get("NO_TOOL_ATTEMPTS", "3"))
+
+
+def skipped_tools(task, rec):
+    return not task.get("handoff_tool") and rec.get("tool_calls", 0) == 0
+
+
+def run_task(model_id, task, arm, rep, out_dir, attempt=1):
+    cfg = {**MODELS[model_id], "arm": arm}
+    if arm == "headroom":
+        import urllib.request
+        with urllib.request.urlopen(HEADROOM_URL + "/health", timeout=5) as h:  # fails loudly if the proxy is not running
+            assert json.loads(h.read()).get("ready"), "Headroom proxy not ready"
+    # The round is part of the key: without it a later round reused, and wiped, an earlier round's run folder (found 2026-12-09).
+    key = f"{RAW.parent.name}|{model_id}|{arm}|{task['id']}|{rep}" + (f"|a{attempt}" if attempt > 1 else "")
     run_dir = out_dir / hashlib.sha1(key.encode()).hexdigest()[:12]
     shutil.rmtree(run_dir, ignore_errors=True)
     (run_dir / "cwd").mkdir(parents=True)
@@ -575,14 +601,30 @@ def main():
     models, arms = a.models.split(","), a.arms.split(",")
     done = {(r["model"], r["arm"], r["task_id"], r["repeat"]) for r in read_raw()}
     spent = sum(r.get("cost") or 0 for r in read_raw())
+    excl = RAW.parent / "excluded_runs.jsonl"
+    if excl.exists():  # excluded runs were paid for too
+        spent += sum(json.loads(l).get("cost") or 0 for l in excl.read_text().splitlines() if l.strip())
     todo = [(m, t, arm, rep) for rep in range(1, a.repeats + 1) for t in tasks for m in models for arm in arms if (m, arm, t["id"], rep) not in done]
     print(f"{len(todo)} runs to do; spent so far ${spent:.4f} of ${a.budget_usd:.2f}", flush=True)
     for m, t, arm, rep in todo:
         if spent >= a.budget_usd:
             print(f"budget reached (${spent:.4f}); stopping", flush=True)
             break
-        rec = run_task(m, t, arm, rep, WORK / "runs")
-        spent += rec.get("cost") or 0
+        for attempt in range(1, NO_TOOL_ATTEMPTS + 1):
+            rec = run_task(m, t, arm, rep, WORK / "runs", attempt)
+            spent += rec.get("cost") or 0
+            rec["attempt"] = attempt
+            if not skipped_tools(t, rec):
+                break
+            # The agent never called a tool, so it never saw the data: a harness/model fault, not an answer about the data.
+            rec["no_tool_call"] = True
+            if attempt < NO_TOOL_ATTEMPTS and spent < a.budget_usd:
+                rec["excluded_reason"] = f"no tool call in the whole run (attempt {attempt}/{NO_TOOL_ATTEMPTS}); re-run"
+                with (RAW.parent / "excluded_runs.jsonl").open("a") as f:
+                    f.write(json.dumps(rec) + "\n")
+                print(f"{m:13} {arm:16} {t['id']:17} no tool call; excluded and re-running (cost=${rec['cost']:.4f} total=${spent:.4f})", flush=True)
+                continue
+            break  # still no tool call after the last attempt: kept and scored as a miss, flagged no_tool_call
         with RAW.open("a") as f:
             f.write(json.dumps(rec) + "\n")
         print(f"{m:13} {arm:16} {t['id']:17} ok={rec['exact_correct']!s:5} cost=${rec['cost']:.4f} tools={rec['tool_calls']} "

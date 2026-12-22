@@ -5,7 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ARMS = ["raw_json", "fair_json_query", "toon", "jdogo_3_0", "jdogo_4_0_rc", "gcf",
-        "json_query_delta", "json_unified", "json_unified_delta", "jdogo_no_delta", "jdogo_no_lazy"]
+        "json_query_delta", "json_unified", "json_unified_delta", "jdogo_no_delta", "jdogo_no_lazy", "headroom"]
 
 
 def summarize(runs):
