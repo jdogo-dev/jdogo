@@ -1,0 +1,3 @@
+adb29bf7edd3a3288cc0cbff4705d88b89f20ec9
+ 3 files changed, 312 insertions(+), 34 deletions(-)
+snapshot of /home/genius/__Z/Workspaces/Dogo_Workspace/jdogo-github/jdogo-js/mcp-proxy (uncommitted RC) taken 2026-12-08T04:59:39+01:00; jdogo core = jdogo-js HEAD dist

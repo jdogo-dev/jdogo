@@ -1,0 +1,4 @@
+55 runs to do; spent so far $12.9906 of $50.00
+claude-haiku  gcf              config_timeout    ok=True  cost=$0.0199 tools=1 turns=2 err=0 total=$13.0104
+claude-sonnet gcf              config_timeout    ok=True  cost=$0.0746 tools=1 turns=2 err=0 total=$13.0850
+codex         gcf              config_timeout    ok=True  cost=$0.0169 tools=1 turns=1 err=0 total=$13.1019

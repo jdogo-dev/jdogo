@@ -1,0 +1,6 @@
+5 runs to do; spent so far $13.1019 of $50.00
+codex         gcf              medium_count      ok=True  cost=$0.0060 tools=1 turns=1 err=0 total=$13.1079
+codex         gcf              large_sum         ok=True  cost=$0.0295 tools=2 turns=1 err=0 total=$13.1374
+codex         gcf              pods_detail       ok=True  cost=$0.0238 tools=1 turns=1 err=0 total=$13.1612
+codex         gcf              poll_changes      ok=True  cost=$0.1375 tools=6 turns=6 err=0 total=$13.2987
+codex         gcf              recover_sum       ok=True  cost=$0.1524 tools=7 turns=6 err=0 total=$13.4511
