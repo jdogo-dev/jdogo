@@ -2,7 +2,36 @@
 
 `@jdogo/mcp-proxy` in front of five official MCP servers, run on 2026-12-06. Each server got the same realistic tool calls twice: once directly and once through the proxy. Tokens are counted with `o200k_base` on **all** tool output, not only the blocks the proxy rewrote.
 
-## Results
+## 4.0.1 and adaptive mode (2026-12-22)
+
+The same five servers on `@jdogo/mcp-proxy` 4.0.1 as published, with three calls an agent makes added: whole-table
+queries on SQLite (`select * from orders`, `select * from events`, then `orders` again) and a repeated read on
+filesystem and memory. 35 calls, tokens on all tool output (`o200k_base`). The data folder was rebuilt from
+`benchmarks/agent-tasks/data` and a fresh `jdogo-python` clone, so the totals differ from the 6 December run.
+
+| Server | Calls | Direct | Proxy | Proxy `--adaptive` | Adaptive routes | Exact round trip |
+|---|---:|---:|---:|---:|---|---:|
+| filesystem 2.4.2 | 10 | 43,348 | 23,865 (−44.9%) | 23,865 (−44.9%) | JDogo 3 | 6/6 |
+| memory 2.2.3 | 8 | 13,733 | 6,519 (−52.5%) | 6,519 (−52.5%) | JDogo 6 | 12/12 |
+| git | 5 | 4,892 | 4,892 (0%) | 4,892 (0%) | – | – |
+| sqlite 2025.4.25 | 9 | 43,246 | 23,820 (−44.9%) | **2,654 (−93.9%)** | 3 handles, 1 JDogo, 1 unchanged | 6/6 |
+| fetch | 3 | 71,495 | 69,129 (−3.3%) | **27,118 (−62.1%)** | 1 handle, 1 JDogo | 3/3 |
+| **All five** | 35 | 176,714 | 128,225 (−27.4%) | **65,048 (−63.2%)** | | 33/33 |
+
+- **Handles appear on SQLite and fetch only.** filesystem 2.4.2 and memory 2.2.3 declare an `outputSchema` on every
+  tool, so adaptive mode leaves their results to plain JDogo encoding (by design: a structured result is never
+  replaced by a handle).
+- **These are tokens sent, not the cost of an answer.** With a handle the agent asks `jdogo_ctx` for what it needs,
+  and those answers cost tokens too. In an agent run on the same SQLite server (Codex, six questions, 3 repeats:
+  `scripts/bench/jdogo_4_0_live/results/rounds/round11-real-sqlite`), Codex aggregated in SQL, no handle was made, and
+  adaptive mode cost 20% more for the extra tool in the tool list.
+- **Found here:** the handle's schema line read only the first row, so a column that is null there (`paid_at` in
+  120 of 150 orders) was shown as always `null`. Fixed in the proxy after 4.0.1.
+
+Run it: `PROXY_ARGS=--adaptive node dogfood.js <proxy cli.js> <node_modules with jdogo and @jdogo/mcp-proxy> all results-4.0.1-adaptive.json`
+(on Node 22). Results: `results-4.0.1-plain.json`, `results-4.0.1-adaptive.json`.
+
+## Results (3.0.1, 2026-12-06)
 
 | Server | Calls | Results rewritten | All tool output (tokens) | Saved | Exact round trip |
 |---|---|---|---|---|---|
