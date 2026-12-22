@@ -61,6 +61,7 @@
 
 ```bash
 npx -y @jdogo/mcp-proxy -- <your MCP server command>
+npx -y @jdogo/mcp-proxy --adaptive -- <server>   # 4.0: large tables stay in the proxy, the model asks for exact answers
 ```
 
 **Or in your codebase** (Python · TypeScript · Java · Kotlin · Go · Rust · C# · Dart · Swift · PHP · Ruby):
@@ -191,6 +192,8 @@ res.check       # "passed" (verified by a second independent evaluator)
 
 With the data in one message, written exactly as `@jdogo/mcp-proxy` writes it, every format solved every question in all three agents, and JDogo cost or used less than every other format. Records and method: [`benchmarks/agent-tasks/RESULTS-chat.md`](benchmarks/agent-tasks/RESULTS-chat.md).
 
+With real MCP tools that return large tables, the proxy's 4.0 adaptive mode cost 40% to 90% less per correct answer than returning the whole table as TOON or JSON in Codex, Claude Code (Claude Haiku) and Antigravity (Gemini), 720 runs ([results](https://jdogo.dev/docs/benchmarks#mcp-proxy-adaptive-mode-in-agent-clis-december-2026)).
+
 <p align="center">
   <img src="docs/images/readme/demo-mcp-proxy.gif" alt="Animated demo: @jdogo/mcp-proxy rewriting MCP tool results into JDogo with live savings report" width="100%">
 </p>
@@ -236,7 +239,7 @@ Every SDK implements **Spec 2.3.2** (including expansion-bomb limits) and is cro
 | **Python** 3.9+ | `pip install jdogo` | Full (`encode`, `decode`, `optimize`, `ask`, stream, pandas, FastAPI/Flask) | [jdogo-python](https://github.com/jdogo-dev/jdogo-python) |
 | **TypeScript / JS** | `npm install jdogo` | Full (`encode`, `decode`, `optimize`, `ask`, stream, Express, Vercel AI) | [jdogo-js](https://github.com/jdogo-dev/jdogo-js) |
 | **Java 17+ / Kotlin** | `dev.jdogo:jdogo-core:3.0.2` | Full (Core, AI, Spring Boot, Jackson, Kotlin, MCP, CLI) | [jdogo-java](https://github.com/jdogo-dev/jdogo-java) |
-| **MCP Proxy** | `npx -y @jdogo/mcp-proxy` | Zero-code proxy for Claude Code, Cursor, Claude Desktop, Codex | [mcp-proxy](https://github.com/jdogo-dev/jdogo-js/tree/main/mcp-proxy) |
+| **MCP Proxy** 4.0 | `npx -y @jdogo/mcp-proxy` | Zero-code proxy for Claude Code, Cursor, Claude Desktop, Codex; `--adaptive` keeps large tables in the proxy | [jdogo-mcp-proxy](https://github.com/jdogo-dev/jdogo-mcp-proxy) |
 | **Rust** 1.75+ | `cargo add jdogo` | Codec + `serde` + limits | [jdogo-rust](https://github.com/jdogo-dev/jdogo-rust) |
 | **C# / .NET** 8+ | `dotnet add package JDogo` | Codec + limits | [jdogo-csharp](https://github.com/jdogo-dev/jdogo-csharp) |
 | **Go** 1.22+ | `go get github.com/jdogo-dev/jdogo-go/v3` | Codec + limits | [jdogo-go](https://github.com/jdogo-dev/jdogo-go) |
