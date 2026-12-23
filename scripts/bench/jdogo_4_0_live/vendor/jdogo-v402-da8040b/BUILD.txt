@@ -1,0 +1,2 @@
+@jdogo/mcp-proxy 4.0.2 as published on npm (tag v4.0.2, commit da8040b), with jdogo 3.0.2 from npm.
+dist and package.json from the npm tarball; src from the tag.
