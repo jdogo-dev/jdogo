@@ -3,6 +3,11 @@
 All notable changes to the JDogo ecosystem are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.1.1] - 2026-12-25
+
+- **The 3.1.1 SDKs:** all eleven `sdk/*` submodules point to their 3.1.1 releases, still on spec commit `471a217`. The only code change is in jdogo-js: compute accepts whole numbers past 2^53 as `BigInt`, the values its `decode` returns (3.1.0 rejected them with "Non-numeric value").
+- The playground, its OpenAPI description, the Docker image (`ghcr.io/jdogo-dev/jdogo-studio:3.1.1`), the Kubernetes manifests and the README badges are 3.1.1.
+
 ## [3.1.0] - 2026-12-24
 
 - **The 3.1.0 SDKs:** all eleven `sdk/*` submodules point to their 3.1.0 releases, and every repository pins spec commit `471a217` (218 shared compute cases; the format is still spec 2.3.2, with the same bytes). Every SDK now has compute (Go, Rust, C#, Dart, Swift, PHP and Ruby are new) with exact sums, group-by by exact totals and an exact independent check. Every SDK can also put the data itself in the compute prompt (the full-data view), not only the schema card. `@jdogo/mcp-proxy` 4.3.0 adds `report`, `doctor` and `--record`, and `lens` streams large files with a one-pass group-by and reads CSV like JSON.
