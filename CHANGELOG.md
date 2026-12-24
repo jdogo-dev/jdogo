@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [3.1.0] - 2026-12-24
 
-- **The 3.1.0 SDKs:** all eleven `sdk/*` submodules point to their 3.1.0 releases, and every repository pins spec commit `471a217` (218 shared compute cases; the format is still spec 2.3.2, with the same bytes). Every SDK now has compute (Go, Rust, C#, Dart, Swift, PHP and Ruby are new) with exact sums, group-by by exact totals and an exact independent check. `@jdogo/mcp-proxy` 4.3.0 adds `report`, `doctor` and `--record`, and `lens` streams large files with a one-pass group-by and reads CSV like JSON.
+- **The 3.1.0 SDKs:** all eleven `sdk/*` submodules point to their 3.1.0 releases, and every repository pins spec commit `471a217` (218 shared compute cases; the format is still spec 2.3.2, with the same bytes). Every SDK now has compute (Go, Rust, C#, Dart, Swift, PHP and Ruby are new) with exact sums, group-by by exact totals and an exact independent check. Every SDK can also put the data itself in the compute prompt (the full-data view), not only the schema card. `@jdogo/mcp-proxy` 4.3.0 adds `report`, `doctor` and `--record`, and `lens` streams large files with a one-pass group-by and reads CSV like JSON.
 - The playground, its OpenAPI description, the Docker image (`ghcr.io/jdogo-dev/jdogo-studio:3.1.0`) and the Kubernetes manifests are 3.1.0.
 - **README:** version badges at 3.1.0, and the `@jdogo/mcp-proxy` badge at 4.3.0 (it still said 3.2.0).
 
