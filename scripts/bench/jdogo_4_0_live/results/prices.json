@@ -1,0 +1,18 @@
+{
+ "_source": "OpenRouter public /api/v1/models, fetched 2026-12-08; USD per 1M tokens. Used only for Codex and Antigravity runs, which report tokens but no cost (Claude Code reports its own cost).",
+ "openai/gpt-6.1-terra": {
+  "input": 1.0,
+  "cached_input": 0.049999999999999996,
+  "output": 5.0
+ },
+ "google/gemini-4-neon": {
+  "input": 3.0,
+  "cached_input": 0.15,
+  "output": 15.0
+ },
+ "google/gemini-4-hydrogen": {
+  "input": 1.5,
+  "cached_input": 0.075,
+  "output": 7.5
+ }
+}

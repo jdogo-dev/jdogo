@@ -1,0 +1,2 @@
+@jdogo/mcp-proxy 4.0.3 (main 5dc14cc) plus the lens subcommand (branch feat/lens; the same src as commit f21ffd9, jdogo-mcp-proxy PR #11;
+sha256 of src/*.ts starts 1a2852e792ba), built with tsc on Node 20. node_modules: jdogo 3.0.2 and base64-js.
