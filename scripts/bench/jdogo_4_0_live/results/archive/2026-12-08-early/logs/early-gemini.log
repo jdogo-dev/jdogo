@@ -1,0 +1,7 @@
+24 runs to do; spent so far $14.2089 of $50.00
+gemini-hydrogen raw_json         large_sum         ok=True  cost=$0.2468 tools=1 turns=6 err=0 total=$14.4557
+gemini-hydrogen fair_json_query  large_sum         ok=True  cost=$0.0389 tools=2 turns=5 err=0 total=$14.4946
+gemini-hydrogen toon             large_sum         ok=True  cost=$0.4021 tools=1 turns=6 err=0 total=$14.8968
+gemini-hydrogen jdogo_3_0        large_sum         ok=True  cost=$0.2792 tools=1 turns=5 err=0 total=$15.1760
+gemini-hydrogen jdogo_4_0_rc     large_sum         ok=False cost=$0.0318 tools=1 turns=4 err=0 total=$15.2078
+26 runs to do; spent so far $15.2078 of $50.00

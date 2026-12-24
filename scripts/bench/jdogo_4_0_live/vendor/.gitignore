@@ -1,0 +1,2 @@
+# Pinned RC builds: src, package.json and BUILD.txt are kept; dist is rebuilt from src (npm run build, Node 20)
+jdogo-rc-*/mcp-proxy/dist/

@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Pinned competitor packages for the live benchmark (installed with --ignore-scripts)",
+  "dependencies": {
+    "@toon-format/toon": "4.4.0",
+    "@blackwell-systems/gcf-proxy": "0.11.5"
+  }
+}

@@ -1,0 +1,7 @@
+adb29bf7edd3a3288cc0cbff4705d88b89f20ec9
+ mcp-proxy/package.json |   2 +-
+ mcp-proxy/src/cli.ts   | 107 ++++++++++++++++++----
+ mcp-proxy/src/proxy.ts | 237 +++++++++++++++++++++++++++++++++++++++++++++----
+ 3 files changed, 312 insertions(+), 34 deletions(-)
+snapshot of /home/genius/__Z/Workspaces/Dogo_Workspace/jdogo-github/jdogo-js/mcp-proxy (uncommitted RC, round-2 query fixes: group-by ties returned, count distinct documented, word-order normalisation, sku/id key preferred) taken 2026-12-08T15:57:30+01:00; dist built 13:28, npm test passed; node_modules copied from rc-63fc80503845 (same jdogo core, HEAD unchanged); name = first 12 hex of sha256 over sorted dist file hashes
+verified 2026-12-08T16:05:44+01:00: src/*.ts and package.json byte-identical to jdogo-js commit f62c3eb6a5d4 (branch feat/jdogo-4.0-adaptive-engine); dist identical to the 16:04 rebuild of that commit

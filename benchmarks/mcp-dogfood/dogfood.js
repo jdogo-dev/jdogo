@@ -1,17 +1,20 @@
 // MCP dogfood: replays the same tool calls against a real MCP server twice, directly and through
 // @jdogo/mcp-proxy, and reports tokens on ALL tool output, rewritten blocks, and an exact-decode check.
 // Usage: node dogfood.js <proxy-bin> <node_modules dir with jdogo + vendored tokenizer> <server> <out.json>
+// PROXY_ARGS="--adaptive" measures the proxy with those flags (adaptive: lazy handles + delta sync).
 "use strict";
 const { spawn } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
 const [proxyBin, mods, only, outFile] = process.argv.slice(2);
+const PROXY_ARGS = (process.env.PROXY_ARGS || "").split(" ").filter(Boolean);
 const jdogo = require(path.join(mods, "jdogo"));
 const vend = path.join(mods, "@jdogo/mcp-proxy/dist/vendor/js-tiktoken");
 const { Tiktoken } = require(path.join(vend, "lite.cjs"));
 const enc = new Tiktoken(require(path.join(vend, "o200k_base.cjs")));
 const tok = (s) => (s ? enc.encode(s, "all").length : 0);
+const { pythonToJson } = require(path.join(path.dirname(proxyBin), "python.js"));
 
 const D = __dirname;
 const DATA = path.join(D, "data");
@@ -36,7 +39,8 @@ function memorySeed() {
 const SERVERS = {
   filesystem: {
     // 2.4.2 needs Node 22 (util.getSystemErrorMessage); run it in the node:22 image, data mounted at the same path
-    cmd: ["docker", "run", "-i", "--rm", "-v", `${DATA}:${DATA}`, "98e6ef9c5dee", "npx", "-y", "@modelcontextprotocol/server-filesystem@2.4.2", DATA],
+    // 2.4.2 needs Node 22 (util.getSystemErrorMessage): run the script on Node 22
+    cmd: ["npx", "-y", "@modelcontextprotocol/server-filesystem@2.4.2", DATA],
     calls: [
       ["list_allowed_directories", {}],
       ["directory_tree", { path: path.join(REPO, "jdogo") }],
@@ -47,6 +51,8 @@ const SERVERS = {
       ["read_text_file", { path: path.join(DATA, "orders.json") }],
       ["read_text_file", { path: path.join(DATA, "events.json") }],
       ["read_text_file", { path: path.join(REPO, "jdogo", "prompt.py"), head: 60 }],
+      // an agent reading the same file again later in the session
+      ["read_text_file", { path: path.join(DATA, "orders.json") }],
     ],
   },
   memory: {
@@ -62,6 +68,7 @@ const SERVERS = {
         ["search_nodes", { query: "payments" }],
         ["search_nodes", { query: "eu-1" }],
         ["open_nodes", { names: ["svc-payments", "svc-billing", "eng-payments-0", "eng-billing-2", "svc-search"] }],
+        ["read_graph", {}],
       ];
     })(),
   },
@@ -85,6 +92,10 @@ const SERVERS = {
       ["read_query", { query: "select * from events where error is not null" }],
       ["read_query", { query: "select customer, count(*) as n, round(sum(total), 2) as total from orders group by customer order by n desc" }],
       ["read_query", { query: "select event, count(*) as n, avg(latency_ms) as avg_ms from events group by event" }],
+      // whole tables, as agents often ask for them, and one repeated (polling) query
+      ["read_query", { query: "select * from orders" }],
+      ["read_query", { query: "select * from events" }],
+      ["read_query", { query: "select * from orders" }],
     ],
   },
   fetch: {
@@ -144,8 +155,9 @@ async function measure(name) {
   fs.mkdirSync(path.join(D, "run"), { recursive: true });
   for (const f of ["direct", "proxied"]) fs.rmSync(path.join(D, "run", `memory-${f}.jsonl`), { force: true });
   const direct = await session(s.cmd, s.env ? s.env("direct") : {}, s.calls);
-  const proxied = await session([proxyBin, "--report", "--", ...s.cmd], s.env ? s.env("proxied") : {}, s.calls);
+  const proxied = await session([proxyBin, "--report", ...PROXY_ARGS, "--", ...s.cmd], s.env ? s.env("proxied") : {}, s.calls);
   const per = {};
+  const routes = {};
   let tot = { calls: 0, errors: 0, blocks: 0, jsonBlocks: 0, rewritten: 0, origTokens: 0, sentTokens: 0, rwOrig: 0, rwSent: 0, decodeOk: 0, decodeFail: 0 };
   direct.results.forEach((r, i) => {
     const t = (per[r.name] ??= { calls: 0, errors: 0, blocks: 0, jsonBlocks: 0, rewritten: 0, origTokens: 0, sentTokens: 0 });
@@ -158,18 +170,28 @@ async function measure(name) {
       const o = tok(b.text), p = tok(pb[j]?.text ?? b.text);
       t.blocks++; tot.blocks++; t.origTokens += o; t.sentTokens += p; tot.origTokens += o; tot.sentTokens += p;
       if (isJson(b.text)) { t.jsonBlocks++; tot.jsonBlocks++; }
+      const route = pb[j]?._meta?.jdogo ? pb[j]._meta.jdogo.route || "jdogo" : "passthrough";
+      (routes[route] ??= { blocks: 0, origTokens: 0, sentTokens: 0 });
+      routes[route].blocks++; routes[route].origTokens += o; routes[route].sentTokens += p;
       if (pb[j]?._meta?.jdogo) {
         t.rewritten++; tot.rewritten++; tot.rwOrig += o; tot.rwSent += p;
-        const body = pb[j].text.slice(pb[j].text.indexOf("\n") + 1);
+      }
+      if (route === "jdogo") {
+        // text lines kept before the JSON (fetch), then the instruction line, then the JDogo body
+        const at = b.text.search(/^[[{]/m), kept = at > 0 ? b.text.slice(0, at).split("\n").length - 1 : 0;
+        const body = pb[j].text.split("\n").slice(kept + 1).join("\n");
         let ok = false;
-        try { ok = norm(jdogo.decode(body)) === norm(JSON.parse(b.text)); } catch { ok = false; }
+        // the original may be JSON, a Python literal (sqlite), or text lines then JSON (fetch)
+        const original = (t) => { try { return JSON.parse(t); } catch {} const py = pythonToJson(t); if (py) return JSON.parse(py);
+          const i = t.search(/^[[{]/m); return JSON.parse(t.slice(i)); };
+        try { ok = norm(jdogo.decode(body)) === norm(original(b.text)); } catch { ok = false; }
         ok ? tot.decodeOk++ : tot.decodeFail++;
       }
     });
   });
   const pct = (a, b) => (b ? +(100 * (1 - a / b)).toFixed(1) : 0);
   return {
-    server: name, command: s.cmd.slice(0, 3).join(" "), tools: direct.tools.length,
+    server: name, command: s.cmd.slice(0, 3).join(" "), tools: direct.tools.length, proxyArgs: PROXY_ARGS.join(" "), routes,
     total: { ...tot, savedPctAllOutput: pct(tot.sentTokens, tot.origTokens), savedPctRewritten: pct(tot.rwSent, tot.rwOrig) },
     perTool: per, proxyReport: proxied.stderr.split("\n").filter((l) => /\||Total|===/.test(l)).join("\n"),
   };
