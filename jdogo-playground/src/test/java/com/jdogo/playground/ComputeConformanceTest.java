@@ -39,7 +39,12 @@ public class ComputeConformanceTest {
                 assertThat(res.ok()).as("ok on " + name + ": " + expr).isEqualTo(expOk);
 
                 if (expOk) {
-                    if (exp.get("value") == null) {
+                    if (exp.get("exact_value") != null) {
+                        // the result must equal these decimal digits exactly (a Double, or digits in a String)
+                        Object got = res.value();
+                        java.math.BigDecimal gotDec = got instanceof Double d ? new java.math.BigDecimal(Double.toString(d)) : new java.math.BigDecimal(String.valueOf(got));
+                        assertThat(gotDec.compareTo(new java.math.BigDecimal((String) exp.get("exact_value")))).as("exact value on " + name + ", got " + got).isZero();
+                    } else if (exp.get("value") == null) {
                         assertThat(res.value()).as("value null on " + name).isNull();
                     } else if (exp.get("value") instanceof Number expNum) {
                         double expVal = expNum.doubleValue();

@@ -7875,5 +7875,648 @@
     "spec": [
       "4.5"
     ]
+  },
+  {
+    "name": "sum_exact_past_2_53",
+    "type": "eval",
+    "expression": "sum(v)",
+    "data": [
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "exact_value": "10999999999999989"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "sum_exact_past_2_53_where",
+    "type": "eval",
+    "expression": "sum(v) where k = \"a\"",
+    "data": [
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 999999999999999,
+        "k": "a"
+      },
+      {
+        "v": 1,
+        "k": "b"
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "exact_value": "10999999999999989",
+      "matched_rows": 11
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "sum_decimals_as_written",
+    "type": "eval",
+    "expression": "sum(v)",
+    "data": [
+      {
+        "v": 0.1
+      },
+      {
+        "v": 0.2
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "exact_value": "0.3"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "sum_decimals_past_2_53",
+    "type": "eval",
+    "expression": "sum(v)",
+    "data": [
+      {
+        "v": 1e+16
+      },
+      {
+        "v": 0.5
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "exact_value": "10000000000000000.5"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "sum_cancel_past_2_53",
+    "type": "eval",
+    "expression": "sum(v)",
+    "data": [
+      {
+        "v": 9007199254740991
+      },
+      {
+        "v": 2
+      },
+      {
+        "v": -9007199254740991
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "exact_value": "2"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "sum_beyond_double_range",
+    "type": "eval",
+    "expression": "sum(v)",
+    "data": [
+      {
+        "v": 1e+308
+      },
+      {
+        "v": 1e+308
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "exact_value": "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "avg_from_exact_total",
+    "type": "eval",
+    "expression": "avg(v)",
+    "data": [
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "exact_value": "999999999999999"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "avg_beyond_double_range",
+    "type": "eval",
+    "expression": "avg(v)",
+    "data": [
+      {
+        "v": 1e+308
+      },
+      {
+        "v": 1e+308
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "exact_value": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "median_midpoint_no_overflow",
+    "type": "eval",
+    "expression": "median(v)",
+    "data": [
+      {
+        "v": 1.7e+308
+      },
+      {
+        "v": 1.7e+308
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "exact_value": "170000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "check_sum_rounded_total_mismatch",
+    "type": "check",
+    "expression": "sum(v)",
+    "data": [
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      }
+    ],
+    "value": 10999999999999988,
+    "expected": {
+      "check_status": "mismatch"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "check_sum_exact_total_passed",
+    "type": "check",
+    "expression": "sum(v)",
+    "data": [
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      },
+      {
+        "v": 999999999999999
+      }
+    ],
+    "value": "10999999999999989",
+    "expected": {
+      "check_status": "passed"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "check_sum_decimals_passed",
+    "type": "check",
+    "expression": "sum(v)",
+    "data": [
+      {
+        "v": 0.1
+      },
+      {
+        "v": 0.2
+      }
+    ],
+    "value": 0.3,
+    "expected": {
+      "check_status": "passed"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "group_by_top_exact_totals",
+    "type": "eval",
+    "expression": "top group by team with sum(v)",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "A",
+      "error_contains": null
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "group_by_bottom_exact_totals",
+    "type": "eval",
+    "expression": "bottom group by team with sum(v)",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "B",
+      "error_contains": null
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "group_by_rank_exact_totals",
+    "type": "eval",
+    "expression": "rank group by team with sum(v)",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": [
+        "A",
+        "B"
+      ],
+      "error_contains": null
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "group_by_top_exact_avg",
+    "type": "eval",
+    "expression": "top group by team with avg(v)",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": "B",
+      "error_contains": null
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "sum_decimal_after_cancel",
+    "type": "eval",
+    "expression": "sum(v) where team = \"A\"",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "value": 0.001,
+      "error_contains": null,
+      "exact_value": "0.001"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "check_sum_decimal_after_cancel_passed",
+    "type": "check",
+    "expression": "sum(v) where team = \"A\"",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "value": 0.001,
+    "expected": {
+      "check_status": "passed"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "check_sum_decimal_after_cancel_mismatch",
+    "type": "check",
+    "expression": "sum(v) where team = \"A\"",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "value": 0,
+    "expected": {
+      "check_status": "mismatch"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
+  },
+  {
+    "name": "check_avg_decimal_after_cancel_passed",
+    "type": "check",
+    "expression": "avg(v) where team = \"A\"",
+    "data": [
+      {
+        "team": "A",
+        "v": 100000000000000
+      },
+      {
+        "team": "A",
+        "v": 0.001
+      },
+      {
+        "team": "A",
+        "v": -100000000000000
+      },
+      {
+        "team": "B",
+        "v": 0.0005
+      }
+    ],
+    "value": 0.0003333333333333333,
+    "expected": {
+      "check_status": "passed"
+    },
+    "spec": [
+      "compute exact sums"
+    ]
   }
 ]
