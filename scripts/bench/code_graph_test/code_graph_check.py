@@ -50,10 +50,14 @@ PROXY_CLI = Path(os.environ["PROXY_DIST"]) / "cli.js"
 ARMS = ["native", "graphify", "codegraph", "codegraph_jdogo", "jdogo_code", "abl_json_raw", "abl_jdogo_raw", "abl_json_agg"]
 # Phase B ablation: the jdogo_code server with (JDOGO_CODE_FORMAT, JDOGO_CODE_COMPUTE); jdogo_code itself is (jdogo, aggregated)
 ABLATION = {"abl_json_raw": ("json", "raw"), "abl_jdogo_raw": ("jdogo", "raw"), "abl_json_agg": ("json", "aggregated")}
+# Phase B2: today's answers (jdogo table, aggregated) with (JDOGO_CODE_TOOLS, JDOGO_CODE_DESC)
+IFACE = {"t1_short": ("1", "short"), "t1_long": ("1", "long"), "t5_short": ("5", "short"), "t5_long": ("5", "long")}
+ARMS += list(IFACE)
 BUILDS = {"native": "agent tools only", "graphify": "graphifyy 0.9.133", "codegraph": "@lzehrung/codegraph 3.11.0",
           "codegraph_jdogo": f"@lzehrung/codegraph 3.11.0 + @jdogo/mcp-proxy {PROXY_BUILD} --adaptive",
           "jdogo_code": "jdogo_code MVP 0.0.1 over graphifyy 0.9.133 graph.json, jdogo 3.0.3",
-          **{a: f"jdogo_code MVP 0.0.1 format={f} compute={c}" for a, (f, c) in ABLATION.items()}}
+          **{a: f"jdogo_code MVP 0.0.1 format={f} compute={c}" for a, (f, c) in ABLATION.items()},
+          **{a: f"jdogo_code MVP 0.0.1 tools={t} desc={d}" for a, (t, d) in IFACE.items()}}
 JDOGO_PROMPT = BENCH / "jdogo" / "node_modules" / "jdogo" / "dist" / "api" / "prompt.js"  # jdogo 3.0.3, copied by setup.sh
 HIDE = {"graphify": "list_prs,get_pr_impact,triage_prs",  # GitHub calls
         "codegraph": "artifact_build,refresh_index"}       # writes artifacts / rebuilds
@@ -70,7 +74,7 @@ def stack(arm, repo, run_dir):
     """(command, env) of the arm's MCP server, wrapped by arm_proxy.mjs in log mode (logs every tool result), or None."""
     if arm == "native":
         return None
-    if arm == "jdogo_code" or arm in ABLATION:
+    if arm == "jdogo_code" or arm in ABLATION or arm in IFACE:
         server = [str(NODE20), str(HERE / "jdogo_code" / "server.mjs"), str(GRAPHS / repo / "graph.json")]
     elif arm == "graphify":
         server = [sys.executable, str(HERE / "tool_filter.py"), HIDE["graphify"], "--",
@@ -87,6 +91,8 @@ def stack(arm, repo, run_dir):
            "JDOGO_PROMPT_MODULE": str(JDOGO_PROMPT)}
     if arm in ABLATION:
         env["JDOGO_CODE_FORMAT"], env["JDOGO_CODE_COMPUTE"] = ABLATION[arm]
+    if arm in IFACE:
+        env["JDOGO_CODE_TOOLS"], env["JDOGO_CODE_DESC"] = IFACE[arm]
     return cmd, env
 
 
@@ -198,7 +204,7 @@ def run_agy(cfg, run_dir, prompt, srv):
     touch and python3 are refused. (The first Gemini round denied command(*), which left agy with no search or listing at
     all: results/r3-x3-gemini-NOSEARCH-invalid.)"""
     names = ["query_graph", "affected", "get_node", "get_section", "get_neighbors", "get_community", "god_nodes", "graph_stats",
-             "shortest_path", "import_cycles", "jdogo_code", "jdogo_ctx"]
+             "shortest_path", "import_cycles", "jdogo_code", "jdogo_ctx", "code_find", "code_refs", "code_impact", "code_path", "code_outline"]
     rb.AGY_MCP.write_text(json.dumps({"mcpServers": {} if srv is None else {"data": {"command": srv[0][0], "args": srv[0][1:], "env": srv[1]}}}))
     try:
         cmd = ["agy", "-p", prompt, "--output-format", "stream-json", "--print-timeout", f"{rb.TIMEOUT - 30}s", "--model", cfg["model"],
@@ -277,6 +283,7 @@ def main():
     ap.add_argument("cmd", choices=["run", "report"])
     ap.add_argument("--arms", default=",".join(ARMS))
     ap.add_argument("--only", default="")
+    ap.add_argument("--taskset", default="r20", choices=["r20", "c-dev", "c-locked"], help="r20 = the 20 development tasks; c-* = Phase C")
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--round", required=True)
     ap.add_argument("--budget-usd", type=float, default=0)
@@ -291,7 +298,8 @@ def main():
     assert a.budget_usd > 0, "--budget-usd is required"
     arms = a.arms.split(",")
     assert all(x in ARMS for x in arms), arms
-    tasks = [t for t in T.TASKS if not a.only or t["id"] in a.only.split(",")]
+    pool = T.TASKS if a.taskset == "r20" else [t for t in T.TASKS_C if t["split"] == a.taskset[2:]]
+    tasks = [t for t in pool if not a.only or t["id"] in a.only.split(",")]
     out.mkdir(parents=True, exist_ok=True)
     work = BENCH / "runs" / a.round
     prior = [json.loads(x) for x in raw.read_text().splitlines()] if raw.exists() else []
@@ -370,7 +378,7 @@ def bootstrap(rows, a, b, n=10000, seed=7):
 def report(raw, compare_with=""):
     rows = load_rows(raw, compare_with)
     arms = [a for a in ARMS if any(r["arm"] == a for r in rows)]
-    tasks = [t["id"] for t in T.TASKS if any(r["task_id"] == t["id"] for r in rows)]
+    tasks = [t["id"] for t in T.ALL_TASKS if any(r["task_id"] == t["id"] for r in rows)]
     task_total = {t: sum(r["cost"] for r in rows if r["task_id"] == t) for t in tasks}
     top = max(task_total, key=task_total.get)
     print(f"{'arm':16} {'correct':>8} {'cost':>9} {'$/correct':>10} {'tool out/run':>13} {'calls/run (native+mcp)':>24}")
@@ -401,13 +409,16 @@ def report(raw, compare_with=""):
     if any(x in ABLATION for x in arms):  # Phase B readout
         pairs = [(b, a) for b, a in [("abl_jdogo_raw", "abl_json_raw"), ("abl_json_agg", "abl_json_raw"), ("jdogo_code", "abl_json_agg"),
                                      ("jdogo_code", "abl_jdogo_raw"), ("jdogo_code", "abl_json_raw")] if a in arms and b in arms]
+    if any(x in IFACE for x in arms):  # Phase B2 readout
+        pairs = [(b, a) for b, a in [("t5_short", "t1_short"), ("t5_long", "t1_long"), ("t1_long", "t1_short"), ("t5_long", "t5_short"),
+                                     ("jdogo_code", "t1_short"), ("jdogo_code", "t1_long")] if a in arms and b in arms]
     if pairs:
         print("\npaired task-level bootstrap, 10,000 resamples of the questions (95% interval):")
         for one, other in pairs:
             (c, clo, chi), (d, dlo, dhi) = bootstrap(rows, one, other)
             print(f"  {one:13} vs {other:15} $/correct {c:+.1%} [{clo:+.1%}, {chi:+.1%}]   accuracy {d:+.1f} pt [{dlo:+.1f}, {dhi:+.1f}]")
     print()
-    for t in T.TASKS:
+    for t in T.ALL_TASKS:
         cells = []
         for arm in arms:
             rs = [r for r in rows if r["arm"] == arm and r["task_id"] == t["id"]]

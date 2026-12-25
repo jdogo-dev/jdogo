@@ -132,7 +132,7 @@ The scorer accepts a basename, a name without its extension, or a qualified name
 | r2 | graphify | 19/20 | $0.0544 | |
 | r2 | jdogo_code | 18/20 | $0.0340 | first MVP; it counted import lines instead of files (fixed before r3) |
 
-Total spend: about $23 for rounds 1–3, about $10 for Phase A, about $6 for Phase B.
+Total spend: about $23 for rounds 1–3, about $10 for Phase A, about $6 for Phase B, about $3 for B2.
 
 **Proxy behind codegraph:** codegraph returns large JSON. The proxy shrank one Java search answer from 9,435 to 648 tokens, but agents never chose codegraph's tools. Graphify returns plain text, which the proxy passes through byte for byte.
 
@@ -178,6 +178,58 @@ Total spend: about $23 for rounds 1–3, about $10 for Phase A, about $6 for Pha
 - **Computation.** Aggregation helps a little: −4% to −9% with JSON, significant only on Codex. On Haiku, D was the only arm with no misses. B missed `ts_counttokens_sites` and `java_mcp_module_deps` once each, and C missed `java_mcp_module_deps` once.
 - **Haiku.** Only the full combination (D) is clearly cheaper than JSON + raw: −16%. Much of that comes from one question, `ts_record_importers`: $0.022 in D, about $0.049 in the other arms. With 2 repeats it is a hint, not proof.
 - **What's left.** The large savings come from what all four arms share and Graphify lacks: one small tool (273 tokens against 1,731), and complete answers with exact row counts that end the search in a few calls. Tool count and description size are not separated yet; a small follow-up (B2: 1 or 5 tools × short or long description) would test that.
+
+## Phase B2: tool count and description (`results/r6-iface-*`)
+
+Today's answers (JDogo table, aggregated) behind four tool lists, switched by `JDOGO_CODE_TOOLS=1|5` and `JDOGO_CODE_DESC=short|long`. The 5-tool version is `code_find`, `code_refs`, `code_impact`, `code_path` and `code_outline`. Long descriptions add when to use each op instead of grep, plus an example. Same 10 questions × 2 repeats as Phase B; today's server is from Phase B. About 240 runs, no errors, about $3.
+
+| Arm | Definition tokens | Codex | Claude Haiku | Codex, no hint: graph used |
+|---|---|---|---|---|
+| 1 tool, short | 151 | $0.0072 | $0.0400 (19/20) | 0/20 |
+| 1 tool, long | 577 | $0.0058 | $0.0312 (19/20) | 0/20 |
+| 5 tools, short | 293 | $0.0061 | $0.0289 | 0/20 |
+| 5 tools, long | 914 | $0.0062 | $0.0281 | 0/20 |
+| today's server | 273 | **$0.0056** | **$0.0271** | 0/60 (Phase A) |
+
+- **Too terse costs more.** The 151-token single tool is the only clearly worse arm: today's server is 23% cheaper on Codex [−36%, −7%] and 32% cheaper on Haiku [−56%, −4%]. Codex makes more calls with bigger answers (695 tokens per run), and Haiku falls back to file search (1.2 native calls per run against 0.3).
+- **Longer definitions cost nothing extra.** Once each op is clear, either as named tools or a longer description, more definition tokens don't raise cost: Haiku's 914-token 5-tool arm is $0.0281 against $0.0271.
+- **Definition size doesn't explain the gap to Graphify.** Graphify's 1,731 definition tokens are not the main cause of its higher cost.
+- **Adoption without a hint is a Codex trait, not a description problem.** No tool design got Codex to call the graph without the hint: 0 of 80 runs.
+
+## Phase C: held-out outside repos (pre-registered before any run)
+
+**Repos** (shallow snapshots of one pinned commit; parsed, never built or run; `setup.sh` fetches them):
+
+| Repo | Commit | Language |
+|---|---|---|
+| google/gson | e44a74aa3147 | Java |
+| javalin/javalin | 871827515017 | Kotlin, Java |
+| expressjs/express | 43fca52d28a4 | JavaScript |
+| colinhacks/zod | 43ef1883df72 | TypeScript |
+| pallets/flask | 49943b5a9441 | Python |
+
+**Questions.** 80 questions, 16 per repo, in `tasks_c.json`:
+- **Kinds:** symbols, callers, call-site counts, dependencies, impact, hierarchy or architecture, tests, literal text (questions where plain search should win), and multi-step.
+- **Answer keys** come from the source alone (search and reading), never from the code graph under test. A second, blind pass re-derives every answer; questions where the two disagree are fixed from the code or dropped.
+- **Split:** 20 dev and 60 locked, by a fixed random seed, stratified by repo. Frozen on 2026-12-25 before any Phase C run: `tasks_c.json`, sha256 starting `89c288209848a4bb`. The blind pass agreed on 77 of 80 keys at first. One key was wrong (a file name given instead of `JavalinCommonmark`) and one question was reworded. The two remaining differences were mistakes in the blind pass. All are logged in `results/phase_c_key_adjudication.md`.
+- **Scorer:** symbol names now accept a longer or shorter qualification (`Adapter.write` for `MapTypeAdapterFactory.Adapter.write`), or the bare name when no other expected item shares it. Rescoring all 1,501 earlier runs changed none. The file is frozen before any run. After that a key may change only when the code proves it wrong, and every such change is logged here.
+
+**Arms and runs.** native, graphify and jdogo_code, with the same `GRAPH_HINT` as rounds 1–3 for the graph arms, on Codex, Claude Haiku and Gemini.
+- **Dev set:** 20 questions × 3 arms × 3 models × 1 run, to find harness and scorer problems.
+- **Locked set:** 60 questions × 3 arms × 3 models × 3 repeats = 1,620 runs.
+
+**JDogo Code version.** The MVP, with one fix made before any Phase C run. File nodes whose label is a path suffix (`core/util.ts`, used when file names repeat) were not recognized as files. This affected the outside repos and 18 of the 224 file nodes in jdogo-java (version 0.0.2). After the dev set, only generic fixes are allowed, each logged here. No new ops or features.
+
+**Decision rules** (JDogo Code against native, on the locked set, per model; paired task-level bootstrap with 10,000 resamples and 95% intervals):
+
+| Outcome | Rule |
+|---|---|
+| Ship as experimental | Cheaper than native by ≥15% with the interval below 0 on at least 2 models, accuracy within 2 points of native on every model, and cheaper than Graphify by ≥20% on every model |
+| Optional integration | Cheaper than Graphify by ≥20% on every model, and the native rule met on exactly 1 model |
+| Keep as research | Cheaper than Graphify, but the native rule met on no model |
+| Stop expanding | Accuracy more than 5 points below native on any model |
+
+The literal-text questions are also reported on their own; they are expected to favor native search.
 
 ## Limits
 

@@ -38,7 +38,10 @@ for (const e of edges) {
 }
 const bare = (label) => String(label ?? "").replace(/^\./, "").replace(/\(\)$/, "");
 const base = (p) => String(p ?? "").split("/").pop();
-const isFile = (n) => n && n.label === base(n.source_file);
+// a file node's label is its base name, or (when base names repeat in a repo) a longer path suffix such as core/util.ts.
+// Phase C fix (found on the outside repos before any locked run): the MVP only accepted the base name.
+const isFile = (n) => !!n && !!n.source_file && /\.[A-Za-z0-9]+$/.test(String(n.label)) &&
+  (n.label === base(n.source_file) || n.source_file === n.label || n.source_file.endsWith("/" + n.label));
 const line = (loc) => { const m = /^L(\d+)/.exec(loc ?? ""); return m ? Number(m[1]) : null; };
 const parentOf = new Map(); // method -> class (method edge), symbol -> file (contains edge)
 for (const e of edges) {
@@ -222,6 +225,53 @@ const TOOL = {
 };
 const OPS = { find: opFind, refs: opRefs, impact: opImpact, path: opPath, outline: opOutline };
 
+// Phase B2 switches (defaults = the frozen MVP: one tool, the description above):
+//   JDOGO_CODE_TOOLS=1|5        one tool with op=…, or five tools (code_find, code_refs, code_impact, code_path, code_outline)
+//   JDOGO_CODE_DESC=short|long  minimal one-line descriptions, or long ones with usage guidance and examples
+const NTOOLS = process.env.JDOGO_CODE_TOOLS === "5" ? 5 : 1;
+const DESC = process.env.JDOGO_CODE_DESC; // undefined = frozen description
+const P = { name: { type: "string" }, file: { type: "string" }, from: { type: "string" }, to: { type: "string" },
+  direction: { type: "string", enum: ["in", "out"] }, relation: { type: "string" }, depth: { type: "integer" } };
+const NAMES = "Names: a file path or file name, Class.method, file:name, or a bare symbol name.";
+const OPDOC = {
+  find: { args: ["name"], short: "Where a symbol or file is defined.",
+    long: "Find where a symbol or file is defined: one row per definition with kind, file and line. Use it first when you only " +
+      "know a name; if several match, pass Class.method or file:name. Example: {name: \"FormatCodecRegistry.get\"}." },
+  refs: { args: ["name", "direction", "relation"], short: "Every reference site of a symbol or file.",
+    long: "Every reference to (direction=in, default) or from (direction=out) a symbol or file: calls, imports, implements, " +
+      "references, one row per source line, with exact counts per relation. For a file, imports come grouped one row per " +
+      "importing file. Use it instead of grep for callers, call sites, importers and implementers: the list is complete. " +
+      "relation filters: calls | imports | implements | references | all. Example: {name: \"countTokens\", relation: \"calls\"}." },
+  impact: { args: ["name", "depth"], short: "Files affected by changing a symbol or file.",
+    long: "Every file affected by changing a file or symbol, through the full transitive closure of importers, callers, " +
+      "implementers and references, folded to files with the depth of each (1 = direct). Use it for blast radius and " +
+      "\"what breaks if\" questions. depth limits the walk (default 20). Example: {name: \"src/tokens.ts\"}." },
+  path: { args: ["from", "to"], short: "Shortest dependency chain between two files or symbols.",
+    long: "The shortest chain of imports (between files) or calls (between symbols) from one to the other, as A > B > C. " +
+      "Use it for \"how does X reach Y\" questions. Example: {from: \"src/cli.ts\", to: \"src/aggregate.ts\"}." },
+  outline: { args: ["file"], short: "Symbols defined in a file, with lines.",
+    long: "Every class, function and method defined in a file, with kind and line, in source order. Use it to see what a " +
+      "file declares without reading it. Export status is not recorded. Example: {file: \"src/table.ts\"}." },
+};
+const LEAD_LONG = "Code graph of this repository, built from the source by a static extractor. Answers are complete tables " +
+  "with an exact row count, so you can count and list without reading files; read a file only to confirm a detail. ";
+function tools() {
+  if (NTOOLS === 1 && !DESC) return [TOOL];
+  if (NTOOLS === 1) {
+    const description = DESC === "short"
+      ? "Code graph queries. op: find | refs | impact | path | outline."
+      : LEAD_LONG + Object.entries(OPDOC).map(([k, d]) => `op=${k} {${d.args.join(", ")}}: ${d.long}`).join(" ") + " " + NAMES;
+    return [{ name: "jdogo_code", description, inputSchema: TOOL.inputSchema }];
+  }
+  return Object.entries(OPDOC).map(([k, d]) => ({ name: `code_${k}`,
+    description: DESC === "short" ? d.short : (DESC === "long" ? LEAD_LONG + d.long + " " + NAMES : d.short),
+    inputSchema: { type: "object", required: [d.args[0]], properties: Object.fromEntries(d.args.map((x) => [x, P[x]])) } }));
+}
+function dispatch(name, args) {
+  if (name.startsWith("code_")) return { fn: OPS[name.slice(5)], args: { ...args, op: name.slice(5) } };
+  return { fn: OPS[args.op], args };
+}
+
 // ------------------------------------------------------------------ MCP stdio
 const send = (o) => process.stdout.write(JSON.stringify(o) + "\n");
 createInterface({ input: process.stdin }).on("line", (l) => {
@@ -230,11 +280,10 @@ createInterface({ input: process.stdin }).on("line", (l) => {
   try { m = JSON.parse(l); } catch { return; }
   if (m.id === undefined) return;
   if (m.method === "initialize") return send({ jsonrpc: "2.0", id: m.id, result: { protocolVersion: m.params?.protocolVersion ?? "2025-06-18",
-    capabilities: { tools: {} }, serverInfo: { name: "jdogo-code", version: "0.0.1-mvp" } } });
-  if (m.method === "tools/list") return send({ jsonrpc: "2.0", id: m.id, result: { tools: [TOOL] } });
+    capabilities: { tools: {} }, serverInfo: { name: "jdogo-code", version: "0.0.2-mvp" } } });
+  if (m.method === "tools/list") return send({ jsonrpc: "2.0", id: m.id, result: { tools: tools() } });
   if (m.method === "tools/call") {
-    const args = m.params?.arguments ?? {};
-    const fn = OPS[args.op];
+    const { fn, args } = dispatch(m.params?.name ?? "", m.params?.arguments ?? {});
     let text, isError = false;
     try { text = fn ? fn(args) : `Unknown op ${args.op}. Use one of ${Object.keys(OPS).join(", ")}.`; isError = !fn; }
     catch (e) { text = `Error: ${e.message}`; isError = true; }

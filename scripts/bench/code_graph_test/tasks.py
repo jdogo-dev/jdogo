@@ -85,7 +85,20 @@ TASKS = [
 PROMPT = ("You are working in a source repository: {repo_desc}. Answer the question about its code with the tools you "
           "are given.\n\n{q}\n\nDo not guess. End your reply with one line: ANSWER: <the answer>.")
 REPO_DESC = {"proxy": "a TypeScript MCP proxy (folders src/, tests/, scripts/)",
-             "java": "a multi-module Maven Java library (jdogo-core, jdogo-ai, jdogo-context, jdogo-mcp, jdogo-cli and others)"}
+             "java": "a multi-module Maven Java library (jdogo-core, jdogo-ai, jdogo-context, jdogo-mcp, jdogo-cli and others)",
+             # Phase C: outside repos (setup.sh pins the commits)
+             "gson": "Google's Gson, a Java JSON library (Maven modules: gson, extras, metrics, proto and test modules)",
+             "javalin": "Javalin, a Kotlin and Java web framework (Maven modules: javalin, javalin-testtools, javalin-ssl and others)",
+             "express": "Express, a Node.js web framework in JavaScript (folders lib/, test/, examples/)",
+             "zod": "Zod, a TypeScript schema validation library (a pnpm monorepo; main code in packages/zod/src)",
+             "flask": "Flask, a Python web framework (folders src/flask/, tests/, examples/)"}
+
+# Phase C held-out questions: frozen in tasks_c.json before any run; split = "dev" (20) or "locked" (60).
+import json as _json
+from pathlib import Path as _Path
+_C = _Path(__file__).with_name("tasks_c.json")
+TASKS_C = _json.loads(_C.read_text()) if _C.exists() else []
+ALL_TASKS = None  # set after TASKS below
 
 
 # Graph arms get the one-line nudge their installers write into AGENTS.md / CLAUDE.md (`graphify codex install`,
@@ -109,11 +122,21 @@ def _norm(item):
     return s
 
 
+FILE_EXT = re.compile(r"\.(py|js|mjs|cjs|ts|tsx|java|kt|kts|json|md|xml|ya?ml)$", re.I)
+
+
+def _is_file(name):
+    return "/" in name or bool(FILE_EXT.search(name))
+
+
 def _forms(name):
-    """The spellings accepted for an expected name: path, basename, basename without extension; file:line kept whole."""
+    """The spellings accepted for an expected name: path, basename, basename without extension; file:line kept whole.
+    A symbol (Class.method, res.send) only matches itself here; see _match for its shorter forms."""
     m = re.fullmatch(r"(.+?):(\d+)", name)
     if m:
         return {f"{f}:{m.group(2)}" for f in _forms(m.group(1))}
+    if not _is_file(name):
+        return {name.lower()}
     base = name.rsplit("/", 1)[-1]
     out = {name, base}
     if "." in base and not base.startswith("."):
@@ -121,16 +144,33 @@ def _forms(name):
     return {o.lower() for o in out}
 
 
-def _match(got, exp):
+def _match(got, exp, peers=()):
     g = _norm(got).lower()
     if g in _forms(exp):
         return True
-    # a qualified symbol (Lens.predictParsedBytes, proxy.ts::rewriteServerLine) matches a bare expected name
-    return "/" not in exp and "." not in exp and re.split(r"::|\.|#", g)[-1] == exp.lower()
+    if _is_file(exp):
+        return False
+    e = exp.lower()
+    segs = re.split(r"::|\.|#", e)
+    gsegs = [x for x in re.split(r"::|\.|#", g) if x]
+    # the answer is more qualified than the key (flask.app.Flask.run for Flask.run, Lens.openInMemory for openInMemory)
+    if len(gsegs) >= len(segs) and gsegs[-len(segs):] == segs:
+        return True
+    # the answer is a shorter qualification of the key (Adapter.write for MapTypeAdapterFactory.Adapter.write), or the bare
+    # last name when no other expected item ends in that name (run for Flask.run)
+    if 1 <= len(gsegs) < len(segs) and segs[-len(gsegs):] == gsegs:
+        if len(gsegs) >= 2:
+            return True
+        last = gsegs[-1]
+        return sum(1 for p in peers if not _is_file(p) and re.split(r"::|\.|#", p.lower())[-1] == last) <= 1
+    return False
 
 
 def _split(ans):
     return [x for x in (_norm(p) for p in re.split(r",|;|\band\b|\n", ans)) if x]
+
+
+ALL_TASKS = TASKS + TASKS_C
 
 
 def score(task, text):
@@ -142,16 +182,16 @@ def score(task, text):
         nums = re.findall(r"-?\d+", ans.replace(",", ""))
         return len(nums) == 1 and int(nums[0]) == exp
     if task["type"] == "string":
-        return _match(ans, exp)
+        return _match(ans, exp, [exp])
     if task["type"] == "chain":
         parts = [p for p in (_norm(x) for x in re.split(r"->|→|>|,", ans)) if p]
-        return len(parts) == len(exp) and all(_match(g, e) for g, e in zip(parts, exp))
+        return len(parts) == len(exp) and all(_match(g, e, exp) for g, e in zip(parts, exp))
     got = _split(ans)  # set
     if len(got) != len(exp):
         return False
     left = list(exp)
     for g in got:
-        hit = next((e for e in left if _match(g, e)), None)
+        hit = next((e for e in left if _match(g, e, exp)), None)
         if hit is None:
             return False
         left.remove(hit)
