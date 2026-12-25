@@ -26,8 +26,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
-          # The repositories are private: GITHUB_TOKEN can only read this one
-          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
       - name: Set up JDK ${{ matrix.java }}
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -47,8 +45,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
-          # The repositories are private: GITHUB_TOKEN can only read this one
-          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
@@ -83,8 +79,8 @@ jobs:
         run: |
           want="$(git -C spec rev-parse HEAD)"
           for s in sdk/java sdk/python sdk/typescript sdk/go sdk/dart sdk/swift sdk/csharp sdk/rust sdk/php sdk/ruby; do
-            # An SDK without a spec submodule names its spec commit in SPEC_COMMIT (jdogo-swift: SwiftPM clones
-            # submodules, and jdogo-spec is private).
+            # An SDK without a spec submodule names its spec commit in SPEC_COMMIT (jdogo-swift: SwiftPM would
+            # clone submodules for every package that depends on it).
             if [ -f $s/SPEC_COMMIT ]; then got="$(tr -d '[:space:]' < $s/SPEC_COMMIT)"; else got="$(git -C $s/spec rev-parse HEAD)"; fi
             [ "$got" = "$want" ] || { echo "$s pins spec $got, this repository pins $want"; exit 1; }
           done
@@ -165,8 +161,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
-          # The repositories are private: GITHUB_TOKEN can only read this one
-          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
@@ -224,8 +218,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
-          # The repositories are private: GITHUB_TOKEN can only read this one
-          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
