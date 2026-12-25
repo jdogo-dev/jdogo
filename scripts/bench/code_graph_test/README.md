@@ -220,6 +220,12 @@ Today's answers (JDogo table, aggregated) behind four tool lists, switched by `J
 
 **JDogo Code version.** The MVP, with one fix made before any Phase C run. File nodes whose label is a path suffix (`core/util.ts`, used when file names repeat) were not recognized as files. This affected the outside repos and 18 of the 224 file nodes in jdogo-java (version 0.0.2). After the dev set, only generic fixes are allowed, each logged here. No new ops or features.
 
+**Dev-set fixes** (each generic, applied to every arm, logged here):
+1. **Answer format.** The first dev runs showed agents answering a set question that mentions "count a call toward its class" with a number. Phase C prompts now end the question with one line for its answer type ("Answer with the names or paths, separated by commas.", "Answer with one integer.", and so on). The 18 runs made before this fix are kept in `results/c-dev-*-v1-noformat` and not scored.
+2. **Scorer.** A leading declaration word is ignored (`type DeserializeParams` = `DeserializeParams`). All three arms on Codex and Gemini answered a zod question correctly in that form. `report` now scores every run again with the current scorer; no committed earlier round changes.
+3. **Scorer, chains.** In a chain, a bare name is matched against its own position only (`download > sendFile > sendfile` for `res.download > res.sendFile > sendfile`). Before, the two names ending in `sendfile` made the bare form look ambiguous.
+4. **Report.** A resample where an arm has no correct answer now counts as half a correct answer, instead of dividing by zero.
+
 **Decision rules** (JDogo Code against native, on the locked set, per model; paired task-level bootstrap with 10,000 resamples and 95% intervals):
 
 | Outcome | Rule |

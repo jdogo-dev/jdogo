@@ -107,8 +107,15 @@ GRAPH_HINT = ("\n\nThis repository is indexed as a code graph: the `data` MCP to
               "references, callers and dependencies. Prefer them over searching files; read files when the graph is not enough.")
 
 
+# Phase C only: say the expected answer form, so a set question that mentions counting is not answered with a number.
+# Added after the first dev-set runs (agents answered "4" to "which classes ... count a call toward its class").
+FORMAT = {"set": "Answer with the names or paths, separated by commas.", "number": "Answer with one integer.",
+          "string": "Answer with one name, path or path:line.", "chain": "Answer with the names in order, joined by >."}
+
+
 def prompt(task, graph=False):
-    return PROMPT.format(repo_desc=REPO_DESC[task["repo"]], q=task["q"]) + (GRAPH_HINT if graph else "")
+    q = task["q"] + (" " + FORMAT[task["type"]] if "split" in task else "")
+    return PROMPT.format(repo_desc=REPO_DESC[task["repo"]], q=q) + (GRAPH_HINT if graph else "")
 
 
 def final_answer(text):
@@ -119,6 +126,7 @@ def final_answer(text):
 def _norm(item):
     s = re.sub(r"[`*\"'()]", "", item).strip().rstrip(".").strip()
     s = re.sub(r"\(\)$", "", s)
+    s = re.sub(r"^(type|class|interface|function|def|const|abstract class|enum)\s+(?=[\w$])", "", s)  # `type X` = X
     return s
 
 
@@ -185,7 +193,7 @@ def score(task, text):
         return _match(ans, exp, [exp])
     if task["type"] == "chain":
         parts = [p for p in (_norm(x) for x in re.split(r"->|→|>|,", ans)) if p]
-        return len(parts) == len(exp) and all(_match(g, e, exp) for g, e in zip(parts, exp))
+        return len(parts) == len(exp) and all(_match(g, e, [e]) for g, e in zip(parts, exp))  # position disambiguates
     got = _split(ans)  # set
     if len(got) != len(exp):
         return False

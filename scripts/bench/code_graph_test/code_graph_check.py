@@ -336,6 +336,10 @@ def load_rows(raw, compare_with=""):
         rnd, arm = spec.split(":")
         other = HERE / "results" / rnd / "raw_runs.jsonl"
         rows += [{**r, "from_round": rnd} for r in map(json.loads, other.read_text().splitlines()) if r["arm"] == arm]
+    by = {t["id"]: t for t in T.ALL_TASKS}
+    for r in rows:  # score again with the current scorer, so scorer fixes apply to every round the same way
+        if r["task_id"] in by:
+            r["correct"] = T.score(by[r["task_id"]], r["answer"])
     return rows
 
 
@@ -362,7 +366,7 @@ def bootstrap(rows, a, b, n=10000, seed=7):
             for x in (a, b):
                 c = agg.get((t, x), [0.0, 0, 0])
                 s[x] = [s[x][0] + c[0], s[x][1] + c[1], s[x][2] + c[2]]
-        cpc = {x: s[x][0] / max(s[x][1], 1) for x in (a, b)}
+        cpc = {x: s[x][0] / max(s[x][1], 0.5) for x in (a, b)}  # 0 correct in a resample: count it as half a correct answer
         return cpc[a] / cpc[b] - 1, 100 * (s[a][1] / max(s[a][2], 1) - s[b][1] / max(s[b][2], 1))
 
     rng = random.Random(seed)
