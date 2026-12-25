@@ -30,6 +30,7 @@ WORKDIR /app
 # cannot replace them (it used to own /app). The server writes nothing under /app.
 COPY jdogo-playground/target/jdogo-playground-${JDOGO_VERSION}.jar /app/jdogo-playground.jar
 COPY sdk/java/jdogo-cli/target/jdogo-cli-${JDOGO_VERSION}.jar /app/jdogo-cli.jar
+COPY LICENSE jdogo-playground/src/main/resources/META-INF/THIRD-PARTY-NOTICES.txt /app/
 
 USER jdogo
 
