@@ -7,3 +7,5 @@
 !sdk/java/jdogo-cli/target/
 !sdk/java/jdogo-cli/target/jdogo-cli-*.jar
 !docker/
+!LICENSE
+!jdogo-playground/src/main/resources/META-INF/THIRD-PARTY-NOTICES.txt
