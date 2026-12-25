@@ -237,14 +237,14 @@ def run_agy(cfg, run_dir, prompt, srv):
 
 # ------------------------------------------------------------------ one run
 
-def run_one(arm, task, rep, work, round_, model, attempt=1):
+def run_one(arm, task, rep, work, round_, model, attempt=1, hint=True):
     cfg = rb.MODELS[model]
     run_dir = work / (f"{arm}-{task['id']}-{rep}" + ("" if attempt == 1 else f"-a{attempt}"))
     shutil.rmtree(run_dir, ignore_errors=True)
     shutil.copytree(REPOS / task["repo"], run_dir / "cwd")  # the agent's working folder: a clean copy of the snapshot
     srv = stack(arm, task["repo"], run_dir)
     run = {"codex": run_codex, "claude": run_claude, "agy": run_agy}[cfg["cli"]]
-    r = run(cfg, run_dir, T.prompt(task, graph=arm != "native"), srv)
+    r = run(cfg, run_dir, T.prompt(task, graph=hint and arm != "native"), srv)  # hint=False: the agent decides alone
     logged = [e for e in rb.read_log(run_dir) if e.get("tool")]
     mcp_tools = {}
     for e in logged:
@@ -252,7 +252,7 @@ def run_one(arm, task, rep, work, round_, model, attempt=1):
     native_out = count_tokens(r.pop("native_texts"))  # 0 for agy: not reported (native_output_reported=False)
     mcp_out = sum(e.get("tokens") or 0 for e in logged)
     tools = {k: v for k, v in r.pop("tools").items() if not k.startswith("mcp__")}
-    return {"round": round_, "model": model, "cli_model": cfg["model"], "arm": arm, "build": BUILDS[arm], "attempt": attempt,
+    return {"round": round_, "model": model, "cli_model": cfg["model"], "arm": arm, "build": BUILDS[arm], "attempt": attempt, "hint": hint,
             "task_id": task["id"], "repo": task["repo"], "kind": task["kind"], "repeat": rep,
             "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "answer": (r.get("answer") or "")[-1500:],
             "correct": T.score(task, r.get("answer") or ""), "cost": r.get("cost") or 0.0, "cost_source": r.get("cost_source"),
@@ -275,12 +275,14 @@ def main():
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--round", required=True)
     ap.add_argument("--budget-usd", type=float, default=0)
+    ap.add_argument("--no-hint", action="store_true", help="leave GRAPH_HINT out: the agent picks its tools alone")
+    ap.add_argument("--compare-with", default="", help="report: ROUND:ARM[,…] rows to add from another round (e.g. its native arm)")
     ap.add_argument("--model", default="codex", choices=["codex", "claude-haiku", "claude-sonnet", "gemini-hydrogen", "gemini-neon"])
     a = ap.parse_args()
     out = HERE / "results" / a.round
     raw = out / "raw_runs.jsonl"
     if a.cmd == "report":
-        return report(raw)
+        return report(raw, a.compare_with)
     assert a.budget_usd > 0, "--budget-usd is required"
     arms = a.arms.split(",")
     assert all(x in ARMS for x in arms), arms
@@ -299,14 +301,14 @@ def main():
                 if spent >= a.budget_usd:
                     print(f"budget reached: ${spent:.4f}")
                     return report(raw)
-                rec = run_one(arm, t, rep, work, a.round, a.model)
+                rec = run_one(arm, t, rep, work, a.round, a.model, hint=not a.no_hint)
                 spent += rec["cost"]
                 for attempt in (2, 3):  # no tool call: run again, keep the earlier attempt on record
                     if rec["tool_calls"] or spent >= a.budget_usd:
                         break
                     with (out / "no_tool_attempts.jsonl").open("a") as f:
                         f.write(json.dumps({**rec, "no_tool_call": True}) + "\n")
-                    rec = run_one(arm, t, rep, work, a.round, a.model, attempt)
+                    rec = run_one(arm, t, rep, work, a.round, a.model, attempt, hint=not a.no_hint)
                     spent += rec["cost"]
                 with raw.open("a") as f:
                     f.write(json.dumps(rec) + "\n")
@@ -315,9 +317,57 @@ def main():
     report(raw)
 
 
-def report(raw):
+def load_rows(raw, compare_with=""):
     rows = [json.loads(x) for x in raw.read_text().splitlines() if x.strip()]
+    for spec in filter(None, compare_with.split(",")):  # ROUND:ARM, e.g. r3-x3-codex:native
+        rnd, arm = spec.split(":")
+        other = HERE / "results" / rnd / "raw_runs.jsonl"
+        rows += [{**r, "from_round": rnd} for r in map(json.loads, other.read_text().splitlines()) if r["arm"] == arm]
+    return rows
+
+
+def pct(xs, q):
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(round(q * (len(xs) - 1))))] if xs else 0
+
+
+def bootstrap(rows, a, b, n=10000, seed=7):
+    """Paired task-level bootstrap. Resamples whole questions (all repeats of both arms move together) and recomputes
+    each arm's total cost / total correct in the sample. Returns (point, lo, hi) of cost-per-correct(a)/(b) - 1, and of
+    the accuracy difference a - b in points."""
+    import random
+    tasks = sorted({r["task_id"] for r in rows if r["arm"] in (a, b)})
+    agg = {}
+    for r in rows:
+        if r["arm"] in (a, b):
+            c = agg.setdefault((r["task_id"], r["arm"]), [0.0, 0, 0])
+            c[0] += r["cost"]; c[1] += r["correct"]; c[2] += 1
+
+    def stat(sample):
+        s = {x: [0.0, 0, 0] for x in (a, b)}
+        for t in sample:
+            for x in (a, b):
+                c = agg.get((t, x), [0.0, 0, 0])
+                s[x] = [s[x][0] + c[0], s[x][1] + c[1], s[x][2] + c[2]]
+        cpc = {x: s[x][0] / max(s[x][1], 1) for x in (a, b)}
+        return cpc[a] / cpc[b] - 1, 100 * (s[a][1] / max(s[a][2], 1) - s[b][1] / max(s[b][2], 1))
+
+    rng = random.Random(seed)
+    point = stat(tasks)
+    draws = [stat([rng.choice(tasks) for _ in tasks]) for _ in range(n)]
+    out = []
+    for i in (0, 1):
+        v = sorted(d[i] for d in draws)
+        out.append((point[i], v[int(0.025 * n)], v[int(0.975 * n) - 1]))
+    return out
+
+
+def report(raw, compare_with=""):
+    rows = load_rows(raw, compare_with)
     arms = [a for a in ARMS if any(r["arm"] == a for r in rows)]
+    tasks = [t["id"] for t in T.TASKS if any(r["task_id"] == t["id"] for r in rows)]
+    task_total = {t: sum(r["cost"] for r in rows if r["task_id"] == t) for t in tasks}
+    top = max(task_total, key=task_total.get)
     print(f"{'arm':16} {'correct':>8} {'cost':>9} {'$/correct':>10} {'tool out/run':>13} {'calls/run (native+mcp)':>24}")
     for arm in arms:
         rs = [r for r in rows if r["arm"] == arm]
@@ -327,6 +377,26 @@ def report(raw):
         print(f"{arm:16} {c:>3}/{n:<4} ${cost:>8.4f} {('$%.4f' % (cost / c)) if c else '-':>10} "
               f"{sum(r['tool_output_tokens'] for r in rs) / n:>13,.0f} "
               f"{sum(r['native_calls'] for r in rs) / n:>13.1f} + {sum(r['mcp_calls'] for r in rs) / n:.1f}")
+    print(f"\n{'arm':16} {'model req/run':>13} {'graph used':>10} {'p95 task $':>10} {'$/correct w/o top task':>22} "
+          f"{'p50 s':>6} {'p95 s':>6}   (top task by total cost: {top})")
+    for arm in arms:
+        rs = [r for r in rows if r["arm"] == arm]
+        per_task = [sum(r["cost"] for r in rs if r["task_id"] == t) / max(1, sum(r["task_id"] == t for r in rs)) for t in tasks]
+        rest = [r for r in rs if r["task_id"] != top]
+        c_rest = sum(r["correct"] for r in rest)
+        lat = [(r.get("latency_ms") or 0) / 1000 for r in rs]
+        used = f"{100 * sum(r['mcp_calls'] > 0 for r in rs) / len(rs):.0f}%" if arm != "native" else "-"
+        print(f"{arm:16} {sum(r.get('agent_turns') or 0 for r in rs) / len(rs):>13.1f} {used:>10} ${pct(per_task, 0.95):>9.4f} "
+              f"{('$%.4f' % (sum(r['cost'] for r in rest) / c_rest)) if c_rest else '-':>22} {pct(lat, 0.5):>6.0f} {pct(lat, 0.95):>6.0f}")
+    retries = HERE / "results" / raw.parent.name / "no_tool_attempts.jsonl"
+    if retries.exists():
+        rr = [json.loads(x) for x in retries.read_text().splitlines() if x.strip()]
+        print(f"\nruns retried for making no tool call: {len(rr)} (${sum(r['cost'] for r in rr):.4f}, not in the totals above)")
+    if "jdogo_code" in arms:
+        print("\npaired task-level bootstrap, 10,000 resamples of the questions (95% interval):")
+        for other in [x for x in arms if x != "jdogo_code"]:
+            (c, clo, chi), (d, dlo, dhi) = bootstrap(rows, "jdogo_code", other)
+            print(f"  jdogo_code vs {other:15} $/correct {c:+.1%} [{clo:+.1%}, {chi:+.1%}]   accuracy {d:+.1f} pt [{dlo:+.1f}, {dhi:+.1f}]")
     print()
     for t in T.TASKS:
         cells = []

@@ -3,6 +3,15 @@ native            60/60   $  0.4229    $0.0070         2,995           1.6 + 0.0
 graphify          60/60   $  0.6502    $0.0108         3,641           0.7 + 1.9
 jdogo_code        60/60   $  0.3406    $0.0057           237           0.3 + 2.3
 
+arm              model req/run graph used p95 task $ $/correct w/o top task  p50 s  p95 s   (top task by total cost: java_registry_get_sites)
+native                     1.0          - $   0.0129                $0.0067     10     14
+graphify                   1.0       100% $   0.0179                $0.0104     13     19
+jdogo_code                 1.0       100% $   0.0074                $0.0057     10     13
+
+paired task-level bootstrap, 10,000 resamples of the questions (95% interval):
+  jdogo_code vs native          $/correct -19.5% [-35.8%, +4.0%]   accuracy +0.0 pt [+0.0, +0.0]
+  jdogo_code vs graphify        $/correct -47.6% [-55.9%, -37.7%]   accuracy +0.0 pt [+0.0, +0.0]
+
 ts_record_importers        native: 3/3 $0.0102  graphify: 3/3 $0.0096  jdogo_code: 3/3 $0.0048
 ts_tokens_impact           native: 3/3 $0.0117  graphify: 3/3 $0.0132  jdogo_code: 3/3 $0.0049
 ts_aggregate_impact        native: 3/3 $0.0075  graphify: 3/3 $0.0105  jdogo_code: 3/3 $0.0063

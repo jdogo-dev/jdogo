@@ -4,6 +4,12 @@ graphify          18/20   $  1.0040    $0.0558         3,414           1.5 + 4.8
 codegraph         19/20   $  1.1078    $0.0583         3,179           4.5 + 0.0
 codegraph_jdogo   19/20   $  1.3804    $0.0727         3,651           6.2 + 0.0
 
+arm              model req/run graph used p95 task $ $/correct w/o top task  p50 s  p95 s   (top task by total cost: ts_most_imported)
+native                     7.3          - $   0.1568                $0.0626     13     52
+graphify                   7.3       100% $   0.0793                $0.0521     18     32
+codegraph                  7.2         0% $   0.1073                $0.0556     17     41
+codegraph_jdogo            9.1         0% $   0.1516                $0.0683     17     64
+
 ts_record_importers        native: 1/1 $0.0269  graphify: 1/1 $0.0240  codegraph: 1/1 $0.0330  codegraph_jdogo: 1/1 $0.0363
 ts_tokens_impact           native: 1/1 $0.1121  graphify: 0/1 $0.0757  codegraph: 1/1 $0.1122  codegraph_jdogo: 1/1 $0.1500
 ts_aggregate_impact        native: 1/1 $0.1441  graphify: 1/1 $0.0239  codegraph: 0/1 $0.0689  codegraph_jdogo: 0/1 $0.1866

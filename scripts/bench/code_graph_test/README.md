@@ -23,7 +23,7 @@ All arms read the same repositories. The two graph arms read the **same extracte
 
 Graph arms get one extra prompt line (`GRAPH_HINT` in `tasks.py`) saying that a code graph is available. Without it, Codex never used the graph.
 
-**How JDogo Code answers.** Every answer is one complete table with the line "all N rows (the complete result; nothing was left out)". It merges call sites that the extractor recorded twice. It groups imports into one row per file. Impact is the full transitive closure, folded to files, with a depth column. The tool definition is about 237 tokens; Graphify's tools are about 1,440.
+**How JDogo Code answers.** Every answer is one complete table with the line "all N rows (the complete result; nothing was left out)". It merges call sites that the extractor recorded twice. It groups imports into one row per file. Impact is the full transitive closure, folded to files, with a depth column. Its tool definition is 273 tokens; Graphify's 10 tools take 1,731 (o200k tokens of the `tools/list` JSON).
 
 ## Tasks
 
@@ -71,6 +71,56 @@ The scorer accepts a basename, a name without its extension, or a qualified name
 
 **Why Gemini differs:** Gemini already searches efficiently with `rg` (3.0 native calls per run). A graph call doesn't save it model requests.
 
+## Phase A: statistics, no hint, indexing cost
+
+**Paired bootstrap (round 3).** `report` now resamples whole questions 10,000 times, keeping every arm and repeat of a question together, and recomputes cost per correct answer in each sample. The table gives JDogo Code's change in cost per correct answer, with 95% intervals:
+
+| Model | vs native | vs Graphify | Cheaper than native, by question | Cheaper than Graphify, by question |
+|---|---|---|---|---|
+| Codex | −19.5% [−35.8%, +4.0%] | −47.6% [−55.9%, −37.7%] | 10/20 | 19/20 |
+| Claude Haiku | −52.8% [−69.9%, −21.0%] | −41.7% [−52.6%, −28.9%] | 16/20 | 18/20 |
+| Gemini | +6.0% [−8.6%, +23.3%] | −31.1% [−37.8%, −23.4%] | 6/20 | 20/20 |
+
+- **Clear results:** the win over Graphify on all three models, and the win over native on Haiku.
+- **Within noise:** native vs JDogo Code on Codex and on Gemini.
+- **Outliers:** without its most expensive question, Haiku's JDogo Code is still 45% cheaper than native ($0.0320 against $0.0580).
+- **Model requests per run:**
+
+  | Model | native | Graphify | JDogo Code |
+  |---|---|---|---|
+  | Haiku | 7.5 | 5.2 | 3.6 |
+  | Gemini | 3.0 | 8.3 | 4.8 |
+
+  Codex reports one turn per run, so its request count is missing.
+
+**No hint (`--no-hint`, `results/r4-nohint-*`).** The graph tools are there, but the prompt doesn't mention them; the agent decides alone. 3 repeats.
+
+| Model | Arm | Correct | $/correct | Graph used (share of runs) | JDogo Code vs this arm |
+|---|---|---|---|---|---|
+| Codex | native (round 3) | 60/60 | $0.0070 | – | −5.5% [−18.2%, +9.3%] |
+| Codex | graphify | 60/60 | $0.0066 | 0% | +0.3% [−14.8%, +18.9%] |
+| Codex | jdogo_code | 60/60 | $0.0067 | 0% | |
+| Claude Haiku | native (same round) | 60/60 | $0.0668 | – | **−51.4% [−66.3%, −27.4%]** |
+| Claude Haiku | graphify | 58/60 | $0.0531 | 20% | **−38.9% [−59.1%, −15.9%]** |
+| Claude Haiku | jdogo_code | 58/60 | **$0.0324** | 55% | |
+
+- **Codex:** with no hint it never calls a graph tool. Having the tools available costs nothing measurable, and saves nothing.
+- **Haiku:** it picks JDogo Code in 55% of runs and Graphify in 20%, and JDogo Code's savings hold.
+- **Haiku accuracy:** JDogo Code was 3.3 points below native (two `java_jsoncodec_mentions` misses).
+- **Baseline drift:** the Haiku native arm was rerun in the same round at $0.0668, against $0.0669 in round 3, so there was no drift. The Graphify arm's runs that skipped the graph cost less only because Haiku used the graph on the harder questions. The questions where Graphify was used cost native $0.136 per run on average; the questions where it was skipped cost native $0.050.
+
+**Tool definitions** (o200k tokens of the `tools/list` JSON): `jdogo_code` 273; Graphify 1,731 (10 tools).
+
+**Indexing cost** (`graphify extract --code-only`; no model calls; JDogo Code reads its output):
+
+| Repo | Files | Wall time | CPU | Peak RSS | graph.json |
+|---|---|---|---|---|---|
+| proxy | 47 | 3.0 s | 4.1 s | 89 MB | 0.6 MB |
+| java | 256 | 4.8 s | 8.0 s | 91 MB | 14 MB |
+
+- **Startup:** the JDogo Code server starts and answers a first query in about 0.2 s.
+- **Break-even:** indexing costs no model money, so in dollars it pays off from the first question. In time, it costs about 5 s once per snapshot. Incremental updates are not measured; Graphify rebuilds the whole graph.
+
 ## Earlier rounds (Claude Haiku, 1 run per task)
 
 | Round | Arm | Correct | $/correct | Note |
@@ -82,9 +132,28 @@ The scorer accepts a basename, a name without its extension, or a qualified name
 | r2 | graphify | 19/20 | $0.0544 | |
 | r2 | jdogo_code | 18/20 | $0.0340 | first MVP; it counted import lines instead of files (fixed before r3) |
 
-Total spend over all five rounds: about $23.
+Total spend: about $23 for rounds 1–3, about $10 for Phase A.
 
 **Proxy behind codegraph:** codegraph returns large JSON. The proxy shrank one Java search answer from 9,435 to 648 tokens, but agents never chose codegraph's tools. Graphify returns plain text, which the proxy passes through byte for byte.
+
+## Phase B: ablation (spec, not run yet)
+
+**Question:** where do the savings come from: the JDogo table encoding, or the server-side computation (dedup, grouping, closure, counts)?
+
+**Arms.** All four use the same `graph.json`, one tool with the same name and description, and the same ops (`find`, `refs`, `impact`, `path`, `outline`) with the same arguments and result coverage. Only two switches change, set by env vars on `jdogo_code/server.mjs`:
+
+| Arm | `JDOGO_CODE_FORMAT` | `JDOGO_CODE_COMPUTE` | Answer |
+|---|---|---|---|
+| A | `json` | `raw` | Graph edges as a JSON array: one object per edge, extractor duplicates kept, impact as the edge list of the closure. |
+| B | `jdogo` | `raw` | The same rows as a jdogo table. |
+| C | `json` | `aggregated` | Today's rows (deduplicated sites, one row per file, closure folded to files with depth, counts) as a JSON array. |
+| D | `jdogo` | `aggregated` | Today's `jdogo_code` arm. |
+
+- **Held constant:** the "all N rows" completeness line in every arm, no truncation, the same hint wording, and the same tool description; only one sentence names the output form.
+- **Questions:** 10 of the 20, chosen to cover each kind: `ts_record_importers`, `ts_tokens_impact`, `ts_most_imported`, `ts_counttokens_sites`, `ts_counttokens_callers`, `ts_cli_to_aggregate`, `java_formatcodec_impls`, `java_registry_get_sites`, `java_mcp_module_deps`, `java_mcpserver_users`.
+- **Runs:** 10 questions × 4 arms × 2 repeats × 3 models (Codex, Claude Haiku, Gemini) = 240 runs. Estimated cost about $10, from round 3's cost per run.
+- **Readout:** paired task-level bootstrap for B vs A (encoding, raw), C vs A (computation, JSON), D vs C (encoding, aggregated) and D vs B (computation, jdogo). If C ≈ D, the value is in the computation, not the encoding.
+- **Rules:** the current server stays frozen as arm D. Both switches default to today's behavior. No new ops.
 
 ## Limits
 
@@ -97,7 +166,7 @@ Total spend over all five rounds: about $23.
 | File | Purpose |
 |---|---|
 | `setup.sh` | Builds the snapshots, Graphify graphs, the Graphify venv, codegraph and jdogo 3.0.3 under `~/.cache/jdogo-code-graph-bench`. |
-| `code_graph_check.py` | Runner and report: `run --model {codex,claude-haiku,gemini-hydrogen} --arms … --repeats N --round R`, then `report --round R`. |
+| `code_graph_check.py` | Runner and report: `run --model {codex,claude-haiku,gemini-hydrogen} --arms … --repeats N --round R [--no-hint]`, then `report --round R [--compare-with ROUND:ARM]` (totals, requests, graph use, P95, without the top question, latency, paired bootstrap). |
 | `tasks.py` | The 20 tasks, answer keys and scorer. Run it directly for a self-check. |
 | `jdogo_code/server.mjs` | The JDogo Code MCP server. |
 | `tool_filter.py` | Stdio pass-through that hides named tools. |
