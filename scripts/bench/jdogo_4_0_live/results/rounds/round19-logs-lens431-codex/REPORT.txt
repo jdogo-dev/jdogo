@@ -1,0 +1,12 @@
+arm     correct      cost  $/correct  tool out/run  calls/run
+lens    24/24   $  0.3641    $0.0152        19,979       15.8
+shell   24/24   $  0.1589    $0.0066           441        3.3
+
+logs_checkout_5xx_week  lens: 3/3 $0.0121 out=2092  shell: 3/3 $0.0060 out=447
+logs_top_5xx_service_day  lens: 3/3 $0.0108 out=502  shell: 3/3 $0.0064 out=436
+logs_rising_service     lens: 3/3 $0.0121 out=2063  shell: 3/3 $0.0071 out=482
+logs_peak_hour          lens: 3/3 $0.0248 out=134723  shell: 3/3 $0.0067 out=517
+logs_avg_latency_route  lens: 3/3 $0.0160 out=3608  shell: 3/3 $0.0059 out=335
+logs_users_503_week     lens: 3/3 $0.0252 out=15155  shell: 3/3 $0.0060 out=339
+logs_busiest_day        lens: 3/3 $0.0098 out=1276  shell: 3/3 $0.0068 out=558
+logs_payments_5xx_hour  lens: 3/3 $0.0106 out=414  shell: 3/3 $0.0081 out=412

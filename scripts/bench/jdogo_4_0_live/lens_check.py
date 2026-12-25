@@ -26,12 +26,15 @@ import heldout  # noqa: E402
 import run_live_benchmark as rb  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "lens_data"
+# TASKSET=logs: a week of daily request logs (lens_logs/, make_lens_logs.py) and its questions (logs_tasks.json)
+TASKSET = os.environ.get("TASKSET", "heldout")
+DATA = HERE / ("lens_logs" if TASKSET == "logs" else "lens_data")
 LENS_BUILD = os.environ.get("LENS_BUILD", "lens-1a2852e792ba")
 NODE22 = Path.home() / ".nvm" / "versions" / "node" / "v22.24.0" / "bin"
 TASK_IDS = ["fin_sum_travel", "fin_top_category", "fin_disputed_accounts", "k8s_billing_failing", "k8s_oom_namespace",
             "sec_top_failed_ip", "sec_users_from_ip", "handoff_sum"]
-TASKS = [t for t in heldout.tasks() if t["id"] in TASK_IDS]
+TASKS = (json.loads((HERE / "logs_tasks.json").read_text()) if TASKSET == "logs"
+         else [t for t in heldout.tasks() if t["id"] in TASK_IDS])
 PROMPT = ("You answer questions about a company's data exports, which are files you can reach with the tools you are given.\n\n"
           "{q}\n" + rb.workloads.ANSWER_RULE)
 

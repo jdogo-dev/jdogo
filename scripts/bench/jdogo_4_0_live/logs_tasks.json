@@ -1,0 +1,82 @@
+[
+  {
+    "id": "logs_checkout_5xx_week",
+    "scenario": "logs",
+    "workload": "lens_logs",
+    "type": "number",
+    "turns": [
+      "How many requests to service checkout returned a 5xx status (500-599) over the whole week, across all the daily log files?"
+    ],
+    "expect": 64
+  },
+  {
+    "id": "logs_top_5xx_service_day",
+    "scenario": "logs",
+    "workload": "lens_logs",
+    "type": "string",
+    "turns": [
+      "Which service returned the most 5xx responses (status 500-599) on 2026-12-22?"
+    ],
+    "expect": "payments"
+  },
+  {
+    "id": "logs_rising_service",
+    "scenario": "logs",
+    "workload": "lens_logs",
+    "type": "string",
+    "turns": [
+      "Which service's daily number of 5xx responses (status 500-599) went up every day from 2026-12-20 to 2026-12-24?"
+    ],
+    "expect": "payments"
+  },
+  {
+    "id": "logs_peak_hour",
+    "scenario": "logs",
+    "workload": "lens_logs",
+    "type": "string",
+    "turns": [
+      "In which UTC hour of 2026-12-23 did service payments handle the most requests? Answer with the hour as two digits, for example 07."
+    ],
+    "expect": "16"
+  },
+  {
+    "id": "logs_avg_latency_route",
+    "scenario": "logs",
+    "workload": "lens_logs",
+    "type": "number",
+    "turns": [
+      "What is the average latency_ms of all requests to route /api/pay over the whole week? Give 1 decimal."
+    ],
+    "expect": 119.4
+  },
+  {
+    "id": "logs_users_503_week",
+    "scenario": "logs",
+    "workload": "lens_logs",
+    "type": "number",
+    "turns": [
+      "How many distinct user_id values received at least one 503 response over the whole week?"
+    ],
+    "expect": 145
+  },
+  {
+    "id": "logs_busiest_day",
+    "scenario": "logs",
+    "workload": "lens_logs",
+    "type": "string",
+    "turns": [
+      "Which date had the most requests in total, across all services? Answer as YYYY-MM-DD."
+    ],
+    "expect": "2026-12-22"
+  },
+  {
+    "id": "logs_payments_5xx_hour",
+    "scenario": "logs",
+    "workload": "lens_logs",
+    "type": "number",
+    "turns": [
+      "On 2026-12-24, how many 5xx responses (status 500-599) did service payments return between 14:00:00 and 14:59:59 UTC?"
+    ],
+    "expect": 5
+  }
+]
