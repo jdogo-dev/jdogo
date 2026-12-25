@@ -1,0 +1,3 @@
+@jdogo/mcp-proxy 4.3.1 (branch fix/group-by-forms, commit 119288f; squash-merged unchanged as 841b4ad, tag v4.3.1), built from source with Node 20.
+Its node_modules were copied from vendor/jdogo-v430-59a8da5, so it ran with jdogo 3.1.0 (the 4.3.1 change is in the proxy only).
+Only package.json and this file are kept: the source is the v4.3.1 tag of jdogo-dev/jdogo-mcp-proxy.

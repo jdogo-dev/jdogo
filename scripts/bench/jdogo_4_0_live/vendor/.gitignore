@@ -1,2 +1,9 @@
 # Pinned RC builds: src, package.json and BUILD.txt are kept; dist is rebuilt from src (npm run build, Node 20)
 jdogo-rc-*/mcp-proxy/dist/
+
+# Published / tagged proxy builds: only BUILD.txt and package.json are kept; the source is the tag named in BUILD.txt
+jdogo-v4*/mcp-proxy/dist/
+jdogo-v4*/mcp-proxy/node_modules/
+jdogo-v4*/mcp-proxy/package-lock.json
+jdogo-v4*/mcp-proxy/README.md
+jdogo-v4*/mcp-proxy/LICENSE
