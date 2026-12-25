@@ -28,5 +28,5 @@ python3 scripts/unpack.py          # gunzip the run logs and source items
 python3 scripts/export_site.py     # writes results/site/models-2026-12.json from the logs
 ```
 
-This uses the Python SDK in `../../sdk/python` (or `JDOGO_PY`). The output matches the committed file byte for byte.
+Use the Python SDK of this run, jdogo 2.4.0 (3.0 renamed the functions these scripts call): `pip install --target /tmp/jdogo240 jdogo==2.4.0`, then `JDOGO_PY=/tmp/jdogo240`. The output matches the committed file byte for byte, and `build_cases.py` (with `TOON_MODULE` pointing at `@toon-format/toon` 4.4.0) rebuilds every prompt with its recorded SHA-256. [`../REPRODUCE.md`](../REPRODUCE.md) does all of this in one command.
 Running models again needs an OpenRouter key in `OPENROUTER_API_KEY` (never in a file) and a spend cap: `python3 scripts/run.py --cap <usd>`.
