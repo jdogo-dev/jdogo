@@ -213,14 +213,24 @@ def main():
 
 def report(raw):
     rows = [json.loads(x) for x in raw.read_text().splitlines() if x.strip()]
+    # attempts run again because the client offered the model no tools: their cost is part of what the arm costs
+    retry_file = raw.parent / "no_tool_attempts.jsonl"
+    retries = [json.loads(x) for x in retry_file.read_text().splitlines() if x.strip()] if retry_file.exists() else []
     arms = sorted({r["arm"] for r in rows})
-    print(f"{'arm':6} {'correct':>8} {'cost':>9} {'$/correct':>10} {'tool out/run':>13} {'calls/run':>10}")
+    print(f"{'arm':6} {'correct':>8} {'cost':>9} {'$/correct':>10} {'retries':>8} {'$/correct incl. retries':>24} "
+          f"{'tool out/run':>13} {'calls/run':>10}")
     for arm in arms:
         rs = [r for r in rows if r["arm"] == arm]
+        rt = [r for r in retries if r["arm"] == arm]
         c = sum(r["correct"] for r in rs)
         cost = sum(r["cost"] for r in rs)
-        print(f"{arm:6} {c:>3}/{len(rs):<4} ${cost:>8.4f} {('$%.4f' % (cost / c)) if c else '-':>10} "
+        full = cost + sum(r["cost"] for r in rt)
+        print(f"{arm:6} {c:>3}/{len(rs):<4} ${cost:>8.4f} {('$%.4f' % (cost / c)) if c else '-':>10} {len(rt):>8} "
+              f"{('$%.4f' % (full / c)) if c else '-':>24} "
               f"{sum(r['tool_output_tokens'] for r in rs) / len(rs):>13,.0f} {sum(r['tool_calls'] for r in rs) / len(rs):>10.1f}")
+    if retries:
+        print(f"\n{len(retries)} attempts got no tools from the client and were run again (no_tool_attempts.jsonl); "
+              "the 'incl. retries' column counts their cost. Compare arms on that column.")
     print()
     for t in TASKS:
         line = f"{t['id']:22}"
