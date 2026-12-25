@@ -1,0 +1,24 @@
+arm               correct      cost  $/correct  tool out/run   calls/run (native+mcp)
+graphify          19/20   $  1.0342    $0.0544         5,853           1.5 + 3.5
+jdogo_code        18/20   $  0.6119    $0.0340           656           0.5 + 1.8
+
+ts_record_importers        graphify: 1/1 $0.0253  jdogo_code: 1/1 $0.0770
+ts_tokens_impact           graphify: 1/1 $0.1191  jdogo_code: 1/1 $0.0226
+ts_aggregate_impact        graphify: 1/1 $0.0249  jdogo_code: 1/1 $0.0226
+ts_most_imported           graphify: 1/1 $0.0732  jdogo_code: 0/1 $0.0542
+ts_counttokens_callers     graphify: 1/1 $0.0272  jdogo_code: 1/1 $0.0225
+ts_counttokens_sites       graphify: 0/1 $0.0606  jdogo_code: 1/1 $0.0234
+ts_def_rewrite             graphify: 1/1 $0.0262  jdogo_code: 1/1 $0.0206
+ts_stream_aggregate_names  graphify: 1/1 $0.0305  jdogo_code: 1/1 $0.0281
+ts_contextstore_new        graphify: 1/1 $0.0400  jdogo_code: 1/1 $0.0426
+ts_table_exports           graphify: 1/1 $0.0441  jdogo_code: 1/1 $0.0377
+ts_context_tests           graphify: 1/1 $0.0407  jdogo_code: 1/1 $0.0391
+ts_cli_to_aggregate        graphify: 1/1 $0.0216  jdogo_code: 1/1 $0.0222
+java_formatcodec_impls     graphify: 1/1 $0.0451  jdogo_code: 1/1 $0.0279
+java_registry_get_callers  graphify: 1/1 $0.0861  jdogo_code: 1/1 $0.0219
+java_registry_get_sites    graphify: 1/1 $0.1081  jdogo_code: 1/1 $0.0227
+java_jsoncodec_mentions    graphify: 1/1 $0.1120  jdogo_code: 0/1 $0.0226
+java_inmemory_store_users  graphify: 1/1 $0.0418  jdogo_code: 1/1 $0.0240
+java_mcp_module_deps       graphify: 1/1 $0.0307  jdogo_code: 1/1 $0.0305
+java_formatcodec_methods   graphify: 1/1 $0.0379  jdogo_code: 1/1 $0.0264
+java_mcpserver_users       graphify: 1/1 $0.0393  jdogo_code: 1/1 $0.0232

@@ -1,0 +1,26 @@
+arm               correct      cost  $/correct  tool out/run   calls/run (native+mcp)
+native            20/20   $  1.3459    $0.0673         7,982           6.3 + 0.0
+graphify          18/20   $  1.0040    $0.0558         3,414           1.5 + 4.8
+codegraph         19/20   $  1.1078    $0.0583         3,179           4.5 + 0.0
+codegraph_jdogo   19/20   $  1.3804    $0.0727         3,651           6.2 + 0.0
+
+ts_record_importers        native: 1/1 $0.0269  graphify: 1/1 $0.0240  codegraph: 1/1 $0.0330  codegraph_jdogo: 1/1 $0.0363
+ts_tokens_impact           native: 1/1 $0.1121  graphify: 0/1 $0.0757  codegraph: 1/1 $0.1122  codegraph_jdogo: 1/1 $0.1500
+ts_aggregate_impact        native: 1/1 $0.1441  graphify: 1/1 $0.0239  codegraph: 0/1 $0.0689  codegraph_jdogo: 0/1 $0.1866
+ts_most_imported           native: 1/1 $0.1568  graphify: 1/1 $0.1176  codegraph: 1/1 $0.1073  codegraph_jdogo: 1/1 $0.1516
+ts_counttokens_callers     native: 1/1 $0.0671  graphify: 1/1 $0.0362  codegraph: 1/1 $0.0862  codegraph_jdogo: 1/1 $0.0870
+ts_counttokens_sites       native: 1/1 $0.0242  graphify: 0/1 $0.0271  codegraph: 1/1 $0.0408  codegraph_jdogo: 1/1 $0.0575
+ts_def_rewrite             native: 1/1 $0.0594  graphify: 1/1 $0.0260  codegraph: 1/1 $0.0362  codegraph_jdogo: 1/1 $0.0370
+ts_stream_aggregate_names  native: 1/1 $0.0622  graphify: 1/1 $0.0432  codegraph: 1/1 $0.0529  codegraph_jdogo: 1/1 $0.0540
+ts_contextstore_new        native: 1/1 $0.0203  graphify: 1/1 $0.0626  codegraph: 1/1 $0.0317  codegraph_jdogo: 1/1 $0.0326
+ts_table_exports           native: 1/1 $0.0317  graphify: 1/1 $0.0528  codegraph: 1/1 $0.0378  codegraph_jdogo: 1/1 $0.0435
+ts_context_tests           native: 1/1 $0.1142  graphify: 1/1 $0.0444  codegraph: 1/1 $0.0395  codegraph_jdogo: 1/1 $0.0456
+ts_cli_to_aggregate        native: 1/1 $0.1889  graphify: 1/1 $0.0218  codegraph: 1/1 $0.0791  codegraph_jdogo: 1/1 $0.1221
+java_formatcodec_impls     native: 1/1 $0.0436  graphify: 1/1 $0.0337  codegraph: 1/1 $0.0477  codegraph_jdogo: 1/1 $0.0414
+java_registry_get_callers  native: 1/1 $0.0573  graphify: 1/1 $0.0648  codegraph: 1/1 $0.0450  codegraph_jdogo: 1/1 $0.0539
+java_registry_get_sites    native: 1/1 $0.0440  graphify: 1/1 $0.0785  codegraph: 1/1 $0.0407  codegraph_jdogo: 1/1 $0.0382
+java_jsoncodec_mentions    native: 1/1 $0.0531  graphify: 1/1 $0.0793  codegraph: 1/1 $0.0646  codegraph_jdogo: 1/1 $0.0561
+java_inmemory_store_users  native: 1/1 $0.0415  graphify: 1/1 $0.0527  codegraph: 1/1 $0.0537  codegraph_jdogo: 1/1 $0.0533
+java_mcp_module_deps       native: 1/1 $0.0279  graphify: 1/1 $0.0574  codegraph: 1/1 $0.0391  codegraph_jdogo: 1/1 $0.0409
+java_formatcodec_methods   native: 1/1 $0.0261  graphify: 1/1 $0.0330  codegraph: 1/1 $0.0363  codegraph_jdogo: 1/1 $0.0374
+java_mcpserver_users       native: 1/1 $0.0446  graphify: 1/1 $0.0493  codegraph: 1/1 $0.0550  codegraph_jdogo: 1/1 $0.0554
