@@ -1,0 +1,1 @@
+@jdogo/mcp-proxy branch feat/lens-one-call (commit b6cf211): lens_open names the files and takes `query`. Built with Node 20; jdogo 3.1.0 from npm.

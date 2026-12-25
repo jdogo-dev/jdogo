@@ -1,0 +1,12 @@
+arm     correct      cost  $/correct  tool out/run  calls/run
+lens    24/24   $  0.1813    $0.0076           663        2.0
+shell   24/24   $  0.2839    $0.0118        23,459        3.5
+
+fin_sum_travel          lens: 3/3 $0.0074 out=358  shell: 3/3 $0.0193 out=29733
+fin_top_category        lens: 3/3 $0.0075 out=433  shell: 3/3 $0.0142 out=15172
+fin_disputed_accounts   lens: 3/3 $0.0071 out=315  shell: 3/3 $0.0071 out=334
+k8s_billing_failing     lens: 3/3 $0.0070 out=260  shell: 3/3 $0.0165 out=114031
+k8s_oom_namespace       lens: 3/3 $0.0072 out=340  shell: 3/3 $0.0086 out=461
+sec_top_failed_ip       lens: 3/3 $0.0102 out=2855  shell: 3/3 $0.0138 out=23728
+sec_users_from_ip       lens: 3/3 $0.0077 out=367  shell: 3/3 $0.0087 out=3403
+handoff_sum             lens: 3/3 $0.0063 out=373  shell: 3/3 $0.0065 out=804
