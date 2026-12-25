@@ -11,6 +11,10 @@
 //   - call sites are expanded (one row per site, from the extractor's also_seen) and callers are named Class.method
 //   - impact is the full transitive closure, folded to files, with the depth of each file
 // No handles or deltas yet: graph answers here are small (see README.md).
+// Phase B ablation switches (defaults = the frozen MVP):
+//   JDOGO_CODE_FORMAT=jdogo|json       table rows as a jdogo table, or as a JSON array of objects
+//   JDOGO_CODE_COMPUTE=aggregated|raw  raw: extractor sites as recorded (duplicates kept), no import grouping, no
+//                                      per-relation counts, impact as the edge list of the same closure (not folded)
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createInterface } from "node:readline";
@@ -20,6 +24,8 @@ const { encodeVerbatim } = require(process.env.JDOGO_PROMPT_MODULE || "jdogo/pro
 const graphPath = process.argv[2];
 if (!graphPath) { process.stderr.write("usage: server.mjs <graph.json>\n"); process.exit(2); }
 const G = JSON.parse(readFileSync(graphPath, "utf8"));
+const FORMAT = process.env.JDOGO_CODE_FORMAT === "json" ? "json" : "jdogo";
+const RAW = process.env.JDOGO_CODE_COMPUTE === "raw";
 
 // ------------------------------------------------------------------ index
 const nodes = new Map(G.nodes.map((n) => [n.id, n]));
@@ -70,13 +76,14 @@ const STRUCT = new Set(["contains", "method"]);
 const sites = (e) => {
   const all = [e.source_location, ...(e.also_seen ?? []).map((a) => a.source_location)]
     .map((loc, i) => ({ file: i === 0 ? e.source_file : (e.also_seen[i - 1].source_file ?? e.source_file), line: line(loc) }));
+  if (RAW) return all;
   const seen = new Set();
   return all.filter((x) => { const k = x.file + ":" + x.line; return seen.has(k) ? false : seen.add(k); });
 };
 
 function table(title, rows, note = "") {
   if (!rows.length) return `${title}: no rows. ${note}`.trim();
-  return `${title}: all ${rows.length} rows (the complete result; nothing was left out).${note ? " " + note : ""}\n` + encodeVerbatim(rows);
+  return `${title}: all ${rows.length} rows (the complete result; nothing was left out).${note ? " " + note : ""}\n` + (FORMAT === "json" ? JSON.stringify(rows) : encodeVerbatim(rows));
 }
 
 function opFind(a) {
@@ -110,7 +117,7 @@ function opRefs(a) {
   // imports of a file: one row per importing file (a file can import the same module on several lines), so the row
   // count is the number of importing files. Round 2 miss: proxy.ts imports context.ts on 3 lines and was counted 3 times.
   const IMPORTS = new Set(["imports", "imports_from", "re_exports"]);
-  if ([...ids].every((id) => isFile(nodes.get(id))) && rows.length && rows.every((r) => IMPORTS.has(r.relation))) {
+  if (!RAW && [...ids].every((id) => isFile(nodes.get(id))) && rows.length && rows.every((r) => IMPORTS.has(r.relation))) {
     // in: the importing file; out: the file the imported module or symbol lives in (named imports listed in names)
     const byFile = new Map();
     for (const r of rows) {
@@ -126,6 +133,7 @@ function opRefs(a) {
       `One row per file (${grouped.length} files); lines = the import lines in that file.`);
   }
   for (const r of rows) { delete r._of; delete r._sym; }
+  if (RAW) return table(`${dir === "in" ? "references to" : "references from"} ${a.name}`, rows, "One row per recorded site.");
   const per = {};
   for (const r of rows) per[r.relation] = (per[r.relation] ?? 0) + 1;
   return table(`${dir === "in" ? "references to" : "references from"} ${a.name}`, rows,
@@ -143,17 +151,22 @@ function opImpact(a) {
   if (fileStart) for (const n of G.nodes) if (start.some((id) => nodes.get(id).source_file === n.source_file)) seeds.add(n.id);
   const rels = fileStart ? new Set(["imports", "imports_from", "re_exports"]) : IMPACT;
   const depth = new Map([...seeds].map((s) => [s, 0]));
+  const walked = []; // raw: every edge followed, as recorded
   const q = [...seeds];
   const maxDepth = Math.min(Number(a.depth) || 20, 20);
   while (q.length) {
     const cur = q.shift();
     if (depth.get(cur) >= maxDepth) continue;
-    const next = [...(inc.get(cur) ?? []).filter((e) => rels.has(e.relation)).map((e) => e.source)];
+    const inEdges = (inc.get(cur) ?? []).filter((e) => rels.has(e.relation));
+    for (const e of inEdges) walked.push({ from: qual(e.source), relation: e.relation, to: qual(e.target), file: e.source_file, line: line(e.source_location) });
+    const next = inEdges.map((e) => e.source);
     if (fileStart && isFile(nodes.get(cur))) { /* importers of the file */ }
     for (const n of next) if (!depth.has(n)) { depth.set(n, depth.get(cur) + 1); q.push(n); }
     // reaching a symbol of a file means its file is affected too: continue from the file in file mode
     if (fileStart) for (const n of next) { const f = fileNodeOf.get(fileOf(n)); if (f && !depth.has(f)) { depth.set(f, depth.get(cur) + 1); q.push(f); } }
   }
+  if (RAW) return table(`dependency edges reaching ${a.name}, transitively${fileStart ? " (through imports)" : " (calls, imports, implements, references)"}`,
+    walked, "One row per edge followed (from depends on to).");
   const startFiles = new Set(start.map(fileOf));
   const byFile = new Map();
   for (const [id, d] of depth) {
@@ -197,9 +210,9 @@ function opOutline(a) {
 
 const TOOL = {
   name: "jdogo_code",
-  description: "Code graph of this repository (definitions, calls, imports, implements, references). Answers are complete tables. " +
+  description: `Code graph of this repository (definitions, calls, imports, implements, references). Answers are complete ${FORMAT === "json" ? "JSON arrays" : "tables"}. ` +
     "op=find {name}: where a symbol or file is defined. op=refs {name, direction: in|out, relation?: calls|imports|implements|references|all}: " +
-    "every reference site, one row per site. op=impact {name}: every file affected by changing a file or symbol, transitively, with depth. " +
+    "every reference site, one row per site. " + (RAW ? "op=impact {name}: every dependency edge reaching a file or symbol, transitively. " : "op=impact {name}: every file affected by changing a file or symbol, transitively, with depth. ") +
     "op=path {from, to}: shortest chain of imports (files) or calls. op=outline {file}: symbols of a file with lines. " +
     "Names: file path or name, Class.method, file:name, or a bare name.",
   inputSchema: { type: "object", required: ["op"], properties: {

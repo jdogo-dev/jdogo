@@ -47,10 +47,13 @@ NODE22 = Path.home() / ".nvm" / "versions" / "node" / "v22.24.0" / "bin" / "node
 GRAPHIFY_PY = BENCH / "graphify" / ".venv" / "bin" / "python"
 CODEGRAPH_CLI = BENCH / "codegraph" / "node_modules" / "@lzehrung" / "codegraph" / "dist" / "bin" / "cli.js"
 PROXY_CLI = Path(os.environ["PROXY_DIST"]) / "cli.js"
-ARMS = ["native", "graphify", "codegraph", "codegraph_jdogo", "jdogo_code"]
+ARMS = ["native", "graphify", "codegraph", "codegraph_jdogo", "jdogo_code", "abl_json_raw", "abl_jdogo_raw", "abl_json_agg"]
+# Phase B ablation: the jdogo_code server with (JDOGO_CODE_FORMAT, JDOGO_CODE_COMPUTE); jdogo_code itself is (jdogo, aggregated)
+ABLATION = {"abl_json_raw": ("json", "raw"), "abl_jdogo_raw": ("jdogo", "raw"), "abl_json_agg": ("json", "aggregated")}
 BUILDS = {"native": "agent tools only", "graphify": "graphifyy 0.9.133", "codegraph": "@lzehrung/codegraph 3.11.0",
           "codegraph_jdogo": f"@lzehrung/codegraph 3.11.0 + @jdogo/mcp-proxy {PROXY_BUILD} --adaptive",
-          "jdogo_code": "jdogo_code MVP 0.0.1 over graphifyy 0.9.133 graph.json, jdogo 3.0.3"}
+          "jdogo_code": "jdogo_code MVP 0.0.1 over graphifyy 0.9.133 graph.json, jdogo 3.0.3",
+          **{a: f"jdogo_code MVP 0.0.1 format={f} compute={c}" for a, (f, c) in ABLATION.items()}}
 JDOGO_PROMPT = BENCH / "jdogo" / "node_modules" / "jdogo" / "dist" / "api" / "prompt.js"  # jdogo 3.0.3, copied by setup.sh
 HIDE = {"graphify": "list_prs,get_pr_impact,triage_prs",  # GitHub calls
         "codegraph": "artifact_build,refresh_index"}       # writes artifacts / rebuilds
@@ -67,7 +70,7 @@ def stack(arm, repo, run_dir):
     """(command, env) of the arm's MCP server, wrapped by arm_proxy.mjs in log mode (logs every tool result), or None."""
     if arm == "native":
         return None
-    if arm == "jdogo_code":
+    if arm == "jdogo_code" or arm in ABLATION:
         server = [str(NODE20), str(HERE / "jdogo_code" / "server.mjs"), str(GRAPHS / repo / "graph.json")]
     elif arm == "graphify":
         server = [sys.executable, str(HERE / "tool_filter.py"), HIDE["graphify"], "--",
@@ -82,6 +85,8 @@ def stack(arm, repo, run_dir):
     cmd = [str(NODE20), str(LIVE / "arm_proxy.mjs"), "log", str(run_dir / "tool_log.jsonl"), str(run_dir / "state"), "--"] + server
     env = {"PATH": f"{NODE22.parent}:{rb.ENV['PATH']}", "HOME": str(Path.home()), "PROXY_DIST": os.environ["PROXY_DIST"],
            "JDOGO_PROMPT_MODULE": str(JDOGO_PROMPT)}
+    if arm in ABLATION:
+        env["JDOGO_CODE_FORMAT"], env["JDOGO_CODE_COMPUTE"] = ABLATION[arm]
     return cmd, env
 
 
@@ -392,11 +397,15 @@ def report(raw, compare_with=""):
     if retries.exists():
         rr = [json.loads(x) for x in retries.read_text().splitlines() if x.strip()]
         print(f"\nruns retried for making no tool call: {len(rr)} (${sum(r['cost'] for r in rr):.4f}, not in the totals above)")
-    if "jdogo_code" in arms:
+    pairs = [("jdogo_code", x) for x in arms if x != "jdogo_code"] if "jdogo_code" in arms else []
+    if any(x in ABLATION for x in arms):  # Phase B readout
+        pairs = [(b, a) for b, a in [("abl_jdogo_raw", "abl_json_raw"), ("abl_json_agg", "abl_json_raw"), ("jdogo_code", "abl_json_agg"),
+                                     ("jdogo_code", "abl_jdogo_raw"), ("jdogo_code", "abl_json_raw")] if a in arms and b in arms]
+    if pairs:
         print("\npaired task-level bootstrap, 10,000 resamples of the questions (95% interval):")
-        for other in [x for x in arms if x != "jdogo_code"]:
-            (c, clo, chi), (d, dlo, dhi) = bootstrap(rows, "jdogo_code", other)
-            print(f"  jdogo_code vs {other:15} $/correct {c:+.1%} [{clo:+.1%}, {chi:+.1%}]   accuracy {d:+.1f} pt [{dlo:+.1f}, {dhi:+.1f}]")
+        for one, other in pairs:
+            (c, clo, chi), (d, dlo, dhi) = bootstrap(rows, one, other)
+            print(f"  {one:13} vs {other:15} $/correct {c:+.1%} [{clo:+.1%}, {chi:+.1%}]   accuracy {d:+.1f} pt [{dlo:+.1f}, {dhi:+.1f}]")
     print()
     for t in T.TASKS:
         cells = []

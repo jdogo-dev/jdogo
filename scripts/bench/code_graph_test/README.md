@@ -119,7 +119,7 @@ The scorer accepts a basename, a name without its extension, or a qualified name
 | java | 256 | 4.8 s | 8.0 s | 91 MB | 14 MB |
 
 - **Startup:** the JDogo Code server starts and answers a first query in about 0.2 s.
-- **Break-even:** indexing costs no model money, so in dollars it pays off from the first question. In time, it costs about 5 s once per snapshot. Incremental updates are not measured; Graphify rebuilds the whole graph.
+- **Overhead:** indexing adds no model API cost. It does use local resources: about 5 s of wall time, about 90 MB of memory and up to 14 MB of disk per snapshot. No break-even is claimed. JDogo Code is cheaper per question than native only on Haiku, and on Codex only with the hint; on Gemini it is not cheaper. Incremental updates are not measured; Graphify rebuilds the whole graph.
 
 ## Earlier rounds (Claude Haiku, 1 run per task)
 
@@ -132,11 +132,11 @@ The scorer accepts a basename, a name without its extension, or a qualified name
 | r2 | graphify | 19/20 | $0.0544 | |
 | r2 | jdogo_code | 18/20 | $0.0340 | first MVP; it counted import lines instead of files (fixed before r3) |
 
-Total spend: about $23 for rounds 1–3, about $10 for Phase A.
+Total spend: about $23 for rounds 1–3, about $10 for Phase A, about $6 for Phase B.
 
 **Proxy behind codegraph:** codegraph returns large JSON. The proxy shrank one Java search answer from 9,435 to 648 tokens, but agents never chose codegraph's tools. Graphify returns plain text, which the proxy passes through byte for byte.
 
-## Phase B: ablation (spec, not run yet)
+## Phase B: ablation (`results/r5-ablation-*`)
 
 **Question:** where do the savings come from: the JDogo table encoding, or the server-side computation (dedup, grouping, closure, counts)?
 
@@ -153,7 +153,31 @@ Total spend: about $23 for rounds 1–3, about $10 for Phase A.
 - **Questions:** 10 of the 20, chosen to cover each kind: `ts_record_importers`, `ts_tokens_impact`, `ts_most_imported`, `ts_counttokens_sites`, `ts_counttokens_callers`, `ts_cli_to_aggregate`, `java_formatcodec_impls`, `java_registry_get_sites`, `java_mcp_module_deps`, `java_mcpserver_users`.
 - **Runs:** 10 questions × 4 arms × 2 repeats × 3 models (Codex, Claude Haiku, Gemini) = 240 runs. Estimated cost about $10, from round 3's cost per run.
 - **Readout:** paired task-level bootstrap for B vs A (encoding, raw), C vs A (computation, JSON), D vs C (encoding, aggregated) and D vs B (computation, jdogo). If C ≈ D, the value is in the computation, not the encoding.
-- **Rules:** the current server stays frozen as arm D. Both switches default to today's behavior. No new ops.
+- **Rules:** the current server stays frozen as arm D. Both switches default to today's behavior; with neither set, the output is byte-identical to the frozen server on both repos. No new ops.
+- **Description:** the tool description differs in two places, both needed to stay true. The JSON arms say "JSON arrays" instead of "tables", and the raw arms describe impact as edges. Tool definitions are 269–274 tokens in all four arms.
+
+**Results** (80 runs per model, no errors, about $5.80):
+
+| Model | A json+raw | B jdogo+raw | C json+agg | D jdogo+agg (today) |
+|---|---|---|---|---|
+| Codex | 20/20 $0.0057 | 20/20 $0.0055 | 20/20 $0.0054 | 20/20 $0.0056 |
+| Claude Haiku | 20/20 $0.0323 | 18/20 $0.0354 | 19/20 $0.0310 | **20/20 $0.0271** |
+| Gemini | 20/20 $0.0375 | 20/20 $0.0389 | 20/20 **$0.0342** | 20/20 $0.0361 |
+
+| Effect (paired bootstrap, 95%) | Codex | Claude Haiku | Gemini |
+|---|---|---|---|
+| Encoding, raw (B vs A) | −4.2% [−7.4, −1.4] | +9.5% [−3.0, +31.1] | +3.6% [−7.4, +17.1] |
+| Encoding, aggregated (D vs C) | +3.2% [−1.5, +8.5] | −12.6% [−30.1, +4.1] | +5.5% [−4.0, +16.4] |
+| Computation, JSON (C vs A) | −5.7% [−11.6, −0.6] | −4.1% [−18.0, +15.8] | −8.8% [−17.4, +0.1] |
+| Computation, jdogo (D vs B) | +1.5% [−0.8, +4.2] | −23.4% [−40.2, −4.1] | −7.2% [−18.5, +5.4] |
+| Both (D vs A) | −2.7% [−5.1, +0.0] | −16.2% [−31.0, −1.6] | −3.8% [−15.5, +6.6] |
+
+**What it shows:**
+- **Small effects.** Neither the JDogo encoding nor the server-side computation explains the 31–48% gap to Graphify. Every effect is under about 10%, except on Haiku.
+- **Encoding.** The JDogo table cuts tool output per run by 8–28%, but that doesn't reliably lower cost per correct answer on any model.
+- **Computation.** Aggregation helps a little: −4% to −9% with JSON, significant only on Codex. On Haiku, D was the only arm with no misses. B missed `ts_counttokens_sites` and `java_mcp_module_deps` once each, and C missed `java_mcp_module_deps` once.
+- **Haiku.** Only the full combination (D) is clearly cheaper than JSON + raw: −16%. Much of that comes from one question, `ts_record_importers`: $0.022 in D, about $0.049 in the other arms. With 2 repeats it is a hint, not proof.
+- **What's left.** The large savings come from what all four arms share and Graphify lacks: one small tool (273 tokens against 1,731), and complete answers with exact row counts that end the search in a few calls. Tool count and description size are not separated yet; a small follow-up (B2: 1 or 5 tools × short or long description) would test that.
 
 ## Limits
 
