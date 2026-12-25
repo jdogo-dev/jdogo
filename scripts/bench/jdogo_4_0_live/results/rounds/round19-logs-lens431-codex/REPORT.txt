@@ -1,6 +1,8 @@
-arm     correct      cost  $/correct  tool out/run  calls/run
-lens    24/24   $  0.3641    $0.0152        19,979       15.8
-shell   24/24   $  0.1589    $0.0066           441        3.3
+arm     correct      cost  $/correct  retries  $/correct incl. retries  tool out/run  calls/run
+lens    24/24   $  0.3641    $0.0152        1                  $0.0154        19,979       15.8
+shell   24/24   $  0.1589    $0.0066        0                  $0.0066           441        3.3
+
+1 attempts got no tools from the client and were run again (no_tool_attempts.jsonl); the 'incl. retries' column counts their cost. Compare arms on that column.
 
 logs_checkout_5xx_week  lens: 3/3 $0.0121 out=2092  shell: 3/3 $0.0060 out=447
 logs_top_5xx_service_day  lens: 3/3 $0.0108 out=502  shell: 3/3 $0.0064 out=436

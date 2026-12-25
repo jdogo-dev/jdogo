@@ -124,7 +124,7 @@ Instead of repeating every key, quote, and brace on every object, JDogo writes t
 
 ## Measured, not promised
 
-Every chart below is generated directly from recorded 3.0.1 runs ([reproduce or inspect every case →](https://jdogo.dev/benchmarks)).
+Every chart below is generated directly from recorded 3.0.1 runs ([inspect every case](https://jdogo.dev/benchmarks); check them yourself with one command: [`benchmarks/REPRODUCE.md`](benchmarks/REPRODUCE.md)).
 
 ### 1. Prompt tokens (60 production payloads)
 

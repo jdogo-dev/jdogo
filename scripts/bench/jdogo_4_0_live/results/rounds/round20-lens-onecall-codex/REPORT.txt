@@ -1,6 +1,6 @@
-arm     correct      cost  $/correct  tool out/run  calls/run
-lens    24/24   $  0.1813    $0.0076           663        2.0
-shell   24/24   $  0.2839    $0.0118        23,459        3.5
+arm     correct      cost  $/correct  retries  $/correct incl. retries  tool out/run  calls/run
+lens    24/24   $  0.1813    $0.0076        0                  $0.0076           663        2.0
+shell   24/24   $  0.2839    $0.0118        0                  $0.0118        23,459        3.5
 
 fin_sum_travel          lens: 3/3 $0.0074 out=358  shell: 3/3 $0.0193 out=29733
 fin_top_category        lens: 3/3 $0.0075 out=433  shell: 3/3 $0.0142 out=15172

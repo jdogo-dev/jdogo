@@ -1,10 +1,12 @@
-arm             correct      cost  $/correct  tool out/run  calls/run
-adaptive_401    18/18   $  0.2284    $0.0127           609        3.2
-direct          18/18   $  0.1903    $0.0106           658        3.2
+arm     correct      cost  $/correct  retries  $/correct incl. retries  tool out/run  calls/run
+adaptive_401  18/18   $  0.2284    $0.0127        0                  $0.0127           609        3.2
+direct  18/18   $  0.1903    $0.0106        0                  $0.0106           658        3.2
 
-paid_total        adaptive_401: 3/3 $0.0142 out=355  direct: 3/3 $0.0093 out=351
-top_spender       adaptive_401: 3/3 $0.0142 out=465  direct: 3/3 $0.0094 out=432
-slowest_event     adaptive_401: 3/3 $0.0105 out=287  direct: 3/3 $0.0120 out=334
-staff06_rejects   adaptive_401: 3/3 $0.0142 out=1719  direct: 3/3 $0.0111 out=1939
-hall3_max         adaptive_401: 3/3 $0.0113 out=196  direct: 3/3 $0.0092 out=196
-slowest_ship      adaptive_401: 3/3 $0.0118 out=631  direct: 3/3 $0.0125 out=692
+fin_sum_travel        
+fin_top_category      
+fin_disputed_accounts 
+k8s_billing_failing   
+k8s_oom_namespace     
+sec_top_failed_ip     
+sec_users_from_ip     
+handoff_sum           

@@ -1,5 +1,5 @@
-arm     correct      cost  $/correct  tool out/run  calls/run
-lens     5/5    $  0.3449    $0.0690           372        3.0
+arm     correct      cost  $/correct  retries  $/correct incl. retries  tool out/run  calls/run
+lens     5/5    $  0.3449    $0.0690        0                  $0.0690           372        3.0
 
 fin_sum_travel        
 fin_top_category      
