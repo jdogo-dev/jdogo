@@ -1,0 +1,120 @@
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 33578, "chars": 107923, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 33578, "chars": 107927, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 33579, "chars": 107939, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 33578, "chars": 107932, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 33578, "chars": 107932, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 33570, "chars": 107912, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 33570, "chars": 107917, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 33568, "chars": 107911, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 33561, "chars": 107889, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 33555, "chars": 107835, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 33555, "chars": 107832, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 33543, "chars": 107820, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 37745, "chars": 120987, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 37742, "chars": 121008, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 37733, "chars": 120953, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 37717, "chars": 120902, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 18755, "chars": 46942, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 18757, "chars": 46946, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 18760, "chars": 46958, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 18759, "chars": 46951, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 18759, "chars": 46951, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 18751, "chars": 46931, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 18751, "chars": 46936, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 18749, "chars": 46930, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 18742, "chars": 46908, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 18736, "chars": 46854, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 18736, "chars": 46851, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 18724, "chars": 46839, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 21129, "chars": 51017, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 21148, "chars": 51140, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 21148, "chars": 51133, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 21143, "chars": 51130, "route": "full", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 162, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 162, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 162, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 162, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 162, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 162, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 162, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 162, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 162, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 159, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 159, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 159, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 159, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 159, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 159, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 159, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 159, "chars": 461, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 157, "chars": 452, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 159, "chars": 461, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 159, "chars": 461, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 170, "chars": 494, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 170, "chars": 495, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 170, "chars": 495, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 170, "chars": 495, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 184, "chars": 498, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 212, "chars": 622, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 196, "chars": 541, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 179, "chars": 497, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 186, "chars": 500, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 182, "chars": 515, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 179, "chars": 505, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 182, "chars": 506, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 2184, "chars": 6312, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 153, "chars": 452, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 155, "chars": 461, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 2164, "chars": 6319, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 166, "chars": 494, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 2146, "chars": 6244, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 2210, "chars": 6424, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 2175, "chars": 6282, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 33, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 33, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 33, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 33, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 33, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 33, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 33, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 182, "chars": 498, "ok": false, "error": "ValueError: patch from v1, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 210, "chars": 622, "ok": false, "error": "ValueError: patch from v2, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 194, "chars": 541, "ok": false, "error": "ValueError: patch from v3, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 177, "chars": 497, "ok": false, "error": "ValueError: patch from v4, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 184, "chars": 500, "ok": false, "error": "ValueError: patch from v5, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 180, "chars": 515, "ok": false, "error": "ValueError: patch from v6, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 177, "chars": 505, "ok": false, "error": "ValueError: patch from v7, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 180, "chars": 506, "ok": false, "error": "ValueError: patch from v8, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 2182, "chars": 6312, "ok": false, "error": "ValueError: patch from v9, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 18736, "chars": 46854, "route": "full", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 18736, "chars": 46851, "route": "full", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 2162, "chars": 6319, "ok": false, "error": "ValueError: patch from v12, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 21129, "chars": 51017, "route": "full", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 2144, "chars": 6244, "ok": false, "error": "ValueError: patch from v14, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 2208, "chars": 6424, "ok": false, "error": "ValueError: patch from v15, but the caller holds vNone"}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 2173, "chars": 6282, "ok": false, "error": "ValueError: patch from v16, but the caller holds vNone"}

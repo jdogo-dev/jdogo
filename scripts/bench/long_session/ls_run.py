@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Live long-session runs (L2/L3 of PREREGISTRATION.md): one 24-turn CLI conversation per (model, arm, workload, seed).
+
+    python3 ls_run.py --phase pilot --models codex,claude-haiku --arms A,B,C,D --workloads k8s --seed 101 --cap 50
+    python3 ls_run.py --phase pilot --dry-run ...      # no model: checks stacks, prompts, spend gate and scoring
+
+Spend gate (Amendment 1): results/l2/<phase>/spend.json keeps the running total of every session in the phase. Before a
+session starts, the runner stops if total + that session's estimate would exceed --cap. While a session runs, it is
+stopped after the turn that brings the total past --cap (kept, marked `stopped_at_cap`). Estimates: ESTIMATE below
+(round 9 scaled, Amendment 1), replaced by the mean of finished sessions of the same model and arm once there is one.
+
+Every turn records the slice of the tool log it produced (`log_from`, `log_to`), so each `jdogo_ctx` call (snapshot,
+query, ...) is counted against its turn, and scoring keeps correct and stale answers apart (ls_sessions.score).
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+os.environ.setdefault("LS_SCALE", "0.27")                  # live size (Amendment 1); the data server inherits it
+os.environ.setdefault("PROXY_BUILD", "v431fix-078baab")    # 4.3.1 + the removed-property fix only (Amendment 1)
+import ls_stack as S  # noqa: E402
+import ls_sessions as SESS  # noqa: E402
+import ls_workloads as W  # noqa: E402
+
+rb = S.rb
+HERE = Path(__file__).resolve().parent
+RUNS = Path(os.environ.get("LS_RUNS", Path.home() / ".cache" / "jdogo-long-session" / "l2"))
+COMPACT_AFTER = 15  # context compaction before turn 16 (section 6)
+# Per-session estimate in dollars, Amendment 1 (round 9 longpoll scaled to 24 turns and ~9k-token tables)
+ESTIMATE = {
+    "codex": {"A": 1.64, "B": 1.36, "C": 0.61, "D": 0.61, "E": 0.75, "F": 0.9},
+    "claude-haiku": {"A": 1.31, "B": 0.96, "C": 0.30, "D": 0.30, "E": 0.35, "F": 0.5},
+    "gemini-neon": {"A": 16.11, "B": 10.92, "C": 4.60, "D": 4.60, "E": 3.6, "F": 6.0},
+}
+WHOLE = {"k8s": ["list_pods"], "orders": ["list_orders", "list_inventory"], "stats": ["list_service_stats"],
+         "ci": ["list_jobs"], "sql": []}
+
+
+class CapReached(Exception):
+    pass
+
+
+class Ledger:
+    def __init__(self, path, cap):
+        self.path, self.cap = path, cap
+        self.data = json.loads(path.read_text()) if path.exists() else {"total": 0.0, "sessions": []}
+
+    def estimate(self, model, arm):
+        done = [s["cost"] for s in self.data["sessions"] if s["model"] == model and s["arm"] == arm and s.get("complete")]
+        return sum(done) / len(done) if done else ESTIMATE[model][arm]
+
+    def add(self, rec):
+        self.data["total"] = round(self.data["total"] + rec["cost"], 6)
+        self.data["sessions"].append({k: rec.get(k) for k in ("model", "arm", "workload", "seed", "cost", "complete", "stopped_at_cap")})
+        self.path.write_text(json.dumps(self.data, indent=1))
+
+
+def compact_summary(run_dir, upto):
+    """What survives compaction: the latest result of each whole-table tool, exactly as the agent received it."""
+    latest = {}
+    for e in rb.read_log(run_dir):
+        if e.get("tool") and not e.get("virtual") and e.get("tool") != "jdogo_ctx":
+            latest[e["tool"]] = e.get("text", "")
+    parts = "\n\n".join(f"{t}:\n<<<\n{x}\n>>>" for t, x in latest.items()) or "(no tool result)"
+    return (f"The earlier conversation was compacted to save context. Summary: you answered {upto} questions about this "
+            f"live data with the tools you are given. The latest result of each tool you called, exactly as you received "
+            f"it:\n{parts}\n\n")
+
+
+def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
+    arm = S.ARMS[arm_letter]
+    cfg = {**rb.MODELS[model], "arm": arm}
+    turns = SESS.session(workload, seed)
+    # short path: the stack's Unix socket lives in run_dir, and socket paths over 108 bytes are truncated (and collide)
+    import hashlib
+    run_dir = RUNS / hashlib.sha1(f"{out_dir.name}|{model}|{arm_letter}|{workload}|{seed}".encode()).hexdigest()[:12]
+    import shutil
+    shutil.rmtree(run_dir, ignore_errors=True)
+    (run_dir / "cwd").mkdir(parents=True)
+    S.use_workload(workload, seed, "session")
+    rec = {"model": model, "cli": cfg["cli"], "arm": arm_letter, "arm_name": arm, "workload": workload, "seed": seed,
+           "proxy_build": S.PROXY_BUILD if arm in rb.JDOGO_ARMS else None, "ls_scale": W.SCALE,
+           "run_dir": str(run_dir).replace(str(Path.home()), "~"), "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "turns": [], "cost": 0.0, "complete": False, "stopped_at_cap": False}
+    (run_dir / "step").write_text("1")
+    daemon = rb.Daemon(arm, workload, run_dir)
+    session = None
+    try:
+        for t in turns:
+            k = t["turn"]
+            (run_dir / "step").write_text(str(k))
+            prompt = t["q"] + "\n" + rb.workloads.ANSWER_RULE
+            if k == 1:
+                prompt = "You answer questions about live data by calling the tools you are given.\n\n" + prompt
+            if k == COMPACT_AFTER + 1:
+                prompt = compact_summary(run_dir, COMPACT_AFTER) + "You answer questions about live data by calling the tools you are given.\n\n" + prompt
+                session = None
+            log_from = len(rb.read_log(run_dir))
+            if dry:
+                st = rb.Stack(daemon)
+                for tool in WHOLE[workload]:
+                    st.tool(tool)
+                st.close()
+                r = {"answer": "ANSWER: " + (", ".join(map(str, t["expect"])) if isinstance(t["expect"], list) else str(t["expect"])),
+                     "cost": 0.0, "cost_source": "dry_run"}
+            else:
+                r = rb.ADAPTERS[cfg["cli"]](cfg, run_dir, prompt, daemon.server(), session, f"turn{k}")
+                if r.get("cost") is None:
+                    r["cost"], r["cost_source"] = rb.list_price(cfg, r), "list_price"
+            session = r.get("session") or session
+            log = rb.read_log(run_dir)
+            calls = [e for e in log[log_from:] if e.get("tool")]
+            correct, stale = SESS.score(t, r.get("answer"))
+            rec["turns"].append({
+                "turn": k, "kind": t["kind"], "expect": t["expect"], "correct": correct, "stale": stale,
+                "answer": (r.get("answer") or "")[-1500:], "log_from": log_from, "log_to": len(log),
+                "tool_calls": len(calls), "tool_output_tokens": sum(e.get("tokens") or 0 for e in calls),
+                "ctx_ops": [((e.get("args") or {}).get("op")) for e in calls if e["tool"] == "jdogo_ctx"],
+                "tools": [e["tool"] for e in calls],
+                **{x: r.get(x) for x in ("prompt_tokens", "cached_tokens", "completion_tokens", "cost", "cost_source",
+                                          "agent_turns", "latency_ms", "error")}})
+            rec["cost"] = round(rec["cost"] + (r.get("cost") or 0), 6)
+            if ledger.data["total"] + rec["cost"] > ledger.cap:
+                rec["stopped_at_cap"] = True
+                break
+            if r.get("error") and not r.get("answer"):
+                break
+        rec["complete"] = len(rec["turns"]) == len(turns) and not rec["stopped_at_cap"]
+    finally:
+        daemon.stop()
+    for x in ("prompt_tokens", "cached_tokens", "completion_tokens", "tool_calls", "tool_output_tokens"):
+        rec[x] = sum(tt.get(x) or 0 for tt in rec["turns"])
+    rec["correct"] = sum(bool(tt["correct"]) for tt in rec["turns"])
+    rec["stale"] = sum(bool(tt["stale"]) for tt in rec["turns"])
+    rec["snapshots"] = sum(tt["ctx_ops"].count("snapshot") for tt in rec["turns"])
+    return rec
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--phase", required=True)
+    ap.add_argument("--models", default="codex,claude-haiku")
+    ap.add_argument("--arms", default="A,B,C,D")
+    ap.add_argument("--workloads", default="k8s")
+    ap.add_argument("--seed", type=int, default=101)
+    ap.add_argument("--cap", type=float, required=True, help="dollars for the whole phase, across invocations")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    out_dir = HERE / "results" / "l2" / (a.phase + ("-dry" if a.dry_run else ""))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ledger = Ledger(out_dir / "spend.json", a.cap)
+    raw = out_dir / "sessions.jsonl"
+    for model in a.models.split(","):
+        for wl in a.workloads.split(","):
+            for arm in a.arms.split(","):
+                est = 0.0 if a.dry_run else ledger.estimate(model, arm)
+                if ledger.data["total"] + est > a.cap:
+                    print(f"STOP before {model} {arm} {wl}: spent ${ledger.data['total']:.2f} + estimate ${est:.2f} > cap ${a.cap:.2f}", flush=True)
+                    return 3
+                rec = run_session(model, arm, wl, a.seed, out_dir, ledger, a.dry_run)
+                ledger.add(rec)
+                with raw.open("a") as f:
+                    f.write(json.dumps(rec) + "\n")
+                print(f"done {model} {arm} {wl}: {rec['correct']}/{len(rec['turns'])} correct, {rec['stale']} stale, "
+                      f"${rec['cost']:.2f} (phase total ${ledger.data['total']:.2f}){' STOPPED AT CAP' if rec['stopped_at_cap'] else ''}", flush=True)
+                if rec["stopped_at_cap"]:
+                    return 3
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

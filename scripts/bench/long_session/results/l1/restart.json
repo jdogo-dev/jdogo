@@ -1,0 +1,62 @@
+{
+ "with_session_id": [
+  {
+   "proxy_process": 1,
+   "turn": 1,
+   "route": "handle",
+   "ok": true,
+   "head": "JDogo Lazy Context Handle: ctx_bb847a7a5bbf4973 (jcp/1.0 v1 tool=list_pods rows=600 key=name)"
+  },
+  {
+   "proxy_process": 1,
+   "turn": 9,
+   "route": "patch",
+   "ok": true,
+   "head": "JDogo Delta Sync [PATCH]: ctx_bb847a7a5bbf4973 (v1->v2 key=name rows=600 +1 added, ~6 changed, -1 removed)"
+  },
+  {
+   "proxy_process": 2,
+   "turn": 10,
+   "route": "handle",
+   "ok": true,
+   "head": "JDogo Lazy Context Handle: ctx_f4d7848949857525 (jcp/1.0 v1 tool=list_pods rows=600 key=name)"
+  },
+  {
+   "proxy_process": 2,
+   "turn": 11,
+   "route": "patch",
+   "ok": true,
+   "head": "JDogo Delta Sync [PATCH]: ctx_f4d7848949857525 (v1->v2 key=name rows=600 +1 added, ~6 changed, -1 removed)"
+  }
+ ],
+ "without_session_id": [
+  {
+   "proxy_process": 1,
+   "turn": 1,
+   "route": "handle",
+   "ok": true,
+   "head": "JDogo Lazy Context Handle: ctx_0894ec58341a3aad (jcp/1.0 v1 tool=list_pods rows=600 key=name)"
+  },
+  {
+   "proxy_process": 1,
+   "turn": 9,
+   "route": "patch",
+   "ok": true,
+   "head": "JDogo Delta Sync [PATCH]: ctx_0894ec58341a3aad (v1->v2 key=name rows=600 +1 added, ~6 changed, -1 removed)"
+  },
+  {
+   "proxy_process": 2,
+   "turn": 10,
+   "route": "handle",
+   "ok": true,
+   "head": "JDogo Lazy Context Handle: ctx_cbd02bfb37067ec9 (jcp/1.0 v1 tool=list_pods rows=600 key=name)"
+  },
+  {
+   "proxy_process": 2,
+   "turn": 11,
+   "route": "patch",
+   "ok": true,
+   "head": "JDogo Delta Sync [PATCH]: ctx_cbd02bfb37067ec9 (v1->v2 key=name rows=600 +1 added, ~6 changed, -1 removed)"
+  }
+ ]
+}

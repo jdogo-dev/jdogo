@@ -1,0 +1,1056 @@
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 33578, "chars": 107923, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 33578, "chars": 107927, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 33579, "chars": 107939, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 33578, "chars": 107932, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 33578, "chars": 107932, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 33570, "chars": 107912, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 33570, "chars": 107917, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 33568, "chars": 107911, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 33561, "chars": 107889, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 33555, "chars": 107835, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 33555, "chars": 107832, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 33543, "chars": 107820, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 37745, "chars": 120987, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 37742, "chars": 121008, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 37733, "chars": 120953, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 37717, "chars": 120902, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 18755, "chars": 46942, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 18757, "chars": 46946, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 18760, "chars": 46958, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 18759, "chars": 46951, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 18759, "chars": 46951, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 18751, "chars": 46931, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 18751, "chars": 46936, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 18749, "chars": 46930, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 18742, "chars": 46908, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 18736, "chars": 46854, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 18736, "chars": 46851, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 18724, "chars": 46839, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 21129, "chars": 51017, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 21148, "chars": 51140, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 21148, "chars": 51133, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 21143, "chars": 51130, "route": "full", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 157, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 157, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 157, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 157, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 157, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 157, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 157, "chars": 458, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 157, "chars": 461, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 155, "chars": 452, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 157, "chars": 461, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 157, "chars": 461, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 168, "chars": 494, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 168, "chars": 495, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 168, "chars": 495, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 168, "chars": 495, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 185, "chars": 498, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 213, "chars": 622, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 197, "chars": 541, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 180, "chars": 497, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 187, "chars": 500, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 183, "chars": 515, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 180, "chars": 505, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 183, "chars": 506, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 2185, "chars": 6312, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 155, "chars": 452, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 157, "chars": 461, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 2165, "chars": 6319, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 168, "chars": 494, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 2147, "chars": 6244, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 2211, "chars": 6424, "route": "patch", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 2176, "chars": 6282, "route": "patch", "ok": true}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 212, "chars": 736, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 237, "chars": 752, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 317, "chars": 1037, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 265, "chars": 840, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 231, "chars": 744, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 238, "chars": 743, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 248, "chars": 807, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 230, "chars": 759, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 241, "chars": 776, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 4661, "chars": 14690, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 212, "chars": 739, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 212, "chars": 739, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 4682, "chars": 14832, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 17565, "chars": 57669, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 4539, "chars": 14324, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 4754, "chars": 14988, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 4627, "chars": 14568, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 185, "chars": 498, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 213, "chars": 622, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 197, "chars": 541, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 180, "chars": 497, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 187, "chars": 500, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 183, "chars": 515, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 180, "chars": 505, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 183, "chars": 506, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 2185, "chars": 6312, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 18736, "chars": 46854, "route": "full", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 18736, "chars": 46851, "route": "full", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 2165, "chars": 6319, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 21129, "chars": 51017, "route": "full", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 2147, "chars": 6244, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 2211, "chars": 6424, "route": "patch", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 2176, "chars": 6282, "route": "patch", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 27889, "chars": 85522, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 10992, "chars": 34594, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 27892, "chars": 85528, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 10992, "chars": 34591, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 27895, "chars": 85536, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 10993, "chars": 34589, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 27894, "chars": 85529, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 10993, "chars": 34588, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 27894, "chars": 85529, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 10993, "chars": 34587, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 27894, "chars": 85531, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 10993, "chars": 34588, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 27896, "chars": 85546, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 10994, "chars": 34590, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 27897, "chars": 85544, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 10994, "chars": 34590, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 27931, "chars": 85584, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 10993, "chars": 34582, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 27970, "chars": 85731, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 10996, "chars": 34579, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 27998, "chars": 85840, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 10995, "chars": 34575, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 28017, "chars": 85913, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 10997, "chars": 34567, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 32936, "chars": 101386, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 13796, "chars": 43367, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 32932, "chars": 101388, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 13774, "chars": 43301, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 32921, "chars": 101376, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 13752, "chars": 43228, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 32911, "chars": 101373, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 13730, "chars": 43156, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 16722, "chars": 33206, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 5647, "chars": 11982, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 16725, "chars": 33212, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 5647, "chars": 11979, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 16728, "chars": 33220, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 5647, "chars": 11977, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 16727, "chars": 33213, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 5647, "chars": 11976, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 16727, "chars": 33213, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 5647, "chars": 11975, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 16727, "chars": 33215, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 5647, "chars": 11976, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 16729, "chars": 33230, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 5647, "chars": 11978, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 16730, "chars": 33228, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 5647, "chars": 11978, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 16764, "chars": 33268, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 5647, "chars": 11970, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 16803, "chars": 33415, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 5647, "chars": 11967, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 16831, "chars": 33524, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 5647, "chars": 11963, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 16850, "chars": 33597, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 5647, "chars": 11955, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 19672, "chars": 38581, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 7250, "chars": 14766, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 19690, "chars": 38685, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 7251, "chars": 14802, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 19688, "chars": 38721, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 7239, "chars": 14777, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 19684, "chars": 38750, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 7227, "chars": 14753, "route": "full", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 116, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 116, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 116, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 116, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 116, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 116, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 116, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 116, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 116, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 116, "chars": 350, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 116, "chars": 350, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 116, "chars": 350, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 116, "chars": 350, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 116, "chars": 350, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 116, "chars": 350, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 146, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 116, "chars": 350, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 146, "chars": 403, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 116, "chars": 351, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 142, "chars": 390, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 115, "chars": 352, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 146, "chars": 403, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 115, "chars": 352, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 146, "chars": 403, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 115, "chars": 352, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 157, "chars": 436, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 126, "chars": 385, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 157, "chars": 437, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 126, "chars": 386, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 157, "chars": 437, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 126, "chars": 386, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 157, "chars": 437, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 126, "chars": 386, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 144, "chars": 402, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 124, "chars": 349, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 37, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 37, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 37, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 37, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 37, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 37, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 37, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 37, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 37, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 37, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 37, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 37, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 37, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 37, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 119, "chars": 288, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 111, "chars": 259, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 150, "chars": 354, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 111, "chars": 255, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 152, "chars": 360, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 111, "chars": 257, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 119, "chars": 286, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 111, "chars": 254, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 136, "chars": 331, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 111, "chars": 258, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 113, "chars": 275, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 111, "chars": 259, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 138, "chars": 338, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 111, "chars": 258, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 143, "chars": 339, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 111, "chars": 256, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 1109, "chars": 2477, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 800, "chars": 1623, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 140, "chars": 390, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 123, "chars": 352, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 144, "chars": 403, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 700, "chars": 1590, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 834, "chars": 1896, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 690, "chars": 1468, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 155, "chars": 436, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 134, "chars": 385, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 778, "chars": 1777, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 707, "chars": 1511, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 593, "chars": 1368, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 681, "chars": 1449, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 686, "chars": 1586, "route": "patch", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 681, "chars": 1455, "route": "patch", "ok": true}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 167, "chars": 584, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 136, "chars": 478, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 167, "chars": 584, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 167, "chars": 584, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 167, "chars": 584, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 167, "chars": 584, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 167, "chars": 584, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 167, "chars": 584, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 167, "chars": 584, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 167, "chars": 585, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 145, "chars": 465, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 145, "chars": 463, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 145, "chars": 466, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 145, "chars": 461, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 145, "chars": 466, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 145, "chars": 467, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 145, "chars": 464, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 145, "chars": 462, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 2025, "chars": 6150, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 137, "chars": 482, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 1928, "chars": 6113, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 169, "chars": 588, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 1903, "chars": 6036, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 188, "chars": 654, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 9773, "chars": 31578, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 190, "chars": 664, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 1960, "chars": 6216, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 190, "chars": 664, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 1865, "chars": 5911, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 190, "chars": 664, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 1865, "chars": 5918, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 36, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 36, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 36, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 36, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 36, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 36, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 36, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 117, "chars": 288, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 110, "chars": 259, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 148, "chars": 354, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 110, "chars": 255, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 150, "chars": 360, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 110, "chars": 257, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 117, "chars": 286, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 110, "chars": 254, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 134, "chars": 331, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 110, "chars": 258, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 111, "chars": 275, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 110, "chars": 259, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 136, "chars": 338, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 110, "chars": 258, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 141, "chars": 339, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 110, "chars": 256, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 1107, "chars": 2477, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 799, "chars": 1623, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 16803, "chars": 33415, "route": "full", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 5647, "chars": 11967, "route": "full", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 16831, "chars": 33524, "route": "full", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 699, "chars": 1590, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 832, "chars": 1896, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 689, "chars": 1468, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 19672, "chars": 38581, "route": "full", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 7250, "chars": 14766, "route": "full", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 776, "chars": 1777, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 706, "chars": 1511, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 591, "chars": 1368, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 680, "chars": 1449, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 684, "chars": 1586, "route": "patch", "ok": true}
+{"arm": "F", "workload": "orders", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 680, "chars": 1455, "route": "patch", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_service_stats", "tokens": 32257, "chars": 108485, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_service_stats", "tokens": 32257, "chars": 108485, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_service_stats", "tokens": 32257, "chars": 108485, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_service_stats", "tokens": 32257, "chars": 108485, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_service_stats", "tokens": 32257, "chars": 108485, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_service_stats", "tokens": 32257, "chars": 108485, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_service_stats", "tokens": 32257, "chars": 108485, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_service_stats", "tokens": 32257, "chars": 108485, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_service_stats", "tokens": 32263, "chars": 108527, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_service_stats", "tokens": 32270, "chars": 108587, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_service_stats", "tokens": 32276, "chars": 108652, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_service_stats", "tokens": 32274, "chars": 108652, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_service_stats", "tokens": 32278, "chars": 108677, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_service_stats", "tokens": 32282, "chars": 108707, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_service_stats", "tokens": 32289, "chars": 108784, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_service_stats", "tokens": 32295, "chars": 108828, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_service_stats", "tokens": 32388, "chars": 109567, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_service_stats", "tokens": 32442, "chars": 109991, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_service_stats", "tokens": 32526, "chars": 110700, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_service_stats", "tokens": 32596, "chars": 111286, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_service_stats", "tokens": 37531, "chars": 126942, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_service_stats", "tokens": 37534, "chars": 127045, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_service_stats", "tokens": 37539, "chars": 127207, "route": "full", "ok": true}
+{"arm": "A", "workload": "stats", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_service_stats", "tokens": 37563, "chars": 127454, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_service_stats", "tokens": 18704, "chars": 45474, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_service_stats", "tokens": 18704, "chars": 45474, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_service_stats", "tokens": 18704, "chars": 45474, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_service_stats", "tokens": 18704, "chars": 45474, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_service_stats", "tokens": 18704, "chars": 45474, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_service_stats", "tokens": 18704, "chars": 45474, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_service_stats", "tokens": 18704, "chars": 45474, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_service_stats", "tokens": 18704, "chars": 45474, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_service_stats", "tokens": 18710, "chars": 45518, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_service_stats", "tokens": 18722, "chars": 45581, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_service_stats", "tokens": 18729, "chars": 45649, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_service_stats", "tokens": 18729, "chars": 45649, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_service_stats", "tokens": 18734, "chars": 45675, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_service_stats", "tokens": 18737, "chars": 45706, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_service_stats", "tokens": 18748, "chars": 45787, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_service_stats", "tokens": 18756, "chars": 45833, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_service_stats", "tokens": 18880, "chars": 46606, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_service_stats", "tokens": 18951, "chars": 47050, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_service_stats", "tokens": 19066, "chars": 47793, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_service_stats", "tokens": 19160, "chars": 48408, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_service_stats", "tokens": 22005, "chars": 53586, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_service_stats", "tokens": 22038, "chars": 53799, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_service_stats", "tokens": 22064, "chars": 54020, "route": "full", "ok": true}
+{"arm": "B", "workload": "stats", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_service_stats", "tokens": 22112, "chars": 54329, "route": "full", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_service_stats", "tokens": 150, "chars": 472, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_service_stats", "tokens": 150, "chars": 472, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_service_stats", "tokens": 150, "chars": 472, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_service_stats", "tokens": 150, "chars": 472, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_service_stats", "tokens": 150, "chars": 472, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_service_stats", "tokens": 150, "chars": 472, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_service_stats", "tokens": 150, "chars": 472, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_service_stats", "tokens": 150, "chars": 473, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_service_stats", "tokens": 146, "chars": 457, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_service_stats", "tokens": 146, "chars": 457, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_service_stats", "tokens": 146, "chars": 457, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_service_stats", "tokens": 157, "chars": 490, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_service_stats", "tokens": 157, "chars": 491, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_service_stats", "tokens": 157, "chars": 491, "route": "handle", "ok": true}
+{"arm": "C", "workload": "stats", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_service_stats", "tokens": 157, "chars": 491, "route": "handle", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_service_stats", "tokens": 150, "chars": 470, "route": "handle", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_service_stats", "tokens": 251, "chars": 679, "route": "patch", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_service_stats", "tokens": 255, "chars": 689, "route": "patch", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_service_stats", "tokens": 244, "chars": 667, "route": "patch", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_service_stats", "tokens": 241, "chars": 621, "route": "patch", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_service_stats", "tokens": 236, "chars": 584, "route": "patch", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_service_stats", "tokens": 247, "chars": 645, "route": "patch", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_service_stats", "tokens": 251, "chars": 672, "route": "patch", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_service_stats", "tokens": 234, "chars": 602, "route": "patch", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_service_stats", "tokens": 3629, "chars": 9025, "route": "patch", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_service_stats", "tokens": 146, "chars": 457, "route": "handle", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_service_stats", "tokens": 146, "chars": 457, "route": "handle", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_service_stats", "tokens": 146, "chars": 457, "route": "handle", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_service_stats", "tokens": 157, "chars": 490, "route": "handle", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_service_stats", "tokens": 157, "chars": 491, "route": "handle", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_service_stats", "tokens": 157, "chars": 491, "route": "handle", "ok": true}
+{"arm": "D", "workload": "stats", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_service_stats", "tokens": 157, "chars": 491, "route": "handle", "ok": true}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_service_stats", "tokens": 183, "chars": 665, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_service_stats", "tokens": 183, "chars": 665, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_service_stats", "tokens": 183, "chars": 665, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_service_stats", "tokens": 183, "chars": 665, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_service_stats", "tokens": 183, "chars": 665, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_service_stats", "tokens": 183, "chars": 665, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_service_stats", "tokens": 183, "chars": 665, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_service_stats", "tokens": 183, "chars": 665, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_service_stats", "tokens": 183, "chars": 665, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_service_stats", "tokens": 185, "chars": 682, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_service_stats", "tokens": 204, "chars": 748, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_service_stats", "tokens": 206, "chars": 758, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_service_stats", "tokens": 206, "chars": 758, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "stats", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_service_stats", "tokens": 206, "chars": 758, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_service_stats", "tokens": 18704, "chars": 45474, "route": "full", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_service_stats", "tokens": 35, "chars": 119, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_service_stats", "tokens": 251, "chars": 679, "route": "patch", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_service_stats", "tokens": 255, "chars": 689, "route": "patch", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_service_stats", "tokens": 244, "chars": 667, "route": "patch", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_service_stats", "tokens": 241, "chars": 621, "route": "patch", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_service_stats", "tokens": 236, "chars": 584, "route": "patch", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_service_stats", "tokens": 247, "chars": 645, "route": "patch", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_service_stats", "tokens": 251, "chars": 672, "route": "patch", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_service_stats", "tokens": 234, "chars": 602, "route": "patch", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_service_stats", "tokens": 3629, "chars": 9025, "route": "patch", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_service_stats", "tokens": 18951, "chars": 47050, "route": "full", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_service_stats", "tokens": 19066, "chars": 47793, "route": "full", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_service_stats", "tokens": 19160, "chars": 48408, "route": "full", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_service_stats", "tokens": 22005, "chars": 53586, "route": "full", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_service_stats", "tokens": 22038, "chars": 53799, "route": "full", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_service_stats", "tokens": 22064, "chars": 54020, "route": "full", "ok": true}
+{"arm": "F", "workload": "stats", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_service_stats", "tokens": 22112, "chars": 54329, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_jobs", "tokens": 31831, "chars": 99956, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_jobs", "tokens": 31831, "chars": 99956, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_jobs", "tokens": 31831, "chars": 99956, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_jobs", "tokens": 31831, "chars": 99956, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_jobs", "tokens": 31831, "chars": 99956, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_jobs", "tokens": 31831, "chars": 99956, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_jobs", "tokens": 31831, "chars": 99956, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_jobs", "tokens": 31831, "chars": 99956, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_jobs", "tokens": 31836, "chars": 99961, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_jobs", "tokens": 31833, "chars": 99961, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_jobs", "tokens": 31831, "chars": 99953, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_jobs", "tokens": 31831, "chars": 99950, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_jobs", "tokens": 31832, "chars": 99945, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_jobs", "tokens": 31831, "chars": 99942, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_jobs", "tokens": 31828, "chars": 99941, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_jobs", "tokens": 31828, "chars": 99936, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_jobs", "tokens": 31832, "chars": 99929, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_jobs", "tokens": 31832, "chars": 99937, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_jobs", "tokens": 31840, "chars": 99952, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_jobs", "tokens": 31858, "chars": 99976, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_jobs", "tokens": 36764, "chars": 115375, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_jobs", "tokens": 36751, "chars": 115344, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_jobs", "tokens": 36736, "chars": 115268, "route": "full", "ok": true}
+{"arm": "A", "workload": "ci", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_jobs", "tokens": 36731, "chars": 115229, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_jobs", "tokens": 17575, "chars": 33063, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_jobs", "tokens": 17575, "chars": 33063, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_jobs", "tokens": 17575, "chars": 33063, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_jobs", "tokens": 17575, "chars": 33063, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_jobs", "tokens": 17575, "chars": 33063, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_jobs", "tokens": 17575, "chars": 33063, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_jobs", "tokens": 17575, "chars": 33063, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_jobs", "tokens": 17575, "chars": 33063, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_jobs", "tokens": 17579, "chars": 33068, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_jobs", "tokens": 17576, "chars": 33070, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_jobs", "tokens": 17574, "chars": 33062, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_jobs", "tokens": 17574, "chars": 33059, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_jobs", "tokens": 17575, "chars": 33054, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_jobs", "tokens": 17575, "chars": 33053, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_jobs", "tokens": 17573, "chars": 33052, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_jobs", "tokens": 17574, "chars": 33047, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_jobs", "tokens": 17578, "chars": 33040, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_jobs", "tokens": 17577, "chars": 33048, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_jobs", "tokens": 17586, "chars": 33061, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_jobs", "tokens": 17607, "chars": 33087, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_jobs", "tokens": 20416, "chars": 37997, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_jobs", "tokens": 20428, "chars": 38070, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_jobs", "tokens": 20420, "chars": 38040, "route": "full", "ok": true}
+{"arm": "B", "workload": "ci", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_jobs", "tokens": 20420, "chars": 38033, "route": "full", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_jobs", "tokens": 150, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_jobs", "tokens": 150, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_jobs", "tokens": 150, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_jobs", "tokens": 150, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_jobs", "tokens": 150, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_jobs", "tokens": 150, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_jobs", "tokens": 150, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_jobs", "tokens": 150, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_jobs", "tokens": 150, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_jobs", "tokens": 149, "chars": 433, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_jobs", "tokens": 149, "chars": 433, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_jobs", "tokens": 149, "chars": 433, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_jobs", "tokens": 149, "chars": 433, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_jobs", "tokens": 149, "chars": 433, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_jobs", "tokens": 149, "chars": 433, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_jobs", "tokens": 149, "chars": 433, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_jobs", "tokens": 149, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_jobs", "tokens": 145, "chars": 423, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_jobs", "tokens": 149, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_jobs", "tokens": 149, "chars": 434, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_jobs", "tokens": 160, "chars": 467, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_jobs", "tokens": 160, "chars": 468, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_jobs", "tokens": 160, "chars": 468, "route": "handle", "ok": true}
+{"arm": "C", "workload": "ci", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_jobs", "tokens": 160, "chars": 468, "route": "handle", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_jobs", "tokens": 152, "chars": 434, "route": "handle", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_jobs", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_jobs", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_jobs", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_jobs", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_jobs", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_jobs", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_jobs", "tokens": 35, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_jobs", "tokens": 191, "chars": 507, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_jobs", "tokens": 182, "chars": 490, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_jobs", "tokens": 165, "chars": 382, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_jobs", "tokens": 163, "chars": 382, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_jobs", "tokens": 185, "chars": 489, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_jobs", "tokens": 175, "chars": 418, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_jobs", "tokens": 178, "chars": 424, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_jobs", "tokens": 188, "chars": 504, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_jobs", "tokens": 1798, "chars": 3690, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_jobs", "tokens": 147, "chars": 423, "route": "handle", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_jobs", "tokens": 151, "chars": 434, "route": "handle", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_jobs", "tokens": 1833, "chars": 3809, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_jobs", "tokens": 162, "chars": 467, "route": "handle", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_jobs", "tokens": 1810, "chars": 3768, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_jobs", "tokens": 1819, "chars": 3742, "route": "patch", "ok": true}
+{"arm": "D", "workload": "ci", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_jobs", "tokens": 1785, "chars": 3670, "route": "patch", "ok": true}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_jobs", "tokens": 188, "chars": 655, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_jobs", "tokens": 188, "chars": 655, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_jobs", "tokens": 188, "chars": 655, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_jobs", "tokens": 188, "chars": 655, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_jobs", "tokens": 188, "chars": 655, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_jobs", "tokens": 188, "chars": 655, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_jobs", "tokens": 188, "chars": 655, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_jobs", "tokens": 188, "chars": 655, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_jobs", "tokens": 188, "chars": 655, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_jobs", "tokens": 187, "chars": 651, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_jobs", "tokens": 187, "chars": 651, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_jobs", "tokens": 187, "chars": 651, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_jobs", "tokens": 187, "chars": 651, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_jobs", "tokens": 187, "chars": 651, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_jobs", "tokens": 187, "chars": 651, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_jobs", "tokens": 187, "chars": 651, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_jobs", "tokens": 187, "chars": 651, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_jobs", "tokens": 188, "chars": 654, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_jobs", "tokens": 187, "chars": 652, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_jobs", "tokens": 187, "chars": 652, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_jobs", "tokens": 206, "chars": 718, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_jobs", "tokens": 208, "chars": 728, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_jobs", "tokens": 208, "chars": 728, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "ci", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_jobs", "tokens": 208, "chars": 728, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 1, "tool": "list_jobs", "tokens": 17575, "chars": 33063, "route": "full", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 2, "tool": "list_jobs", "tokens": 39, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 3, "tool": "list_jobs", "tokens": 39, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 4, "tool": "list_jobs", "tokens": 39, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 5, "tool": "list_jobs", "tokens": 39, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 6, "tool": "list_jobs", "tokens": 39, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 7, "tool": "list_jobs", "tokens": 39, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 8, "tool": "list_jobs", "tokens": 39, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 9, "tool": "list_jobs", "tokens": 195, "chars": 507, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 10, "tool": "list_jobs", "tokens": 186, "chars": 490, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 11, "tool": "list_jobs", "tokens": 169, "chars": 382, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 12, "tool": "list_jobs", "tokens": 167, "chars": 382, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 13, "tool": "list_jobs", "tokens": 189, "chars": 489, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 14, "tool": "list_jobs", "tokens": 179, "chars": 418, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 15, "tool": "list_jobs", "tokens": 182, "chars": 424, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 16, "tool": "list_jobs", "tokens": 192, "chars": 504, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 17, "tool": "list_jobs", "tokens": 1802, "chars": 3690, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 18, "tool": "list_jobs", "tokens": 17577, "chars": 33048, "route": "full", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 19, "tool": "list_jobs", "tokens": 17586, "chars": 33061, "route": "full", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 20, "tool": "list_jobs", "tokens": 1837, "chars": 3809, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 21, "tool": "list_jobs", "tokens": 20416, "chars": 37997, "route": "full", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 22, "tool": "list_jobs", "tokens": 1814, "chars": 3768, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 23, "tool": "list_jobs", "tokens": 1823, "chars": 3742, "route": "patch", "ok": true}
+{"arm": "F", "workload": "ci", "schedule": "session", "seed": 1, "turn": 24, "tool": "list_jobs", "tokens": 1789, "chars": 3670, "route": "patch", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "A", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 33580, "chars": 107929, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "B", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "C", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 158, "chars": 475, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 160, "chars": 475, "route": "handle", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 36, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 212, "chars": 736, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "E", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 42, "chars": 151, "route": "json_ctx (not state-checked)", "ok": null}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_pods", "tokens": 18757, "chars": 46948, "route": "full", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "F", "workload": "k8s", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_pods", "tokens": 34, "chars": 110, "route": "unchanged", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 27888, "chars": 85521, "route": "full", "ok": true}
+{"arm": "A", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 10992, "chars": 34593, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 16721, "chars": 33205, "route": "full", "ok": true}
+{"arm": "B", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 5647, "chars": 11981, "route": "full", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "C", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 118, "chars": 349, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_orders", "tokens": 140, "chars": 402, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 1, "tool": "list_inventory", "tokens": 120, "chars": 349, "route": "handle", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 2, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 3, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 4, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 5, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 6, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 7, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 8, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 9, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 10, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 11, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 12, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 13, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 14, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 15, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 16, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 17, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 18, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 19, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 20, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 21, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 22, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 23, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_orders", "tokens": 35, "chars": 112, "route": "unchanged", "ok": true}
+{"arm": "D", "workload": "orders", "schedule": "const:0", "seed": 1, "turn": 24, "tool": "list_inventory", "tokens": 35, "chars": 115, "route": "unchanged", "ok": true}
