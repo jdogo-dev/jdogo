@@ -1,9 +1,9 @@
-// Usage: node l2_query_replay.js <vendor dir> <run dirs root>
+// Usage: node l2_query_replay.js <vendor dir> <run dirs root> [new build dir name]
 // Replays every jdogo_ctx query from the long-session run dirs through the old and new pinned builds.
 const fs = require("fs"), path = require("path");
 const V = process.argv[2], ROOT = process.argv[3];
 const oldQ = require(path.join(V, "jdogo-v431fix-078baab/mcp-proxy/dist/context.js")).queryRows;
-const newQ = require(path.join(V, "jdogo-v431fix-arith-3e3e664/mcp-proxy/dist/context.js")).queryRows;
+const newQ = require(path.join(V, (process.argv[4] || "jdogo-v431fix-query-1fe4ffb") + "/mcp-proxy/dist/context.js")).queryRows;
 const strip = (t) => t; // compare whole answers
 let same = 0, diff = 0, nowOk = 0, stillErr = 0, noVersion = 0; const ex = { diff: [], nowOk: [], stillErr: [] };
 for (const d of fs.readdirSync(ROOT)) {
@@ -24,7 +24,7 @@ for (const d of fs.readdirSync(ROOT)) {
     const a = oldQ(ctx, rows, r.args), b = newQ(ctx, rows, r.args);
     if (!a.isError) {
       if (a.text === b.text) same++; else { diff++; if (ex.diff.length < 5) ex.diff.push([r.args.expr, a.text.slice(0, 200), b.text.slice(0, 200)]); }
-    } else if (!b.isError) { nowOk++; if (ex.nowOk.length < 12) ex.nowOk.push([r.args.expr, JSON.parse(b.text).value]); }
+    } else if (!b.isError) { nowOk++; if (ex.nowOk.length < 20) { const p = JSON.parse(b.text); ex.nowOk.push([r.args.expr, p.listing ? { matched: p.matched_rows, verified: p.verified } : p.value]); } }
     else { stillErr++; if (ex.stillErr.length < 12) ex.stillErr.push([r.args.expr, b.text.slice(0, 140)]); }
   }
 }
