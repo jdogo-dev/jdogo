@@ -1,0 +1,29 @@
+arm               correct      cost  $/correct  tool out/run   calls/run (native+mcp)
+jdogo_code        20/20   $  0.5422    $0.0271           257           0.3 + 2.6
+abl_json_raw      20/20   $  0.6467    $0.0323           419           0.6 + 2.6
+abl_jdogo_raw     18/20   $  0.6373    $0.0354           340           0.5 + 2.7
+abl_json_agg      19/20   $  0.5893    $0.0310           306           0.3 + 2.5
+
+arm              model req/run graph used p95 task $ $/correct w/o top task  p50 s  p95 s   (top task by total cost: ts_most_imported)
+jdogo_code                 4.0       100% $   0.0509                $0.0245      9     20
+abl_json_raw               4.2        90% $   0.0550                $0.0298     10     27
+abl_jdogo_raw              4.2       100% $   0.0524                $0.0333      9     25
+abl_json_agg               3.9        95% $   0.0494                $0.0292      9     17
+
+paired task-level bootstrap, 10,000 resamples of the questions (95% interval):
+  abl_jdogo_raw vs abl_json_raw    $/correct +9.5% [-3.0%, +31.1%]   accuracy -10.0 pt [-25.0, +0.0]
+  abl_json_agg  vs abl_json_raw    $/correct -4.1% [-18.0%, +15.8%]   accuracy -5.0 pt [-15.0, +0.0]
+  jdogo_code    vs abl_json_agg    $/correct -12.6% [-30.1%, +4.1%]   accuracy +5.0 pt [+0.0, +15.0]
+  jdogo_code    vs abl_jdogo_raw   $/correct -23.4% [-40.2%, -4.1%]   accuracy +10.0 pt [+0.0, +25.0]
+  jdogo_code    vs abl_json_raw    $/correct -16.2% [-31.0%, -1.6%]   accuracy +0.0 pt [+0.0, +0.0]
+
+ts_record_importers        jdogo_code: 2/2 $0.0222  abl_json_raw: 2/2 $0.0499  abl_jdogo_raw: 2/2 $0.0491  abl_json_agg: 2/2 $0.0494
+ts_tokens_impact           jdogo_code: 2/2 $0.0262  abl_json_raw: 2/2 $0.0255  abl_jdogo_raw: 2/2 $0.0283  abl_json_agg: 2/2 $0.0225
+ts_most_imported           jdogo_code: 2/2 $0.0509  abl_json_raw: 2/2 $0.0550  abl_jdogo_raw: 2/2 $0.0524  abl_json_agg: 2/2 $0.0467
+ts_counttokens_callers     jdogo_code: 2/2 $0.0228  abl_json_raw: 2/2 $0.0257  abl_jdogo_raw: 2/2 $0.0250  abl_json_agg: 2/2 $0.0230
+ts_counttokens_sites       jdogo_code: 2/2 $0.0253  abl_json_raw: 2/2 $0.0426  abl_jdogo_raw: 1/2 $0.0382  abl_json_agg: 2/2 $0.0262
+ts_cli_to_aggregate        jdogo_code: 2/2 $0.0217  abl_json_raw: 2/2 $0.0214  abl_jdogo_raw: 2/2 $0.0215  abl_json_agg: 2/2 $0.0214
+java_formatcodec_impls     jdogo_code: 2/2 $0.0247  abl_json_raw: 2/2 $0.0274  abl_jdogo_raw: 2/2 $0.0247  abl_json_agg: 2/2 $0.0225
+java_registry_get_sites    jdogo_code: 2/2 $0.0227  abl_json_raw: 2/2 $0.0234  abl_jdogo_raw: 2/2 $0.0230  abl_json_agg: 2/2 $0.0232
+java_mcp_module_deps       jdogo_code: 2/2 $0.0320  abl_json_raw: 2/2 $0.0294  abl_jdogo_raw: 1/2 $0.0338  abl_json_agg: 1/2 $0.0321
+java_mcpserver_users       jdogo_code: 2/2 $0.0228  abl_json_raw: 2/2 $0.0230  abl_jdogo_raw: 2/2 $0.0227  abl_json_agg: 2/2 $0.0277

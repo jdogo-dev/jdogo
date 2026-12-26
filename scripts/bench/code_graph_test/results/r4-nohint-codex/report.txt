@@ -1,0 +1,34 @@
+arm               correct      cost  $/correct  tool out/run   calls/run (native+mcp)
+native            60/60   $  0.4229    $0.0070         2,995           1.6 + 0.0
+graphify          60/60   $  0.3985    $0.0066         3,005           1.6 + 0.0
+jdogo_code        60/60   $  0.3998    $0.0067         2,947           1.6 + 0.0
+
+arm              model req/run graph used p95 task $ $/correct w/o top task  p50 s  p95 s   (top task by total cost: java_registry_get_sites)
+native                     1.0          - $   0.0129                $0.0067     10     14
+graphify                   1.0         0% $   0.0133                $0.0064     11     14
+jdogo_code                 1.0         0% $   0.0118                $0.0061      9     12
+
+paired task-level bootstrap, 10,000 resamples of the questions (95% interval):
+  jdogo_code vs native          $/correct -5.5% [-18.2%, +9.3%]   accuracy +0.0 pt [+0.0, +0.0]
+  jdogo_code vs graphify        $/correct +0.3% [-14.8%, +18.9%]   accuracy +0.0 pt [+0.0, +0.0]
+
+ts_record_importers        native: 3/3 $0.0102  graphify: 3/3 $0.0086  jdogo_code: 3/3 $0.0105
+ts_tokens_impact           native: 3/3 $0.0117  graphify: 3/3 $0.0161  jdogo_code: 3/3 $0.0100
+ts_aggregate_impact        native: 3/3 $0.0075  graphify: 3/3 $0.0076  jdogo_code: 3/3 $0.0118
+ts_most_imported           native: 3/3 $0.0119  graphify: 3/3 $0.0096  jdogo_code: 3/3 $0.0065
+ts_counttokens_callers     native: 3/3 $0.0103  graphify: 3/3 $0.0089  jdogo_code: 3/3 $0.0073
+ts_counttokens_sites       native: 3/3 $0.0037  graphify: 3/3 $0.0038  jdogo_code: 3/3 $0.0038
+ts_def_rewrite             native: 3/3 $0.0039  graphify: 3/3 $0.0038  jdogo_code: 3/3 $0.0042
+ts_stream_aggregate_names  native: 3/3 $0.0039  graphify: 3/3 $0.0040  jdogo_code: 3/3 $0.0041
+ts_contextstore_new        native: 3/3 $0.0064  graphify: 3/3 $0.0037  jdogo_code: 3/3 $0.0040
+ts_table_exports           native: 3/3 $0.0034  graphify: 3/3 $0.0035  jdogo_code: 3/3 $0.0036
+ts_context_tests           native: 3/3 $0.0077  graphify: 3/3 $0.0052  jdogo_code: 3/3 $0.0061
+ts_cli_to_aggregate        native: 3/3 $0.0071  graphify: 3/3 $0.0064  jdogo_code: 3/3 $0.0061
+java_formatcodec_impls     native: 3/3 $0.0046  graphify: 3/3 $0.0036  jdogo_code: 3/3 $0.0060
+java_registry_get_callers  native: 3/3 $0.0129  graphify: 3/3 $0.0133  jdogo_code: 3/3 $0.0097
+java_registry_get_sites    native: 3/3 $0.0131  graphify: 3/3 $0.0112  jdogo_code: 3/3 $0.0178
+java_jsoncodec_mentions    native: 3/3 $0.0049  graphify: 3/3 $0.0055  jdogo_code: 3/3 $0.0046
+java_inmemory_store_users  native: 3/3 $0.0041  graphify: 3/3 $0.0042  jdogo_code: 3/3 $0.0041
+java_mcp_module_deps       native: 3/3 $0.0046  graphify: 3/3 $0.0048  jdogo_code: 3/3 $0.0042
+java_formatcodec_methods   native: 3/3 $0.0046  graphify: 3/3 $0.0049  jdogo_code: 3/3 $0.0048
+java_mcpserver_users       native: 3/3 $0.0044  graphify: 3/3 $0.0040  jdogo_code: 3/3 $0.0041
