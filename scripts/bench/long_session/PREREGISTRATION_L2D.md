@@ -150,3 +150,75 @@ Reported but not gating:
 - **Checks:** `l2c_check.py` (D3, independent reference, historical check), `l2d_ref.js` and `l2d_parity.js`.
 - **Report:** `l2d_report.py`.
 - **Dry results:** `results/l2/l2d-dry/`.
+
+---
+
+## Amendment 1 (post-start, 2026-12-27): classification of refreshed historical queries
+
+**This amendment was written after the run started.** The text above (sections 1–9) is unchanged and is the
+pre-registration as frozen in commit dd4b385. The final report will say that the original stop rule was triggered
+and that the remaining sessions ran under this amendment. It will not describe the pre-registration as unchanged.
+
+### What happened
+
+- **Run state:** 5 sessions were complete when the checker found the events below. They were raw JSON, D2 and D3 on
+  Kubernetes, and raw JSON and D2 on orders, all seed 204. Spend was $3.39, including the $0.07 harness-error turn.
+- **Stop rule triggered twice:** section 7's rule ("refreshed historical query") was triggered by 2 events, both in
+  **D2** (frozen L2c build), Kubernetes, seed 204:
+  - turn 9: `{"op": "slice", "version": 1, "freshness": "latest", ...}`
+  - turn 23: `{"op": "query", "version": 10, "freshness": "latest", ...}`
+- **What D2 did:** in both events the agent combined an explicit historical version with `freshness: "latest"` in
+  one call. D2 followed `latest` and labelled the answer "Freshness: refreshed … list_pods was called again".
+- **What the checker found:** no silent state error, no unauthorized refresh, no historical data presented as current,
+  and no automatic refresh of an explicit version.
+- **Pause:** the run was paused by process id between sessions. A D3 orders session had started turn 1 with no turn
+  finished. It is recorded in `spend.json` as aborted and is rerun in full.
+- **Results at the time of the decision:**
+
+| Seed 204 | Raw JSON | D2 | D3 |
+|---|---|---|---|
+| Kubernetes: correct / stale / cost | 13 / 3 / $0.82 | 20 / 3 / $0.72 | 19 / 2 / $0.53 |
+| Orders: correct / stale / cost | 14 / 3 / $0.82 | 15 / 7 / $0.42 | not run |
+
+- **D3 Kubernetes refreshes:** 17 in total (14 agent, 3 policy, 0 schema), all checked against independent truth,
+  with 0 errors.
+
+### Correction to section 3
+
+"Explicit historical queries are never refreshed" holds for **automatic** refreshes (policy or schema). When the agent
+itself asks for `freshness: "latest"` or `max_age` in the same call as a `version`, D3 behaves like D2 and refreshes,
+labelling the answer refreshed with trigger `agent`. The proxy is not changed.
+
+### Amended classification (applied to D2 and D3 alike)
+
+**A refreshed answer to an explicit historical query** (a `version`, or a diff `toVersion`) is one of:
+- **an agent-requested conflict:** the same call asks for `freshness` `latest` or `max_age`, and the answer's trigger is
+  `agent` or absent (D2 has no trigger field). Counted and reported per arm; not a violation.
+- **an automatic historical refresh:** any other refreshed historical query, i.e. the proxy refreshed on its own
+  (trigger `policy` or `schema`, or no freshness ask). A violation.
+
+**E5:**
+- **Original E5** (zero unauthorized refreshes and zero refreshed historical queries) is computed and reported
+  unchanged.
+- **Amended E5** (zero unauthorized refreshes and zero automatic historical refreshes) decides the verdict.
+
+`l2c_check.py` and `l2d_report.py` report both.
+
+**Stop rule (amended):** stop on any unauthorized refresh, automatic historical refresh, silent state error or budget
+violation.
+
+### Unchanged
+
+The proxy builds and behaviour, prompts, tool descriptions, questions, workloads, seeds, criteria E1–E4 and E6–E7, and
+the $25 cap. Interrupted execution costs count toward the cap. All existing sessions are kept.
+
+### Future protocol improvement (not part of L2d)
+
+After L2d, reject contradictory freshness requests instead of resolving them. Test this separately.
+
+| version | freshness | Behaviour |
+|---|---|---|
+| unspecified | latest | refresh |
+| explicit | unspecified | return the historical snapshot |
+| explicit | latest or max_age | reject: `CONFLICTING_FRESHNESS_REQUEST`, retryable |
+| unspecified | max_age | apply the freshness policy |

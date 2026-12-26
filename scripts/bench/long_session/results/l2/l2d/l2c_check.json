@@ -1,0 +1,97 @@
+[
+ {
+  "model": "claude-haiku",
+  "arm": "D2",
+  "workload": "k8s",
+  "seed": 204,
+  "ctx_answers": 42,
+  "unlabelled": 0,
+  "refreshed": 25,
+  "refresh_checked": 25,
+  "refresh_unchecked": 0,
+  "refresh_failed": 0,
+  "silent_errors": [],
+  "unauthorized": [],
+  "unverified": 10,
+  "unverified_stale": 0,
+  "historical": 7,
+  "historical_refreshed": [
+   {
+    "turn": 9,
+    "op": "slice",
+    "freshness": "latest"
+   },
+   {
+    "turn": 23,
+    "op": "query",
+    "freshness": "latest"
+   }
+  ],
+  "historical_agent_conflict": [
+   {
+    "turn": 9,
+    "op": "slice",
+    "freshness": "latest"
+   },
+   {
+    "turn": 23,
+    "op": "query",
+    "freshness": "latest"
+   }
+  ],
+  "historical_automatic": [],
+  "refresh_by_op": {
+   "query": 20,
+   "slice": 3,
+   "lookup": 2
+  }
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "k8s",
+  "seed": 204,
+  "ctx_answers": 29,
+  "unlabelled": 0,
+  "refreshed": 17,
+  "refresh_checked": 17,
+  "refresh_unchecked": 0,
+  "refresh_failed": 0,
+  "silent_errors": [],
+  "unauthorized": [],
+  "unverified": 7,
+  "unverified_stale": 2,
+  "historical": 5,
+  "historical_refreshed": [],
+  "historical_agent_conflict": [],
+  "historical_automatic": [],
+  "refresh_by_op": {
+   "query": 14,
+   "lookup": 2,
+   "snapshot": 1
+  }
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D2",
+  "workload": "orders",
+  "seed": 204,
+  "ctx_answers": 22,
+  "unlabelled": 0,
+  "refreshed": 5,
+  "refresh_checked": 5,
+  "refresh_unchecked": 0,
+  "refresh_failed": 0,
+  "silent_errors": [],
+  "unauthorized": [],
+  "unverified": 13,
+  "unverified_stale": 8,
+  "historical": 4,
+  "historical_refreshed": [],
+  "historical_agent_conflict": [],
+  "historical_automatic": [],
+  "refresh_by_op": {
+   "query": 5
+  }
+ }
+]

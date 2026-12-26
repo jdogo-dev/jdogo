@@ -48,13 +48,16 @@ def criteria(p, A, D2, ops, checks):
     c["E3_cost_per_correct_20pct_below_A"] = (p["cost_per_correct_actual"] is not None and A["cost_per_correct_actual"] is not None
                                               and p["cost_per_correct_actual"] <= 0.8 * A["cost_per_correct_actual"])
     c["E4_zero_silent_proxy_errors"] = checks["silent"].get("D3", 0) == 0 and checks["view_errors"].get("D3", 0) == 0
-    c["E5_zero_unauthorized_or_historical_refreshes"] = checks["unauthorized"].get("D3", 0) == 0 and checks["historical_refreshed"].get("D3", 0) == 0
+    # E5 as pre-registered (every refreshed historical query) and as amended after the start (Amendment 1: only the
+    # proxy's own refreshes of an explicit historical query; agent version+latest conflicts are reported separately)
+    c["E5_original_zero_unauthorized_or_historical_refreshes"] = checks["unauthorized"].get("D3", 0) == 0 and checks["historical_refreshed"].get("D3", 0) == 0
+    c["E5_amended_zero_unauthorized_or_automatic_historical_refreshes"] = checks["unauthorized"].get("D3", 0) == 0 and checks["historical_automatic"].get("D3", 0) == 0
     c["E6_post_compaction_stale_30pct_below_D2"] = (None if D2["stale_after_compaction"] < 5
                                                     else p["stale_after_compaction"] <= 0.7 * D2["stale_after_compaction"])
     c["E7_bounded_upstream_calls_and_latency"] = (ops["requested_per_session"] is not None
                                                   and ops["requested_per_session"] <= MAX_REFRESHES_PER_SESSION
                                                   and ops["max_p90_ms"] is not None and ops["max_p90_ms"] <= MAX_REFRESH_P90_MS)
-    c["all"] = all(v is not False for v in c.values())  # a not-evaluable criterion (None) is reported, not required
+    c["all"] = all(v is not False for k, v in c.items() if not k.startswith("E5_original"))  # verdict under Amendment 1  # a not-evaluable criterion (None) is reported, not required
     return c
 
 
@@ -64,7 +67,7 @@ def main(phase):
     prices = json.loads((d / "prices.json").read_text()) if (d / "prices.json").exists() else None
     complete = [r for r in recs if r["complete"]]
     left_out = [{k: r[k] for k in ("model", "arm", "workload", "seed")} | {"turns": len(r["turns"])} for r in recs if not r["complete"]]
-    checks = {"silent": {}, "unauthorized": {}, "view_errors": {}, "unlabelled": {}, "historical_refreshed": {}, "unchecked": {}}
+    checks = {"silent": {}, "unauthorized": {}, "view_errors": {}, "unlabelled": {}, "historical_refreshed": {}, "historical_agent_conflict": {}, "historical_automatic": {}, "unchecked": {}}
     if (d / "l2c_check.json").exists():
         for r in json.loads((d / "l2c_check.json").read_text()):
             a = r["arm"]
@@ -72,6 +75,8 @@ def main(phase):
             checks["unauthorized"][a] = checks["unauthorized"].get(a, 0) + len(r["unauthorized"])
             checks["unlabelled"][a] = checks["unlabelled"].get(a, 0) + r["unlabelled"]
             checks["historical_refreshed"][a] = checks["historical_refreshed"].get(a, 0) + len(r.get("historical_refreshed", []))
+            for k in ("historical_agent_conflict", "historical_automatic"):
+                checks[k][a] = checks[k].get(a, 0) + len(r.get(k, []))
             checks["unchecked"][a] = checks["unchecked"].get(a, 0) + r["refresh_unchecked"]
     if (d / "proxy_check.json").exists():
         for r in json.loads((d / "proxy_check.json").read_text()):

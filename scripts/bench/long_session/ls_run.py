@@ -116,7 +116,6 @@ def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
             if dry:
                 st = rb.Stack(daemon)
                 if arm in ("jdogo_fresh_refresh", "jdogo_fresh_policy"):  # exercise the refresh path: data moved since the last turn
-                    import re
                     seen = re.findall(r"ctx_[0-9a-f]{16}", " ".join(e.get("text", "") for e in rb.read_log(run_dir) if e.get("tool")))
                     if seen:  # D2: the agent asks; D3: the policy refreshes on its own, then a historical query must not
                         ask = {"freshness": "latest"} if arm == "jdogo_fresh_refresh" else {}
@@ -215,6 +214,9 @@ def main():
     # seed outermost: each seed finishes every workload and arm before the next starts, so a cap stop leaves whole replicates
     for model, seed, wl, arm in ((m, sd, w, ar) for m in a.models.split(",") for sd in seeds
                                  for w in a.workloads.split(",") for ar in a.arms.split(",")):
+        if any(x["model"] == model and x["arm"] == arm and x["workload"] == wl and x["seed"] == seed and x.get("complete")
+               for x in ledger.data["sessions"]):
+            continue  # resume: a session already complete in this phase is not run again
         est = 0.0 if a.dry_run else ledger.estimate(model, arm)
         if ledger.data["total"] + est > a.cap:
             print(f"STOP before {model} {arm} {wl}: spent ${ledger.data['total']:.2f} + estimate ${est:.2f} > cap ${a.cap:.2f}", flush=True)

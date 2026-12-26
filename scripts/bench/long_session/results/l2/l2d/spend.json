@@ -1,0 +1,70 @@
+{
+ "total": 3.38624,
+ "sessions": [
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 204,
+   "cost": 0.820467,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 204,
+   "cost": 0.0707804,
+   "complete": false,
+   "stopped_at_cap": false,
+   "aborted": "harness error after turn 1 (UnboundLocalError: re); rerun once per PREREGISTRATION_L2D.md section 7"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 204,
+   "cost": 0.718047,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "k8s",
+   "seed": 204,
+   "cost": 0.52864,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 204,
+   "cost": 0.823488,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 204,
+   "cost": 0.424818,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 204,
+   "cost": 0.0,
+   "complete": false,
+   "stopped_at_cap": false,
+   "aborted": "paused by the operator under the stop rule during turn 1, before any turn finished; cost not reported by the CLI (at most a few cents); rerun in full under Amendment 1"
+  }
+ ]
+}

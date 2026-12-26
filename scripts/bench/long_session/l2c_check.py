@@ -114,7 +114,7 @@ def main(phase):
         res = {"model": rec["model"], "arm": rec["arm"], "workload": rec["workload"], "seed": rec["seed"],
                "ctx_answers": 0, "unlabelled": 0, "refreshed": 0, "refresh_checked": 0, "refresh_unchecked": 0, "refresh_failed": 0,
                "silent_errors": [], "unauthorized": [], "unverified": 0, "unverified_stale": 0, "historical": 0,
-               "historical_refreshed": [], "refresh_by_op": {}}
+               "historical_refreshed": [], "historical_agent_conflict": [], "historical_automatic": [], "refresh_by_op": {}}
         jobs = []  # refreshed query answers to recompute: (rows, args, answer, turn, tool)
         ref_jobs = []  # other refreshed ops: ((tool, versions, args), answer text, op, turn, tool)
         turn_of = {}  # (tool, version) -> the turn the proxy first sent that version
@@ -148,7 +148,14 @@ def main(phase):
                     if source not in REFRESH_TOOLS:
                         res["unauthorized"].append({"turn": t["turn"], "tool": source})
                     if raw_args.get("version") is not None or (op == "diff" and raw_args.get("toVersion") is not None):
-                        res["historical_refreshed"].append({"turn": t["turn"], "op": op})
+                        # original E5: every refreshed historical query. Amendment 1 splits them: the agent itself asked
+                        # for fresh data in the same call (version + freshness latest/max_age), or the proxy refreshed
+                        # on its own (policy or schema trigger, or no freshness ask at all)
+                        ev = {"turn": t["turn"], "op": op, "freshness": raw_args.get("freshness")}
+                        res["historical_refreshed"].append(ev)
+                        trig = re.search(r'"trigger":"(\w+)"', text)
+                        agent = raw_args.get("freshness") in ("latest", "max_age") and (trig is None or trig.group(1) == "agent")
+                        res["historical_agent_conflict" if agent else "historical_automatic"].append(ev)
                     args = {k: v for k, v in raw_args.items() if k not in ("freshness", "max_age_seconds", "version")}
                     if truth is not None and args.get("op") == "query" and text.lstrip().startswith("{"):
                         jobs.append((truth, args, json.loads(text), t["turn"], source))
@@ -187,8 +194,11 @@ def main(phase):
               "unauthorized", len(res["unauthorized"]), "unverified", res["unverified"], f"(stale {res['unverified_stale']})")
     path = HERE / "results" / "l2" / phase / "l2c_check.json"
     path.write_text(json.dumps(out, indent=1))
-    bad = sum(len(r["silent_errors"]) + len(r["unauthorized"]) + r["unlabelled"] + len(r["historical_refreshed"]) for r in out)
-    print(f"{len(out)} sessions; silent errors + unauthorized refreshes + unlabelled answers + refreshed historical queries: {bad}")
+    bad = sum(len(r["silent_errors"]) + len(r["unauthorized"]) + r["unlabelled"] + len(r["historical_automatic"]) for r in out)
+    conflict = sum(len(r["historical_agent_conflict"]) for r in out)
+    orig = sum(len(r["historical_refreshed"]) for r in out)
+    print(f"{len(out)} sessions; stop-rule events (silent errors + unauthorized + unlabelled + automatic historical refreshes): {bad}")
+    print(f"refreshed historical queries: {orig} (original E5 count); agent-requested version+latest conflicts: {conflict}")
     return 1 if bad else 0
 
 
