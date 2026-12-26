@@ -255,3 +255,44 @@ rules.
    (new hash 3d2c1609ebd05fbb). Turn 9's wording is ambiguous (a deleted pod "left the group"); not changed without
    the owner's decision. Results: `results/l2/PILOT_REPORT.md`.
 
+## 14. Amendment 2 (after the pilot, before L2b; proposed, needs owner approval)
+
+Written after L2a. The proxy build, workloads, schedule, references and scoring do not change.
+
+1. **Questions v2.** Turns 9 and 16 add: "Any <row> that was added or deleted while <in the group> counts as entering
+   or leaving. Give their <key> values." References are identical to v1 (checked for every workload, seeds 101 and
+   201). The pilot keeps v1 (`LS_QUESTIONS=1` reproduces it); L2b and L3 use v2. `ls_sessions.py` 330a989fb4dd28d4,
+   `ls_run.py` 85165665fc7af774, question texts (seed 1, live size) b7b07ac7b3222d20.
+2. **Primary models: Codex and Claude Haiku**, all four arms (A–D), plus E and F on Codex in L2b. **Gemini: a
+   separate, smaller paired study** (A and D only), because one Gemini raw-JSON session costs about $29.
+3. **Stages, each with its own cap (the runner's spend gate), in this order:**
+
+   | Stage | Runs | Cap |
+   |---|---|---|
+   | G0 | Gemini D rerun, k8s seed 101 (fixed allow list); the pilot's D session is kept as diagnostic only | $15 |
+   | L2b | Codex and Haiku × A–D × k8s, orders, stats × seed 102; E and F on Codex for the same three | $30 |
+   | — | Owner review of L2b (harness and scorer fixes only, logged) | — |
+   | L3 | Codex and Haiku × A–D × k8s, orders, stats, CI (held out), SQL × seeds 201, 202 | $65 |
+   | G1 | Gemini A and D, paired, CI (held out) seeds 201 and 202 | $90 |
+   | Contingency | Only with the owner's approval of the specific use | $25 |
+   | **Total** | | **$225** |
+
+   Estimates from pilot cost per session (Codex A–D $3.46, Haiku A–D $1.94, Gemini A $28.93, D $11.54), +30% for
+   the orders workload's two tables: L2b about $25, L3 about $60, G1 about $81, G0 about $12.
+4. **Decision rules (replace section 10's first rows for L3):**
+
+   | Outcome | Rule |
+   |---|---|
+   | **Promote long-session savings** | On **both** Codex and Haiku: D cheaper than A per correct turn by ≥25% with the interval below 0 (paired bootstrap over sessions); accuracy within 2 points; stale rate not above A's by more than 2 points; zero proxy state errors. **And** G1: D cheaper than A per correct turn in both Gemini pairs, each with at most one fewer correct turn. |
+   | **Keep as opt-in** | The rule met on one of Codex and Haiku, or on both without G1 |
+   | **Rework deltas** | Any proxy state error, or the stale rule failed on either primary model |
+   | **No long-session claim** | None of the above |
+
+   Gemini results are reported as a confirmation study (two pairs), not with intervals. D vs C (what deltas add) is
+   reported for Codex and Haiku.
+5. **Reported for every phase:** cost per correct turn; cumulative cost, accuracy, stale rate and tool output at
+   turns 1, 3, 5, 10, 15, 20, 24; the three separate analyses (proxy correctness with `l2_proxy_check.py`, agent
+   freshness, harness failures).
+6. **Not changed during the benchmark:** freshness information in `jdogo_ctx` answers and choosing between patch and
+   handle by cost. Both are candidates for afterwards.
+

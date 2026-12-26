@@ -51,7 +51,18 @@ def _pick(workload, seed, salt, rows_first, rows_last, key):
     return keep[zlib.crc32(f"{workload}:{seed}:{salt}".encode()) % len(keep)]
 
 
-def session(workload, seed, schedule="session"):
+ADDED_TOO = " Any {E} that was added or deleted while {B} counts as entering or leaving. Give their {K} values."
+
+
+# Question wording version. 1 = the pilot (L2a). 2 = turns 9 and 16 say that a row added or deleted while in the group
+# counts as entering or leaving it (the pilot showed the v1 wording was read as "changed status" only; the references
+# are the same in both versions), and name the key column to give (orders, stats and CI rows have ids, not names).
+# Amendment 1, item 10.
+QUESTIONS = int(__import__("os").environ.get("LS_QUESTIONS", "2"))
+
+
+def session(workload, seed, schedule="session", questions=None):
+    questions = QUESTIONS if questions is None else questions
     P = PROFILES[workload]
     T, K, bad = P["table"], P["key"], P["bad"]
     rows = lambda k: W.state(workload, seed, k, schedule)[T]  # noqa: E731
@@ -84,7 +95,7 @@ def session(workload, seed, schedule="session"):
         (7, "aggregate", "set", f"Which {P['group2']} has the most {Es} {B}? If several tie, name all of them.",
          lambda k: _argmax(rows(k), P["group2"], bad)),
         (8, "repeat", "number", f"Again: how many {Es} {P['cnt_q']} right now?", lambda k: cnt_n(k)),
-        (9, "changes", "set", f"Which {Es} entered or left the group of {Es} {B} since the previous turn?", lambda k: flipped(k - 1, k)),
+        (9, "changes", "set", f"Which {Es} entered or left the group of {Es} {B} since the previous turn?" + (ADDED_TOO.format(E=E, B=B, K=K) if questions >= 2 else ""), lambda k: flipped(k - 1, k)),
         (10, "aggregate", "number", f"How many {Es} {P['is_b']} now?", lambda k: bad_n(k)),
         (11, "changes", "set", f"Which {Es} exist now that did not exist in turn 1? Give their {K} values.", lambda k: sorted(keys(k) - keys(1))),
         (12, "checkpoint", "list", f"Checkpoint: give the total number of {Es}, the number {B}, and the {P['group']} with the most {Es} {B} (if several tie, name all, separated by commas).",
@@ -94,7 +105,7 @@ def session(workload, seed, schedule="session"):
          lambda k: bad_n(k) - bad_n(1)),
         (15, "aggregate", "number", f"What is the average {P['num_txt']} over the {Es} {P['good_txt']}? Round to a whole number.",
          lambda k: round(sum(r[P["num"]] for r in rows(k) if not bad(r)) / max(1, sum(not bad(r) for r in rows(k))))),
-        (16, "changes", "set", f"Which {Es} entered or left the group of {Es} {B} since turn 12?", lambda k: flipped(12, k)),
+        (16, "changes", "set", f"Which {Es} entered or left the group of {Es} {B} since turn 12?" + (ADDED_TOO.format(E=E, B=B, K=K) if questions >= 2 else ""), lambda k: flipped(12, k)),
         (17, "aggregate", "number", f"How many {Es} {P['is_b']} now?", lambda k: bad_n(k)),
         (18, "two_versions", "number", f"By how much did the number of {Es} {B} change since turn 16? Give a negative number for a decrease.",
          lambda k: bad_n(k) - bad_n(16)),

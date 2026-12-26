@@ -24,6 +24,49 @@ deltas add beyond handles): Codex −22%, Haiku −28%; not measured on Gemini.
 
 Proxy state errors: **0**.
 
+## Cost per correct answer
+
+| Model | A raw JSON | D handles + deltas | Saving |
+|---|---|---|---|
+| Codex | $0.0545 | $0.0300 | −45% |
+| Haiku | $0.0545 | $0.0258 | −53% |
+| Gemini | $1.315 | $0.550 | −58% (D affected by the harness refusals; rerun proposed) |
+
+## Cumulative by session length (from the per-turn records, no extra runs)
+
+Cost of D as a change against A after the first N turns; correct answers and tool output after N turns.
+
+| N turns | Codex saving | Haiku saving | Gemini saving | Codex correct A / D | Gemini correct A / D | Codex tool output A / D |
+|---|---|---|---|---|---|---|
+| 1 | −70% | −74% | −54% | 1 / 1 | 1 / 1 | 18,162 / 264 |
+| 3 | −66% | −66% | −55% | 3 / 3 | 2 / 2 | 27,300 / 516 |
+| 5 | −62% | −62% | −61% | 5 / 5 | 4 / 4 | 45,462 / 716 |
+| 10 | −55% | −64% | −68% | 9 / 10 | 9 / 9 | 90,868 / 1,458 |
+| 15 | −46% | −66% | −72% | 14 / 15 | 14 / 14 | 127,286 / 2,856 |
+| 20 | −42% | −53% | −64% | 17 / 19 | 18 / 17 | 163,723 / 6,080 |
+| 24 | −37% | −48% | −60% | 20 / 23 | 22 / 21 | 214,683 / 27,992 |
+
+Turns 1–15 vs 16–24 (after the compaction at turn 16, and with 25% of rows changing per turn from turn 17): Codex
+−46% then −25%, Haiku −66% then −6%, Gemini −72% then −35%.
+
+- **D is cheaper from the first turn**: a table over the 4,000-token threshold reaches the agent as a short handle
+  card, not the table. There is no break-even point to wait for at this table size.
+- **The saving does not keep growing.** It is largest before the compaction and shrinks after it: compaction resets
+  the raw arms' accumulated context, and from turn 17 a quarter of the rows change each turn, so patches grow (Codex
+  D's two snapshots were at turn 24). Long sessions with little change favor D most; heavy change narrows the gap.
+
+## Three things kept apart
+
+| | Finding | Evidence |
+|---|---|---|
+| **Proxy correctness** | No error. Every whole-table result the agents received (handle, patch, `UNCHANGED`, full) was rebuilt and compared with the reference at its turn: 55 checked, 0 errors (13 handles had aged out of the 8-version store; for those the reference stood in, so the patches after them were still checked). | `l2_proxy_check.py`, `pilot/proxy_check.json` |
+| **Agent freshness** | Haiku re-fetched in 4–6 of 24 turns on every arm and answered from older data otherwise (8–11 stale answers per arm); on C and D it queried the stored handle, which is as old as its last fetch. Codex and Gemini re-fetched almost every turn. | per-turn tool counts in `pilot/sessions.jsonl` |
+| **Harness** | agy's allow list lacked this benchmark's tools: Gemini turns 3 (A, D) and 19 (D) had no answer. Fixed. The Gemini D session is diagnostic only; a rerun is proposed. Gemini A lost only turn 3 to the same refusal ($0.39 of $28.93; it answered later lookups through `list_pods`) and is kept as the baseline, with that turn noted. | `turn3.out` / `turn19.out` stderr |
+
+Costs: Codex and Gemini are API-equivalent estimates (tokens × list prices in `jdogo_4_0_live/results/prices.json`);
+Claude Haiku is the cost Claude Code reports. The runs used the CLIs' own logins (subscriptions), so these are not
+amounts billed.
+
 ## What went wrong, by failure category (Amendment 1, item 5)
 
 | Category | Where |

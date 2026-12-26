@@ -85,7 +85,7 @@ def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
     (run_dir / "cwd").mkdir(parents=True)
     S.use_workload(workload, seed, "session")
     rec = {"model": model, "cli": cfg["cli"], "arm": arm_letter, "arm_name": arm, "workload": workload, "seed": seed,
-           "proxy_build": S.PROXY_BUILD if arm in rb.JDOGO_ARMS else None, "ls_scale": W.SCALE,
+           "proxy_build": S.PROXY_BUILD if arm in rb.JDOGO_ARMS else None, "ls_scale": W.SCALE, "questions": SESS.QUESTIONS,
            "run_dir": str(run_dir).replace(str(Path.home()), "~"), "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "turns": [], "cost": 0.0, "complete": False, "stopped_at_cap": False}
     (run_dir / "step").write_text("1")
     daemon = rb.Daemon(arm, workload, run_dir)
