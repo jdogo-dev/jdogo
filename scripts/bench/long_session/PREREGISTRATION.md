@@ -296,3 +296,35 @@ Written after L2a. The proxy build, workloads, schedule, references and scoring 
 6. **Not changed during the benchmark:** freshness information in `jdogo_ctx` answers and choosing between patch and
    handle by cost. Both are candidates for afterwards.
 
+
+## 15. Amendment 3 (after L2b, before L3; proposed, not yet approved)
+
+Written after the L2b owner review. The owner chose to close the query gap before L3. Workloads, schedule,
+questions v2, references, scoring and the Amendment 2 decision rules do not change.
+
+1. **Why.** In L2b Codex asked `count where errors / requests > 0.01` on the stats workload and got a parse error:
+   `jdogo/compute`'s grammar has no arithmetic between columns. From then on it fetched the whole table with
+   `op=snapshot` on every error-rate turn (13 snapshots in C, 18 in D), and D cost 8% more than A on stats.
+2. **New proxy build `v431fix-arith-3e3e664`:** tag v4.3.1 + the delta fix (jdogo-mcp-proxy PR #27) + arithmetic
+   between columns in `jdogo_ctx query` (PR #28: derived columns for `+ - * /` over columns and for comparisons
+   between two columns, run through the normal query path and its check). Neither PR is merged or released.
+   - The tool schema the agent sees is byte-identical to `v431fix-078baab` (sha1 of `VIRTUAL_TOOLS` 96eb88c4…).
+   - Replay of every recorded `jdogo_ctx` query from the pilot, G0 and L2b that could be matched to its stored
+     handle version (217): the 199 that worked give byte-identical answers; 3 of the 18 that failed now get an
+     answer (all error-rate queries); 15 still fail (11 ask for a list of rows, 4 are other grammar limits).
+3. **Known remaining gap (not fixed by this build).** Turns that ask *which* rows meet a computed condition
+   (checkpoint, entering/leaving, two versions) need a list of keys. `jdogo_ctx` lists rows only by exact match
+   (`lookup`), so on stats these turns still lead to snapshots (6 of the 14 turns in which D took a snapshot in L2b; the other 8 were error-rate counts, which the new build answers). A filtered
+   row listing (`<columns> where <condition>`) would be a further proxy change; it is **not** part of this amendment
+   unless the owner adds it, in which case the build name, replay and this section are updated before any run.
+4. **Stage L2b′ (rerun on the new build):**
+
+   | Runs | Paired with | Cap |
+   |---|---|---|
+   | Codex and Haiku × C, D × k8s, orders, stats × seed 102, questions v2 | L2b's A and B, which use no handles and are unaffected | $12 |
+   | Codex × E, F × k8s, orders, stats (harness rerun: Codex rate limit, 429, in L2b) | — | (within the $12) |
+
+   Estimate from L2b cost per session: C and D about $8.30, E and F about $1.20. The $12 comes from the unspent G0
+   and L2b caps ($16.22); the $225 total does not change. L2b's C and D on the old build are kept and reported next
+   to L2b′. The proxy check (`l2_proxy_check.py`) runs on L2b′ before any summary.
+5. **After L2b′:** a second owner review before L3. If L3 runs, it uses the new build (and nothing else changes).
