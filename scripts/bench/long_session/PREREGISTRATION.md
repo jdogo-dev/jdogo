@@ -255,7 +255,7 @@ rules.
    (new hash 3d2c1609ebd05fbb). Turn 9's wording is ambiguous (a deleted pod "left the group"); not changed without
    the owner's decision. Results: `results/l2/PILOT_REPORT.md`.
 
-## 14. Amendment 2 (after the pilot, before L2b; proposed, needs owner approval)
+## 14. Amendment 2 (after the pilot, before L2b; approved by the owner on 2026-12-26)
 
 Written after L2a. The proxy build, workloads, schedule, references and scoring do not change.
 
@@ -269,7 +269,7 @@ Written after L2a. The proxy build, workloads, schedule, references and scoring 
 
    | Stage | Runs | Cap |
    |---|---|---|
-   | G0 | Gemini D rerun, k8s seed 101 (fixed allow list); the pilot's D session is kept as diagnostic only | $15 |
+   | G0 | Gemini D rerun, k8s seed 101, questions v1 (paired with the pilot's A); fixed allow list; the pilot's D session is kept as diagnostic only | $15 |
    | L2b | Codex and Haiku × A–D × k8s, orders, stats × seed 102; E and F on Codex for the same three | $30 |
    | — | Owner review of L2b (harness and scorer fixes only, logged) | — |
    | L3 | Codex and Haiku × A–D × k8s, orders, stats, CI (held out), SQL × seeds 201, 202 | $65 |
