@@ -315,6 +315,9 @@ def main():
                     print(f"budget reached: ${spent:.4f}")
                     return report(raw)
                 rec = run_one(arm, t, rep, work, a.round, a.model, hint=not a.no_hint)
+                if "usage limit" in str(rec.get("error") or ""):  # the CLI's plan is used up: stop, keep nothing from this run
+                    print(f"usage limit reached; stopping. Rerun the same command later to continue. {str(rec['error'])[:200]}")
+                    return report(raw)
                 spent += rec["cost"]
                 for attempt in (2, 3):  # no tool call: run again, keep the earlier attempt on record
                     if rec["tool_calls"] or spent >= a.budget_usd:

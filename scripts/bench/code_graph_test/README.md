@@ -11,6 +11,14 @@ All arms read the same repositories. The two graph arms read the **same extracte
 - Graphify costs more than native tools on two of the three models.
 - Putting the JDogo proxy in front of another graph server (codegraph) did not help: the agents never called codegraph's tools.
 
+**On outside code (Phase C, 1,620 locked runs on 5 repos we did not write, no errors):**
+
+- JDogo Code is still cheaper than Graphify on every model: −36% (Codex), −41% (Haiku), −12% (Gemini).
+- Against native tools it is **47% cheaper on Claude Haiku**, but **26% more expensive on Codex and 37% on Gemini**.
+- Accuracy stays within 3.3 points of native on every model.
+- Pre-registered outcome: **keep as research** (see Phase C results for how the rules were applied).
+- An offline look at the transcripts (Phase D0) shows why: Codex and Gemini answer in 2–3 cheap steps and re-check graph answers. Even choosing the best arm per question in hindsight would save them only 3–5% over native tools.
+
 ## Arms
 
 | Arm | What the agent gets |
@@ -132,7 +140,7 @@ The scorer accepts a basename, a name without its extension, or a qualified name
 | r2 | graphify | 19/20 | $0.0544 | |
 | r2 | jdogo_code | 18/20 | $0.0340 | first MVP; it counted import lines instead of files (fixed before r3) |
 
-Total spend: about $23 for rounds 1–3, about $10 for Phase A, about $6 for Phase B, about $3 for B2.
+Total spend: about $23 for rounds 1–3, about $10 for Phase A, about $6 for Phase B, about $3 for B2, about $83 for Phase C.
 
 **Proxy behind codegraph:** codegraph returns large JSON. The proxy shrank one Java search answer from 9,435 to 648 tokens, but agents never chose codegraph's tools. Graphify returns plain text, which the proxy passes through byte for byte.
 
@@ -237,9 +245,55 @@ Today's answers (JDogo table, aggregated) behind four tool lists, switched by `J
 
 The literal-text questions are also reported on their own; they are expected to favor native search.
 
+## Phase C results: locked set (`results/c-locked-*`)
+
+60 questions × 3 arms × 3 models × 3 repeats = 1,620 runs, no errors. JDogo Code 0.0.2 as frozen; questions as frozen (`tasks_c.json`, sha256 `89c28820…`). Codex hit its plan's usage limit after 303 runs; the 45 runs that failed on it were removed (they recorded no answer) and the run was resumed after the reset. The runner now stops at a usage limit instead of recording failures.
+
+| Model | Accuracy: native / Graphify / JDogo Code | $/correct: native / Graphify / JDogo Code | JDogo Code vs native | JDogo Code vs Graphify |
+|---|---|---|---|---|
+| Codex | 100% / 98.3% / 98.9% | $0.0066 / $0.0130 / $0.0084 | **+26.2%** [+17.9, +35.4], −1.1 pt | **−35.7%** [−39.6, −31.5] |
+| Claude Haiku | 90.6% / 85.0% / 87.2% | $0.1106 / $0.1003 / $0.0589 | **−46.8%** [−57.5, −32.1], −3.3 pt | **−41.3%** [−48.7, −33.2] |
+| Gemini | 100% / 100% / 97.8% | $0.0358 / $0.0556 / $0.0489 | **+36.7%** [+20.8, +53.4], −2.2 pt | **−12.1%** [−17.7, −5.8] |
+
+Paired task-level bootstrap, 10,000 resamples of the questions, 95% intervals. Compared with our own repos (round 3), the advantage over Graphify holds (smaller on Gemini) and the position against native tools moves against JDogo Code on Codex (−19% → +26%) and Gemini (+6% → +37%).
+
+**Applying the decision rules:**
+
+- *Stop expanding*: not triggered. The largest accuracy gap to native is 3.3 points (Haiku).
+- *Ship as experimental*: not met. The native rule (≥15% cheaper, interval below 0) holds on 1 model, not 2; accuracy is within 2 points on Codex only.
+- *Optional integration*: not met. It needs ≥20% cheaper than Graphify on every model; Gemini is −12%.
+- *Keep as research*: cheaper than Graphify on every model holds, but its other condition (native rule met on no model) does not: Haiku meets it.
+
+No row fits exactly: the table did not cover "native rule met on one model, Graphify margin under 20% on one model". The results fall short of *optional integration*, so the outcome is the next tier down: **keep as research**. The Haiku result (−47% against native) is the one strong positive.
+
+**Literal-text questions** (9 of 60, reported separately as pre-registered): JDogo Code vs native is +44% on Codex, −22% on Haiku and +61% on Gemini, with 3 misses each on Haiku and Gemini (27 runs). Without them: +24%, −50%, +33%.
+
+Spend for Phase C: about $83 ($10 dev set, $73 locked set).
+
+## Phase D0: why native tools win on Codex and Gemini (`results/phase_d0`, offline)
+
+`d0_analyze.py` reads the saved transcripts of the 1,620 locked runs; it runs no model. The full tables are in `results/phase_d0/report.md`, one record per run in `runs.jsonl`. Codex's CLI does not report model requests, so those cells are n/a.
+
+| Model | native: requests, tool calls, $/run | JDogo Code: requests, tool calls, $/run |
+|---|---|---|
+| Codex | n/a, 1.7, $0.0066 | n/a, 3.0, $0.0083 |
+| Claude Haiku | 9.9, 9.5, $0.1001 | 4.6, 4.5, $0.0513 |
+| Gemini | 3.4, 3.2, $0.0358 | 4.5, 6.7, $0.0478 |
+
+Findings:
+
+1. **Codex and Gemini already search cheaply.** Codex usually answers with one or two `rg` commands, often piped. JDogo Code adds about 1.4 calls per run. Haiku's native search is long (about 10 requests, re-reading a large context each time), which is where its saving comes from: cached input and cache writes, not smaller tool output.
+2. **Agents re-check graph answers.** When the graph output already held every expected item, the agent still called native tools in 79% of Gemini runs, 52% of Codex runs and 44% of Haiku runs, mostly re-reading source files. Gemini's JDogo Code runs that stopped still cost more than native ($0.0445 vs $0.0358), so re-checking explains part of the gap, not all of it.
+3. **Gemini pays a fixed cost for any MCP tool.** agy reads the tool's schema file before use (0.9 times per JDogo Code run, 2.3 per Graphify run) and writes and thinks more; output tokens are about half of its extra cost.
+4. **No question kind clearly favors JDogo Code on Codex or Gemini.** Literal text, tests and call-site counting are worst (+40% to +66%); callers and multistep are even on Codex. On Haiku JDogo Code is cheaper on most kinds.
+5. **Per-question routing has little room on strong models.** Picking the cheaper of native and JDogo Code per question in hindsight (an upper bound) gives $0.0064 vs $0.0066 for always-native on Codex (−3%) and $0.0339 vs $0.0358 on Gemini (−5%). A router that picks by question kind, trained on half the questions and scored on the other half, is slightly worse than always-native on both.
+6. **Wrong JDogo Code answers (29 of 540) are mostly graph limits:** string arguments the graph does not hold (gson troubleshooting ids), TypeScript classes extending the built-in `Error`, test files that reference a class without importing it, impact walks that include function-level and `TYPE_CHECKING` imports, and undercounted call sites. A few are agent errors on a correct graph answer.
+
+The "graph answer sufficient" check uses the answer keys after the fact and only tests that the expected items are present; it cannot see answers that also include wrong extras.
+
 ## Limits
 
-- Two of our own repositories and 20 questions, all written by us.
+- Phase C: 5 outside repos and 80 questions written for this test, with keys checked by a blind second pass. Rounds 1–3 and Phases A–B2 used two of our own repositories and 20 questions written by us.
 - Codex and Gemini costs are estimates from list prices.
 - JDogo Code reuses Graphify's tree-sitter extraction. This tests the answer layer, not a JDogo extractor.
 
@@ -250,6 +304,8 @@ The literal-text questions are also reported on their own; they are expected to 
 | `setup.sh` | Builds the snapshots, Graphify graphs, the Graphify venv, codegraph and jdogo 3.0.3 under `~/.cache/jdogo-code-graph-bench`. |
 | `code_graph_check.py` | Runner and report: `run --model {codex,claude-haiku,gemini-hydrogen} --arms … --repeats N --round R [--no-hint]`, then `report --round R [--compare-with ROUND:ARM]` (totals, requests, graph use, P95, without the top question, latency, paired bootstrap). |
 | `tasks.py` | The 20 tasks, answer keys and scorer. Run it directly for a self-check. |
+| `tasks_c.json` | The 80 frozen Phase C questions (20 dev, 60 locked) and keys. |
+| `d0_analyze.py` | Phase D0 offline transcript analysis: `python3 d0_analyze.py [--rounds …] [--out …]`. |
 | `jdogo_code/server.mjs` | The JDogo Code MCP server. |
 | `tool_filter.py` | Stdio pass-through that hides named tools. |
 | `mcp_probe.py` | Minimal MCP client for probing a server offline. |

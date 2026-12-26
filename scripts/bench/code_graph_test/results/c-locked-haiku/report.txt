@@ -1,0 +1,74 @@
+arm               correct      cost  $/correct  tool out/run   calls/run (native+mcp)
+native           163/180  $ 18.0224    $0.1106         6,672           9.5 + 0.0
+graphify         153/180  $ 15.3507    $0.1003        12,414           3.7 + 3.1
+jdogo_code       157/180  $  9.2429    $0.0589         2,386           2.4 + 2.2
+
+arm              model req/run graph used p95 task $ $/correct w/o top task  p50 s  p95 s   (top task by total cost: gson_exclude_field_impact)
+native                    10.5          - $   0.3855                $0.1043     19    106
+graphify                   7.9        89% $   0.1773                $0.0965     22     72
+jdogo_code                 5.5        81% $   0.1035                $0.0578     14     54
+
+paired task-level bootstrap, 10,000 resamples of the questions (95% interval):
+  jdogo_code    vs native          $/correct -46.8% [-57.5%, -32.1%]   accuracy -3.3 pt [-11.7, +5.0]
+  jdogo_code    vs graphify        $/correct -41.3% [-48.7%, -33.2%]   accuracy +2.2 pt [-6.1, +10.6]
+
+gson_canonicalize_callsites native: 3/3 $0.1054  graphify: 3/3 $0.1218  jdogo_code: 2/3 $0.0846
+gson_class_forname_literals native: 3/3 $0.0963  graphify: 3/3 $0.0909  jdogo_code: 3/3 $0.0659
+gson_exclude_field_impact  native: 3/3 $0.4439  graphify: 3/3 $0.2911  jdogo_code: 3/3 $0.1134
+gson_excludefield_owner_tests native: 3/3 $0.0734  graphify: 3/3 $0.0980  jdogo_code: 3/3 $0.0309
+gson_jsonelement_subclasses native: 3/3 $0.0607  graphify: 3/3 $0.0670  jdogo_code: 3/3 $0.0552
+gson_lazily_parsed_number_tests native: 3/3 $0.1071  graphify: 3/3 $0.1149  jdogo_code: 0/3 $0.0319
+gson_rtaf_internal_imports native: 3/3 $0.0416  graphify: 3/3 $0.0380  jdogo_code: 3/3 $0.0273
+gson_streams_tests         native: 0/3 $0.0479  graphify: 3/3 $0.1183  jdogo_code: 0/3 $0.0415
+gson_streams_write_callers native: 3/3 $0.2038  graphify: 2/3 $0.1731  jdogo_code: 3/3 $0.0332
+gson_troubleshooting_ids   native: 3/3 $0.0800  graphify: 2/3 $0.0605  jdogo_code: 0/3 $0.0392
+gson_typeadapterfactory_impls native: 3/3 $0.2399  graphify: 3/3 $0.1773  jdogo_code: 3/3 $0.0824
+gson_typeadapters_factory_fields native: 2/3 $0.0700  graphify: 2/3 $0.0770  jdogo_code: 2/3 $0.0693
+javalin_already_exists_messages native: 3/3 $0.0333  graphify: 3/3 $0.0430  jdogo_code: 3/3 $0.0316
+javalin_classexists_callsites native: 3/3 $0.1163  graphify: 3/3 $0.0896  jdogo_code: 3/3 $0.0292
+javalin_concurrencyutil_users native: 3/3 $0.0857  graphify: 3/3 $0.0550  jdogo_code: 3/3 $0.0278
+javalin_deprecated_core    native: 3/3 $0.1137  graphify: 3/3 $0.0797  jdogo_code: 3/3 $0.0550
+javalin_filerenderer_implementers native: 3/3 $0.1345  graphify: 3/3 $0.0436  jdogo_code: 3/3 $0.0272
+javalin_findhttphandlerentries_rename_impact native: 3/3 $0.0772  graphify: 1/3 $0.0735  jdogo_code: 0/3 $0.0254
+javalin_handlehttpexception_callers native: 3/3 $0.1287  graphify: 3/3 $0.1537  jdogo_code: 3/3 $0.1248
+javalin_handlertype_nonhttp_count native: 3/3 $0.0276  graphify: 3/3 $0.0328  jdogo_code: 3/3 $0.0289
+javalin_isclientabort_callers native: 3/3 $0.0709  graphify: 3/3 $0.0702  jdogo_code: 3/3 $0.0231
+javalin_plugin_direct_subclasses native: 3/3 $0.2965  graphify: 3/3 $0.1961  jdogo_code: 3/3 $0.1012
+javalin_tests_compressionstrategy native: 3/3 $0.0806  graphify: 1/3 $0.0504  jdogo_code: 3/3 $0.0293
+javalin_tests_devloggingplugin native: 3/3 $0.0888  graphify: 3/3 $0.0839  jdogo_code: 3/3 $0.0782
+express_callers_res_send   native: 1/3 $0.0579  graphify: 1/3 $0.0706  jdogo_code: 3/3 $0.1035
+express_callers_res_type   native: 3/3 $0.0716  graphify: 3/3 $0.0700  jdogo_code: 3/3 $0.0682
+express_examples_untested  native: 3/3 $0.0646  graphify: 3/3 $0.0481  jdogo_code: 3/3 $0.0378
+express_impact_lib_utils   native: 3/3 $0.0746  graphify: 3/3 $0.1049  jdogo_code: 3/3 $0.0755
+express_impact_lib_view    native: 3/3 $0.1243  graphify: 3/3 $0.1379  jdogo_code: 3/3 $0.0435
+express_most_required_lib_file native: 3/3 $0.0763  graphify: 3/3 $0.1320  jdogo_code: 3/3 $0.0444
+express_redirect_deprecations native: 3/3 $0.0511  graphify: 3/3 $0.0509  jdogo_code: 3/3 $0.0426
+express_response_imports_from_utils native: 3/3 $0.0429  graphify: 3/3 $0.0307  jdogo_code: 3/3 $0.0305
+express_sendfile_absolute_error native: 3/3 $0.0250  graphify: 3/3 $0.0427  jdogo_code: 3/3 $0.0272
+express_tests_trust_proxy  native: 3/3 $0.0329  graphify: 3/3 $0.0555  jdogo_code: 3/3 $0.0263
+express_this_set_callsites native: 3/3 $0.0540  graphify: 3/3 $0.0490  jdogo_code: 3/3 $0.0385
+express_tryrender_def      native: 3/3 $0.0221  graphify: 3/3 $0.0335  jdogo_code: 3/3 $0.0208
+zod_compile_isvalid_imports native: 3/3 $0.0534  graphify: 3/3 $0.0616  jdogo_code: 3/3 $0.0541
+zod_core_error_subclasses  native: 1/3 $0.0865  graphify: 2/3 $0.1328  jdogo_code: 1/3 $0.0607
+zod_finalizeissue_callsites native: 3/3 $0.0809  graphify: 0/3 $0.1014  jdogo_code: 1/3 $0.0685
+zod_invalid_element_literal native: 3/3 $0.0935  graphify: 3/3 $0.0492  jdogo_code: 3/3 $0.0618
+zod_isplainobject_callers_util native: 3/3 $0.0799  graphify: 3/3 $0.0831  jdogo_code: 3/3 $0.0392
+zod_isvalidjwt_def         native: 3/3 $0.0403  graphify: 3/3 $0.0581  jdogo_code: 3/3 $0.0409
+zod_mergevalues_callers    native: 3/3 $0.0852  graphify: 3/3 $0.1458  jdogo_code: 3/3 $0.0844
+zod_parse_type_alias_count native: 3/3 $0.0485  graphify: 3/3 $0.0607  jdogo_code: 3/3 $0.0538
+zod_safeextend_tests       native: 3/3 $0.0358  graphify: 2/3 $0.0472  jdogo_code: 3/3 $0.0432
+zod_serialize_importers    native: 0/3 $0.0571  graphify: 0/3 $0.0972  jdogo_code: 3/3 $0.0690
+zod_tests_import_core_util native: 3/3 $0.1074  graphify: 2/3 $0.1109  jdogo_code: 3/3 $0.0580
+zod_visit_impact_v4        native: 0/3 $0.3855  graphify: 0/3 $0.0608  jdogo_code: 3/3 $0.0670
+flask_app_imports_from_helpers native: 3/3 $0.0275  graphify: 3/3 $0.0579  jdogo_code: 3/3 $0.0287
+flask_collect_errors_def   native: 3/3 $0.0306  graphify: 3/3 $0.0338  jdogo_code: 3/3 $0.0208
+flask_config_impact        native: 0/3 $0.4689  graphify: 0/3 $0.2100  jdogo_code: 0/3 $0.0765
+flask_ensure_sync_callsites native: 3/3 $0.0395  graphify: 1/3 $0.0368  jdogo_code: 1/3 $0.0523
+flask_get_debug_flag_callers native: 3/3 $0.1297  graphify: 3/3 $0.1003  jdogo_code: 3/3 $0.0236
+flask_jsontag_subclasses   native: 3/3 $0.0297  graphify: 3/3 $0.0394  jdogo_code: 3/3 $0.0376
+flask_most_imported_module native: 3/3 $0.4362  graphify: 3/3 $0.1165  jdogo_code: 3/3 $0.1326
+flask_sessions_config_keys native: 3/3 $0.0348  graphify: 3/3 $0.0385  jdogo_code: 3/3 $0.0361
+flask_setupmethod_count    native: 3/3 $0.0437  graphify: 3/3 $0.0477  jdogo_code: 3/3 $0.0370
+flask_signal_count         native: 3/3 $0.0221  graphify: 3/3 $0.0329  jdogo_code: 3/3 $0.0241
+flask_tests_methodview_subclass native: 3/3 $0.0423  graphify: 2/3 $0.1213  jdogo_code: 3/3 $0.0608
+flask_tests_session_transaction native: 3/3 $0.0276  graphify: 3/3 $0.0481  jdogo_code: 3/3 $0.0351
