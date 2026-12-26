@@ -1,0 +1,95 @@
+{
+ "total": 45.858069,
+ "sessions": [
+  {
+   "model": "codex",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 1.087187,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "B",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 0.79726,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "C",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 0.880871,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 0.685123,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 0.599258,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "B",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 0.597209,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "C",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 0.429745,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 0.311823,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "gemini-neon",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 28.925941,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "gemini-neon",
+   "arm": "D",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 11.543652,
+   "complete": true,
+   "stopped_at_cap": false
+  }
+ ]
+}

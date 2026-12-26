@@ -26,6 +26,9 @@ import ls_sessions as SESS  # noqa: E402
 import ls_workloads as W  # noqa: E402
 
 rb = S.rb
+# agy runs only allow-listed MCP tools, and its list is built from the old benchmark's tools: add this benchmark's
+# (found in the pilot: Gemini's get_pod calls were refused, giving empty answers; Amendment 1, item 9)
+rb.FAIR_TOOLS = list(rb.FAIR_TOOLS) + sorted({t["name"] for ts in W.TOOLS.values() for t in ts})
 HERE = Path(__file__).resolve().parent
 RUNS = Path(os.environ.get("LS_RUNS", Path.home() / ".cache" / "jdogo-long-session" / "l2"))
 COMPACT_AFTER = 15  # context compaction before turn 16 (section 6)

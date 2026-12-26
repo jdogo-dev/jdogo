@@ -249,4 +249,9 @@ rules.
    | Question texts, seed 1, all workloads (live size) | af04dae2698030cc |
 
    Pilot seed: 101 (dev seeds 101–199, locked seeds 201+; L1 used 1–2).
+9. **Pilot (L2a) findings, logged before L2b.** Spend $45.86. Gemini B and C were not run (budget), as item 3 allows;
+   the Gemini pilot compares A and D only. Harness fix: agy's MCP allow list was built from the old benchmark's tool
+   names and refused this benchmark's lookup tools (`get_pod`, `list_inventory`, ...); `ls_run.py` now adds them
+   (new hash 3d2c1609ebd05fbb). Turn 9's wording is ambiguous (a deleted pod "left the group"); not changed without
+   the owner's decision. Results: `results/l2/PILOT_REPORT.md`.
 
