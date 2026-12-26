@@ -1,0 +1,684 @@
+{
+ "comparisons": [
+  {
+   "turns": 9,
+   "cost": [
+    0.1597,
+    0.2332
+   ],
+   "correct": [
+    9,
+    8
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": -0.315,
+   "model": "codex",
+   "label": "D new vs A",
+   "workload": "k8s"
+  },
+  {
+   "turns": 9,
+   "cost": [
+    0.1561,
+    0.2114
+   ],
+   "correct": [
+    9,
+    9
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": -0.262,
+   "model": "codex",
+   "label": "D new vs A",
+   "workload": "orders"
+  },
+  {
+   "turns": 7,
+   "cost": [
+    0.2156,
+    0.1713
+   ],
+   "correct": [
+    7,
+    7
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": 0.259,
+   "model": "codex",
+   "label": "D new vs A",
+   "workload": "stats"
+  },
+  {
+   "turns": 9,
+   "cost": [
+    0.1597,
+    0.1365
+   ],
+   "correct": [
+    9,
+    9
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": 0.17,
+   "model": "codex",
+   "label": "D new vs D old",
+   "workload": "k8s"
+  },
+  {
+   "turns": 9,
+   "cost": [
+    0.1561,
+    0.2147
+   ],
+   "correct": [
+    9,
+    9
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": -0.273,
+   "model": "codex",
+   "label": "D new vs D old",
+   "workload": "orders"
+  },
+  {
+   "turns": 7,
+   "cost": [
+    0.2156,
+    0.2209
+   ],
+   "correct": [
+    7,
+    7
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": -0.024,
+   "model": "codex",
+   "label": "D new vs D old",
+   "workload": "stats"
+  },
+  {
+   "turns": 9,
+   "cost": [
+    0.1597,
+    0.1537
+   ],
+   "correct": [
+    9,
+    9
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": 0.039,
+   "model": "codex",
+   "label": "D new vs E",
+   "workload": "k8s"
+  },
+  {
+   "turns": 0,
+   "cost": [
+    0,
+    0
+   ],
+   "correct": [
+    0,
+    0
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": null,
+   "model": "codex",
+   "label": "D new vs E",
+   "workload": "orders"
+  },
+  {
+   "turns": 0,
+   "cost": [
+    0,
+    0
+   ],
+   "correct": [
+    0,
+    0
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": null,
+   "model": "codex",
+   "label": "D new vs E",
+   "workload": "stats"
+  },
+  {
+   "turns": 22,
+   "cost": [
+    0.6215,
+    0.8184
+   ],
+   "correct": [
+    21,
+    20
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": -0.241,
+   "model": "codex",
+   "label": "E vs A",
+   "workload": "k8s"
+  },
+  {
+   "turns": 0,
+   "cost": [
+    0,
+    0
+   ],
+   "correct": [
+    0,
+    0
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": null,
+   "model": "codex",
+   "label": "E vs A",
+   "workload": "orders"
+  },
+  {
+   "turns": 0,
+   "cost": [
+    0,
+    0
+   ],
+   "correct": [
+    0,
+    0
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": null,
+   "model": "codex",
+   "label": "E vs A",
+   "workload": "stats"
+  },
+  {
+   "turns": 22,
+   "cost": [
+    0.5133,
+    0.6215
+   ],
+   "correct": [
+    21,
+    21
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": -0.174,
+   "model": "codex",
+   "label": "D old vs E",
+   "workload": "k8s"
+  },
+  {
+   "turns": 0,
+   "cost": [
+    0,
+    0
+   ],
+   "correct": [
+    0,
+    0
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": null,
+   "model": "codex",
+   "label": "D old vs E",
+   "workload": "orders"
+  },
+  {
+   "turns": 0,
+   "cost": [
+    0,
+    0
+   ],
+   "correct": [
+    0,
+    0
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": null,
+   "model": "codex",
+   "label": "D old vs E",
+   "workload": "stats"
+  },
+  {
+   "turns": 23,
+   "cost": [
+    0.9656,
+    0.88
+   ],
+   "correct": [
+    18,
+    20
+   ],
+   "stale": [
+    0,
+    0
+   ],
+   "change": 0.097,
+   "model": "codex",
+   "label": "F vs A",
+   "workload": "k8s"
+  },
+  {
+   "turns": 22,
+   "cost": [
+    0.4912,
+    0.8872
+   ],
+   "correct": [
+    21,
+    20
+   ],
+   "stale": [
+    1,
+    0
+   ],
+   "change": -0.446,
+   "model": "codex",
+   "label": "C new vs A",
+   "workload": "k8s"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.7567,
+    0.7968
+   ],
+   "correct": [
+    21,
+    21
+   ],
+   "stale": [
+    1,
+    0
+   ],
+   "change": -0.05,
+   "model": "codex",
+   "label": "C new vs A",
+   "workload": "orders"
+  },
+  {
+   "turns": 22,
+   "cost": [
+    0.9708,
+    0.8806
+   ],
+   "correct": [
+    18,
+    19
+   ],
+   "stale": [
+    2,
+    0
+   ],
+   "change": 0.102,
+   "model": "codex",
+   "label": "C new vs A",
+   "workload": "stats"
+  },
+  {
+   "turns": 22,
+   "cost": [
+    0.4912,
+    0.6281
+   ],
+   "correct": [
+    21,
+    21
+   ],
+   "stale": [
+    1,
+    1
+   ],
+   "change": -0.218,
+   "model": "codex",
+   "label": "C new vs C old",
+   "workload": "k8s"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.7567,
+    0.6713
+   ],
+   "correct": [
+    21,
+    22
+   ],
+   "stale": [
+    1,
+    1
+   ],
+   "change": 0.127,
+   "model": "codex",
+   "label": "C new vs C old",
+   "workload": "orders"
+  },
+  {
+   "turns": 22,
+   "cost": [
+    0.9708,
+    0.9623
+   ],
+   "correct": [
+    18,
+    16
+   ],
+   "stale": [
+    2,
+    5
+   ],
+   "change": 0.009,
+   "model": "codex",
+   "label": "C new vs C old",
+   "workload": "stats"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.3433,
+    0.7311
+   ],
+   "correct": [
+    13,
+    11
+   ],
+   "stale": [
+    10,
+    7
+   ],
+   "change": -0.53,
+   "model": "claude-haiku",
+   "label": "D new vs A",
+   "workload": "k8s"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.3674,
+    0.5973
+   ],
+   "correct": [
+    11,
+    11
+   ],
+   "stale": [
+    9,
+    4
+   ],
+   "change": -0.385,
+   "model": "claude-haiku",
+   "label": "D new vs A",
+   "workload": "orders"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.8957,
+    1.0048
+   ],
+   "correct": [
+    9,
+    9
+   ],
+   "stale": [
+    9,
+    6
+   ],
+   "change": -0.109,
+   "model": "claude-haiku",
+   "label": "D new vs A",
+   "workload": "stats"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.3433,
+    0.375
+   ],
+   "correct": [
+    13,
+    13
+   ],
+   "stale": [
+    10,
+    9
+   ],
+   "change": -0.085,
+   "model": "claude-haiku",
+   "label": "D new vs D old",
+   "workload": "k8s"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.3674,
+    0.6114
+   ],
+   "correct": [
+    11,
+    12
+   ],
+   "stale": [
+    9,
+    11
+   ],
+   "change": -0.399,
+   "model": "claude-haiku",
+   "label": "D new vs D old",
+   "workload": "orders"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.8957,
+    0.7306
+   ],
+   "correct": [
+    9,
+    9
+   ],
+   "stale": [
+    9,
+    10
+   ],
+   "change": 0.226,
+   "model": "claude-haiku",
+   "label": "D new vs D old",
+   "workload": "stats"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.394,
+    0.7311
+   ],
+   "correct": [
+    11,
+    11
+   ],
+   "stale": [
+    12,
+    7
+   ],
+   "change": -0.461,
+   "model": "claude-haiku",
+   "label": "C new vs A",
+   "workload": "k8s"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.6773,
+    0.5973
+   ],
+   "correct": [
+    12,
+    11
+   ],
+   "stale": [
+    7,
+    4
+   ],
+   "change": 0.134,
+   "model": "claude-haiku",
+   "label": "C new vs A",
+   "workload": "orders"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.7913,
+    1.0048
+   ],
+   "correct": [
+    9,
+    9
+   ],
+   "stale": [
+    7,
+    6
+   ],
+   "change": -0.213,
+   "model": "claude-haiku",
+   "label": "C new vs A",
+   "workload": "stats"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.394,
+    0.3298
+   ],
+   "correct": [
+    11,
+    12
+   ],
+   "stale": [
+    12,
+    10
+   ],
+   "change": 0.195,
+   "model": "claude-haiku",
+   "label": "C new vs C old",
+   "workload": "k8s"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.6773,
+    0.3715
+   ],
+   "correct": [
+    12,
+    11
+   ],
+   "stale": [
+    7,
+    10
+   ],
+   "change": 0.823,
+   "model": "claude-haiku",
+   "label": "C new vs C old",
+   "workload": "orders"
+  },
+  {
+   "turns": 24,
+   "cost": [
+    0.7913,
+    1.0511
+   ],
+   "correct": [
+    9,
+    7
+   ],
+   "stale": [
+    7,
+    10
+   ],
+   "change": -0.247,
+   "model": "claude-haiku",
+   "label": "C new vs C old",
+   "workload": "stats"
+  }
+ ],
+ "excluded": [
+  {
+   "phase": "l2b2",
+   "model": "codex",
+   "arm": "C",
+   "workload": "k8s",
+   "turns": 1,
+   "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"Selected model is at capacity. Please try a "
+  },
+  {
+   "phase": "l2b2",
+   "model": "codex",
+   "arm": "D",
+   "workload": "k8s",
+   "turns": 4,
+   "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"Selected model is at capacity. Please try a "
+  },
+  {
+   "phase": "l2b2",
+   "model": "codex",
+   "arm": "D",
+   "workload": "orders",
+   "turns": 6,
+   "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"exceeded retry limit, last status: 429 Too M"
+  },
+  {
+   "phase": "l2b2",
+   "model": "codex",
+   "arm": "D",
+   "workload": "stats",
+   "turns": 1,
+   "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"exceeded retry limit, last status: 429 Too M"
+  }
+ ]
+}

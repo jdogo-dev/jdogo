@@ -1,0 +1,138 @@
+[
+ {
+  "model": "codex",
+  "arm": "C",
+  "workload": "k8s",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "k8s",
+  "checked": 2,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "C",
+  "workload": "orders",
+  "checked": 8,
+  "errors": [],
+  "unresolved_handles": 8
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "orders",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "C",
+  "workload": "stats",
+  "checked": 8,
+  "errors": [],
+  "unresolved_handles": 14
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "stats",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "C",
+  "workload": "k8s",
+  "checked": 2,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D",
+  "workload": "k8s",
+  "checked": 2,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "C",
+  "workload": "orders",
+  "checked": 2,
+  "errors": [],
+  "unresolved_handles": 3
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D",
+  "workload": "orders",
+  "checked": 2,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "C",
+  "workload": "stats",
+  "checked": 2,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D",
+  "workload": "stats",
+  "checked": 4,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "F",
+  "workload": "k8s",
+  "checked": 21,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "C",
+  "workload": "k8s",
+  "checked": 8,
+  "errors": [],
+  "unresolved_handles": 8
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "k8s",
+  "checked": 2,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "orders",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "stats",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 0
+ }
+]

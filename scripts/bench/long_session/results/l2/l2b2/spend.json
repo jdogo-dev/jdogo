@@ -1,0 +1,185 @@
+{
+ "total": 7.885785,
+ "sessions": [
+  {
+   "model": "codex",
+   "arm": "C",
+   "workload": "k8s",
+   "seed": 102,
+   "cost": 0.0,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "k8s",
+   "seed": 102,
+   "cost": 0.159743,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "C",
+   "workload": "orders",
+   "seed": 102,
+   "cost": 0.756687,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "orders",
+   "seed": 102,
+   "cost": 0.156069,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "C",
+   "workload": "stats",
+   "seed": 102,
+   "cost": 0.970786,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "stats",
+   "seed": 102,
+   "cost": 0.215648,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "C",
+   "workload": "k8s",
+   "seed": 102,
+   "cost": 0.393973,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D",
+   "workload": "k8s",
+   "seed": 102,
+   "cost": 0.343268,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "C",
+   "workload": "orders",
+   "seed": 102,
+   "cost": 0.677334,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D",
+   "workload": "orders",
+   "seed": 102,
+   "cost": 0.367365,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "C",
+   "workload": "stats",
+   "seed": 102,
+   "cost": 0.791288,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D",
+   "workload": "stats",
+   "seed": 102,
+   "cost": 0.895727,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "E",
+   "workload": "k8s",
+   "seed": 102,
+   "cost": 0.621474,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "F",
+   "workload": "k8s",
+   "seed": 102,
+   "cost": 0.965587,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "C",
+   "workload": "k8s",
+   "seed": 102,
+   "cost": 0.491246,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "k8s",
+   "seed": 102,
+   "cost": 0.024199,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "orders",
+   "seed": 102,
+   "cost": 0.055391,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "stats",
+   "seed": 102,
+   "cost": 0.0,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "E",
+   "workload": "orders",
+   "seed": 102,
+   "cost": 0.0,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "E",
+   "workload": "stats",
+   "seed": 102,
+   "cost": 0.0,
+   "complete": false,
+   "stopped_at_cap": false
+  }
+ ]
+}
