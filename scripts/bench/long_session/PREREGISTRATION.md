@@ -297,7 +297,7 @@ Written after L2a. The proxy build, workloads, schedule, references and scoring 
    handle by cost. Both are candidates for afterwards.
 
 
-## 15. Amendment 3 (after L2b, before L3; proposed, not yet approved)
+## 15. Amendment 3 (after L2b, before L3; approved by the owner on 2026-12-26)
 
 Written after the L2b owner review. The owner chose to close the query gaps before L3: first arithmetic between
 columns, then (after the first replay) filtered row listing. Workloads, schedule, questions v2, references, scoring
