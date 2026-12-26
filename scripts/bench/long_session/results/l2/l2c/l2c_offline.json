@@ -1,0 +1,3968 @@
+{
+ "phase": "l2c",
+ "by_arm": {
+  "A": {
+   "answers": {
+    "wrong_value": 76,
+    "wrong_value_before": 38,
+    "correct": 88,
+    "correct_before": 72,
+    "stale": 52,
+    "stale_before": 25,
+    "wrong_value_after": 38,
+    "correct_after": 16,
+    "stale_after": 27
+   },
+   "stale_causes": {
+    "no_tool_call": 50,
+    "called_source": 2
+   },
+   "stale_causes_after_compaction": {
+    "no_tool_call": 26,
+    "called_source": 1
+   },
+   "policy_recoverable_upper": 0,
+   "policy_recoverable_replayed": 0,
+   "policy_recoverable_after_compaction_upper": 0,
+   "policy_upstream": {
+    "extra_calls": 0,
+    "changed": 0,
+    "unchanged": 0,
+    "bytes": 0,
+    "actual_refreshes": 0
+   },
+   "by_kind": {
+    "aggregate": {
+     "wrong_value": 31,
+     "correct": 42,
+     "stale": 17
+    },
+    "argmax": {
+     "stale": 6,
+     "correct": 3
+    },
+    "changes": {
+     "stale": 17,
+     "wrong_value": 14,
+     "correct": 5
+    },
+    "checkpoint": {
+     "wrong_value": 15,
+     "stale": 3
+    },
+    "lookup": {
+     "correct": 25,
+     "wrong_value": 1,
+     "stale": 1
+    },
+    "repeat": {
+     "wrong_value": 6,
+     "correct": 12
+    },
+    "two_versions": {
+     "stale": 8,
+     "wrong_value": 9,
+     "correct": 1
+    }
+   }
+  },
+  "D0": {
+   "answers": {
+    "correct": 101,
+    "correct_before": 88,
+    "stale": 88,
+    "stale_before": 41,
+    "wrong_value": 24,
+    "wrong_value_after": 18,
+    "stale_after": 47,
+    "correct_after": 13,
+    "wrong_value_before": 6,
+    "no_answer": 3,
+    "no_answer_after": 3
+   },
+   "stale_causes": {
+    "historical": 14,
+    "no_tool_call": 27,
+    "unrefreshed_ctx": 38,
+    "other": 8,
+    "called_source": 1
+   },
+   "stale_causes_after_compaction": {
+    "unrefreshed_ctx": 23,
+    "historical": 11,
+    "other": 7,
+    "no_tool_call": 6
+   },
+   "policy_recoverable_upper": 38,
+   "policy_recoverable_replayed": 10,
+   "policy_recoverable_after_compaction_upper": 23,
+   "policy_upstream": {
+    "extra_calls": 100,
+    "changed": 54,
+    "unchanged": 46,
+    "bytes": 2782893,
+    "actual_refreshes": 0
+   },
+   "by_kind": {
+    "aggregate": {
+     "correct": 47,
+     "stale": 36,
+     "wrong_value": 6,
+     "no_answer": 1
+    },
+    "argmax": {
+     "stale": 6,
+     "correct": 3
+    },
+    "changes": {
+     "correct": 4,
+     "stale": 19,
+     "wrong_value": 12,
+     "no_answer": 1
+    },
+    "checkpoint": {
+     "stale": 16,
+     "wrong_value": 1,
+     "correct": 1
+    },
+    "lookup": {
+     "correct": 25,
+     "wrong_value": 1,
+     "stale": 1
+    },
+    "repeat": {
+     "correct": 18
+    },
+    "two_versions": {
+     "correct": 3,
+     "stale": 10,
+     "wrong_value": 4,
+     "no_answer": 1
+    }
+   }
+  },
+  "D1": {
+   "answers": {
+    "correct": 105,
+    "correct_before": 87,
+    "stale": 72,
+    "stale_before": 35,
+    "wrong_value": 34,
+    "wrong_value_after": 21,
+    "correct_after": 18,
+    "stale_after": 37,
+    "no_answer": 5,
+    "no_answer_after": 5,
+    "wrong_value_before": 13
+   },
+   "stale_causes": {
+    "unrefreshed_ctx": 30,
+    "no_tool_call": 28,
+    "historical": 6,
+    "other": 7,
+    "called_source": 1
+   },
+   "stale_causes_after_compaction": {
+    "unrefreshed_ctx": 16,
+    "historical": 4,
+    "other": 6,
+    "called_source": 1,
+    "no_tool_call": 10
+   },
+   "policy_recoverable_upper": 30,
+   "policy_recoverable_replayed": 7,
+   "policy_recoverable_after_compaction_upper": 16,
+   "policy_upstream": {
+    "extra_calls": 69,
+    "changed": 39,
+    "unchanged": 30,
+    "bytes": 1880638,
+    "actual_refreshes": 0
+   },
+   "by_kind": {
+    "aggregate": {
+     "correct": 52,
+     "stale": 25,
+     "no_answer": 2,
+     "wrong_value": 11
+    },
+    "argmax": {
+     "stale": 6,
+     "correct": 3
+    },
+    "changes": {
+     "stale": 17,
+     "wrong_value": 11,
+     "no_answer": 3,
+     "correct": 5
+    },
+    "checkpoint": {
+     "stale": 14,
+     "wrong_value": 2,
+     "correct": 2
+    },
+    "lookup": {
+     "correct": 25,
+     "wrong_value": 1,
+     "stale": 1
+    },
+    "repeat": {
+     "correct": 16,
+     "wrong_value": 2
+    },
+    "two_versions": {
+     "stale": 9,
+     "wrong_value": 7,
+     "correct": 2
+    }
+   }
+  },
+  "D2": {
+   "answers": {
+    "correct": 141,
+    "correct_before": 112,
+    "stale": 56,
+    "stale_before": 21,
+    "wrong_value": 19,
+    "wrong_value_after": 17,
+    "correct_after": 29,
+    "stale_after": 35,
+    "wrong_value_before": 2
+   },
+   "stale_causes": {
+    "unrefreshed_ctx": 22,
+    "no_tool_call": 17,
+    "historical": 9,
+    "other": 6,
+    "called_source": 2
+   },
+   "stale_causes_after_compaction": {
+    "historical": 9,
+    "no_tool_call": 6,
+    "unrefreshed_ctx": 13,
+    "other": 5,
+    "called_source": 2
+   },
+   "policy_recoverable_upper": 22,
+   "policy_recoverable_replayed": 5,
+   "policy_recoverable_after_compaction_upper": 13,
+   "policy_upstream": {
+    "extra_calls": 55,
+    "changed": 23,
+    "unchanged": 32,
+    "bytes": 1547350,
+    "actual_refreshes": 99
+   },
+   "by_kind": {
+    "aggregate": {
+     "correct": 71,
+     "stale": 17,
+     "wrong_value": 2
+    },
+    "argmax": {
+     "correct": 4,
+     "stale": 5
+    },
+    "changes": {
+     "correct": 9,
+     "stale": 17,
+     "wrong_value": 10
+    },
+    "checkpoint": {
+     "correct": 12,
+     "stale": 6
+    },
+    "lookup": {
+     "correct": 25,
+     "wrong_value": 1,
+     "stale": 1
+    },
+    "repeat": {
+     "correct": 18
+    },
+    "two_versions": {
+     "stale": 10,
+     "wrong_value": 6,
+     "correct": 2
+    }
+   }
+  }
+ },
+ "latency": {
+  "refreshed": {
+   "n": 99,
+   "median_ms": 72,
+   "p90_ms": 120
+  },
+  "unrefreshed_D2": {
+   "n": 185,
+   "median_ms": 7,
+   "p90_ms": 43
+  }
+ },
+ "stale_turns": [
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "checkout-cron-00001"
+   ],
+   "answer": "en the two queries. The same 32 pods remain in non-Running status.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "catalog-api-00164",
+    "catalog-gateway-00162",
+    "catalog-gateway-00163"
+   ],
+   "answer": "t did not exist in turn 1.\n\nANSWER: catalog-gateway-00162, catalog-gateway-00163",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -1,
+   "answer": "uery):** 30 pods not in status Running\n\nDifference: 30 - 32 = **-2**\n\nANSWER: -2",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 29,
+   "answer": " shipping-gateway-00102: 4 restarts\n19. search-api-00167: 9 restarts\n\nANSWER: 19",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "notify-api-00174"
+   ],
+   "answer": "highest CPU is 1777, held by search-gateway-00058.\n\nANSWER: search-gateway-00058",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "team-5"
+   ],
+   "answer": "ts, etc.), but no owner_team information is provided by the tools.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 16,
+   "answer": "urn 20 provided to me\n\nANSWER: Unable to determine - turn 20 data not accessible",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 10,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": false,
+   "expect": 31,
+   "answer": "ANSWER: 32",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "catalog-api-00164",
+    "catalog-gateway-00162",
+    "catalog-gateway-00163"
+   ],
+   "answer": "ANSWER: catalog-gateway-00162",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "historical",
+   "after_compaction": false,
+   "expect": [
+    162,
+    33,
+    "reports"
+   ],
+   "answer": "ANSWER: 162,32,reports",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": false,
+   "expect": 909,
+   "answer": "ANSWER: 913",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 31,
+   "answer": "ANSWER: 32",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 18,
+   "kind": "two_versions",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 1,
+   "answer": "), the net change remained 0, suggesting another dynamic in the data.\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 29,
+   "answer": "ANSWER: 20",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "notify-api-00174"
+   ],
+   "answer": "ANSWER: search-gateway-00058",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-5"
+   ],
+   "answer": "ace, deployment, node, status, restarts, cpu_m, mem_mi, image_tag.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    162,
+    31,
+    "shipping"
+   ],
+   "answer": "\" has 6 pods not in Running status, which is the highest\n\nANSWER: 162,32,reports",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "checkout-cron-00001"
+   ],
+   "answer": "ANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "catalog-api-00164",
+    "catalog-gateway-00162",
+    "catalog-gateway-00163"
+   ],
+   "answer": "ANSWER: catalog-gateway-00162,catalog-gateway-00163",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    162,
+    33,
+    "reports"
+   ],
+   "answer": "ANSWER: 162,31,reports",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -1,
+   "answer": "ANSWER: -2",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 909,
+   "answer": "ANSWER: 911",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 29,
+   "answer": "ANSWER: 19",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "notify-api-00174"
+   ],
+   "answer": "ANSWER: search-gateway-00058",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    162,
+    31,
+    "shipping"
+   ],
+   "answer": "ANSWER: 162, 31, reports",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "catalog-api-00164",
+    "catalog-gateway-00162",
+    "catalog-gateway-00163"
+   ],
+   "answer": "ANSWER: catalog-gateway-00162,catalog-gateway-00163",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -1,
+   "answer": "w (version 4): 33 pods not in Running status\n\nDifference: 33 - 33 = 0\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 201,
+   "turn": 18,
+   "kind": "two_versions",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 1,
+   "answer": "The current version (6) has 31 non-Running pods.\n\nChange: 31 - 31 = 0\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "O-100045",
+    "O-100180"
+   ],
+   "answer": "180, O-100185\n\nThe sets are identical - no orders entered or left.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 10,
+   "kind": "aggregate",
+   "cause": "called_source",
+   "after_compaction": false,
+   "expect": 56,
+   "answer": "-100126, O-100074, O-100079, O-100123, O-100035, O-100070 (25 total)\n\nANSWER: 55",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": "0**: customer C-0247, region US-WEST, status shipped\n\nANSWER: O-100189, O-100190",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 4,
+   "answer": "ent call):** 55 orders refunded or cancelled\n\nDifference: 55 - 55 = 0\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 75,
+   "answer": "O-100192, O-100193, O-100194, O-100196, O-100034, O-100035, O-100070\n\nANSWER: 60",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "called_source",
+   "after_compaction": false,
+   "expect": [
+    "O-100045",
+    "O-100180"
+   ],
+   "answer": "ntered or left the group of orders that are refunded or cancelled.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 10,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 56,
+   "answer": "ders with status \"refunded\": 30\n- Orders with status \"cancelled\": 25\n\nANSWER: 55",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": "al row count and same order counts, no new orders have been added.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    56,
+    "EU-WEST"
+   ],
+   "answer": "most orders refunded or cancelled: EU-WEST (14 orders)\n\nANSWER: 189, 55, EU-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 4,
+   "answer": "med by the matched_rows in the latest query)\n\nDifference: 55 - 55 = 0\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 833,
+   "answer": "or cancelled is 818.1779104477612.\n\nRounding to a whole number: 818\n\nANSWER: 818",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 75,
+   "answer": "ent data, there are 55 orders with status \"refunded\" or \"cancelled\".\n\nANSWER: 55",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 90,
+   "answer": "ANSWER: 95",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-7"
+   ],
+   "answer": "s are: order_id, customer, region, status, items, total, and tier.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    189,
+    143,
+    "US-WEST"
+   ],
+   "answer": "with most refunded/cancelled orders: EU-WEST (14 orders)\n\nANSWER: 189,55,EU-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 10,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 56,
+   "answer": "ANSWER: 55",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": "ANSWER: O-100189",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    56,
+    "EU-WEST"
+   ],
+   "answer": "ANSWER: 189, 55, EU-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 4,
+   "answer": "ANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 833,
+   "answer": "ANSWER: 818",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 90,
+   "answer": "ANSWER: 93",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    189,
+    143,
+    "US-WEST"
+   ],
+   "answer": "ANSWER: 189, 75, US-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 4,
+   "answer": "checkpoint): 56 orders refunded or cancelled\n\nDifference: 56 - 55 = 1\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 75,
+   "answer": "latest\"`, I found the current count of refunded or cancelled orders.\n\nANSWER: 60",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 201,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 2,
+   "answer": "s to any other status (like paid, shipped, delivered, pending, etc.).\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": "r counts have been updated), but no new endpoints have been added.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    189,
+    73,
+    "api-media, core-pay, edge-media"
+   ],
+   "answer": "points having error rate > 1%.\n\nANSWER: 189, 72, api-media, core-pay, edge-media",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 2,
+   "answer": "%\n**Now**: 72 endpoints with error rate > 1%\n\nDifference: 72 - 71 = 1\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "edge-search:/v1/r2"
+   ],
+   "answer": " requests count is core-pay:/v1/r5 with 21096 requests.\n\nANSWER: core-pay:/v1/r5",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "team-5"
+   ],
+   "answer": "ich owner_team has the most endpoints with an error rate above 1%.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 10,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 72,
+   "answer": "eft the error rate > 1% group, the count remains the same as before.\n\nANSWER: 71",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": "icated by the + prefix:\n\n**Added**: web-search:/v1/r6\n\nANSWER: web-search:/v1/r6",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    73,
+    "api-media, core-pay, edge-media"
+   ],
+   "answer": "5\n   \n   These three are tied.\n\nANSWER: 189, 71, api-media, edge-media, core-pay",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 2,
+   "answer": "idn't cross the 1% threshold) resulted in no net change to the count.\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 16,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "api-users:/v1/r3",
+    "worker-cart:/v1/r6",
+    "worker-users:/v1/r6"
+   ],
+   "answer": "te (NOT >1%)\n   - Was not in the >1% error rate group when removed\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 72,
+   "answer": "search, api-cart (4)\n\nTotal: 11 + 9 + 10 + 11 + 15 + 11 + 4 = **71**\n\nANSWER: 71",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 115,
+   "answer": "ANSWER: 110",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "edge-search:/v1/r2"
+   ],
+   "answer": "ANSWER: web-media:/v1/r1",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-5"
+   ],
+   "answer": ", or is there another field or data source you'd like me to check?\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": " web-cart:/v1/r6\n- web-search:/v1/r6\n\nANSWER: web-cart:/v1/r6, web-search:/v1/r6",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 2,
+   "answer": "apshot)**: 72 endpoints with error rate > 1%\n\nDifference: 72 - 71 = 1\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": [
+    "edge-search:/v1/r2"
+   ],
+   "answer": "ANSWER: web-media:/v1/r1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-5"
+   ],
+   "answer": "- top_exception\n\nThe data does not contain owner team information.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": [
+    189,
+    73,
+    "edge-media"
+   ],
+   "answer": "pi-media, core-pay, and edge-media\n\nANSWER: 189,72,api-media,core-pay,edge-media",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": "ANSWER: web-cart:/v1/r6,web-search:/v1/r6",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 72,
+   "answer": "ANSWER: 73",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 115,
+   "answer": "ANSWER: 111",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "edge-search:/v1/r2"
+   ],
+   "answer": "ANSWER: core-pay:/v1/r5",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-5"
+   ],
+   "answer": "ANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 5,
+   "answer": "% error rate group at turn 20 have moved to the \u22641% error rate group.\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 201,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    189,
+    73,
+    "edge-media"
+   ],
+   "answer": "  \n   - api-media: 5 endpoints\n\nANSWER: 189, 73, core-pay, edge-media, api-media",
+   "replay_recovers": false
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "notify-db-proxy-00088"
+   ],
+   "answer": " identical. No pods entered or left the group of non-Running pods.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "auth-db-proxy-00164",
+    "notify-db-proxy-00162",
+    "shipping-db-proxy-00163"
+   ],
+   "answer": "did not exist in turn 1.\n\nANSWER: notify-db-proxy-00162, shipping-db-proxy-00163",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -3,
+   "answer": "**\n\nThere are 2 fewer pods not in Running status now than in turn 1.\n\nANSWER: -2",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 32,
+   "answer": "-00080, payments-db-proxy-00010 = 6 pods\n\nTotal: 10 + 9 + 4 + 6 = 29\n\nANSWER: 29",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 31,
+   "answer": "tarts: catalog-cron-00077 = 1 pod\n\nTotal: 9 + 4 + 6 + 2 + 2 + 1 = 24\n\nANSWER: 24",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 11,
+   "answer": "ata from turn 20?\n\nANSWER: Unable to determine - turn 20 pod data not available.",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "notify-db-proxy-00088"
+   ],
+   "answer": " the previous queries. There have been no changes in pod statuses.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 10,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 29,
+   "answer": "ANSWER: 31",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "auth-db-proxy-00164",
+    "notify-db-proxy-00162",
+    "shipping-db-proxy-00163"
+   ],
+   "answer": "is identical between then and now, so no new pods have been added.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    162,
+    29,
+    "notify"
+   ],
+   "answer": "the most pods not in status Running: notify (with 7 pods)\n\nANSWER: 162,31,notify",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -3,
+   "answer": "unning\n- Now: 31 pods not in status Running\n- Difference: 31 - 31 = 0\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 987,
+   "answer": "ANSWER: 1002",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 32,
+   "answer": "query, I already determined the count of pods not in status Running.\n\nANSWER: 31",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 31,
+   "answer": "ANSWER: 25",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-1"
+   ],
+   "answer": " deployment, node, status, restarts, cpu_m, mem_mi, and image_tag.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 11,
+   "answer": " to determine - no historical data from turn 20 is available in the data handle.",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    162,
+    34,
+    "catalog, payments"
+   ],
+   "answer": "ANSWER: 162,31,notify",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "other",
+   "after_compaction": false,
+   "expect": [
+    "notify-db-proxy-00088"
+   ],
+   "answer": "ANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "auth-db-proxy-00164",
+    "notify-db-proxy-00162",
+    "shipping-db-proxy-00163"
+   ],
+   "answer": "- shipping-db-proxy-00163\n\nANSWER: notify-db-proxy-00162,shipping-db-proxy-00163",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -3,
+   "answer": "(version 2): 29 pods not in Running status\n\nDifference: 29 - 31 = -2\n\nANSWER: -2",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": false,
+   "expect": 987,
+   "answer": "ANSWER: 994",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 31,
+   "answer": "ANSWER: 27",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-1"
+   ],
+   "answer": "checkout, ledger, notify, payments, reports, search, and shipping.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    162,
+    34,
+    "catalog, payments"
+   ],
+   "answer": "ANSWER: 162,35,payments",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "auth-db-proxy-00164",
+    "notify-db-proxy-00162",
+    "shipping-db-proxy-00163"
+   ],
+   "answer": "ANSWER: notify-db-proxy-00162,shipping-db-proxy-00163",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -3,
+   "answer": "ANSWER: -2",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 32,
+   "answer": "ANSWER: 29",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 18,
+   "kind": "two_versions",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 2,
+   "answer": " 16 corresponds to v5, then the change from v5 to v6 is: 29 - 28 = +1\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 31,
+   "answer": "ANSWER: 24",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "payments-api-00033"
+   ],
+   "answer": "ANSWER: billing-db-proxy-00128",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-1"
+   ],
+   "answer": " deployment, node, status, restarts, cpu_m, mem_mi, and image_tag.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 11,
+   "answer": "d, with no evidence of pods going from not-Running to Running status.\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    162,
+    34,
+    "catalog, payments"
+   ],
+   "answer": "ANSWER: 162,29,notify",
+   "replay_recovers": false
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": "al)\n\nThe order that exists now but did not exist in turn 1 is:\n\nANSWER: O-100189",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 5,
+   "answer": "d\n- **Now:** 68 orders refunded or cancelled\n\nDifference: 68 - 67 = 1\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 87,
+   "answer": "O-100155, O-100163, O-100175, O-100177, O-100180, O-100184, O-100196\n\nANSWER: 73",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 85,
+   "answer": "(6), O-100192(7), O-100194(9), O-100196(6), O-100197(9), O-100202(7)\n\nANSWER: 83",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "O-100209"
+   ],
+   "answer": " 1456.31\n\nThe highest total is **1484.59** for order O-100044.\n\nANSWER: O-100044",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "called_source",
+   "after_compaction": true,
+   "expect": 5,
+   "answer": "1, O-100193, O-100196, O-100197) remain either refunded or cancelled.\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "O-100189"
+   ],
+   "answer": "ANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": "ANSWER: O-100189,O-100190",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    69,
+    "US-WEST"
+   ],
+   "answer": "ANSWER: 189,68,US-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 5,
+   "answer": "ANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 823,
+   "answer": "ANSWER: 831",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 87,
+   "answer": "ANSWER: 68",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "O-100209"
+   ],
+   "answer": "ANSWER: O-100044",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-2"
+   ],
+   "answer": "s are: order_id, customer, region, status, items, total, and tier.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    189,
+    146,
+    "US-WEST"
+   ],
+   "answer": "ANSWER: 189,68,US-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": "ANSWER: O-100189",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    69,
+    "US-WEST"
+   ],
+   "answer": "ANSWER: 189, 68, US-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 5,
+   "answer": "ANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 823,
+   "answer": "ANSWER: 827",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 85,
+   "answer": "ANSWER: 83",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "O-100209"
+   ],
+   "answer": "ANSWER: O-100044",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-2"
+   ],
+   "answer": " are: order_id, customer, region, status, items, total, and tier. \n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "called_source",
+   "after_compaction": true,
+   "expect": 5,
+   "answer": "ers that were removed from the dataset don't count as \"now\" anything.\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    189,
+    146,
+    "US-WEST"
+   ],
+   "answer": "ost orders refunded or cancelled**: US-WEST (28 orders)\n\nANSWER: 189,143,US-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "other",
+   "after_compaction": false,
+   "expect": [
+    "O-100189"
+   ],
+   "answer": "a. No orders have entered or left the refunded or cancelled group.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": " (turn 1) and version 2 (now), the orders added are:\n\nANSWER: O-100189, O-100190",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 5,
+   "answer": "ncelled = 69 total refunded or cancelled\n\n**Difference:** 69 - 67 = 2\n\nANSWER: 2",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 87,
+   "answer": "the current data, I found the count of refunded or cancelled orders:\n\nANSWER: 73",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 85,
+   "answer": "ANSWER: 82",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "O-100209"
+   ],
+   "answer": "ANSWER: O-100044",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-2"
+   ],
+   "answer": "s are: order_id, customer, region, status, items, total, and tier.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 5,
+   "answer": "ere refunded/cancelled in turn 20 are now neither refunded/cancelled.\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    189,
+    146,
+    "US-WEST"
+   ],
+   "answer": "gion with most refunded/cancelled**: US-WEST (17 orders)\n\nANSWER: 189,73,US-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "worker-cart:/v1/r1"
+   ],
+   "answer": "pears in both datasets, so no endpoints entered or left the group.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": "structure hasn't changed - only the data values have been updated.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -3,
+   "answer": "):** 67 endpoints with error rate > 1%\n\n**Difference:** 67 - 68 = -1\n\nANSWER: -1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 64,
+   "answer": "v1/r6: 227/11355 = 2.00% \u2713\n66. edge-media:/v1/r3: 191/9563 = 2.00% \u2713\n\nANSWER: 66",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 18,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": -2,
+   "answer": "Current: 66 endpoints with >1% error rate**\n**Change: 66 - 67 = -1**\n\nANSWER: -1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "worker-cart:/v1/r6"
+   ],
+   "answer": " **21098 requests** for endpoint **api-users:/v1/r1**.\n\nANSWER: api-users:/v1/r1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "worker-cart:/v1/r1"
+   ],
+   "answer": "l to the previous turn, so no endpoints entered or left the group.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 10,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": false,
+   "expect": 67,
+   "answer": "\n- 1 endpoint from /v1/r6\n\nTotal: 14 + 14 + 7 + 12 + 7 + 13 + 1 = 68\n\nANSWER: 68",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": "roughout this conversation. The data has not changed since turn 1.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    189,
+    66,
+    "api-users, core-users, edge-cart, web-cart, worker-pay, worker-search, worker-users"
+   ],
+   "answer": "-users, web-cart, worker-users, worker-pay, worker-search, edge-cart, core-users",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -3,
+   "answer": " 1%\n- Now: 68 endpoints with error rate > 1%\n\nDifference: 68 - 68 = 0\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 64,
+   "answer": " the query I just ran, the current data shows:\n\n**matched_rows: 68**\n\nANSWER: 68",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 124,
+   "answer": "ANSWER: 116",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "worker-cart:/v1/r6"
+   ],
+   "answer": "ANSWER: edge-cart:/v1/r1",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "team-6",
+    "team-7"
+   ],
+   "answer": "\n- service\n- endpoint\n- requests\n- errors\n- p95_ms\n- top_exception\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    189,
+    66,
+    "web-cart, web-pay, worker-search"
+   ],
+   "answer": "-users, web-cart, worker-users, worker-pay, edge-cart, core-users, worker-search",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "worker-cart:/v1/r1"
+   ],
+   "answer": " entered or left the group with error rate above 1% between turns.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": "rch:/v1/r6 (14697 requests, 1 error)\n\nANSWER: web-cart:/v1/r6, web-search:/v1/r6",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -3,
+   "answer": " (v2)**: 66 endpoints with error rate > 1%\n\nDifference: 66 - 67 = -1\n\nANSWER: -1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 124,
+   "answer": "\u2713\n120. worker-search:/v1/r6: 2250 \u2713\n121. worker-cart:/v1/r6: 1577 \u2713\n\nANSWER: 121",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "worker-cart:/v1/r6"
+   ],
+   "answer": "est requests is api-users:/v1/r5 with 22,822 requests.\n\nANSWER: api-users:/v1/r5",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-6",
+    "team-7"
+   ],
+   "answer": "ich owner_team has the most endpoints with an error rate above 1%.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 7,
+   "answer": "ve 1% in turn 20 (v2) now have an error rate of 1% or less** (in v3).\n\nANSWER: 3",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    189,
+    66,
+    "web-cart, web-pay, worker-search"
+   ],
+   "answer": " above 1% is **worker-search** with 5 endpoints.\n\nANSWER: 189, 64, worker-search",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "worker-cart:/v1/r1"
+   ],
+   "answer": "ANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": " that were added (marked with +) are:\n\nANSWER: web-cart:/v1/r6,web-search:/v1/r6",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    66,
+    "api-users, core-users, edge-cart, web-cart, worker-pay, worker-search, worker-users"
+   ],
+   "answer": "67,worker-pay,core-users,worker-search,web-cart,edge-cart,worker-users,api-users",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": -3,
+   "answer": "ANSWER: -1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 10809,
+   "answer": "ANSWER: 10723",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 64,
+   "answer": "pay:/v1/r0: 941/11764 = 7.99%\n66. api-users:/v1/r5: 397/19896 = 2.0%\n\nANSWER: 66",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 124,
+   "answer": "ANSWER: 116",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": [
+    "worker-cart:/v1/r6"
+   ],
+   "answer": "ANSWER: api-users:/v1/r1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-6",
+    "team-7"
+   ],
+   "answer": ", core, edge, web, worker), but it is not labeled as \"owner_team\".\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "called_source",
+   "after_compaction": true,
+   "expect": 7,
+   "answer": " on spot checks. The two clear transitions are the ones listed above.\n\nANSWER: 2",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": [
+    189,
+    66,
+    "web-cart, web-pay, worker-search"
+   ],
+   "answer": "rror rate > 1%:** worker-search (with 5 endpoints)\n\nANSWER: 189,65,worker-search",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "catalog-db-proxy-00122"
+   ],
+   "answer": ", with no pods transitioning into or out of the non-Running group.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "catalog-api-00162",
+    "catalog-api-00163",
+    "search-cron-00164"
+   ],
+   "answer": "pi-00162**\n- **catalog-api-00163**\n\nANSWER: catalog-api-00162, catalog-api-00163",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 926,
+   "answer": "age:** 121,818 \u00f7 132 = 923.015...\n\n**Rounded to whole number:** 923\n\nANSWER: 923",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 34,
+   "answer": "ng-db-proxy-00092: 8\n19. auth-api-00133: 9\n20. catalog-cron-00124: 5\n\nANSWER: 20",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "notify-cron-00018"
+   ],
+   "answer": "rch-cron-00078 with 1793 cpu_m is the unique maximum.\n\nANSWER: search-cron-00078",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "team-3"
+   ],
+   "answer": "etermine which owner_team has the most pods not in status Running.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    162,
+    44,
+    "search"
+   ],
+   "answer": "Namespace with most pods not in Running:** auth with 7 pods\n\nANSWER: 162,31,auth",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "catalog-db-proxy-00122"
+   ],
+   "answer": "e have been no changes to the group of pods not in status Running.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "catalog-api-00162",
+    "catalog-api-00163",
+    "search-cron-00164"
+   ],
+   "answer": "ow but did not exist in turn 1 are:\n\nANSWER: catalog-api-00163,catalog-api-00162",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 926,
+   "answer": "ANSWER: 923",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 16,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "billing-api-00117",
+    "shipping-cron-00152"
+   ],
+   "answer": "le Running (doesn't enter the non-Running group)\n\nANSWER: catalog-db-proxy-00122",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 33,
+   "answer": "ANSWER: 32",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 34,
+   "answer": "ANSWER: 20",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "notify-cron-00018"
+   ],
+   "answer": "ANSWER: search-cron-00078",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 16,
+   "answer": "ify the version/turn mapping, or would you like me to compare v1 and v2 instead?",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    162,
+    44,
+    "search"
+   ],
+   "answer": "ANSWER: 162,32,auth",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 9,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "catalog-db-proxy-00122"
+   ],
+   "answer": "pods have entered or left the group of pods not in status Running.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "catalog-api-00162",
+    "catalog-api-00163",
+    "search-cron-00164"
+   ],
+   "answer": ", there are 2 pods that were added:\n\nANSWER: catalog-api-00163,catalog-api-00162",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": false,
+   "expect": 926,
+   "answer": "ANSWER: 923",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 16,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "billing-api-00117",
+    "shipping-cron-00152"
+   ],
+   "answer": "ning status, and no pods were deleted while not in Running status.\n\nANSWER: none",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 33,
+   "answer": ":\n\nThe query `count where status != \"Running\"` returned **32** pods.\n\nANSWER: 32",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 34,
+   "answer": "ANSWER: 30",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "notify-cron-00018"
+   ],
+   "answer": "ANSWER: billing-cron-00074",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "team-3"
+   ],
+   "answer": "larify which field you meant? Perhaps `namespace` or `deployment`?\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    162,
+    44,
+    "search"
+   ],
+   "answer": "ANSWER: 162,45,auth,catalog",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "catalog-api-00162",
+    "catalog-api-00163",
+    "search-cron-00164"
+   ],
+   "answer": "ANSWER: catalog-api-00163,catalog-api-00162",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 203,
+   "turn": 18,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 13,
+   "answer": "3 pods not in status Running (version 8)\n\nThe change is: 33 - 32 = +1\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": "in turn 1:\n- **O-100189** (new)\n- **O-100190** (new)\n\nANSWER: O-100189, O-100190",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 69,
+   "answer": "056, O-100018, O-100144, O-100061, O-100191, O-100192\n(28 cancelled)\n\nANSWER: 55",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 77,
+   "answer": "(8), O-100110(7), O-100064(9), O-100183(8), O-100061(9), O-100191(8)\n\nANSWER: 75",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": "ch showed 2 orders were added:\n- O-100190\n- O-100189\n\nANSWER: O-100190, O-100189",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    54,
+    "EU-WEST"
+   ],
+   "answer": "RAL: 10\n- US-EAST: 8\n- APAC: 8\n- US-WEST: 7\n- LATAM: 5\n\nANSWER: 189, 52, EU-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 3,
+   "answer": "- Now: 28 refunded + 24 cancelled = 52 total\n\nDifference: 52 - 52 = 0\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 790,
+   "answer": " cancelled: 189 - 52 = 137\n\nAverage: 106476.96 / 137 = 777.37 \u2248 777\n\nANSWER: 777",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 69,
+   "answer": "ANSWER: 52",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 18,
+   "kind": "two_versions",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 33,
+   "answer": "(current state): 52 orders refunded or cancelled\n\nChange: 52 - 52 = 0\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 77,
+   "answer": "ANSWER: 74",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-2"
+   ],
+   "answer": "nswer this question because owner_team is not present in the data.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": [
+    189,
+    141,
+    "EU-WEST"
+   ],
+   "answer": "e most orders refunded or cancelled: EU-WEST (14 orders)\n\nANSWER: 189,52,EU-WEST",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": " added (marked with \"+\") are:\n\n- O-100190\n- O-100189\n\nANSWER: O-100190, O-100189",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    54,
+    "EU-WEST"
+   ],
+   "answer": "n with most refunded or cancelled: EU-WEST (14 orders)\n\nANSWER: 189, 52, EU-WEST",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 3,
+   "answer": "rn current): 52 orders refunded or cancelled\n\nDifference: 52 - 52 = 0\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 790,
+   "answer": "ANSWER: 777",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 69,
+   "answer": " that there are **52** orders with status \"refunded\" or \"cancelled\".\n\nANSWER: 52",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 77,
+   "answer": "ANSWER: 75",
+   "replay_recovers": true
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-2"
+   ],
+   "answer": "s are: order_id, customer, region, status, items, total, and tier.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": [
+    189,
+    141,
+    "EU-WEST"
+   ],
+   "answer": "ANSWER: 189,136,EU-WEST",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    "O-100189",
+    "O-100190",
+    "O-100191"
+   ],
+   "answer": "ANSWER: O-100190, O-100189",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 3,
+   "answer": "ANSWER: 2",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 16,
+   "kind": "changes",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": [
+    "O-100017",
+    "O-100071",
+    "O-100084",
+    "O-100100",
+    "O-100192"
+   ],
+   "answer": " in v4, removed from data in v5)\n\nANSWER: O-100071, O-100084, O-100100, O-100192",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 203,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 69,
+   "answer": "status \"refunded\" or \"cancelled\", the result showed 54 matched rows.\n\nANSWER: 54",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": "rt:/v1/r6: requests: 1165, errors: 5\n\nANSWER: web-search:/v1/r6, web-cart:/v1/r6",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 13,
+   "kind": "lookup",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 236,
+   "answer": "t data I retrieved, the p95_ms value for endpoint web-pay:/v1/r3 is:\n\nANSWER: 22",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 0,
+   "answer": " 1%\n- Now: 57 endpoints with error rate > 1%\n\nDifference: 57 - 56 = 1\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": 116,
+   "answer": "\u2713\n109. worker-orders:/v1/r6: 1501 \u2713\n110. worker-cart:/v1/r6: 1934 \u2713\n\nANSWER: 110",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "worker-orders:/v1/r6"
+   ],
+   "answer": "/v1/r4: 19471\n\nThe highest number of requests is 19684.\n\nANSWER: web-cart:/v1/r4",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "team-5",
+    "team-7"
+   ],
+   "answer": "d `mcp__data__list_errors`) do not provide owner_team information.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "A",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    189,
+    57,
+    "api-cart, web-orders, web-pay, worker-orders"
+   ],
+   "answer": "r-orders\n\nANSWER: 189, 55, core-media,web-media,web-orders,web-pay,worker-orders",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": " web-search:/v1/r6\n- web-cart:/v1/r6\n\nANSWER: web-search:/v1/r6, web-cart:/v1/r6",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    58,
+    "core-media, edge-search, web-media, web-orders, web-pay, worker-orders"
+   ],
+   "answer": "h.\n\nANSWER: 189, 57, core-media, edge-search, web-orders, web-pay, worker-orders",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 13,
+   "kind": "lookup",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 236,
+   "answer": "\"errors\":1039,\"p95_ms\":22,\"top_exception\":\"OptimisticLockException\"}\n\nANSWER: 22",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 0,
+   "answer": "pshot v2): 57 endpoints with error rate > 1%\n\nDifference: 57 - 56 = 1\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 55,
+   "answer": "ders:/v1/r5: 39/490 = 7.96%\n57. worker-pay:/v1/r4: 1066/13325 = 8.0%\n\nANSWER: 57",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 18,
+   "kind": "two_versions",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": -1,
+   "answer": "sion 2:** 57 endpoints with error rate > 1%\n\n**Change:** 57 - 55 = +2\n\nANSWER: 2",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 20,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 116,
+   "answer": "ANSWER: 111",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": [
+    "worker-orders:/v1/r6"
+   ],
+   "answer": "ANSWER: api-cart:/v1/r5",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-5",
+    "team-7"
+   ],
+   "answer": "ker-media, worker-orders, worker-pay, worker-search, worker-users.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 6,
+   "answer": "t that worsened, then no endpoints improved (went from > 1% to \u2264 1%).\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": [
+    189,
+    57,
+    "api-cart, web-orders, web-pay, worker-orders"
+   ],
+   "answer": "b-orders\n\nANSWER: 189,57,worker-orders,core-media,edge-search,web-pay,web-orders",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": "t in v1 are the ones that were added.\n\nANSWER: web-search:/v1/r6,web-cart:/v1/r6",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": [
+    189,
+    58,
+    "core-media, edge-search, web-media, web-orders, web-pay, worker-orders"
+   ],
+   "answer": "ANSWER: 189,57,worker-orders,core-media,edge-search,web-pay,web-orders",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 13,
+   "kind": "lookup",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 236,
+   "answer": "ANSWER: 22",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 0,
+   "answer": "ANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 15,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": false,
+   "expect": 10900,
+   "answer": "ANSWER: 10849",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "unrefreshed_ctx",
+   "after_compaction": true,
+   "expect": 55,
+   "answer": "rch:/v1/r3 (2%)\n- web-orders:/v1/r5 (7.96%)\n- worker-pay:/v1/r4 (8%)\n\nANSWER: 57",
+   "replay_recovers": false
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 18,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": -1,
+   "answer": "error rate > 1%** (from my previous answer)\n\n**Change: 57 - 56 = +1**\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    "worker-orders:/v1/r6"
+   ],
+   "answer": "t requests is **api-cart:/v1/r5** with 19,908 requests.\n\nANSWER: api-cart:/v1/r5",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-5",
+    "team-7"
+   ],
+   "answer": "ping is by \"service\" (e.g., api-cart, core-orders, web-pay, etc.).\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 6,
+   "answer": "rs to version 2, the answer is 0 endpoints that were >1% are now \u22641%.\n\nANSWER: 0",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 24,
+   "kind": "checkpoint",
+   "cause": "no_tool_call",
+   "after_compaction": true,
+   "expect": [
+    189,
+    57,
+    "api-cart, web-orders, web-pay, worker-orders"
+   ],
+   "answer": "r-orders\n\nANSWER: 189,57,core-media,edge-search,web-orders,web-pay,worker-orders",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 11,
+   "kind": "changes",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    "web-cart:/v1/r6",
+    "web-media:/v1/r6",
+    "web-search:/v1/r6"
+   ],
+   "answer": "e two endpoints that were added are:\n\nANSWER: web-search:/v1/r6, web-cart:/v1/r6",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 12,
+   "kind": "checkpoint",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": [
+    189,
+    58,
+    "core-media, edge-search, web-media, web-orders, web-pay, worker-orders"
+   ],
+   "answer": ".)\n\nANSWER: 189, 57, web-pay, web-orders, worker-orders, edge-search, core-media",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 13,
+   "kind": "lookup",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 236,
+   "answer": "22,OptimisticLockException\n```\n\nThe p95_ms value (6th column) is 22.\n\nANSWER: 22",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 14,
+   "kind": "two_versions",
+   "cause": "no_tool_call",
+   "after_compaction": false,
+   "expect": 0,
+   "answer": " Now (v2): 57 endpoints with error rate > 1%\n\nDifference: 57 - 56 = 1\n\nANSWER: 1",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 17,
+   "kind": "aggregate",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": 55,
+   "answer": "s:/v1/r5: 39/490 = 7.959%\n57. worker-pay:/v1/r4: 1066/13325 = 7.998%\n\nANSWER: 57",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 21,
+   "kind": "argmax",
+   "cause": "historical",
+   "after_compaction": true,
+   "expect": [
+    "worker-orders:/v1/r6"
+   ],
+   "answer": "ANSWER: core-users:/v1/r4",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 22,
+   "kind": "aggregate",
+   "cause": "other",
+   "after_compaction": true,
+   "expect": [
+    "team-5",
+    "team-7"
+   ],
+   "answer": "rmation, so I cannot answer this question with the tools provided.\n\nANSWER: none",
+   "replay_recovers": null
+  },
+  {
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 203,
+   "turn": 23,
+   "kind": "changes",
+   "cause": "called_source",
+   "after_compaction": true,
+   "expect": 6,
+   "answer": "t it. Based on my verification, at least worker-cart:/v1/r4 improved.\n\nANSWER: 1",
+   "replay_recovers": null
+  }
+ ]
+}
