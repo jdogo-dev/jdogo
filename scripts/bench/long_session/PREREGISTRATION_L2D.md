@@ -222,3 +222,24 @@ After L2d, reject contradictory freshness requests instead of resolving them. Te
 | explicit | unspecified | return the historical snapshot |
 | explicit | latest or max_age | reject: `CONFLICTING_FRESHNESS_REQUEST`, retryable |
 | unspecified | max_age | apply the freshness policy |
+
+## Amendment 2 (post-start, 2026-12-27): two-runner contamination and cap raised to $28
+
+- **What happened:** the operator's pause before Amendment 1 killed the runner's shell wrapper, not the Python runner,
+  so the run kept going while it was reported as paused. After the Amendment 1 resume, two runners ran at once in the
+  same run directories and wrote to the same ledger.
+- **Sessions excluded:** 5 sessions are contaminated and excluded from analysis. They are kept in `sessions.jsonl` and
+  listed in `results/l2/l2d/excluded.json`:
+  - D3 orders, twice;
+  - A statistics, twice;
+  - D2 statistics.
+
+  All are seed 204. A partial D3 statistics session and a timed-out D2 statistics attempt are recorded as aborted.
+- **Valid sessions:** the 5 sessions completed before the second runner started are valid: A, D2 and D3 on Kubernetes,
+  and A and D2 on orders.
+- **Reruns:** each contaminated cell is rerun once, under section 7's harness-failure rule.
+- **Spend:** the true spend at the decision was $8.62, of which $5.23 was contaminated or interrupted.
+- **Single-runner lock:** the harness now holds a lock (`run.lock`), so a second runner for the same phase is refused.
+- **Cap:** the owner raised the cap from $25 to **$28** (2026-12-27), because the remaining 22 sessions were estimated
+  at about $16.90 (total about $25.50). Interrupted and contaminated costs count toward it.
+- **Nothing else changes.**
