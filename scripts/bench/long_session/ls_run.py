@@ -35,7 +35,8 @@ COMPACT_AFTER = 15  # context compaction before turn 16 (section 6)
 # Per-session estimate in dollars, Amendment 1 (round 9 longpoll scaled to 24 turns and ~9k-token tables)
 ESTIMATE = {
     "codex": {"A": 1.64, "B": 1.36, "C": 0.61, "D": 0.61, "E": 0.75, "F": 0.9},
-    "claude-haiku": {"A": 1.31, "B": 0.96, "C": 0.30, "D": 0.30, "E": 0.35, "F": 0.5},
+    # D0..D2 (L2c): the L2b' Haiku D mean per session ($1.61 / 3 = $0.54, highest workload $0.90), raised for refreshes
+    "claude-haiku": {"A": 1.31, "B": 0.96, "C": 0.30, "D": 0.30, "E": 0.35, "F": 0.5, "D0": 0.60, "D1": 0.65, "D2": 0.75},
     "gemini-neon": {"A": 16.11, "B": 10.92, "C": 4.60, "D": 4.60, "E": 3.6, "F": 6.0},
 }
 WHOLE = {"k8s": ["list_pods"], "orders": ["list_orders", "list_inventory"], "stats": ["list_service_stats"],
@@ -85,7 +86,7 @@ def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
     (run_dir / "cwd").mkdir(parents=True)
     S.use_workload(workload, seed, "session")
     rec = {"model": model, "cli": cfg["cli"], "arm": arm_letter, "arm_name": arm, "workload": workload, "seed": seed,
-           "proxy_build": S.PROXY_BUILD if arm in rb.JDOGO_ARMS else None, "ls_scale": W.SCALE, "questions": SESS.QUESTIONS,
+           "proxy_build": S.build_of(arm), "ls_scale": W.SCALE, "questions": SESS.QUESTIONS,
            "run_dir": str(run_dir).replace(str(Path.home()), "~"), "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "turns": [], "cost": 0.0, "complete": False, "stopped_at_cap": False}
     (run_dir / "step").write_text("1")
     daemon = rb.Daemon(arm, workload, run_dir)
@@ -103,6 +104,11 @@ def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
             log_from = len(rb.read_log(run_dir))
             if dry:
                 st = rb.Stack(daemon)
+                if arm == "jdogo_fresh_refresh":  # exercise the refresh path: data moved since the last turn
+                    import re
+                    seen = re.findall(r"ctx_[0-9a-f]{16}", " ".join(e.get("text", "") for e in rb.read_log(run_dir) if e.get("tool")))
+                    if seen:
+                        st.tool("jdogo_ctx", {"op": "query", "handle": seen[0], "expr": "count", "freshness": "latest"})
                 for tool in WHOLE[workload]:
                     st.tool(tool)
                 st.close()
@@ -116,11 +122,18 @@ def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
             log = rb.read_log(run_dir)
             calls = [e for e in log[log_from:] if e.get("tool")]
             correct, stale = SESS.score(t, r.get("answer"))
+            usage = turn_usage(run_dir / f"turn{k}.out", cfg["cli"])
             rec["turns"].append({
                 "turn": k, "kind": t["kind"], "expect": t["expect"], "correct": correct, "stale": stale,
                 "answer": (r.get("answer") or "")[-1500:], "log_from": log_from, "log_to": len(log),
                 "tool_calls": len(calls), "tool_output_tokens": sum(e.get("tokens") or 0 for e in calls),
                 "ctx_ops": [((e.get("args") or {}).get("op")) for e in calls if e["tool"] == "jdogo_ctx"],
+                "refresh_asks": [((e.get("args") or {}).get("freshness")) for e in calls
+                                 if e["tool"] == "jdogo_ctx" and (e.get("args") or {}).get("freshness") in ("latest", "max_age")],
+                "refreshed": sum(1 for e in calls if e["tool"] == "jdogo_ctx" and '"status":"refreshed"' in (e.get("text") or "")),
+                "refresh_failed": sum(1 for e in calls if e["tool"] == "jdogo_ctx" and '"status":"refresh_failed"' in (e.get("text") or "")),
+                "after_compaction": k > COMPACT_AFTER,
+                **usage,
                 "tools": [e["tool"] for e in calls],
                 **{x: r.get(x) for x in ("prompt_tokens", "cached_tokens", "completion_tokens", "cost", "cost_source",
                                           "agent_turns", "latency_ms", "error")}})
@@ -138,7 +151,32 @@ def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
     rec["correct"] = sum(bool(tt["correct"]) for tt in rec["turns"])
     rec["stale"] = sum(bool(tt["stale"]) for tt in rec["turns"])
     rec["snapshots"] = sum(tt["ctx_ops"].count("snapshot") for tt in rec["turns"])
+    for x in ("model_requests", "uncached_input_tokens", "cache_write_tokens", "cache_read_tokens"):
+        vals = [tt.get(x) for tt in rec["turns"]]
+        rec[x] = sum(v for v in vals if v is not None) if any(v is not None for v in vals) else None
+    rec["refresh_asks"] = sum(len(tt.get("refresh_asks") or []) for tt in rec["turns"])
+    ins = run_dir / "insights-1.json"
+    if ins.exists():
+        try:
+            rec["proxy_freshness"] = json.loads(ins.read_text()).get("freshness")
+        except json.JSONDecodeError:
+            rec["proxy_freshness"] = None
     return rec
+
+
+def turn_usage(out_file, cli):
+    """Exact counts from the CLI's own output, where it reports them: model requests and the input split (uncached,
+    cache write, cache read). Claude Code's JSON gives num_turns (one per model request) and usage; others: None."""
+    keys = ("model_requests", "uncached_input_tokens", "cache_write_tokens", "cache_read_tokens")
+    if cli != "claude" or not out_file.exists():
+        return dict.fromkeys(keys)
+    try:
+        d = json.loads(out_file.read_text().split("\n--- stderr ---\n")[0])
+    except (json.JSONDecodeError, IndexError):
+        return dict.fromkeys(keys)
+    u = d.get("usage") or {}
+    return {"model_requests": d.get("num_turns"), "uncached_input_tokens": u.get("input_tokens"),
+            "cache_write_tokens": u.get("cache_creation_input_tokens"), "cache_read_tokens": u.get("cache_read_input_tokens")}
 
 
 def main():
@@ -148,6 +186,7 @@ def main():
     ap.add_argument("--arms", default="A,B,C,D")
     ap.add_argument("--workloads", default="k8s")
     ap.add_argument("--seed", type=int, default=101)
+    ap.add_argument("--seeds", default=None, help="comma list; overrides --seed (L2c: independent sessions per arm)")
     ap.add_argument("--cap", type=float, required=True, help="dollars for the whole phase, across invocations")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -155,21 +194,22 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(out_dir / "spend.json", a.cap)
     raw = out_dir / "sessions.jsonl"
-    for model in a.models.split(","):
-        for wl in a.workloads.split(","):
-            for arm in a.arms.split(","):
-                est = 0.0 if a.dry_run else ledger.estimate(model, arm)
-                if ledger.data["total"] + est > a.cap:
-                    print(f"STOP before {model} {arm} {wl}: spent ${ledger.data['total']:.2f} + estimate ${est:.2f} > cap ${a.cap:.2f}", flush=True)
-                    return 3
-                rec = run_session(model, arm, wl, a.seed, out_dir, ledger, a.dry_run)
-                ledger.add(rec)
-                with raw.open("a") as f:
-                    f.write(json.dumps(rec) + "\n")
-                print(f"done {model} {arm} {wl}: {rec['correct']}/{len(rec['turns'])} correct, {rec['stale']} stale, "
-                      f"${rec['cost']:.2f} (phase total ${ledger.data['total']:.2f}){' STOPPED AT CAP' if rec['stopped_at_cap'] else ''}", flush=True)
-                if rec["stopped_at_cap"]:
-                    return 3
+    seeds = [int(x) for x in a.seeds.split(",")] if a.seeds else [a.seed]
+    # seed outermost: each seed finishes every workload and arm before the next starts, so a cap stop leaves whole replicates
+    for model, seed, wl, arm in ((m, sd, w, ar) for m in a.models.split(",") for sd in seeds
+                                 for w in a.workloads.split(",") for ar in a.arms.split(",")):
+        est = 0.0 if a.dry_run else ledger.estimate(model, arm)
+        if ledger.data["total"] + est > a.cap:
+            print(f"STOP before {model} {arm} {wl}: spent ${ledger.data['total']:.2f} + estimate ${est:.2f} > cap ${a.cap:.2f}", flush=True)
+            return 3
+        rec = run_session(model, arm, wl, seed, out_dir, ledger, a.dry_run)
+        ledger.add(rec)
+        with raw.open("a") as f:
+            f.write(json.dumps(rec) + "\n")
+        print(f"done {model} {arm} {wl} seed {seed}: {rec['correct']}/{len(rec['turns'])} correct, {rec['stale']} stale, "
+              f"${rec['cost']:.2f} (phase total ${ledger.data['total']:.2f}){' STOPPED AT CAP' if rec['stopped_at_cap'] else ''}", flush=True)
+        if rec["stopped_at_cap"]:
+            return 3
     return 0
 
 

@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""L2c proxy correctness (PREREGISTRATION_L2C.md section 7), no model.
+
+1. Whole-table results: l2_proxy_check.py's check (the agent's view of every list_* result against the generator).
+2. Refreshed answers: every jdogo_ctx answer labelled "refreshed" must be what the source's rows at its turn give,
+   and name a tool in REFRESH_TOOLS. Query answers are recomputed over the generator's rows with the frozen D0
+   build's queryRows (l2c_query.js) and compared field by field (handle, version and label aside); other ops compare
+   the version's rows from the session's context folder (kept 8 versions; older ones are counted unchecked). A
+   mismatch is a silent proxy error; a tool outside the list is an unauthorized refresh.
+3. Labels: every successful jdogo_ctx answer in D1/D2 carries a freshness label. Answers labelled "unverified" are
+   counted as read-from-a-stale-snapshot when their version differs from the source at that turn (a diagnostic,
+   not an error: the label said it might be).
+
+    python3 l2c_check.py l2c          # writes results/l2/<phase>/l2c_check.json
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+os.environ.setdefault("LS_SCALE", "0.27")
+import ls_workloads as W  # noqa: E402
+from l1_replay import canon  # noqa: E402
+from l2_proxy_check import TABLE, handle_rows  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+D0_BUILD = HERE.parent / "jdogo_4_0_live" / "vendor" / "jdogo-v431fix-query-1fe4ffb"
+IGNORED = {"handle", "version", "freshness", "handle_changed"}
+REFRESH_TOOLS = {"list_pods", "list_orders", "list_inventory", "list_service_stats"}
+TEXT_LABEL = re.compile(r"^Freshness: (\w+), v(\d+) of (\S+) observed")
+
+
+def label_of(text):
+    """(status, version, source) from a jdogo_ctx answer, or None when it has no freshness label."""
+    t = text.lstrip()
+    if t.startswith("{"):
+        try:
+            f = json.loads(t).get("freshness")
+        except json.JSONDecodeError:
+            return None
+        return (f["status"], f["version"], f["source"]) if f else None
+    m = TEXT_LABEL.match(t)
+    return (m.group(1), int(m.group(2)), m.group(3)) if m else None
+
+
+def handle_of(e, text):
+    t = text.lstrip()
+    if t.startswith("{"):
+        try:
+            d = json.loads(t)
+            if isinstance(d.get("handle_changed"), dict):
+                return d["handle_changed"]["to"]
+            if d.get("handle"):
+                return d["handle"]
+        except json.JSONDecodeError:
+            pass
+    return (e.get("args") or {}).get("handle")
+
+
+def recompute(jobs):
+    """Answers of the frozen build's queryRows for [(rows, args)], in order."""
+    if not jobs:
+        return []
+    inp = "".join(json.dumps({"rows": r, "args": a}) + "\n" for r, a in jobs)
+    p = subprocess.run(["node", str(HERE / "l2c_query.js"), str(D0_BUILD)], input=inp, capture_output=True, text=True, check=True)
+    return [json.loads(x) for x in p.stdout.splitlines()]
+
+
+def main(phase):
+    out = []
+    for line in (HERE / "results" / "l2" / phase / "sessions.jsonl").read_text().splitlines():
+        rec = json.loads(line)
+        if rec["arm"] not in ("D1", "D2"):
+            continue
+        run_dir = Path(rec["run_dir"].replace("~", str(Path.home()), 1))
+        log = [json.loads(x) for x in (run_dir / "tool_log.jsonl").read_text().splitlines() if x.strip()]
+        res = {"model": rec["model"], "arm": rec["arm"], "workload": rec["workload"], "seed": rec["seed"],
+               "ctx_answers": 0, "unlabelled": 0, "refreshed": 0, "refresh_checked": 0, "refresh_unchecked": 0, "refresh_failed": 0,
+               "silent_errors": [], "unauthorized": [], "unverified": 0, "unverified_stale": 0, "historical": 0}
+        jobs = []  # refreshed query answers to recompute: (rows, args, answer, turn, tool)
+        for t in rec["turns"]:
+            for e in log[t["log_from"]:t["log_to"]]:
+                if e.get("tool") != "jdogo_ctx" or e.get("isError"):
+                    continue
+                text = e.get("text", "")
+                if text.startswith("Context handle") or '"isError"' in text:
+                    continue
+                res["ctx_answers"] += 1
+                lab = label_of(text)
+                if lab is None:
+                    if (e.get("args") or {}).get("op") not in ("release",):
+                        res["unlabelled"] += 1
+                    continue
+                status, version, source = lab
+                table = TABLE.get(source)
+                truth = W.state(table[0], rec["seed"], t["turn"], "session")[table[1]] if table else None
+                rows = handle_rows(run_dir, handle_of(e, text), version)
+                if status == "refreshed":
+                    res["refreshed"] += 1
+                    if source not in REFRESH_TOOLS:
+                        res["unauthorized"].append({"turn": t["turn"], "tool": source})
+                    args = {k: v for k, v in (e.get("args") or {}).items() if k not in ("freshness", "max_age_seconds", "version")}
+                    if truth is not None and args.get("op") == "query" and text.lstrip().startswith("{"):
+                        jobs.append((truth, args, json.loads(text), t["turn"], source))
+                    elif rows is not None and truth is not None:
+                        res["refresh_checked"] += 1
+                        if canon(rows) != canon(truth):
+                            res["silent_errors"].append({"turn": t["turn"], "tool": source, "version": version})
+                    else:
+                        res["refresh_unchecked"] += 1  # aged out of the store (8 versions)
+                elif status == "refresh_failed":
+                    res["refresh_failed"] += 1
+                elif status == "historical":
+                    res["historical"] += 1
+                elif status == "unverified":
+                    res["unverified"] += 1
+                    if rows is not None and truth is not None and canon(rows) != canon(truth):
+                        res["unverified_stale"] += 1
+        for (_, _, got, turn, source), want in zip(jobs, recompute([(r, a) for r, a, *_ in jobs])):
+            res["refresh_checked"] += 1
+            g = {k: v for k, v in got.items() if k not in IGNORED}
+            w = {k: v for k, v in want.items() if k not in IGNORED}
+            if g != w:
+                res["silent_errors"].append({"turn": turn, "tool": source, "got": str(g)[:200], "want": str(w)[:200]})
+        out.append(res)
+        print(res["arm"], res["workload"], res["seed"], "ctx answers", res["ctx_answers"], "unlabelled", res["unlabelled"],
+              "refreshed", res["refreshed"], f"(checked {res['refresh_checked']}, unchecked {res['refresh_unchecked']})", "silent errors", len(res["silent_errors"]),
+              "unauthorized", len(res["unauthorized"]), "unverified", res["unverified"], f"(stale {res['unverified_stale']})")
+    path = HERE / "results" / "l2" / phase / "l2c_check.json"
+    path.write_text(json.dumps(out, indent=1))
+    bad = sum(len(r["silent_errors"]) + len(r["unauthorized"]) + r["unlabelled"] for r in out)
+    print(f"{len(out)} sessions; silent errors + unauthorized refreshes + unlabelled answers: {bad}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1]))

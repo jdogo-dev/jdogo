@@ -10,6 +10,7 @@ with the generator's rows at the turn of the call. Writes results/l2/<phase>/pro
 """
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -38,7 +39,7 @@ def main(phase):
     out = []
     for line in (HERE / "results" / "l2" / phase / "sessions.jsonl").read_text().splitlines():
         rec = json.loads(line)
-        if rec["arm"] not in "CDF":
+        if rec["arm"][0] not in "CDF":  # C, D, F, and L2c's D0, D1, D2
             continue
         run_dir = Path(rec["run_dir"].replace("~", str(Path.home()), 1))
         log = [json.loads(x) for x in (run_dir / "tool_log.jsonl").read_text().splitlines() if x.strip()]
@@ -47,6 +48,15 @@ def main(phase):
         for t in rec["turns"]:
             for e in log[t["log_from"]:t["log_to"]]:
                 tool = e.get("tool")
+                if tool == "jdogo_ctx" and '"status":"refreshed"' in (e.get("text") or "")[-600:]:
+                    # L2c D2: the proxy called the source again under this answer, so its next replies are relative to
+                    # the refreshed version (checked by l2c_check.py); the agent's view follows the source at this turn
+                    src = re.search(r'"source":"(\w+)"', e["text"])
+                    if src and src.group(1) in TABLE:
+                        wl, table = TABLE[src.group(1)]
+                        views[src.group(1)] = W.state(wl, rec["seed"], t["turn"], "session")[table]
+                        res["refreshes"] = res.get("refreshes", 0) + 1
+                    continue
                 if tool not in TABLE:
                     continue
                 wl, table = TABLE[tool]
