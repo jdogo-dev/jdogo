@@ -1,5 +1,5 @@
 {
- "total": 7.885785,
+ "total": 8.978432,
  "sessions": [
   {
    "model": "codex",
@@ -179,6 +179,51 @@
    "seed": 102,
    "cost": 0.0,
    "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "orders",
+   "seed": 102,
+   "cost": 0.126331,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "E",
+   "workload": "orders",
+   "seed": 102,
+   "cost": 0.0,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "stats",
+   "seed": 102,
+   "cost": 0.0,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "E",
+   "workload": "stats",
+   "seed": 102,
+   "cost": 0.082507,
+   "complete": false,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D",
+   "workload": "k8s",
+   "seed": 102,
+   "cost": 0.883809,
+   "complete": true,
    "stopped_at_cap": false
   }
  ]

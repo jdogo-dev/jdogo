@@ -11,9 +11,9 @@
   "model": "codex",
   "arm": "D",
   "workload": "k8s",
-  "checked": 2,
+  "checked": 8,
   "errors": [],
-  "unresolved_handles": 0
+  "unresolved_handles": 1
  },
  {
   "model": "codex",
@@ -27,7 +27,7 @@
   "model": "codex",
   "arm": "D",
   "workload": "orders",
-  "checked": 1,
+  "checked": 2,
   "errors": [],
   "unresolved_handles": 0
  },
@@ -115,9 +115,9 @@
   "model": "codex",
   "arm": "D",
   "workload": "k8s",
-  "checked": 2,
+  "checked": 1,
   "errors": [],
-  "unresolved_handles": 0
+  "unresolved_handles": 1
  },
  {
   "model": "codex",
@@ -134,5 +134,29 @@
   "checked": 0,
   "errors": [],
   "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "orders",
+  "checked": 2,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "stats",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "k8s",
+  "checked": 19,
+  "errors": [],
+  "unresolved_handles": 1
  }
 ]

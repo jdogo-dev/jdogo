@@ -1,20 +1,20 @@
 {
  "comparisons": [
   {
-   "turns": 9,
+   "turns": 24,
    "cost": [
-    0.1597,
-    0.2332
+    0.8838,
+    0.946
    ],
    "correct": [
-    9,
-    8
+    21,
+    21
    ],
    "stale": [
-    0,
+    1,
     0
    ],
-   "change": -0.315,
+   "change": -0.066,
    "model": "codex",
    "label": "D new vs A",
    "workload": "k8s"
@@ -58,20 +58,20 @@
    "workload": "stats"
   },
   {
-   "turns": 9,
+   "turns": 24,
    "cost": [
-    0.1597,
-    0.1365
+    0.8838,
+    0.6277
    ],
    "correct": [
-    9,
-    9
+    21,
+    22
    ],
    "stale": [
-    0,
-    0
+    1,
+    1
    ],
-   "change": 0.17,
+   "change": 0.408,
    "model": "codex",
    "label": "D new vs D old",
    "workload": "k8s"
@@ -115,20 +115,20 @@
    "workload": "stats"
   },
   {
-   "turns": 9,
+   "turns": 22,
    "cost": [
-    0.1597,
-    0.1537
+    0.7813,
+    0.6215
    ],
    "correct": [
-    9,
-    9
+    20,
+    21
    ],
    "stale": [
     0,
     0
    ],
-   "change": 0.039,
+   "change": 0.257,
    "model": "codex",
    "label": "D new vs E",
    "workload": "k8s"
@@ -153,20 +153,20 @@
    "workload": "orders"
   },
   {
-   "turns": 0,
+   "turns": 5,
    "cost": [
-    0,
-    0
+    0.1376,
+    0.0825
    ],
    "correct": [
-    0,
-    0
+    5,
+    5
    ],
    "stale": [
     0,
     0
    ],
-   "change": null,
+   "change": 0.668,
    "model": "codex",
    "label": "D new vs E",
    "workload": "stats"
@@ -210,20 +210,20 @@
    "workload": "orders"
   },
   {
-   "turns": 0,
+   "turns": 5,
    "cost": [
-    0,
-    0
+    0.0825,
+    0.1081
    ],
    "correct": [
-    0,
-    0
+    5,
+    5
    ],
    "stale": [
     0,
     0
    ],
-   "change": null,
+   "change": -0.236,
    "model": "codex",
    "label": "E vs A",
    "workload": "stats"
@@ -267,20 +267,20 @@
    "workload": "orders"
   },
   {
-   "turns": 0,
+   "turns": 5,
    "cost": [
-    0,
-    0
+    0.1402,
+    0.0825
    ],
    "correct": [
-    0,
-    0
+    5,
+    5
    ],
    "stale": [
     0,
     0
    ],
-   "change": null,
+   "change": 0.699,
    "model": "codex",
    "label": "D old vs E",
    "workload": "stats"
@@ -679,6 +679,46 @@
    "workload": "stats",
    "turns": 1,
    "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"exceeded retry limit, last status: 429 Too M"
+  },
+  {
+   "phase": "l2b2",
+   "model": "codex",
+   "arm": "D",
+   "workload": "orders",
+   "turns": 8,
+   "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"exceeded retry limit, last status: 429 Too M"
+  },
+  {
+   "phase": "l2b2",
+   "model": "codex",
+   "arm": "E",
+   "workload": "orders",
+   "turns": 1,
+   "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"exceeded retry limit, last status: 429 Too M"
+  },
+  {
+   "phase": "l2b2",
+   "model": "codex",
+   "arm": "D",
+   "workload": "stats",
+   "turns": 1,
+   "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"exceeded retry limit, last status: 429 Too M"
+  },
+  {
+   "phase": "l2b2",
+   "model": "codex",
+   "arm": "E",
+   "workload": "stats",
+   "turns": 1,
+   "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"exceeded retry limit, last status: 429 Too M"
+  },
+  {
+   "phase": "l2b2",
+   "model": "codex",
+   "arm": "D",
+   "workload": "k8s",
+   "turns": 10,
+   "reason": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"Selected model is at capacity. Please try a "
   }
  ]
 }
