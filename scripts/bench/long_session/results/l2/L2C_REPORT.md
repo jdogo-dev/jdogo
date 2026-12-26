@@ -103,3 +103,11 @@ pre-registered result.
 
 `results/l2/l2c/`: sessions.jsonl, spend.json, prices.json, l2c_check.json, proxy_check.json, l2c_report.json. The raw
 run folders are kept in the trials archive (see `jdogo-trials-archive/INDEX.md` in the workspace).
+
+## Addendum (2026-12-27): independent check of every refresh
+
+The L2d checker (`l2c_check.py` with `l2d_ref.js`) recomputes every refreshed answer from the generator's rows in a
+fresh store of the frozen D0 build, so it no longer depends on versions the proxy kept. Rerun on L2c: all 99 refreshes
+checked (88 query, 4 snapshot, 4 lookup, 3 slice), 0 silent errors, 0 unchecked. The 5 previously unchecked refreshes
+are now covered. The harness's own per-turn refresh count (88) missed text answers labelled "Freshness: refreshed";
+`ls_run.py` now counts both forms.

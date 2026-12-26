@@ -1,0 +1,10 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "pinned": "2026-12-26",
+  "source": "Anthropic list prices for Claude Haiku 4.5 (USD per million tokens); cache_write is the 1-hour write rate Claude Code uses",
+  "check": "one cached L2b turn: 10 in, 113 out, 37280 cache read, 2088 cache write -> $0.008479, equal to the CLI's costUSD",
+  "input": 1.00,
+  "cache_write": 2.00,
+  "cache_read": 0.10,
+  "output": 5.00
+}

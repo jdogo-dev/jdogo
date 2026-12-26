@@ -18,6 +18,8 @@ that was never right, and no parsable answer.
 | Wrong value, never right | 76 | 24 | 34 | **19** |
 | No answer | 0 | 3 | 5 | 0 |
 
+Other-wrong per arm is wrong value plus no answer: A 76, D0 27 (24 + 3), D1 39 (34 + 5), D2 19.
+
 **Why raw JSON has 76 other-wrong answers:** in 60 of the 76, Haiku called no tool in that turn. It answered by
 working over raw rows already in its context, which were partly outdated, and got a value that was never right; for 33
 numeric ones the median miss is 5. 16 had a tool call. Raw JSON gets 0 of 18 checkpoint questions right (15 wrong

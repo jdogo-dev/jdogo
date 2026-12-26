@@ -1,0 +1,128 @@
+[
+ {
+  "model": "claude-haiku",
+  "arm": "D2",
+  "workload": "k8s",
+  "seed": 204,
+  "ctx_answers": 23,
+  "unlabelled": 0,
+  "refreshed": 23,
+  "refresh_checked": 23,
+  "refresh_unchecked": 0,
+  "refresh_failed": 0,
+  "silent_errors": [],
+  "unauthorized": [],
+  "unverified": 0,
+  "unverified_stale": 0,
+  "historical": 0,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 23
+  }
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "k8s",
+  "seed": 204,
+  "ctx_answers": 36,
+  "unlabelled": 0,
+  "refreshed": 23,
+  "refresh_checked": 23,
+  "refresh_unchecked": 0,
+  "refresh_failed": 0,
+  "silent_errors": [],
+  "unauthorized": [],
+  "unverified": 6,
+  "unverified_stale": 0,
+  "historical": 7,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 23
+  }
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D2",
+  "workload": "orders",
+  "seed": 204,
+  "ctx_answers": 23,
+  "unlabelled": 0,
+  "refreshed": 23,
+  "refresh_checked": 23,
+  "refresh_unchecked": 0,
+  "refresh_failed": 0,
+  "silent_errors": [],
+  "unauthorized": [],
+  "unverified": 0,
+  "unverified_stale": 0,
+  "historical": 0,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 23
+  }
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "orders",
+  "seed": 204,
+  "ctx_answers": 36,
+  "unlabelled": 0,
+  "refreshed": 23,
+  "refresh_checked": 23,
+  "refresh_unchecked": 0,
+  "refresh_failed": 0,
+  "silent_errors": [],
+  "unauthorized": [],
+  "unverified": 6,
+  "unverified_stale": 0,
+  "historical": 7,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 23
+  }
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D2",
+  "workload": "stats",
+  "seed": 204,
+  "ctx_answers": 23,
+  "unlabelled": 0,
+  "refreshed": 23,
+  "refresh_checked": 23,
+  "refresh_unchecked": 0,
+  "refresh_failed": 0,
+  "silent_errors": [],
+  "unauthorized": [],
+  "unverified": 0,
+  "unverified_stale": 0,
+  "historical": 0,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 23
+  }
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "stats",
+  "seed": 204,
+  "ctx_answers": 36,
+  "unlabelled": 0,
+  "refreshed": 23,
+  "refresh_checked": 23,
+  "refresh_unchecked": 0,
+  "refresh_failed": 0,
+  "silent_errors": [],
+  "unauthorized": [],
+  "unverified": 6,
+  "unverified_stale": 0,
+  "historical": 7,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 23
+  }
+ }
+]

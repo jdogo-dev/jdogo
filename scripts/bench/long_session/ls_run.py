@@ -15,6 +15,7 @@ query, ...) is counted against its turn, and scoring keeps correct and stale ans
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -36,11 +37,18 @@ COMPACT_AFTER = 15  # context compaction before turn 16 (section 6)
 ESTIMATE = {
     "codex": {"A": 1.64, "B": 1.36, "C": 0.61, "D": 0.61, "E": 0.75, "F": 0.9},
     # D0..D2 (L2c): the L2b' Haiku D mean per session ($1.61 / 3 = $0.54, highest workload $0.90), raised for refreshes
-    "claude-haiku": {"A": 1.31, "B": 0.96, "C": 0.30, "D": 0.30, "E": 0.35, "F": 0.5, "D0": 0.60, "D1": 0.65, "D2": 0.75},
+    "claude-haiku": {"A": 1.31, "B": 0.96, "C": 0.30, "D": 0.30, "E": 0.35, "F": 0.5, "D0": 0.60, "D1": 0.65, "D2": 0.75, "D3": 0.80},
     "gemini-neon": {"A": 16.11, "B": 10.92, "C": 4.60, "D": 4.60, "E": 3.6, "F": 6.0},
 }
 WHOLE = {"k8s": ["list_pods"], "orders": ["list_orders", "list_inventory"], "stats": ["list_service_stats"],
          "ci": ["list_jobs"], "sql": []}
+
+
+def status_of(e):
+    """The freshness status of a jdogo_ctx answer (JSON field or the text answers' first line), or None."""
+    t = e.get("text") or ""
+    m = re.search(r'"freshness":\{"status":"(\w+)"', t) or re.match(r"\s*Freshness: (\w+),", t)
+    return m.group(1) if m else None
 
 
 class CapReached(Exception):
@@ -89,12 +97,15 @@ def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
            "proxy_build": S.build_of(arm), "ls_scale": W.SCALE, "questions": SESS.QUESTIONS,
            "run_dir": str(run_dir).replace(str(Path.home()), "~"), "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "turns": [], "cost": 0.0, "complete": False, "stopped_at_cap": False}
     (run_dir / "step").write_text("1")
+    clock0 = int(time.time() * 1000)
+    (run_dir / "clock").write_text(str(clock0))  # D3's data clock (--clock-file): one turn = 60 s; other arms ignore it
     daemon = rb.Daemon(arm, workload, run_dir)
     session = None
     try:
         for t in turns:
             k = t["turn"]
             (run_dir / "step").write_text(str(k))
+            (run_dir / "clock").write_text(str(clock0 + (k - 1) * 60_000))
             prompt = t["q"] + "\n" + rb.workloads.ANSWER_RULE
             if k == 1:
                 prompt = "You answer questions about live data by calling the tools you are given.\n\n" + prompt
@@ -104,11 +115,14 @@ def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
             log_from = len(rb.read_log(run_dir))
             if dry:
                 st = rb.Stack(daemon)
-                if arm == "jdogo_fresh_refresh":  # exercise the refresh path: data moved since the last turn
+                if arm in ("jdogo_fresh_refresh", "jdogo_fresh_policy"):  # exercise the refresh path: data moved since the last turn
                     import re
                     seen = re.findall(r"ctx_[0-9a-f]{16}", " ".join(e.get("text", "") for e in rb.read_log(run_dir) if e.get("tool")))
-                    if seen:
-                        st.tool("jdogo_ctx", {"op": "query", "handle": seen[0], "expr": "count", "freshness": "latest"})
+                    if seen:  # D2: the agent asks; D3: the policy refreshes on its own, then a historical query must not
+                        ask = {"freshness": "latest"} if arm == "jdogo_fresh_refresh" else {}
+                        st.tool("jdogo_ctx", {"op": "query", "handle": seen[0], "expr": "count", **ask})
+                        if arm == "jdogo_fresh_policy" and k > 2:
+                            st.tool("jdogo_ctx", {"op": "query", "handle": seen[0], "expr": "count", "version": 1})
                 for tool in WHOLE[workload]:
                     st.tool(tool)
                 st.close()
@@ -130,8 +144,11 @@ def run_session(model, arm_letter, workload, seed, out_dir, ledger, dry):
                 "ctx_ops": [((e.get("args") or {}).get("op")) for e in calls if e["tool"] == "jdogo_ctx"],
                 "refresh_asks": [((e.get("args") or {}).get("freshness")) for e in calls
                                  if e["tool"] == "jdogo_ctx" and (e.get("args") or {}).get("freshness") in ("latest", "max_age")],
-                "refreshed": sum(1 for e in calls if e["tool"] == "jdogo_ctx" and '"status":"refreshed"' in (e.get("text") or "")),
-                "refresh_failed": sum(1 for e in calls if e["tool"] == "jdogo_ctx" and '"status":"refresh_failed"' in (e.get("text") or "")),
+                # JSON answers carry "status":"refreshed"; text answers (slice, diff, snapshot) start "Freshness: refreshed"
+                "refreshed": sum(1 for e in calls if e["tool"] == "jdogo_ctx" and status_of(e) == "refreshed"),
+                "refresh_failed": sum(1 for e in calls if e["tool"] == "jdogo_ctx" and status_of(e) == "refresh_failed"),
+                "historical": sum(1 for e in calls if e["tool"] == "jdogo_ctx" and status_of(e) == "historical"),
+                "refresh_triggers": [m for e in calls if e["tool"] == "jdogo_ctx" for m in re.findall(r'\\?"trigger\\?":\\?"(\w+)', e.get("text") or "")],
                 "after_compaction": k > COMPACT_AFTER,
                 **usage,
                 "tools": [e["tool"] for e in calls],

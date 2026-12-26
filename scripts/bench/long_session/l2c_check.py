@@ -11,6 +11,10 @@
    counted as read-from-a-stale-snapshot when their version differs from the source at that turn (a diagnostic,
    not an error: the label said it might be).
 
+4. L2d (D3): refreshed answers of every op are checked against an independent reference (l2d_ref.js: a fresh store of
+   the frozen D0 build fed the generator's rows, two versions for a diff), so evicted versions no longer go unchecked;
+   an explicit historical query (`version`, diff `toVersion`) answered as "refreshed" is a historical violation.
+
     python3 l2c_check.py l2c          # writes results/l2/<phase>/l2c_check.json
 """
 import json
@@ -27,9 +31,40 @@ from l2_proxy_check import TABLE, handle_rows  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 D0_BUILD = HERE.parent / "jdogo_4_0_live" / "vendor" / "jdogo-v431fix-query-1fe4ffb"
-IGNORED = {"handle", "version", "freshness", "handle_changed"}
+IGNORED = {"handle", "version", "freshness", "handle_changed", "trigger"}
 REFRESH_TOOLS = {"list_pods", "list_orders", "list_inventory", "list_service_stats"}
 TEXT_LABEL = re.compile(r"^Freshness: (\w+), v(\d+) of (\S+) observed")
+VERSION_SEEN = [re.compile(r"JDogo Lazy Context Handle: ctx_\w+ \(jcp/[\d.]+ v(\d+) tool=(\w+)"),
+                re.compile(r"JDogo Delta Sync \[PATCH\]: ctx_\w+ \(v\d+->v(\d+) tool=(\w+)"),
+                re.compile(r"JDogo Delta Sync \[UNCHANGED\]: ctx_\w+ \(v(\d+) tool=(\w+)")]
+DROP = {"handle", "version", "freshness", "handle_changed", "trigger", "availableVersions", "fingerprint", "jsonTokens", "ttlSeconds"}
+
+
+def norm_answer(text, op):
+    """An answer without what legitimately differs from the reference: freshness line, handle names, version numbers."""
+    t = text.lstrip()
+    if t.startswith("Freshness:"):
+        t = t.split("\n", 1)[1] if "\n" in t else ""
+    if t.startswith("{"):
+        try:
+            d = json.loads(t)
+            if op == "describe":
+                return json.dumps({"fields": d.get("fields"), "recordCount": d.get("recordCount")}, sort_keys=True)
+            return json.dumps({k: v for k, v in d.items() if k not in DROP}, sort_keys=True)
+        except json.JSONDecodeError:
+            pass
+    t = re.sub(r"ctx_\w+", "ctx_H", t)
+    t = re.sub(r"v\d+->v\d+", "vA->vB", t)
+    return re.sub(r"\(v\d+", "(vN", t)
+
+
+def reference(jobs):
+    """Reference answers for [(tool, [rows, ...], args)] from l2d_ref.js."""
+    if not jobs:
+        return []
+    inp = "".join(json.dumps({"tool": t, "versions": v, "args": a}) + "\n" for t, v, a in jobs)
+    p = subprocess.run(["node", str(HERE / "l2d_ref.js"), str(D0_BUILD)], input=inp, capture_output=True, text=True, check=True)
+    return [json.loads(x) for x in p.stdout.splitlines()]
 
 
 def label_of(text):
@@ -72,16 +107,23 @@ def main(phase):
     out = []
     for line in (HERE / "results" / "l2" / phase / "sessions.jsonl").read_text().splitlines():
         rec = json.loads(line)
-        if rec["arm"] not in ("D1", "D2"):
+        if rec["arm"] not in ("D1", "D2", "D3"):
             continue
         run_dir = Path(rec["run_dir"].replace("~", str(Path.home()), 1))
         log = [json.loads(x) for x in (run_dir / "tool_log.jsonl").read_text().splitlines() if x.strip()]
         res = {"model": rec["model"], "arm": rec["arm"], "workload": rec["workload"], "seed": rec["seed"],
                "ctx_answers": 0, "unlabelled": 0, "refreshed": 0, "refresh_checked": 0, "refresh_unchecked": 0, "refresh_failed": 0,
-               "silent_errors": [], "unauthorized": [], "unverified": 0, "unverified_stale": 0, "historical": 0}
+               "silent_errors": [], "unauthorized": [], "unverified": 0, "unverified_stale": 0, "historical": 0,
+               "historical_refreshed": [], "refresh_by_op": {}}
         jobs = []  # refreshed query answers to recompute: (rows, args, answer, turn, tool)
+        ref_jobs = []  # other refreshed ops: ((tool, versions, args), answer text, op, turn, tool)
+        turn_of = {}  # (tool, version) -> the turn the proxy first sent that version
         for t in rec["turns"]:
             for e in log[t["log_from"]:t["log_to"]]:
+                for rx in VERSION_SEEN:
+                    m = rx.search(e.get("text") or "")
+                    if m:
+                        turn_of.setdefault((m.group(2), int(m.group(1))), t["turn"])
                 if e.get("tool") != "jdogo_ctx" or e.get("isError"):
                     continue
                 text = e.get("text", "")
@@ -98,12 +140,23 @@ def main(phase):
                 truth = W.state(table[0], rec["seed"], t["turn"], "session")[table[1]] if table else None
                 rows = handle_rows(run_dir, handle_of(e, text), version)
                 if status == "refreshed":
+                    turn_of.setdefault((source, version), t["turn"])
                     res["refreshed"] += 1
+                    raw_args = e.get("args") or {}
+                    op = raw_args.get("op")
+                    res["refresh_by_op"][op] = res["refresh_by_op"].get(op, 0) + 1
                     if source not in REFRESH_TOOLS:
                         res["unauthorized"].append({"turn": t["turn"], "tool": source})
-                    args = {k: v for k, v in (e.get("args") or {}).items() if k not in ("freshness", "max_age_seconds", "version")}
+                    if raw_args.get("version") is not None or (op == "diff" and raw_args.get("toVersion") is not None):
+                        res["historical_refreshed"].append({"turn": t["turn"], "op": op})
+                    args = {k: v for k, v in raw_args.items() if k not in ("freshness", "max_age_seconds", "version")}
                     if truth is not None and args.get("op") == "query" and text.lstrip().startswith("{"):
                         jobs.append((truth, args, json.loads(text), t["turn"], source))
+                    elif truth is not None and op in ("slice", "snapshot", "lookup", "describe"):
+                        ref_jobs.append(((source, [truth], args), text, op, t["turn"], source))
+                    elif truth is not None and op == "diff" and (source, int(args.get("fromVersion") or 0)) in turn_of:
+                        before = W.state(table[0], rec["seed"], turn_of[(source, int(args["fromVersion"]))], "session")[table[1]]
+                        ref_jobs.append(((source, [before, truth], args), text, op, t["turn"], source))
                     elif rows is not None and truth is not None:
                         res["refresh_checked"] += 1
                         if canon(rows) != canon(truth):
@@ -118,6 +171,10 @@ def main(phase):
                     res["unverified"] += 1
                     if rows is not None and truth is not None and canon(rows) != canon(truth):
                         res["unverified_stale"] += 1
+        for (_, text, op, turn, source), want in zip(ref_jobs, reference([j for j, *_ in ref_jobs])):
+            res["refresh_checked"] += 1
+            if want["isError"] or norm_answer(text, op) != norm_answer(want["text"], op):
+                res["silent_errors"].append({"turn": turn, "tool": source, "op": op, "got": norm_answer(text, op)[:200], "want": norm_answer(want["text"], op)[:200]})
         for (_, _, got, turn, source), want in zip(jobs, recompute([(r, a) for r, a, *_ in jobs])):
             res["refresh_checked"] += 1
             g = {k: v for k, v in got.items() if k not in IGNORED}
@@ -130,8 +187,8 @@ def main(phase):
               "unauthorized", len(res["unauthorized"]), "unverified", res["unverified"], f"(stale {res['unverified_stale']})")
     path = HERE / "results" / "l2" / phase / "l2c_check.json"
     path.write_text(json.dumps(out, indent=1))
-    bad = sum(len(r["silent_errors"]) + len(r["unauthorized"]) + r["unlabelled"] for r in out)
-    print(f"{len(out)} sessions; silent errors + unauthorized refreshes + unlabelled answers: {bad}")
+    bad = sum(len(r["silent_errors"]) + len(r["unauthorized"]) + r["unlabelled"] + len(r["historical_refreshed"]) for r in out)
+    print(f"{len(out)} sessions; silent errors + unauthorized refreshes + unlabelled answers + refreshed historical queries: {bad}")
     return 1 if bad else 0
 
 

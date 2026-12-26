@@ -1,0 +1,56 @@
+[
+ {
+  "model": "claude-haiku",
+  "arm": "D2",
+  "workload": "k8s",
+  "checked": 23,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 23
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "k8s",
+  "checked": 23,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 23
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D2",
+  "workload": "orders",
+  "checked": 47,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 23
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "orders",
+  "checked": 47,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 23
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D2",
+  "workload": "stats",
+  "checked": 23,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 23
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "stats",
+  "checked": 23,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 23
+ }
+]

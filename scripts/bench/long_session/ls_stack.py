@@ -13,14 +13,21 @@ import run_live_benchmark as rb  # noqa: E402
 
 # A..F of the pre-registration; D0..D2 of the L2c freshness experiment (PREREGISTRATION_L2C.md)
 ARMS = {"A": "raw_json", "B": "jdogo_3_0", "C": "jdogo_no_delta", "D": "jdogo_4_0_rc", "E": "json_unified_delta", "F": "jdogo_no_lazy",
-        "D0": "jdogo_4_0_rc", "D1": "jdogo_fresh_info", "D2": "jdogo_fresh_refresh"}
+        "D0": "jdogo_4_0_rc", "D1": "jdogo_fresh_info", "D2": "jdogo_fresh_refresh", "D3": "jdogo_fresh_policy"}
 # L2c: D1 and D2 run the freshness build; D0 (and D) the build PROXY_BUILD names. Refresh is allowed only for the
 # whole-table list tools of the four workloads' data servers, all read-only; nothing else is ever called again.
 FRESH_BUILD = os.environ.get("FRESH_BUILD", "v431fix-fresh-5665f11")
 REFRESH_TOOLS = "list_pods,list_orders,list_inventory,list_service_stats"
 rb.JDOGO_ARMS["jdogo_fresh_info"] = ["--adaptive", "--freshness-info"]
 rb.JDOGO_ARMS["jdogo_fresh_refresh"] = ["--adaptive", "--refresh-tools", REFRESH_TOOLS]
-ARM_BUILD = {"jdogo_fresh_info": FRESH_BUILD, "jdogo_fresh_refresh": FRESH_BUILD}
+# L2d (PREREGISTRATION_L2D.md): D3 = D2 plus the operator refresh policy on the same four tools, max age 30 s on a
+# turn clock (the harness writes RUN_DIR/clock = start + turn x 60 s), so a snapshot from an earlier turn is refreshed
+# before a jdogo_ctx answer. Explicit historical queries are kept.
+POLICY_BUILD = os.environ.get("POLICY_BUILD", "v431fix-policy-3ecbe0d")
+POLICY = ",".join(f"{t}=max_age:30" for t in REFRESH_TOOLS.split(","))
+CLOCK_MARK = "@RUN_DIR@/clock"
+rb.JDOGO_ARMS["jdogo_fresh_policy"] = ["--adaptive", "--refresh-tools", REFRESH_TOOLS, "--refresh-policy", POLICY, "--clock-file", CLOCK_MARK]
+ARM_BUILD = {"jdogo_fresh_info": FRESH_BUILD, "jdogo_fresh_refresh": FRESH_BUILD, "jdogo_fresh_policy": POLICY_BUILD}
 
 
 def build_of(arm):
@@ -42,6 +49,7 @@ def use_workload(workload, seed, schedule="session"):
             cli = str(LIVE / "vendor" / f"jdogo-{ARM_BUILD[arm]}" / "mcp-proxy" / "dist" / "cli.js")
             cmd = [cli if x == default_cli else x for x in cmd]
             assert cli in cmd, f"{arm}: proxy path not found in the stack command"
+        cmd = [x.replace("@RUN_DIR@", str(run_dir)) for x in cmd]
         return cmd
     stack_cmd.__wrapped__ = orig
     rb.stack_cmd = stack_cmd

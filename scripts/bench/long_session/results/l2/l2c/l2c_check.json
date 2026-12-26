@@ -14,7 +14,9 @@
   "unauthorized": [],
   "unverified": 23,
   "unverified_stale": 16,
-  "historical": 7
+  "historical": 7,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -24,14 +26,19 @@
   "ctx_answers": 36,
   "unlabelled": 0,
   "refreshed": 16,
-  "refresh_checked": 15,
-  "refresh_unchecked": 1,
+  "refresh_checked": 16,
+  "refresh_unchecked": 0,
   "refresh_failed": 0,
   "silent_errors": [],
   "unauthorized": [],
   "unverified": 12,
   "unverified_stale": 5,
-  "historical": 8
+  "historical": 8,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 15,
+   "snapshot": 1
+  }
  },
  {
   "model": "claude-haiku",
@@ -48,7 +55,9 @@
   "unauthorized": [],
   "unverified": 20,
   "unverified_stale": 11,
-  "historical": 5
+  "historical": 5,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -65,7 +74,12 @@
   "unauthorized": [],
   "unverified": 11,
   "unverified_stale": 4,
-  "historical": 8
+  "historical": 8,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 16,
+   "slice": 1
+  }
  },
  {
   "model": "claude-haiku",
@@ -82,7 +96,9 @@
   "unauthorized": [],
   "unverified": 11,
   "unverified_stale": 8,
-  "historical": 1
+  "historical": 1,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -99,7 +115,12 @@
   "unauthorized": [],
   "unverified": 22,
   "unverified_stale": 14,
-  "historical": 12
+  "historical": 12,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 6,
+   "lookup": 1
+  }
  },
  {
   "model": "claude-haiku",
@@ -116,7 +137,9 @@
   "unauthorized": [],
   "unverified": 32,
   "unverified_stale": 11,
-  "historical": 2
+  "historical": 2,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -133,7 +156,13 @@
   "unauthorized": [],
   "unverified": 19,
   "unverified_stale": 13,
-  "historical": 9
+  "historical": 9,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 6,
+   "slice": 1,
+   "lookup": 1
+  }
  },
  {
   "model": "claude-haiku",
@@ -150,7 +179,9 @@
   "unauthorized": [],
   "unverified": 21,
   "unverified_stale": 11,
-  "historical": 6
+  "historical": 6,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -167,7 +198,11 @@
   "unauthorized": [],
   "unverified": 19,
   "unverified_stale": 13,
-  "historical": 3
+  "historical": 3,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 10
+  }
  },
  {
   "model": "claude-haiku",
@@ -184,7 +219,9 @@
   "unauthorized": [],
   "unverified": 8,
   "unverified_stale": 3,
-  "historical": 2
+  "historical": 2,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -201,7 +238,9 @@
   "unauthorized": [],
   "unverified": 30,
   "unverified_stale": 17,
-  "historical": 2
+  "historical": 2,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -218,7 +257,9 @@
   "unauthorized": [],
   "unverified": 25,
   "unverified_stale": 17,
-  "historical": 1
+  "historical": 1,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -228,14 +269,21 @@
   "ctx_answers": 35,
   "unlabelled": 0,
   "refreshed": 21,
-  "refresh_checked": 18,
-  "refresh_unchecked": 3,
+  "refresh_checked": 21,
+  "refresh_unchecked": 0,
   "refresh_failed": 0,
   "silent_errors": [],
   "unauthorized": [],
   "unverified": 12,
   "unverified_stale": 4,
-  "historical": 2
+  "historical": 2,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 17,
+   "slice": 1,
+   "snapshot": 1,
+   "lookup": 2
+  }
  },
  {
   "model": "claude-haiku",
@@ -252,7 +300,9 @@
   "unauthorized": [],
   "unverified": 28,
   "unverified_stale": 12,
-  "historical": 3
+  "historical": 3,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -262,14 +312,19 @@
   "ctx_answers": 31,
   "unlabelled": 0,
   "refreshed": 18,
-  "refresh_checked": 17,
-  "refresh_unchecked": 1,
+  "refresh_checked": 18,
+  "refresh_unchecked": 0,
   "refresh_failed": 0,
   "silent_errors": [],
   "unauthorized": [],
   "unverified": 9,
   "unverified_stale": 4,
-  "historical": 4
+  "historical": 4,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 17,
+   "snapshot": 1
+  }
  },
  {
   "model": "claude-haiku",
@@ -286,7 +341,9 @@
   "unauthorized": [],
   "unverified": 23,
   "unverified_stale": 9,
-  "historical": 2
+  "historical": 2,
+  "historical_refreshed": [],
+  "refresh_by_op": {}
  },
  {
   "model": "claude-haiku",
@@ -303,6 +360,11 @@
   "unauthorized": [],
   "unverified": 16,
   "unverified_stale": 8,
-  "historical": 6
+  "historical": 6,
+  "historical_refreshed": [],
+  "refresh_by_op": {
+   "query": 1,
+   "snapshot": 1
+  }
  }
 ]
