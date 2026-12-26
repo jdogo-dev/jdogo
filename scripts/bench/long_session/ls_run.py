@@ -208,6 +208,12 @@ def main():
     a = ap.parse_args()
     out_dir = HERE / "results" / "l2" / (a.phase + ("-dry" if a.dry_run else ""))
     out_dir.mkdir(parents=True, exist_ok=True)
+    import fcntl
+    lock = open(out_dir / "run.lock", "w")
+    try:  # one runner per phase: two runners share run dirs and the ledger (L2d Amendment 2)
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit(f"another ls_run.py holds {out_dir / 'run.lock'}; stop it first")
     ledger = Ledger(out_dir / "spend.json", a.cap)
     raw = out_dir / "sessions.jsonl"
     seeds = [int(x) for x in a.seeds.split(",")] if a.seeds else [a.seed]

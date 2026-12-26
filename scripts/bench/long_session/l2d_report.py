@@ -65,7 +65,9 @@ def main(phase):
     d = HERE / "results" / "l2" / phase
     recs = [json.loads(x) for x in (d / "sessions.jsonl").read_text().splitlines() if x.strip()]
     prices = json.loads((d / "prices.json").read_text()) if (d / "prices.json").exists() else None
-    complete = [r for r in recs if r["complete"]]
+    excluded = json.loads((d / "excluded.json").read_text()) if (d / "excluded.json").exists() else []
+    bad = {(x["arm"], x["workload"], x["seed"], x["started"]) for x in excluded}
+    complete = [r for r in recs if r["complete"] and (r["arm"], r["workload"], r["seed"], r.get("started")) not in bad]
     left_out = [{k: r[k] for k in ("model", "arm", "workload", "seed")} | {"turns": len(r["turns"])} for r in recs if not r["complete"]]
     checks = {"silent": {}, "unauthorized": {}, "view_errors": {}, "unlabelled": {}, "historical_refreshed": {}, "historical_agent_conflict": {}, "historical_automatic": {}, "unchecked": {}}
     if (d / "l2c_check.json").exists():
