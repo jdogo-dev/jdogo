@@ -1,6 +1,6 @@
 {
  "frozen": "~/__Z/Workspaces/Dogo_Workspace/jdogo-github/jdogo/scripts/bench/jdogo_4_0_live/vendor/jdogo-v431fix-policy-3ecbe0d/mcp-proxy/dist",
- "candidate": "~/__Z/Workspaces/Dogo_Workspace/jdogo-github/wt/proxy-44/dist",
+ "candidate": "~/__Z/Workspaces/Dogo_Workspace/jdogo-github/wt/proxy-harden/dist",
  "sessions": [
   {
    "phase": "l2d",
