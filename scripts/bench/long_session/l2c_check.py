@@ -105,10 +105,14 @@ def recompute(jobs):
 
 def main(phase):
     out = []
+    exf = HERE / "results" / "l2" / phase / "excluded.json"
+    excluded = {(x["arm"], x["workload"], x["seed"], x["started"]) for x in json.loads(exf.read_text())} if exf.exists() else set()
     for line in (HERE / "results" / "l2" / phase / "sessions.jsonl").read_text().splitlines():
         rec = json.loads(line)
         if rec["arm"] not in ("D1", "D2", "D3"):
             continue
+        if (rec["arm"], rec["workload"], rec["seed"], rec.get("started")) in excluded:
+            continue  # contaminated (L2d Amendment 2): kept in sessions.jsonl, not checked or reported
         run_dir = Path(rec["run_dir"].replace("~", str(Path.home()), 1))
         log = [json.loads(x) for x in (run_dir / "tool_log.jsonl").read_text().splitlines() if x.strip()]
         res = {"model": rec["model"], "arm": rec["arm"], "workload": rec["workload"], "seed": rec["seed"],

@@ -1,5 +1,5 @@
 {
- "total": 8.62357,
+ "total": 27.085471,
  "sessions": [
   {
    "model": "claude-haiku",
@@ -125,6 +125,204 @@
    "complete": false,
    "stopped_at_cap": false,
    "invalid": "second runner, turn 1 timed out (no cost reported), then the runner crashed (list_price KeyError)"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 204,
+   "cost": 0.479037,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 0.90774,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 1.033315,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 1.037659,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 205,
+   "cost": 0.717017,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 205,
+   "cost": 0.421508,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "k8s",
+   "seed": 205,
+   "cost": 0.51859,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 205,
+   "cost": 0.862752,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 205,
+   "cost": 0.455057,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 205,
+   "cost": 0.5761,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 205,
+   "cost": 1.320742,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 205,
+   "cost": 1.410942,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 205,
+   "cost": 1.269271,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 206,
+   "cost": 0.805488,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 206,
+   "cost": 0.419985,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "k8s",
+   "seed": 206,
+   "cost": 0.584768,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 206,
+   "cost": 0.82689,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 206,
+   "cost": 0.603757,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 206,
+   "cost": 0.573449,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 206,
+   "cost": 1.252182,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 206,
+   "cost": 1.045474,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 206,
+   "cost": 1.340178,
+   "complete": true,
+   "stopped_at_cap": false
   }
  ]
 }

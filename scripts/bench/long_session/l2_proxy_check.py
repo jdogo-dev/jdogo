@@ -37,10 +37,14 @@ def handle_rows(run_dir, handle, version):
 def main(phase):
     dec = Decoder()
     out = []
+    exf = HERE / "results" / "l2" / phase / "excluded.json"
+    excluded = {(x["arm"], x["workload"], x["seed"], x["started"]) for x in json.loads(exf.read_text())} if exf.exists() else set()
     for line in (HERE / "results" / "l2" / phase / "sessions.jsonl").read_text().splitlines():
         rec = json.loads(line)
         if rec["arm"][0] not in "CDF":  # C, D, F, and L2c's D0, D1, D2
             continue
+        if (rec["arm"], rec["workload"], rec.get("seed"), rec.get("started")) in excluded:
+            continue  # contaminated (L2d Amendment 2): kept in sessions.jsonl, not checked
         run_dir = Path(rec["run_dir"].replace("~", str(Path.home()), 1))
         log = [json.loads(x) for x in (run_dir / "tool_log.jsonl").read_text().splitlines() if x.strip()]
         views, res = {}, {"model": rec["model"], "arm": rec["arm"], "workload": rec["workload"], "checked": 0,
