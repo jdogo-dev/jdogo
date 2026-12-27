@@ -27,8 +27,13 @@ targetRules = ["generic-api-key"]
 regexes = ['''sk-or-v1-[A-Z_]+$''']
 
 [[allowlists]]
-description = "Long-session benchmark records: simulated service names such as ledger-api-00020 next to the next name in the list (generated test data, no credentials)"
+description = "Long-session benchmark records: simulated service names such as billing-cron-00118 that follow another name in a list (generated test data). Both the path and the name shape must match; any other secret in these files is still reported (tested by scripts/ci/test-gitleaks-allowlist.sh)"
+condition = "AND"
 targetRules = ["generic-api-key"]
 paths = [
   '''^scripts/bench/long_session/results/.+/sessions\.jsonl$''',
+]
+regexTarget = "secret"
+regexes = [
+  '''^[a-z]+(?:-[a-z]+){1,2}-[0-9]{5}$''',
 ]
