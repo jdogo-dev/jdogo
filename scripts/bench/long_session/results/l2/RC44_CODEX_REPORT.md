@@ -70,8 +70,8 @@ declared writing or destructive is not repeated). Offline checks, no model:
   (`rc_replay_reconnect_b2fa620.json`); the earlier replay with one `initialize` per session had hidden this.
 - The same through 1211bef: 682 identical, 3 intended H2 refusals, 2 resulting later refreshes, 0 regressions
   (`rc_replay_reconnect.json`).
-- The 4 Codex D3RC sessions of this run through 1211bef (`rc_replay_codex_1211bef.json`): the 12 `refresh_failed`
-  answers become `refreshed`. Later replies differ as a knock-on: version numbers move, so the recorded later
+- The 4 Codex D3RC sessions of this run through 1211bef (`rc_replay_codex_1211bef.json`): 0 `refresh_failed` answers
+  remain (12 in the run) and 13 answers are `refreshed` (3, 3, 4, 3 per session; the extra one in k8s 211 is a knock-on). Later replies differ as a knock-on: version numbers move, so the recorded later
   arguments name other versions (4 replies then find no such version), which a replay cannot avoid.
 - Combined RC check (`rc-4.4-check.sh`) with 1211bef: passes on Node 20 and 22, pack and clean install.
 
