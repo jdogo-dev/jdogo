@@ -57,3 +57,23 @@ D3 build in L2d/L2e kept those calls across reconnects, which is why Haiku's D3 
 
 One model, two seeds, two simulated workloads; API-equivalent costs from pinned prices. Descriptive, not a statistical
 test. No rescue runs.
+
+## Follow-up (same day): calls kept across reconnects
+
+The user chose to keep repeatable calls when the client reconnects. #32 commit 1211bef: a new `initialize` no longer
+clears them; automatic refresh still waits until the server's tool list has been checked again (so a tool now
+declared writing or destructive is not repeated). Offline checks, no model:
+
+- `l2_rc_replay.py --reconnect` now sends `initialize` + `tools/list` at every turn, as the live CLIs did. The frozen
+  research build's replay still matches the live logs exactly (0 differences over 687 calls).
+- All 18 L2d/L2e D3 sessions through b2fa620 with reconnects: 576 of 687 replies differ from the research build
+  (`rc_replay_reconnect_b2fa620.json`); the earlier replay with one `initialize` per session had hidden this.
+- The same through 1211bef: 682 identical, 3 intended H2 refusals, 2 resulting later refreshes, 0 regressions
+  (`rc_replay_reconnect.json`).
+- The 4 Codex D3RC sessions of this run through 1211bef (`rc_replay_codex_1211bef.json`): the 12 `refresh_failed`
+  answers become `refreshed`. Later replies differ as a knock-on: version numbers move, so the recorded later
+  arguments name other versions (4 replies then find no such version), which a replay cannot avoid.
+- Combined RC check (`rc-4.4-check.sh`) with 1211bef: passes on Node 20 and 22, pack and clean install.
+
+Not measured: the effect of working refresh on Codex accuracy and cost. That would need a new paid run, which needs
+separate approval. The cost-per-correct failure in orders 211 stands as recorded above.

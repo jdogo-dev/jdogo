@@ -86,7 +86,7 @@ def iso_ms(s):
     return int(dt.datetime.strptime(s.replace("Z", "+0000"), "%Y-%m-%dT%H:%M:%S.%f%z" if "." in s else "%Y-%m-%dT%H:%M:%S%z").timestamp() * 1000)
 
 
-def replay(dist, extra, sess, log):
+def replay(dist, extra, sess, log, reconnect=False):
     clock0 = L2E_T0 if sess.get("questions") == 3 else None
     if clock0 is None:  # L2d: the run's start time; the first card shows the clock of the turn it came in
         for t in sess["turns"]:
@@ -104,6 +104,9 @@ def replay(dist, extra, sess, log):
             for t in sess["turns"]:
                 k = t["turn"]
                 px.turn(k, clock0 + (k - 1) * 60_000)
+                if reconnect and k > 1:  # the CLIs start one process per turn: each turn is a new MCP session
+                    px.call("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}})
+                    px.call("tools/list", {})
                 for i in range(t["log_from"], t["log_to"]):
                     e = log[i]
                     if "tool" not in e:
@@ -140,15 +143,20 @@ def main():
     ap.add_argument("--frozen", default=str(FROZEN))
     ap.add_argument("--phases", default="l2d,l2e")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--reconnect", action="store_true", help="a new initialize + tools/list at every turn, as the live CLIs did")
+    ap.add_argument("--out", default="rc_replay.json")
+    ap.add_argument("--arm", default="D3", help="the arm whose recorded sessions are replayed (D3RC: the Codex RC check)")
+    ap.add_argument("--frozen-read-only", action="store_true", help="the frozen build also needs --refresh-read-only (a 4.4 build)")
     a = ap.parse_args()
-    report = {"frozen": a.frozen.replace(str(Path.home()), "~"), "candidate": a.candidate.replace(str(Path.home()), "~"), "sessions": []}
+    report = {"frozen": a.frozen.replace(str(Path.home()), "~"), "candidate": a.candidate.replace(str(Path.home()), "~"),
+              "reconnect_per_turn": a.reconnect, "sessions": []}
     totals = {"calls": 0, "same": 0, "H1": 0, "H2": 0, "H3": 0, "knock_on": 0, "regression": 0, "fidelity_diff": 0}
     done = 0
     for phase in a.phases.split(","):
         latest = {}  # a rerun reuses the run folder: only the last record of a cell matches its tool log
         for line in open(HERE / "results" / "l2" / phase / "sessions.jsonl"):
             r = json.loads(line)
-            if r["arm"] == "D3" and r.get("complete"):
+            if r["arm"] == a.arm and r.get("complete"):
                 key = (r["workload"], r["seed"])
                 if key not in latest or r["started"] > latest[key]["started"]:
                     latest[key] = r
@@ -157,8 +165,8 @@ def main():
                 break
             run_dir = Path(s["run_dir"].replace("~", str(Path.home()), 1))
             log = [json.loads(x) for x in open(run_dir / "tool_log.jsonl")]
-            fr = replay(a.frozen, [], s, log)
-            ca = replay(a.candidate, ["--refresh-read-only", TOOLS], s, log)
+            fr = replay(a.frozen, ["--refresh-read-only", TOOLS] if a.frozen_read_only else [], s, log, a.reconnect)
+            ca = replay(a.candidate, ["--refresh-read-only", TOOLS], s, log, a.reconnect)
             nf, nc, nl = normaliser(), normaliser(), normaliser()
             rows, h2_seen = [], False
             for x, y in zip(fr, ca):
@@ -181,7 +189,7 @@ def main():
                   f"{sum(1 for r in rows if not r['replay_matches_live_log'])} replay-vs-live", flush=True)
             done += 1
     report["totals"] = totals
-    out = HERE / "results" / "l2" / "rc_replay.json"
+    out = HERE / "results" / "l2" / a.out
     out.write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(totals))
 
