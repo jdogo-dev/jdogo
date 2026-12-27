@@ -77,3 +77,40 @@ declared writing or destructive is not repeated). Offline checks, no model:
 
 Not measured: the effect of working refresh on Codex accuracy and cost. That would need a new paid run, which needs
 separate approval. The cost-per-correct failure in orders 211 stands as recorded above.
+
+## Rerun on 1211bef (Amendment 1, same day): $7.67 of $15
+
+8 of 8 sessions complete, none stopped. Raw JSON rerun in the same time window.
+
+| Workload | Seed | Raw JSON | D3RC (1211bef) | Refreshed answers | Accuracy | Cost per correct |
+|---|---|---|---|---|---|---|
+| k8s | 210 | 19/24, $1.046 ($0.055) | 22/24, $1.281 ($0.058) | 8 | pass | fail (+6%) |
+| orders | 210 | 19/24, $0.808 ($0.043) | 23/24, $1.137 ($0.049) | 2 | pass | fail (+16%) |
+| k8s | 211 | 19/24, $0.939 ($0.049) | 22/24, $0.629 ($0.029) | 17 | pass | pass (−42%) |
+| orders | 211 | 19/24, $0.789 ($0.042) | 23/24, $1.044 ($0.045) | 3 | pass | fail (+9%) |
+| **All** | | **76/96, $3.58 ($0.0471)** | **90/96, $4.09 ($0.0455)** | 30 | 4/4 | 1/4 |
+
+- **Correctness: pass.** 0 proxy state errors, 0 silent errors (all 30 refreshed answers checked against the source
+  at their turn), 0 unauthorized refreshes, 0 unlabelled answers, 0 automatic refreshes of historical questions, no
+  stale answers. k8s 211 has 0 whole-table views to check because Codex called `list_pods` once; its 17 refreshed
+  answers are checked.
+- **Accuracy:** D3RC 90/96 vs 76/96 (first run 87/96), better in every pair.
+- **Cost per correct answer:** 3% lower overall, but higher in 3 of 4 pairs, so the pre-set check still fails.
+
+### Why the cost varies so much
+
+The cost depends on how Codex uses the handle, not on the proxy:
+
+- **k8s 211, the cheapest session of both runs ($0.63):** Codex called `list_pods` once and then asked `jdogo_ctx`
+  every turn; the policy refreshed the data 17 times. Tool output into context: 15k tokens (raw JSON: 159k).
+- **The other three D3RC sessions:** Codex called the list tool again in most turns (12–16 times) *and* queried the
+  handle (47–54 `jdogo_ctx` calls), so it paid for both: more model requests, more cached input and about 1.8× the
+  output tokens of raw JSON. Tool output was close to raw JSON (101k–163k).
+- Run-to-run noise is large: the same D3RC cell cost $0.95 in one run and $0.63 in the other (k8s 211), $1.11 and
+  $1.28 (k8s 210). Two seeds cannot separate a 5–15% cost difference from that noise.
+
+Raw JSON never had stale answers with Codex, in either run: Codex re-reads the list tools on its own. So for Codex,
+D3's value here is accuracy (+14 to +11 correct answers per 96) at about the same cost, and much lower cost when the
+agent relies on the handle instead of re-listing.
+
+Per the plan, the failed cost check blocks the release until the user decides how to treat it.

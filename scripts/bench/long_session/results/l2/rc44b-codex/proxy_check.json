@@ -1,0 +1,38 @@
+[
+ {
+  "model": "codex",
+  "arm": "D3RC",
+  "workload": "k8s",
+  "checked": 11,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 8
+ },
+ {
+  "model": "codex",
+  "arm": "D3RC",
+  "workload": "orders",
+  "checked": 15,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 2
+ },
+ {
+  "model": "codex",
+  "arm": "D3RC",
+  "workload": "k8s",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 17
+ },
+ {
+  "model": "codex",
+  "arm": "D3RC",
+  "workload": "orders",
+  "checked": 15,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 3
+ }
+]
