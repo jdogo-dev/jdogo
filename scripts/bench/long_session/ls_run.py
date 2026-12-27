@@ -35,7 +35,9 @@ RUNS = Path(os.environ.get("LS_RUNS", Path.home() / ".cache" / "jdogo-long-sessi
 COMPACT_AFTER = 15  # context compaction before turn 16 (section 6)
 # Per-session estimate in dollars, Amendment 1 (round 9 longpoll scaled to 24 turns and ~9k-token tables)
 ESTIMATE = {
-    "codex": {"A": 1.64, "B": 1.36, "C": 0.61, "D": 0.61, "E": 0.75, "F": 0.9},
+    "codex": {"A": 1.64, "B": 1.36, "C": 0.61, "D": 0.61, "E": 0.75, "F": 0.9,
+              # 4.4 RC check (plan section 5): ~2x the L2e Haiku sessions, highest workload of each arm
+              "L2E_A": 1.60, "L2E_D3RC": 1.40},
     # D0..D2 (L2c): the L2b' Haiku D mean per session ($1.61 / 3 = $0.54, highest workload $0.90), raised for refreshes
     "claude-haiku": {"A": 1.31, "B": 0.96, "C": 0.30, "D": 0.30, "E": 0.35, "F": 0.5, "D0": 0.60, "D1": 0.65, "D2": 0.75, "D3": 0.80,
                      # L2e: D3's L2d mean ($0.72) raised for the time notes; D4 adds the larger tool schema and history calls
@@ -238,6 +240,7 @@ def main():
     ap.add_argument("--seeds", default=None, help="comma list; overrides --seed (L2c: independent sessions per arm)")
     ap.add_argument("--cap", type=float, required=True, help="dollars for the whole phase, across invocations")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--stop-ratio", type=float, default=0, help="stop when a session costs more than this x its estimate")
     a = ap.parse_args()
     out_dir = HERE / "results" / "l2" / (a.phase + ("-dry" if a.dry_run else ""))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -260,6 +263,7 @@ def main():
         if ledger.data["total"] + est > a.cap:
             print(f"STOP before {model} {arm} {wl}: spent ${ledger.data['total']:.2f} + estimate ${est:.2f} > cap ${a.cap:.2f}", flush=True)
             return 3
+        est_one = 0.0 if a.dry_run else ledger.estimate(model, arm)
         rec = run_session(model, arm, wl, seed, out_dir, ledger, a.dry_run)
         ledger.add(rec)
         with raw.open("a") as f:
@@ -267,6 +271,9 @@ def main():
         print(f"done {model} {arm} {wl} seed {seed}: {rec['correct']}/{len(rec['turns'])} correct, {rec['stale']} stale, "
               f"${rec['cost']:.2f} (phase total ${ledger.data['total']:.2f}){' STOPPED AT CAP' if rec['stopped_at_cap'] else ''}", flush=True)
         if rec["stopped_at_cap"]:
+            return 3
+        if a.stop_ratio and est_one and rec["cost"] > a.stop_ratio * est_one:  # plan section 5: per-session stop rule
+            print(f"STOP after {model} {arm} {wl} seed {seed}: ${rec['cost']:.2f} > {a.stop_ratio} x estimate ${est_one:.2f}", flush=True)
             return 3
     return 0
 
