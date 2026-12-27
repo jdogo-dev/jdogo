@@ -286,3 +286,45 @@ the result.
   - l2e_check.py and l2e_report.py (new);
   - l2d_parity.js (policy mode).
 - **Dry run:** results/l2/l2e-dry (27 sessions, $0, every checker at 0 events).
+
+## Amendment 1 (2026-12-27, after replicate 1, before seed 208): checker fix, no change to criteria
+
+- **What was seen:** after seed 207, l2_proxy_check.py reported one error in D4 stats at turn 24: "patch changes unknown row web-search:/v1/r7".
+- **Cause:** a checker bug, not a proxy error. Text answers mark a refresh in plain text at the start of their first line ("Freshness: refreshed, v13 of list_service_stats …"). The checker only recognised the JSON form (`"status":"refreshed"` in the last 600 characters), so it missed the turn-23 refresh to v13. It then replayed the proxy's correct turn-24 patch (v13→v14) against an older base. Its refresh counts were also below l2c_check's in 4 of 6 sessions (D3 stats: 14 against 20).
+- **Fix:** l2_proxy_check.py also accepts the text form `Freshness: refreshed, vN of <tool> `. Nothing else changes.
+- **Effect:** on l2e seed 207, refresh counts now equal l2c_check's in all 6 sessions (19, 15, 22, 17, 20, 6) and errors are 0. D4 stats now checks 10 answers instead of 9, and the turn-24 patch matches the reference. On L2d (closed) the result is unchanged: 18 sessions, 38 answers checked, 0 errors before and after. The L2d output file was not changed.
+- Criteria F1–F7, the decision table, the stopping rules and the budget are unchanged. No session is excluded.
+
+## Amendment 2 (2026-12-27, after replicate 2, before seed 209): two more checker fixes, no change to criteria
+
+Both flags after seed 208 were checker bugs. The proxy's answers and stored versions match the reference.
+
+- **l2e_check.py reported 8 "incorrect historical substitutions"** (7 in D4 orders, 1 in D4 k8s), all with the reason "observed_at is not an observation of this source". None reported a wrong value.
+  - Cause: JSON answers write their refresh field as `{"status":"refreshed","source":…,"version":…}`. The checker's pattern expected `version` before `source`, so it never counted a refresh made by a JSON query as an observation. The flagged `last_before` answers named exactly those refreshes (for example, v2 fetched at turn 2, 10:01; v9 at turn 12, 10:11; v13 at turn 17, 10:16).
+  - Fix: the pattern accepts either order. Result on seeds 207 and 208: 0 substitutions, 0 storage violations, 0 false refusals. More D4 answers are now value-checked against the reference recompute (D4 orders seed 208: 9 instead of 2), and all of them match.
+- **l2_proxy_check.py reported 2 mismatches in D3 orders seed 208** (turns 16 and 17).
+  - Cause: at turn 16 the agent's first call was a malformed query. The proxy's D3 policy (`max_age:30`) refreshed list_orders first, creating v10 at 10:15, and then the query failed with "jdogo_query error on … (v10)". An error reply carries no freshness label, so the checker missed the refresh. It then replayed the correct "UNCHANGED vs v10" (turn 16) and "v10→v11" (turn 17) replies against v9. Every stored version of that session equals the reference at its own turn.
+  - Fix: an error reply that names a version newer than the newest one seen for that handle counts as a refresh at that turn.
+  - Result: 0 errors on all 12 L2e sessions. On L2d (closed) the result is unchanged: 38 answers checked, 0 errors. The L2d output file was not changed.
+- **Finding for the report (not a stop event):** D3 and D4 can refresh under a reply that then fails, and the error does not say that a refresh happened. This occurred 6 times in L2e so far and once in L2d. No value reaches the agent in an error reply, and the refresh was authorized: by the policy, or by an explicit `freshness: latest`. It is a labelling gap in error replies, and it is reported as such.
+- Criteria F1–F7, the decision table, the stopping rules and the budget are unchanged. No session is excluded.
+- **Corroboration (added at review, before seed 209 finished):** a refresh inferred from an error reply now counts only with evidence from the proxy's own store, independent of any model-facing text:
+  - "snapshot": the retained version was created at that turn (`createdAt` = T0 + (turn − 1) min) and its rows equal the reference rows at that turn; or
+  - "store_record": the version was evicted, and the D4 store's eviction record lists an observation at exactly that turn.
+  
+  An inferred refresh with neither is a checker error. The proxy's internal refresh counter is reported beside them for diagnosis only. It counts upstream calls, including unchanged refreshes, and does not reconcile exactly with the labelled replies (off by one either way in 2 sessions), so it is not used as evidence. The upstream mock server keeps no call log.
+  
+  Seeds 207 and 208: all 6 inferred refreshes are corroborated (5 by snapshot, 1 by store record: D4 orders 208, v8 at turn 11).
+  
+  On L2d (closed) the same rule finds one inferred refresh that cannot be corroborated: D2 stats at turn 22, whose version was evicted, and the D2 build keeps no eviction records. L2d's published check result and output file stand unchanged. This limitation is recorded here.
+
+## Amendment 3 (2026-12-27, after replicate 3, before the report): l2e_check counts corroborated refreshes under error replies
+
+- **What was seen:** after seed 209, l2e_check flagged 2 substitutions in D4 orders (turn 18, both "observed_at is not an observation of this source"; resolved v12 observed 10:15). No wrong value was reported.
+- **Cause:** the same refresh-under-error case as Amendment 2. v12 was fetched at turn 16 (10:15) under a reply that then failed. l2_proxy_check already inferred it and corroborated it by snapshot, but l2e_check did not count it as an observation.
+- **Fix:** l2e_check counts a refresh under an error reply as an observation only when the proxy's store proves it, using the same rule as Amendment 2:
+  - a retained version created at that turn, with rows equal to the reference at that turn; or
+  - an eviction record listing that turn.
+- **Result:** 0 substitutions, 0 storage violations and 0 false refusals on all 9 D4 sessions. The two answers are now value-checked against the reference recompute, and both match.
+- **Negative control rerun:** two D4 answers in a copy of that session were tampered with (value +1; temporal observed_at moved 3 minutes earlier). Both were flagged (2/2: "data differs from the snapshot's turn" and "not the last observation before the asked time"). The copy was deleted.
+- Criteria, decision table and budget are unchanged. No session is excluded.

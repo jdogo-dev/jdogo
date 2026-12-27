@@ -34,6 +34,42 @@ def handle_rows(run_dir, handle, version):
     return None
 
 
+T0_MS = 1_798_452_000_000  # L2e clock: turn k is observed at T0 + (k - 1) min
+
+
+def corroborate(run_dir, rec, inferred, res):
+    """L2e Amendment 2 (review condition): a refresh inferred from an error reply's newer version number must be backed
+    by evidence in the proxy's own store, independent of model-facing text: (a) "snapshot": the retained version was
+    created at that turn and its rows equal the reference rows at that turn; or (b) "store_record": the version was
+    evicted, and the store's eviction record (D4 builds) lists an observation at exactly that turn. An inferred refresh
+    with neither is a checker error. The proxy's refresh counter is reported beside them for diagnosis only: it counts
+    upstream calls, not labelled replies, so it does not reconcile exactly with either count."""
+    stored, evicted = {}, {}
+    for f in (run_dir / "jdogo-context").glob("*.json"):
+        d = json.loads(f.read_text())
+        for v, body in d.get("versions", []):
+            stored[(d.get("tool"), v)] = body
+        for ev in d.get("evicted", []):
+            evicted[(d.get("tool"), ev.get("version"))] = ev.get("observations") or []
+    counter = None
+    ins = sorted(run_dir.glob("insights-*.json"))
+    if ins:
+        counter = (json.loads(ins[-1].read_text()).get("freshness") or {}).get("refreshes", {}).get("refreshed")
+    counter_ok = counter is not None and counter == res.get("refreshes", 0) + len(inferred)
+    res["refresh_counter"] = {"proxy": counter, "labelled": res.get("refreshes", 0), "inferred": len(inferred),
+                              "consistent": counter_ok}
+    for x in inferred:
+        wl, table = TABLE[x["tool"]]
+        body = stored.get((x["tool"], x["version"]))
+        snap = bool(body) and body.get("createdAt") == T0_MS + (x["turn"] - 1) * 60_000 and \
+            canon(body.get("rows") or []) == canon(W.state(wl, rec["seed"], x["turn"], rec.get("schedule", "session"))[table])
+        rec_ok = T0_MS + (x["turn"] - 1) * 60_000 in evicted.get((x["tool"], x["version"]), [])
+        x["evidence"] = [e for e, ok in (("snapshot", snap), ("store_record", rec_ok)) if ok]
+        if not x["evidence"]:
+            res["errors"].append({"turn": x["turn"], "tool": x["tool"], "error": "inferred refresh not corroborated"})
+    res["inferred_refreshes"] = inferred
+
+
 def main(phase):
     dec = Decoder()
     out = []
@@ -47,16 +83,36 @@ def main(phase):
             continue  # contaminated (L2d Amendment 2): kept in sessions.jsonl, not checked
         run_dir = Path(rec["run_dir"].replace("~", str(Path.home()), 1))
         log = [json.loads(x) for x in (run_dir / "tool_log.jsonl").read_text().splitlines() if x.strip()]
+        last_v, tool_of, inferred = {}, {}, []  # newest version per source, each handle's source (L2e Amendment 2)
         views, res = {}, {"model": rec["model"], "arm": rec["arm"], "workload": rec["workload"], "checked": 0,
                            "errors": [], "unresolved_handles": 0}
         for t in rec["turns"]:
             for e in log[t["log_from"]:t["log_to"]]:
                 tool = e.get("tool")
-                if tool == "jdogo_ctx" and '"status":"refreshed"' in (e.get("text") or "")[-600:]:
+                txt = e.get("text") or ""
+                for hm in re.finditer(r"(ctx_[0-9a-f]{16}) \((?:jcp/1\.0 )?v(?:\d+->)?(\d+) tool=(\w+)", txt):
+                    tool_of[hm.group(1)] = hm.group(3)
+                    last_v[hm.group(3)] = max(last_v.get(hm.group(3), 0), int(hm.group(2)))
+                em = re.match(r"jdogo_\w+ error on (ctx_[0-9a-f]{16}) \(v(\d+)\)", txt) if tool == "jdogo_ctx" else None
+                if em and tool_of.get(em.group(1)) in TABLE and int(em.group(2)) > last_v.get(tool_of[em.group(1)], 0):
+                    # the policy refreshed the source under a reply that then failed: the store moved on at this turn
+                    src_tool = tool_of[em.group(1)]
+                    last_v[src_tool] = int(em.group(2))
+                    wl, table = TABLE[src_tool]
+                    views[src_tool] = W.state(wl, rec["seed"], t["turn"], rec.get("schedule", "session"))[table]
+                    res["refreshes_under_errors"] = res.get("refreshes_under_errors", 0) + 1
+                    inferred.append({"turn": t["turn"], "tool": src_tool, "version": int(em.group(2))})
+                    continue
+                vm = re.search(r'"status":"refreshed","source":"\w+","version":(\d+)', txt) or \
+                    re.match(r"Freshness: refreshed, v(\d+) of ", txt)
+                text_refresh = re.match(r"Freshness: refreshed, v\d+ of (\w+) ", txt)  # text answers (L2e Amendment 1)
+                if tool == "jdogo_ctx" and ('"status":"refreshed"' in txt[-600:] or text_refresh):
                     # L2c D2: the proxy called the source again under this answer, so its next replies are relative to
                     # the refreshed version (checked by l2c_check.py); the agent's view follows the source at this turn
-                    src = re.search(r'"source":"(\w+)"', e["text"])
+                    src = text_refresh or re.search(r'"source":"(\w+)"', txt)
                     if src and src.group(1) in TABLE:
+                        if vm:
+                            last_v[src.group(1)] = max(last_v.get(src.group(1), 0), int(vm.group(1)))
                         wl, table = TABLE[src.group(1)]
                         views[src.group(1)] = W.state(wl, rec["seed"], t["turn"], rec.get("schedule", "session"))[table]
                         res["refreshes"] = res.get("refreshes", 0) + 1
@@ -89,6 +145,8 @@ def main(phase):
                         res["errors"].append({"turn": t["turn"], "tool": tool})
                 except Exception as ex:  # noqa: BLE001
                     res["errors"].append({"turn": t["turn"], "tool": tool, "error": str(ex)[:200]})
+        if inferred:
+            corroborate(run_dir, rec, inferred, res)
         out.append(res)
         print(res["model"], res["arm"], res["workload"], "checked", res["checked"], "errors", len(res["errors"]),
               "unresolved handles", res["unresolved_handles"])

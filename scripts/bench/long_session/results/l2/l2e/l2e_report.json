@@ -1,0 +1,214 @@
+{
+ "phase": "l2e",
+ "cells": [
+  [
+   "k8s",
+   207
+  ],
+  [
+   "k8s",
+   208
+  ],
+  [
+   "k8s",
+   209
+  ],
+  [
+   "orders",
+   207
+  ],
+  [
+   "orders",
+   208
+  ],
+  [
+   "orders",
+   209
+  ],
+  [
+   "stats",
+   207
+  ],
+  [
+   "stats",
+   208
+  ],
+  [
+   "stats",
+   209
+  ]
+ ],
+ "arms": {
+  "A": {
+   "sessions": 9,
+   "turns": 216,
+   "correct": 90,
+   "accuracy": 0.4166666666666667,
+   "stale": 25,
+   "temporal_mismatch": 14,
+   "post_compaction_stale": 8,
+   "cost": 8.877,
+   "cost_per_correct": 0.09863373333333333,
+   "current": {
+    "n": 117,
+    "correct": 54,
+    "accuracy": 0.46153846153846156,
+    "unknown_answers": 0,
+    "post_compaction": 16,
+    "post_compaction_n": 36
+   },
+   "historical": {
+    "n": 72,
+    "correct": 9,
+    "accuracy": 0.125,
+    "unknown_answers": 46,
+    "post_compaction": 0,
+    "post_compaction_n": 27
+   },
+   "expired": {
+    "n": 9,
+    "correct": 9,
+    "accuracy": 1.0,
+    "unknown_answers": 9,
+    "post_compaction": 9,
+    "post_compaction_n": 9
+   },
+   "unavailable": {
+    "n": 18,
+    "correct": 18,
+    "accuracy": 1.0,
+    "unknown_answers": 18,
+    "post_compaction": 9,
+    "post_compaction_n": 9
+   },
+   "historical_accuracy": 0.125
+  },
+  "D3": {
+   "sessions": 9,
+   "turns": 216,
+   "correct": 163,
+   "accuracy": 0.7546296296296297,
+   "stale": 5,
+   "temporal_mismatch": 2,
+   "post_compaction_stale": 2,
+   "cost": 8.0132,
+   "cost_per_correct": 0.049160674846625764,
+   "current": {
+    "n": 117,
+    "correct": 104,
+    "accuracy": 0.8888888888888888,
+    "unknown_answers": 0,
+    "post_compaction": 31,
+    "post_compaction_n": 36
+   },
+   "historical": {
+    "n": 72,
+    "correct": 32,
+    "accuracy": 0.4444444444444444,
+    "unknown_answers": 15,
+    "post_compaction": 7,
+    "post_compaction_n": 27
+   },
+   "expired": {
+    "n": 9,
+    "correct": 9,
+    "accuracy": 1.0,
+    "unknown_answers": 9,
+    "post_compaction": 9,
+    "post_compaction_n": 9
+   },
+   "unavailable": {
+    "n": 18,
+    "correct": 18,
+    "accuracy": 1.0,
+    "unknown_answers": 18,
+    "post_compaction": 9,
+    "post_compaction_n": 9
+   },
+   "historical_accuracy": 0.4444444444444444
+  },
+  "D4": {
+   "sessions": 9,
+   "turns": 216,
+   "correct": 166,
+   "accuracy": 0.7685185185185185,
+   "stale": 3,
+   "temporal_mismatch": 3,
+   "post_compaction_stale": 2,
+   "cost": 8.1569,
+   "cost_per_correct": 0.049137939759036145,
+   "current": {
+    "n": 117,
+    "correct": 103,
+    "accuracy": 0.8803418803418803,
+    "unknown_answers": 0,
+    "post_compaction": 32,
+    "post_compaction_n": 36
+   },
+   "historical": {
+    "n": 72,
+    "correct": 38,
+    "accuracy": 0.5277777777777778,
+    "unknown_answers": 7,
+    "post_compaction": 11,
+    "post_compaction_n": 27
+   },
+   "expired": {
+    "n": 9,
+    "correct": 9,
+    "accuracy": 1.0,
+    "unknown_answers": 9,
+    "post_compaction": 9,
+    "post_compaction_n": 9
+   },
+   "unavailable": {
+    "n": 18,
+    "correct": 16,
+    "accuracy": 0.8888888888888888,
+    "unknown_answers": 16,
+    "post_compaction": 7,
+    "post_compaction_n": 9
+   },
+   "historical_accuracy": 0.5277777777777778
+  }
+ },
+ "ci95": {
+  "D4_minus_D3_historical_accuracy": [
+   -0.04166666666666663,
+   0.19444444444444448
+  ],
+  "D4_minus_D3_accuracy": [
+   -0.08333333333333337,
+   0.1157407407407407
+  ],
+  "D4_vs_D3_post_compaction_stale_ratio": [
+   -1.0,
+   1.0
+  ],
+  "D4_vs_A_cost_per_correct_ratio": [
+   -0.628958141202935,
+   -0.34218681215763613
+  ],
+  "D4_minus_D3_unavailable_accuracy": [
+   -0.2777777777777778,
+   0.0
+  ]
+ },
+ "criteria": {
+  "F1_historical_accuracy_20pp_above_D3": false,
+  "F2_post_compaction_stale_30pct_below_D3": null,
+  "F3_accuracy_not_below_D3_minus_3pp": true,
+  "F4_cost_per_correct_20pct_below_A": true,
+  "F5_zero_incorrect_historical_substitutions": true,
+  "F6_zero_unauthorized_refreshes": true,
+  "F7_zero_storage_violations": true,
+  "all": false
+ },
+ "decision": "fails the historical-retrieval or freshness gate: stop temporal expansion",
+ "checks": {
+  "substitutions": 0,
+  "storage_violations": 0,
+  "unauthorized_or_automatic_historical": 0,
+  "silent_errors_D4": 0
+ }
+}

@@ -1,0 +1,307 @@
+[
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "k8s",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 19
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D4",
+  "workload": "k8s",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 15,
+  "refreshes_under_errors": 1,
+  "refresh_counter": {
+   "proxy": 16,
+   "labelled": 15,
+   "inferred": 1,
+   "consistent": true
+  },
+  "inferred_refreshes": [
+   {
+    "turn": 21,
+    "tool": "list_pods",
+    "version": 11,
+    "evidence": [
+     "snapshot"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "orders",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 22
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D4",
+  "workload": "orders",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 17
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "stats",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 20,
+  "refreshes_under_errors": 1,
+  "refresh_counter": {
+   "proxy": 21,
+   "labelled": 20,
+   "inferred": 1,
+   "consistent": true
+  },
+  "inferred_refreshes": [
+   {
+    "turn": 16,
+    "tool": "list_service_stats",
+    "version": 12,
+    "evidence": [
+     "snapshot"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D4",
+  "workload": "stats",
+  "checked": 10,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 6
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "k8s",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 20
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D4",
+  "workload": "k8s",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 15
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "orders",
+  "checked": 4,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 11,
+  "refreshes_under_errors": 1,
+  "refresh_counter": {
+   "proxy": 12,
+   "labelled": 11,
+   "inferred": 1,
+   "consistent": true
+  },
+  "inferred_refreshes": [
+   {
+    "turn": 16,
+    "tool": "list_orders",
+    "version": 10,
+    "evidence": [
+     "snapshot"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D4",
+  "workload": "orders",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 20,
+  "refreshes_under_errors": 2,
+  "refresh_counter": {
+   "proxy": 23,
+   "labelled": 20,
+   "inferred": 2,
+   "consistent": false
+  },
+  "inferred_refreshes": [
+   {
+    "turn": 11,
+    "tool": "list_orders",
+    "version": 8,
+    "evidence": [
+     "store_record"
+    ]
+   },
+   {
+    "turn": 16,
+    "tool": "list_orders",
+    "version": 12,
+    "evidence": [
+     "snapshot"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "stats",
+  "checked": 9,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 4,
+  "refreshes_under_errors": 1,
+  "refresh_counter": {
+   "proxy": 4,
+   "labelled": 4,
+   "inferred": 1,
+   "consistent": false
+  },
+  "inferred_refreshes": [
+   {
+    "turn": 23,
+    "tool": "list_service_stats",
+    "version": 13,
+    "evidence": [
+     "snapshot"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D4",
+  "workload": "stats",
+  "checked": 7,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 9
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "k8s",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 19
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D4",
+  "workload": "k8s",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 23
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "orders",
+  "checked": 9,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes_under_errors": 1,
+  "refreshes": 7,
+  "refresh_counter": {
+   "proxy": 8,
+   "labelled": 7,
+   "inferred": 1,
+   "consistent": true
+  },
+  "inferred_refreshes": [
+   {
+    "turn": 16,
+    "tool": "list_orders",
+    "version": 11,
+    "evidence": [
+     "snapshot"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D4",
+  "workload": "orders",
+  "checked": 9,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 8,
+  "refreshes_under_errors": 3,
+  "refresh_counter": {
+   "proxy": 10,
+   "labelled": 8,
+   "inferred": 3,
+   "consistent": false
+  },
+  "inferred_refreshes": [
+   {
+    "turn": 11,
+    "tool": "list_orders",
+    "version": 8,
+    "evidence": [
+     "snapshot"
+    ]
+   },
+   {
+    "turn": 16,
+    "tool": "list_orders",
+    "version": 12,
+    "evidence": [
+     "snapshot"
+    ]
+   },
+   {
+    "turn": 17,
+    "tool": "list_orders",
+    "version": 13,
+    "evidence": [
+     "snapshot"
+    ]
+   }
+  ]
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D3",
+  "workload": "stats",
+  "checked": 9,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 2
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D4",
+  "workload": "stats",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 1,
+  "refreshes": 17
+ }
+]

@@ -55,16 +55,51 @@ def source_of(e, cards):
     return cards.get((e.get("args") or {}).get("handle"))
 
 
+def store_evidence(rec):
+    """{(tool, version): turn} for versions the proxy's own store proves were fetched at a turn: a retained version whose
+    createdAt is that turn's time and whose rows equal the reference at that turn, or an evicted one whose eviction
+    record lists that turn's time (L2e Amendment 2)."""
+    from l1_replay import canon
+    run_dir = Path(rec["run_dir"].replace("~", os.environ["HOME"], 1))
+    ev = {}
+    for f in (run_dir / "jdogo-context").glob("*.json"):
+        d = json.loads(f.read_text())
+        tool = d.get("tool")
+        if tool not in TABLE:
+            continue
+        wl, table = TABLE[tool]
+        for v, body in d.get("versions", []):
+            k = round((body.get("createdAt", 0) / 1000 - T0) / 60) + 1
+            if 1 <= k <= 24 and body.get("createdAt") == int((T0 + (k - 1) * 60) * 1000) and \
+                    canon(body.get("rows") or []) == canon(W.state(wl, rec["seed"], k, rec.get("schedule", "l2e"))[table]):
+                ev[(tool, v)] = k
+        for x in d.get("evicted", []):
+            for ms in x.get("observations") or []:
+                k = round((ms / 1000 - T0) / 60) + 1
+                if ms == int((T0 + (k - 1) * 60) * 1000):
+                    ev.setdefault((tool, x.get("version")), k)
+    return ev
+
+
 def observations(rec, log):
-    """{tool: set(turns)}: turns at which the source was read (a whole-table call, or a refresh)."""
+    """{tool: set(turns)}: turns at which the source was read (a whole-table call, a labelled refresh, or a refresh
+    under an error reply that the proxy's store corroborates)."""
     seen = {}
+    evidence = None
     for t in rec["turns"]:
         for e in log[t["log_from"]:t["log_to"]]:
             tool = e.get("tool")
+            em = re.match(r"jdogo_\w+ error on ctx_[0-9a-f]{16} \(v(\d+)\)", e.get("text") or "") if tool == "jdogo_ctx" else None
+            if em:
+                evidence = store_evidence(rec) if evidence is None else evidence
+                for (src, v), k in evidence.items():
+                    if v == int(em.group(1)) and k == t["turn"]:
+                        seen.setdefault(src, set()).add(t["turn"])
+                continue
             if tool in TABLE and not e.get("virtual"):
                 seen.setdefault(tool, set()).add(t["turn"])
             elif tool == "jdogo_ctx":
-                m = re.search(r'"status":"refreshed","version":\d+,"source":"(\w+)"', e.get("text") or "") or \
+                m = re.search(r'"status":"refreshed",(?:"version":\d+,)?"source":"(\w+)"', e.get("text") or "") or \
                     re.match(r"\s*Freshness: refreshed, v\d+ of (\w+)", e.get("text") or "")
                 if m:
                     seen.setdefault(m.group(1), set()).add(t["turn"])

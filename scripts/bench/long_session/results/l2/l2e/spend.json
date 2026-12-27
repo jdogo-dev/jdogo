@@ -1,0 +1,248 @@
+{
+ "total": 25.047124,
+ "sessions": [
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 207,
+   "cost": 0.817035,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "k8s",
+   "seed": 207,
+   "cost": 0.533586,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D4",
+   "workload": "k8s",
+   "seed": 207,
+   "cost": 0.560993,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 207,
+   "cost": 0.811976,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 207,
+   "cost": 0.606788,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D4",
+   "workload": "orders",
+   "seed": 207,
+   "cost": 0.440831,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 207,
+   "cost": 1.359387,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 207,
+   "cost": 0.907931,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D4",
+   "workload": "stats",
+   "seed": 207,
+   "cost": 1.909479,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 208,
+   "cost": 0.992285,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "k8s",
+   "seed": 208,
+   "cost": 0.585892,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D4",
+   "workload": "k8s",
+   "seed": 208,
+   "cost": 0.501812,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 208,
+   "cost": 0.823696,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 208,
+   "cost": 0.554307,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D4",
+   "workload": "orders",
+   "seed": 208,
+   "cost": 0.651466,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 208,
+   "cost": 1.338804,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 208,
+   "cost": 1.749614,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D4",
+   "workload": "stats",
+   "seed": 208,
+   "cost": 1.378292,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 209,
+   "cost": 0.840775,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "k8s",
+   "seed": 209,
+   "cost": 0.580981,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D4",
+   "workload": "k8s",
+   "seed": 209,
+   "cost": 0.651597,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 209,
+   "cost": 0.659084,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 209,
+   "cost": 0.700643,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D4",
+   "workload": "orders",
+   "seed": 209,
+   "cost": 0.731897,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 209,
+   "cost": 1.233994,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 209,
+   "cost": 1.793448,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D4",
+   "workload": "stats",
+   "seed": 209,
+   "cost": 1.330531,
+   "complete": true,
+   "stopped_at_cap": false
+  }
+ ]
+}
