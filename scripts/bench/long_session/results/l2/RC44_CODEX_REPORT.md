@@ -114,3 +114,9 @@ D3's value here is accuracy (+14 to +11 correct answers per 96) at about the sam
 agent relies on the handle instead of re-listing.
 
 Per the plan, the failed cost check blocks the release until the user decides how to treat it.
+
+## Decision (user, 2026-12-27)
+
+"Accept, document it": the failed per-pair cost check does not block 4.4, on condition that the result is
+documented. Done in proxy #32 commit e271630 (README "Measured, with limits", CHANGELOG, PR description). Correctness
+and accuracy checks passed in both runs.
