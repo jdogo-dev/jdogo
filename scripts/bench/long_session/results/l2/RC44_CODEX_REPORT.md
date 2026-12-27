@@ -1,0 +1,59 @@
+# 4.4 release-candidate check with Codex: results (2026-12-27)
+
+Plan: [RC44_CODEX_PLAN.md](../../RC44_CODEX_PLAN.md) (commit 3f41dc7, written before the run). Codex CLI 0.160.0,
+`gpt-6.1-terra`, L2e harness, k8s and orders, seeds 210–211, raw JSON (A) vs D3 on the 4.4 candidate (D3RC, build
+`rc44-b2fa620`). 8 of 8 sessions complete, no quota errors, none stopped. **Spend: $7.70 of the $15 cap.**
+
+## Sessions
+
+| Workload | Seed | Raw JSON | D3RC | Accuracy check | Cost per correct check |
+|---|---|---|---|---|---|
+| k8s | 210 | 19/24, $1.106 ($0.058) | 21/24, $1.109 ($0.053) | pass | pass |
+| orders | 210 | 19/24, $0.839 ($0.044) | 21/24, $0.894 ($0.043) | pass | pass |
+| k8s | 211 | 19/24, $0.848 ($0.045) | 22/24, $0.947 ($0.043) | pass | pass |
+| orders | 211 | 19/24, $0.796 ($0.042) | 23/24, $1.165 ($0.051) | pass | **fail (+21%)** |
+| **All** | | **76/96, $3.59 ($0.047)** | **87/96, $4.11 ($0.047)** | 4/4 | 3/4 |
+
+No stale answers in either arm.
+
+## The three checks
+
+1. **Correctness: pass.** 0 proxy state errors (l2_proxy_check.py, 58 whole-table views checked), 0 silent errors,
+   0 unauthorized refreshes, 0 unlabelled answers, 0 automatic refreshes of historical questions (l2c_check.py).
+2. **Accuracy: pass in every pair.** D3RC +11 correct answers over 96 questions (+2 to +4 per session).
+3. **Cost per correct answer: fails in one pair** (orders 211: $0.051 vs $0.042). Over all four pairs the two arms
+   are equal ($0.0473 vs $0.0472).
+
+Per the plan, the failed check blocks the release until it is understood.
+
+## What explains the cost result
+
+- D3RC put 50–70% fewer tool-output tokens into context in three sessions (37k–72k vs 109k–149k), but each D3RC
+  session had more input (9.2M–11.8M prompt tokens, 95–96% cached, vs 7.2M–8.4M) and about 1.7× the output tokens
+  (26k–32k vs 15k–17k): Codex makes extra `jdogo_ctx` calls (up to 12 in one turn), and every call re-sends the
+  conversation. Codex's cached-input price ($0.05/M) makes the saved tool output worth little against that.
+- orders 211 is the outlier: 144k tool-output tokens (Codex fetched whole tables more often) plus the most requests.
+- With Codex, raw JSON had **no stale answers** (Codex calls the list tools again in about 60% of turns), so the
+  problem D3's refresh addresses for Haiku barely appears; D3RC's accuracy gain comes from exact `jdogo_ctx` queries.
+  This matches the earlier real-server finding that Codex gains little in cost from adaptive mode.
+
+## Finding: the refresh policy never refreshed in this harness
+
+Every D3RC session had **0 refreshed answers** and exactly 3 `refresh_failed` answers ("the original call is not
+known in this session"). Cause: the harness keeps one proxy alive for the whole session, and Codex reconnects on every
+turn (`codex exec resume`), sending a new MCP `initialize`. The 4.4 hardening (#32) deliberately forgets the calls
+it may repeat on a new `initialize`. In turns where Codex answered from a handle without calling the list tool
+(turns 10, 20, 22 of k8s 210), the proxy could not refresh and said so; it never labelled old data current. The frozen
+D3 build in L2d/L2e kept those calls across reconnects, which is why Haiku's D3 sessions refreshed.
+
+- In a normal stdio setup the client starts its own proxy, so a reconnect is a new process and nothing carries over
+  anyway; within one interactive client session (one connection) the policy works as in L2d/L2e.
+- The offline RC replay did not catch this: it sends one `initialize` per session, not one per turn.
+- So this run checks the candidate's correctness and compatibility with Codex, but **not** the refresh policy's
+  benefit across reconnects. Whether a re-initialize from the same client should keep the repeatable calls (after the
+  tool list is checked again) is a design decision for the user, not changed here.
+
+## Limits
+
+One model, two seeds, two simulated workloads; API-equivalent costs from pinned prices. Descriptive, not a statistical
+test. No rescue runs.

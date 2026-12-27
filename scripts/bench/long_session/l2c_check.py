@@ -113,7 +113,7 @@ def main(phase):
     excluded = {(x["arm"], x["workload"], x["seed"], x["started"]) for x in json.loads(exf.read_text())} if exf.exists() else set()
     for line in (HERE / "results" / "l2" / phase / "sessions.jsonl").read_text().splitlines():
         rec = json.loads(line)
-        if rec["arm"] not in ("D1", "D2", "D3", "D4"):
+        if rec["arm"] not in ("D1", "D2", "D3", "D4", "D3RC"):  # D3RC: the 4.4 RC check (RC44_CODEX_PLAN.md)
             continue
         if (rec["arm"], rec["workload"], rec["seed"], rec.get("started")) in excluded:
             continue  # contaminated (L2d Amendment 2): kept in sessions.jsonl, not checked or reported

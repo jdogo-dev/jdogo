@@ -1,0 +1,175 @@
+{
+ "phase": "rc44-codex",
+ "sessions": [
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 210,
+   "complete": true,
+   "turns": 24,
+   "correct": 19,
+   "stale": 0,
+   "turn_errors": 0,
+   "cost": 1.106,
+   "cost_per_correct": 0.0582,
+   "stopped_at_cap": false,
+   "refreshed_turns": 0
+  },
+  {
+   "arm": "D3RC",
+   "workload": "k8s",
+   "seed": 210,
+   "complete": true,
+   "turns": 24,
+   "correct": 21,
+   "stale": 0,
+   "turn_errors": 0,
+   "cost": 1.1085,
+   "cost_per_correct": 0.0528,
+   "stopped_at_cap": false,
+   "refreshed_turns": 0
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 210,
+   "complete": true,
+   "turns": 24,
+   "correct": 19,
+   "stale": 0,
+   "turn_errors": 0,
+   "cost": 0.8393,
+   "cost_per_correct": 0.0442,
+   "stopped_at_cap": false,
+   "refreshed_turns": 0
+  },
+  {
+   "arm": "D3RC",
+   "workload": "orders",
+   "seed": 210,
+   "complete": true,
+   "turns": 24,
+   "correct": 21,
+   "stale": 0,
+   "turn_errors": 0,
+   "cost": 0.8944,
+   "cost_per_correct": 0.0426,
+   "stopped_at_cap": false,
+   "refreshed_turns": 0
+  },
+  {
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 211,
+   "complete": true,
+   "turns": 24,
+   "correct": 19,
+   "stale": 0,
+   "turn_errors": 0,
+   "cost": 0.8483,
+   "cost_per_correct": 0.0446,
+   "stopped_at_cap": false,
+   "refreshed_turns": 0
+  },
+  {
+   "arm": "D3RC",
+   "workload": "k8s",
+   "seed": 211,
+   "complete": true,
+   "turns": 24,
+   "correct": 22,
+   "stale": 0,
+   "turn_errors": 0,
+   "cost": 0.9469,
+   "cost_per_correct": 0.043,
+   "stopped_at_cap": false,
+   "refreshed_turns": 0
+  },
+  {
+   "arm": "A",
+   "workload": "orders",
+   "seed": 211,
+   "complete": true,
+   "turns": 24,
+   "correct": 19,
+   "stale": 0,
+   "turn_errors": 0,
+   "cost": 0.7964,
+   "cost_per_correct": 0.0419,
+   "stopped_at_cap": false,
+   "refreshed_turns": 0
+  },
+  {
+   "arm": "D3RC",
+   "workload": "orders",
+   "seed": 211,
+   "complete": true,
+   "turns": 24,
+   "correct": 23,
+   "stale": 0,
+   "turn_errors": 0,
+   "cost": 1.1645,
+   "cost_per_correct": 0.0506,
+   "stopped_at_cap": false,
+   "refreshed_turns": 0
+  }
+ ],
+ "pairs": [
+  {
+   "workload": "k8s",
+   "seed": 210,
+   "complete": true,
+   "accuracy_ok": true,
+   "cost_per_correct_ok": true
+  },
+  {
+   "workload": "orders",
+   "seed": 210,
+   "complete": true,
+   "accuracy_ok": true,
+   "cost_per_correct_ok": true
+  },
+  {
+   "workload": "k8s",
+   "seed": 211,
+   "complete": true,
+   "accuracy_ok": true,
+   "cost_per_correct_ok": true
+  },
+  {
+   "workload": "orders",
+   "seed": 211,
+   "complete": true,
+   "accuracy_ok": true,
+   "cost_per_correct_ok": false
+  }
+ ],
+ "totals": {
+  "A": {
+   "sessions": 4,
+   "correct": 76,
+   "questions": 96,
+   "cost": 3.59,
+   "cost_per_correct": 0.0472,
+   "stale": 0
+  },
+  "D3RC": {
+   "sessions": 4,
+   "correct": 87,
+   "questions": 96,
+   "cost": 4.1143,
+   "cost_per_correct": 0.0473,
+   "stale": 0
+  }
+ },
+ "checks": {
+  "proxy_state_errors": 0,
+  "silent_errors": 0,
+  "unauthorized_refreshes": 0,
+  "automatic_historical_refreshes": 0,
+  "pairs_complete": 4,
+  "pairs_accuracy_ok": 4,
+  "pairs_cost_per_correct_ok": 3
+ },
+ "spend": 7.704282
+}
