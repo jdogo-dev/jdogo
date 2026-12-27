@@ -25,3 +25,10 @@ paths = [
 description = "Placeholders left where keys were scrubbed from history (sk-or-v1- plus capitals; a real OpenRouter key is 64 hex characters)"
 targetRules = ["generic-api-key"]
 regexes = ['''sk-or-v1-[A-Z_]+$''']
+
+[[allowlists]]
+description = "Long-session benchmark records: simulated service names such as ledger-api-00020 next to the next name in the list (generated test data, no credentials)"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^scripts/bench/long_session/results/.+/sessions\.jsonl$''',
+]
