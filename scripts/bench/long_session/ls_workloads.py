@@ -196,6 +196,16 @@ def register(name, schedule):
 
 register("session", SESSION)
 
+# L2e (PREREGISTRATION_L2E.md): data changes from turn 2, so a question about an earlier minute has a different answer
+# from the current one. More change after the deployment (turn 5, 10:04) and the rollback (turn 12, 10:11).
+L2E = [{"rate": 0.0}] + [{"rate": 0.03, "ins": 1, "dels": 1}] * 3 + [{"rate": 0.08, "ins": 2, "dels": 1}] * 4 \
+    + [{"rate": 0.03, "ins": 1, "dels": 1}] * 3 + [{"rate": 0.08, "ins": 1, "dels": 2}] * 5 + [{"rate": 0.12, "ins": 2, "dels": 2}] * 8
+L2E = [dict(p) for p in L2E]
+L2E[9]["events"] = ["reorder"]    # turn 10
+L2E[20]["events"] = ["add_col"]   # turn 21: owner_team appears (a schema change)
+assert len(L2E) == STEPS
+register("l2e", L2E)
+
 
 def state(workload, seed, step, schedule="session"):
     """The data at a step (1-based), as {table: rows}. Steps past the schedule's end keep the last state."""

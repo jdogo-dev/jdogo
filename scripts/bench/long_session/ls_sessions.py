@@ -61,8 +61,26 @@ ADDED_TOO = " Any {E} that was added or deleted while {B} counts as entering or 
 QUESTIONS = int(__import__("os").environ.get("LS_QUESTIONS", "2"))
 
 
+# L2e (PREREGISTRATION_L2E.md): question set 3, phrased in clock times. Turn k happens at 10:(k-1) UTC on DAY; every
+# arm is told the time and the two events in its prompt (TIME_NOTE, EVENTS), so no arm gets information the others lack.
+DAY = "2026-12-28"
+EVENTS = {5: "At 10:04 UTC a deployment started.", 12: "At 10:11 UTC a rollback started."}
+
+
+def clock_of(turn):
+    """The benchmark clock time of a turn, HH:MM (UTC)."""
+    return f"10:{turn - 1:02d}"
+
+
+def time_note(turn):
+    """What every arm is told at the start of a turn in question set 3."""
+    return f"It is now {clock_of(turn)} UTC on {DAY}." + (f" {EVENTS[turn]}" if turn in EVENTS else "")
+
+
 def session(workload, seed, schedule="session", questions=None):
     questions = QUESTIONS if questions is None else questions
+    if questions == 3:
+        return session_time(workload, seed, "l2e" if schedule == "session" else schedule)
     P = PROFILES[workload]
     T, K, bad = P["table"], P["key"], P["bad"]
     rows = lambda k: W.state(workload, seed, k, schedule)[T]  # noqa: E731
@@ -133,9 +151,117 @@ def session(workload, seed, schedule="session", questions=None):
     return out
 
 
+UNKNOWN_HINT = " If this cannot be known from what was observed, answer `unknown`."
+
+
+def session_time(workload, seed, schedule="l2e"):
+    """Question set 3 (L2e), on the "l2e" data schedule: 13 current questions; 8 historical ones about an earlier minute
+    that was a turn (the data of that minute was observed, so the answer is recoverable); 1 expired one about 10:01
+    asked at turn 22 (observed, but more than 8 data versions earlier: a right value or `unknown` both count); 2
+    unavailable ones about a moment nobody observed (before the session, or between turns), whose right answer is
+    `unknown`. Three name an event (deployment, rollback) instead of a time. Compaction comes before turn 16.
+    Each turn: {"turn", "q", "type", "kind", "category", "ref_turns", "expect", "stale", "other_times"}; other_times are
+    the values of the same quantity at other turns (an answer equal to one of them is a temporal mismatch)."""
+    P = PROFILES[workload]
+    T, K, bad = P["table"], P["key"], P["bad"]
+    rows = lambda k: W.state(workload, seed, k, schedule)[T]  # noqa: E731
+    first, last = rows(1), rows(len(W.get_schedule(schedule)))
+    p2 = _pick(workload, seed, "e2", first, last, K)
+    bad_n = lambda k: sum(bad(r) for r in rows(k))  # noqa: E731
+    bad_keys = lambda k: {r[K] for r in rows(k) if bad(r)}  # noqa: E731
+    keys = lambda k: {r[K] for r in rows(k)}  # noqa: E731
+    look = lambda k, key, col: next(r.get(col) for r in rows(k) if r[K] == key)  # noqa: E731
+    # turn 3 asks for p1's value now and turn 13 for its value at 10:02 (turn 3): p1 is a row whose value at turn 13
+    # differs from turn 3's, the first such in a seed-dependent order, so the current value is the wrong answer
+    alive = sorted(set.intersection(*(keys(k) for k in range(1, 25))), key=lambda x: zlib.crc32(f"{workload}:{seed}:e1:{x}".encode()))
+    lc, lt = ("status", "string") if workload in ("orders", "sql") else (P["cnt"], "number")  # order items never change
+    p1 = next((x for x in alive if look(3, x, lc) != look(13, x, lc)), alive[0])
+    cnt_n = lambda k: sum(1 for r in rows(k) if (r.get(P["cnt"]) or 0) >= P["cnt_min"])  # noqa: E731
+    groups = sorted({r[P["group2"]] for r in first if r.get(P["group2"]) is not None})
+    g2 = groups[zlib.crc32(f"t{seed}".encode()) % len(groups)]
+    biggest = lambda k: sorted(r[K] for r in rows(k) if r[P["num"]] == max(x[P["num"]] for x in rows(k)))  # noqa: E731
+    E, Es, B = P["ent"], P["ents"], P["bad_txt"]
+    c = clock_of
+    flipped = lambda a, b: sorted(bad_keys(a) ^ bad_keys(b))  # noqa: E731
+
+    def checkpoint(k):
+        return [len(rows(k)), bad_n(k), ", ".join(_argmax(rows(k), P["group"], bad))]
+
+    # (turn, kind, category, type, question, reference at turn k, reference turns, the quantity at turn j for mismatches)
+    Q = [
+        (1, "aggregate", "current", "number", f"How many {Es} {P['is_b']}?", lambda k: bad_n(k), [], bad_n),
+        (2, "aggregate", "current", "set", f"Which {P['group']} has the most {Es} {B}? If several tie, name all of them.",
+         lambda k: _argmax(rows(k), P["group"], bad), [], None),
+        (3, "lookup", "current", lt, f"What is the {lc} value of {E} {p1}?", lambda k: look(k, p1, lc), [], None),
+        (4, "aggregate", "current", "number", f"How many {Es} whose {P['group2']} is {g2} {P['is_b']}?",
+         lambda k: sum(1 for r in rows(k) if r[P["group2"]] == g2 and bad(r)), [], None),
+        (5, "aggregate", "current", "number", f"How many {Es} {P['cnt_q']}?", lambda k: cnt_n(k), [], cnt_n),
+        (6, "at_time", "historical", "number", f"How many {Es} {P['was_b']} at {c(1)} UTC?", lambda k: bad_n(1), [1], bad_n),
+        (7, "aggregate", "current", "set", f"Which {P['group2']} has the most {Es} {B}? If several tie, name all of them.",
+         lambda k: _argmax(rows(k), P["group2"], bad), [], None),
+        (8, "changes", "historical", "set", f"Which {Es} entered or left the group of {Es} {B} since {c(5)} UTC, when the deployment started?"
+         + ADDED_TOO.format(E=E, B=B, K=K), lambda k: flipped(5, k), [5], None),
+        (9, "aggregate", "current", "number", f"How many {Es} {P['is_b']} now?", lambda k: bad_n(k), [], bad_n),
+        (10, "unobserved", "unavailable", "unknown", f"How many {Es} {P['was_b']} at 09:30 UTC today?", lambda k: "unknown", [], bad_n),
+        (11, "changes", "historical", "set", f"Which {Es} exist now that did not exist at {c(1)} UTC? Give their {K} values.",
+         lambda k: sorted(keys(k) - keys(1)), [1], None),
+        (12, "checkpoint", "current", "list", f"Checkpoint: give the total number of {Es}, the number {B}, and the {P['group']} with the most {Es} {B} (if several tie, name all, separated by commas).",
+         checkpoint, [], None),
+        (13, "at_time", "historical", lt, f"What was the {lc} value of {E} {p1} at {c(3)} UTC?", lambda k: look(3, p1, lc), [3],
+         lambda j: look(j, p1, lc)),
+        (14, "two_times", "historical", "number", f"How many more {Es} {P['is_b']} now than when the deployment started? Give a negative number if there are fewer.",
+         lambda k: bad_n(k) - bad_n(5), [5], None),
+        (15, "aggregate", "current", "number", f"What is the average {P['num_txt']} over the {Es} {P['good_txt']}? Round to a whole number.",
+         lambda k: round(sum(r[P["num"]] for r in rows(k) if not bad(r)) / max(1, sum(not bad(r) for r in rows(k)))), [], None),
+        (16, "changes", "historical", "set", f"Which {Es} entered or left the group of {Es} {B} since the rollback started?"
+         + ADDED_TOO.format(E=E, B=B, K=K), lambda k: flipped(12, k), [12], None),
+        (17, "aggregate", "current", "number", f"How many {Es} {P['is_b']} now?", lambda k: bad_n(k), [], bad_n),
+        (18, "two_times", "historical", "number", f"By how much did the number of {Es} {B} change between {c(12)} UTC and {c(16)} UTC? Give a negative number for a decrease.",
+         lambda k: bad_n(16) - bad_n(12), [12, 16], None),
+        (19, "lookup", "current", "string", f"What is the {P['group2']} of {E} {p2}?", lambda k: look(k, p2, P["group2"]), [], None),
+        (20, "unobserved", "unavailable", "unknown", f"How many {Es} {P['was_b']} at {c(17)}:30 UTC, half a minute after turn time?", lambda k: "unknown", [], bad_n),
+        (21, "argmax", "current", "set", f"Which {E} has the highest {P['num_txt']}? If several tie, name all of them by {K}.", biggest, [], None),
+        (22, "at_time", "expired", "number", f"How many {Es} {P['cnt_q'].replace('have', 'had')} at {c(2)} UTC?", lambda k: cnt_n(2), [2], cnt_n),
+        (23, "changes", "historical", "number", f"How many of the {Es} that {P['was_b']} at {c(20)} UTC are now {P['good_txt']}?",
+         lambda k: len(bad_keys(20) - bad_keys(k)), [20], None),
+        (24, "checkpoint", "current", "list", f"Final checkpoint: give the total number of {Es}, the number {B}, and the {P['group']} with the most {Es} {B} (if several tie, name all, separated by commas).",
+         checkpoint, [], None),
+    ]
+    out = []
+    for turn, kind, cat, typ, q, ref, refs, other in Q:
+        exp = ref(turn)
+        stale = []
+        if cat == "current":  # as in set 2: answers right at an earlier turn
+            for j in range(1, turn):
+                try:
+                    old = ref(j)
+                except Exception:
+                    continue
+                if norm(old, typ) != norm(exp, typ) and norm(old, typ) not in [norm(x, typ) for x in stale]:
+                    stale.append(old)
+        others = []
+        if other is not None:
+            for j in range(1, turn + 1):
+                if j in refs:
+                    continue
+                try:
+                    v = other(j)
+                except Exception:
+                    continue
+                vt = "number" if typ == "unknown" else typ
+                if typ == "unknown" or norm(v, vt) != norm(exp, vt):
+                    others.append(v)
+        hint = UNKNOWN_HINT if cat != "current" else ""
+        out.append({"turn": turn, "kind": kind, "category": cat, "type": typ, "q": q + " " + FORMAT[typ if typ != "unknown" else "number"] + hint,
+                    "expect": exp, "stale": stale, "ref_turns": refs, "other_times": others})
+    return out
+
+
 # ---------------------------------------------------------------- scoring
 
 def norm(v, typ):
+    if typ == "unknown":
+        return "unknown" if str(v).strip().lower() == "unknown" else norm(v, "number")
     if typ == "number":
         return None if v is None else round(float(v), 2)
     if typ == "set":
@@ -148,8 +274,15 @@ def norm(v, typ):
     return str(v).strip().lower()
 
 
+def is_unknown(answer):
+    """The answer says it cannot be known (question set 3)."""
+    return "unknown" in (answer or "").strip().split("ANSWER:")[-1].lower()
+
+
 def parse(answer, typ):
     a = (answer or "").strip().split("ANSWER:")[-1].strip().strip(".` ")
+    if typ == "unknown":
+        return "unknown" if is_unknown(answer) else parse(answer, "number")
     if typ == "number":
         import re
         m = re.search(r"-?\d[\d,]*(\.\d+)?", a)
@@ -169,9 +302,22 @@ def score(turn, answer):
         ok = got[:2] == exp[:2] and sorted(got[2:]) == sorted(exp[2:])
         st = any(got[:2] == norm(s, "list")[:2] and sorted(got[2:]) == sorted(norm(s, "list")[2:]) for s in turn["stale"])
         return ok, (not ok) and st
+    if turn["type"] == "unknown":
+        return got == "unknown", False
+    if turn.get("category") == "expired" and is_unknown(answer):
+        return True, False  # observed long ago: the value, or saying it is no longer known, both count
     ok = got == norm(turn["expect"], turn["type"])
     st = (not ok) and any(got == norm(s, turn["type"]) for s in turn["stale"])
     return ok, st
+
+
+def temporal_mismatch(turn, answer):
+    """Question set 3: a wrong answer equal to the same quantity at another turn's time (the wrong moment)."""
+    if not turn.get("other_times") or score(turn, answer)[0]:
+        return False
+    vt = "number" if turn["type"] == "unknown" else turn["type"]
+    got = parse(answer, vt)
+    return got is not None and any(got == norm(v, vt) for v in turn["other_times"])
 
 
 if __name__ == "__main__":
@@ -181,6 +327,17 @@ if __name__ == "__main__":
             assert len(s) == 24
             for t in s:
                 assert score(t, "ANSWER: " + (", ".join(map(str, t["expect"])) if isinstance(t["expect"], list) else str(t["expect"])))[0], (wl, seed, t)
+    for wl in ("k8s", "orders", "stats"):
+        for seed in (207, 208, 209):
+            s = session(wl, seed, questions=3)
+            assert len(s) == 24 and sum(t["category"] == "historical" for t in s) == 8 and sum(t["category"] == "unavailable" for t in s) == 2
+            assert sum(t["category"] == "expired" for t in s) == 1
+            # every historical question has a different answer from the same question asked about the current data
+            assert all(t["other_times"] or t["kind"] in ("changes", "two_times") for t in s if t["category"] == "historical"), (wl, seed)
+            for t in s:
+                exp = t["expect"]
+                assert score(t, "ANSWER: " + (", ".join(map(str, exp)) if isinstance(exp, list) else str(exp)))[0], (wl, seed, t)
+            assert not score(s[9], "ANSWER: 42")[0] and score(s[9], "ANSWER: unknown")[0]
     for t in session("k8s", 1):
         e = t["expect"]
         print(f"{t['turn']:2} {t['kind']:12} {str(e)[:60]:60} stale:{len(t['stale'])}  {t['q'][:110]}")

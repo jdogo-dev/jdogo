@@ -3,10 +3,13 @@
 // and server lines (source calls with changing rows, jdogo_ctx ops with and without freshness "latest", versions,
 // refresh replies and failures) and compare every line the client would get. Handle names and refresh ids are random
 // per process, so both are normalised, with the _meta token counts that depend on them.
-//   node l2d_parity.js <d2 dist dir> <d3 dist dir> [runs] [steps]
+//   node l2d_parity.js <d2 dist dir> <d3 dist dir> [runs] [steps] [policy]
+// With "policy" as the fifth argument both builds run with the D3 policy (list_pods=max_age:30); L2e uses this to
+// check that the D4 build without --temporal answers like the frozen D3 build.
 const assert = require("assert");
 const path = require("path");
-const [d2dir, d3dir, runsArg, stepsArg] = process.argv.slice(2);
+const [d2dir, d3dir, runsArg, stepsArg, modeArg] = process.argv.slice(2);
+const SHARED = modeArg === "policy" ? { refreshPolicy: new Map([["list_pods", 30_000]]) } : {};
 const RUNS = Number(runsArg || 60), STEPS = Number(stepsArg || 40);
 const load = (d) => require(path.resolve(d, "proxy.js"));
 const P2 = load(d2dir), P3 = load(d3dir);
@@ -30,7 +33,7 @@ const norm = (s) => s == null ? s : String(s).replace(/ctx_[A-Za-z0-9_-]+/g, "ct
 let lines = 0;
 for (let run = 0; run < RUNS; run++) {
   const r = rng(1000 + run);
-  const a = driver(P2, {}), b = driver(P3, {});
+  const a = driver(P2, SHARED), b = driver(P3, SHARED);
   let id = 1, rows = 20 + Math.floor(r() * 20), handleA = null, handleB = null, pendingUp = [];
   const table = () => Array.from({ length: rows }, (_, i) => ({ name: `p${i}`, status: (i + run + id) % 4 ? "Running" : "Pending", restarts: (i * id) % 7, cpu: 1.5 }));
   for (let step = 0; step < STEPS; step++) {
@@ -65,4 +68,4 @@ for (let run = 0; run < RUNS; run++) {
   }
   assert.deepStrictEqual(b.st.refreshStats, a.st.refreshStats, `run ${run} counters`);
 }
-console.log(`l2d parity: ${RUNS} random sessions, ${lines} client-visible lines identical (D3 build without a policy vs D2 build)`);
+console.log(`parity: ${RUNS} random sessions, ${lines} client-visible lines identical (${path.basename(path.dirname(path.resolve(d3dir, "..")))} vs ${path.basename(path.dirname(path.resolve(d2dir, "..")))}${modeArg === "policy" ? ", both with the D3 policy" : ", D2 flags"})`);

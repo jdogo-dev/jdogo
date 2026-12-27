@@ -15,6 +15,9 @@
    the frozen D0 build fed the generator's rows, two versions for a diff), so evicted versions no longer go unchecked;
    an explicit historical query (`version`, diff `toVersion`) answered as "refreshed" is a historical violation.
 
+5. L2e (D4 = D3 + --temporal): the same checks; `at`, diff `from`/`to` count as historical asks like `version`, and the
+   data schedule is the session's own ("l2e"). The temporal answers themselves are checked by l2e_check.py.
+
     python3 l2c_check.py l2c          # writes results/l2/<phase>/l2c_check.json
 """
 import json
@@ -31,13 +34,14 @@ from l2_proxy_check import TABLE, handle_rows  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 D0_BUILD = HERE.parent / "jdogo_4_0_live" / "vendor" / "jdogo-v431fix-query-1fe4ffb"
-IGNORED = {"handle", "version", "freshness", "handle_changed", "trigger"}
+IGNORED = {"handle", "version", "freshness", "handle_changed", "trigger", "temporal"}
 REFRESH_TOOLS = {"list_pods", "list_orders", "list_inventory", "list_service_stats"}
 TEXT_LABEL = re.compile(r"^Freshness: (\w+), v(\d+) of (\S+) observed")
 VERSION_SEEN = [re.compile(r"JDogo Lazy Context Handle: ctx_\w+ \(jcp/[\d.]+ v(\d+) tool=(\w+)"),
                 re.compile(r"JDogo Delta Sync \[PATCH\]: ctx_\w+ \(v\d+->v(\d+) tool=(\w+)"),
                 re.compile(r"JDogo Delta Sync \[UNCHANGED\]: ctx_\w+ \(v(\d+) tool=(\w+)")]
-DROP = {"handle", "version", "freshness", "handle_changed", "trigger", "availableVersions", "fingerprint", "jsonTokens", "ttlSeconds"}
+DROP = {"handle", "version", "freshness", "handle_changed", "trigger", "availableVersions", "fingerprint", "jsonTokens", "ttlSeconds",
+        "temporal"}  # L2e: D4's resolution note (checked by l2e_check.py)
 
 
 def norm_answer(text, op):
@@ -109,11 +113,12 @@ def main(phase):
     excluded = {(x["arm"], x["workload"], x["seed"], x["started"]) for x in json.loads(exf.read_text())} if exf.exists() else set()
     for line in (HERE / "results" / "l2" / phase / "sessions.jsonl").read_text().splitlines():
         rec = json.loads(line)
-        if rec["arm"] not in ("D1", "D2", "D3"):
+        if rec["arm"] not in ("D1", "D2", "D3", "D4"):
             continue
         if (rec["arm"], rec["workload"], rec["seed"], rec.get("started")) in excluded:
             continue  # contaminated (L2d Amendment 2): kept in sessions.jsonl, not checked or reported
         run_dir = Path(rec["run_dir"].replace("~", str(Path.home()), 1))
+        sched = rec.get("schedule", "session")
         log = [json.loads(x) for x in (run_dir / "tool_log.jsonl").read_text().splitlines() if x.strip()]
         res = {"model": rec["model"], "arm": rec["arm"], "workload": rec["workload"], "seed": rec["seed"],
                "ctx_answers": 0, "unlabelled": 0, "refreshed": 0, "refresh_checked": 0, "refresh_unchecked": 0, "refresh_failed": 0,
@@ -136,12 +141,12 @@ def main(phase):
                 res["ctx_answers"] += 1
                 lab = label_of(text)
                 if lab is None:
-                    if (e.get("args") or {}).get("op") not in ("release",):
+                    if (e.get("args") or {}).get("op") not in ("release", "history", "checkpoint"):  # D4 metadata ops: no data, no label
                         res["unlabelled"] += 1
                     continue
                 status, version, source = lab
                 table = TABLE.get(source)
-                truth = W.state(table[0], rec["seed"], t["turn"], "session")[table[1]] if table else None
+                truth = W.state(table[0], rec["seed"], t["turn"], sched)[table[1]] if table else None
                 rows = handle_rows(run_dir, handle_of(e, text), version)
                 if status == "refreshed":
                     turn_of.setdefault((source, version), t["turn"])
@@ -151,7 +156,8 @@ def main(phase):
                     res["refresh_by_op"][op] = res["refresh_by_op"].get(op, 0) + 1
                     if source not in REFRESH_TOOLS:
                         res["unauthorized"].append({"turn": t["turn"], "tool": source})
-                    if raw_args.get("version") is not None or (op == "diff" and raw_args.get("toVersion") is not None):
+                    if raw_args.get("version") is not None or raw_args.get("at") is not None or (
+                            op == "diff" and (raw_args.get("toVersion") is not None or raw_args.get("to") is not None)):
                         # original E5: every refreshed historical query. Amendment 1 splits them: the agent itself asked
                         # for fresh data in the same call (version + freshness latest/max_age), or the proxy refreshed
                         # on its own (policy or schema trigger, or no freshness ask at all)
@@ -160,13 +166,17 @@ def main(phase):
                         trig = re.search(r'"trigger":"(\w+)"', text)
                         agent = raw_args.get("freshness") in ("latest", "max_age") and (trig is None or trig.group(1) == "agent")
                         res["historical_agent_conflict" if agent else "historical_automatic"].append(ev)
-                    args = {k: v for k, v in raw_args.items() if k not in ("freshness", "max_age_seconds", "version")}
+                    args = {k: v for k, v in raw_args.items() if k not in ("freshness", "max_age_seconds", "version", "at", "from", "to")}
+                    if op == "diff" and raw_args.get("from") is not None:  # D4: the proxy resolved `from`; the answer names it
+                        mv = re.search(r"\(v(\d+)->v\d+", text)
+                        if mv:
+                            args["fromVersion"] = int(mv.group(1))
                     if truth is not None and args.get("op") == "query" and text.lstrip().startswith("{"):
                         jobs.append((truth, args, json.loads(text), t["turn"], source))
                     elif truth is not None and op in ("slice", "snapshot", "lookup", "describe"):
                         ref_jobs.append(((source, [truth], args), text, op, t["turn"], source))
                     elif truth is not None and op == "diff" and (source, int(args.get("fromVersion") or 0)) in turn_of:
-                        before = W.state(table[0], rec["seed"], turn_of[(source, int(args["fromVersion"]))], "session")[table[1]]
+                        before = W.state(table[0], rec["seed"], turn_of[(source, int(args["fromVersion"]))], sched)[table[1]]
                         ref_jobs.append(((source, [before, truth], args), text, op, t["turn"], source))
                     elif rows is not None and truth is not None:
                         res["refresh_checked"] += 1

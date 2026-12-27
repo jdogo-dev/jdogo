@@ -58,13 +58,13 @@ def main(phase):
                     src = re.search(r'"source":"(\w+)"', e["text"])
                     if src and src.group(1) in TABLE:
                         wl, table = TABLE[src.group(1)]
-                        views[src.group(1)] = W.state(wl, rec["seed"], t["turn"], "session")[table]
+                        views[src.group(1)] = W.state(wl, rec["seed"], t["turn"], rec.get("schedule", "session"))[table]
                         res["refreshes"] = res.get("refreshes", 0) + 1
                     continue
                 if tool not in TABLE:
                     continue
                 wl, table = TABLE[tool]
-                truth = W.state(wl, rec["seed"], t["turn"], "session")[table]
+                truth = W.state(wl, rec["seed"], t["turn"], rec.get("schedule", "session"))[table]
                 text = e.get("text", "")
                 try:
                     if text.startswith("JDogo Lazy Context Handle:"):

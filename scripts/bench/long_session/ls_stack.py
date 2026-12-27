@@ -13,7 +13,8 @@ import run_live_benchmark as rb  # noqa: E402
 
 # A..F of the pre-registration; D0..D2 of the L2c freshness experiment (PREREGISTRATION_L2C.md)
 ARMS = {"A": "raw_json", "B": "jdogo_3_0", "C": "jdogo_no_delta", "D": "jdogo_4_0_rc", "E": "json_unified_delta", "F": "jdogo_no_lazy",
-        "D0": "jdogo_4_0_rc", "D1": "jdogo_fresh_info", "D2": "jdogo_fresh_refresh", "D3": "jdogo_fresh_policy"}
+        "D0": "jdogo_4_0_rc", "D1": "jdogo_fresh_info", "D2": "jdogo_fresh_refresh", "D3": "jdogo_fresh_policy",
+        "D4": "jdogo_fresh_temporal"}
 # L2c: D1 and D2 run the freshness build; D0 (and D) the build PROXY_BUILD names. Refresh is allowed only for the
 # whole-table list tools of the four workloads' data servers, all read-only; nothing else is ever called again.
 FRESH_BUILD = os.environ.get("FRESH_BUILD", "v431fix-fresh-5665f11")
@@ -27,7 +28,12 @@ POLICY_BUILD = os.environ.get("POLICY_BUILD", "v431fix-policy-3ecbe0d")
 POLICY = ",".join(f"{t}=max_age:30" for t in REFRESH_TOOLS.split(","))
 CLOCK_MARK = "@RUN_DIR@/clock"
 rb.JDOGO_ARMS["jdogo_fresh_policy"] = ["--adaptive", "--refresh-tools", REFRESH_TOOLS, "--refresh-policy", POLICY, "--clock-file", CLOCK_MARK]
-ARM_BUILD = {"jdogo_fresh_info": FRESH_BUILD, "jdogo_fresh_refresh": FRESH_BUILD, "jdogo_fresh_policy": POLICY_BUILD}
+# L2e (PREREGISTRATION_L2E.md): D4 = D3 (same flags) plus --temporal, from the build that adds the byte-accounting fix
+# and time-addressed snapshots; without --temporal that build answers like POLICY_BUILD (l2d_parity.js ... policy).
+TEMPORAL_BUILD = os.environ.get("TEMPORAL_BUILD", "v431fix-temporal-873461e")
+rb.JDOGO_ARMS["jdogo_fresh_temporal"] = rb.JDOGO_ARMS["jdogo_fresh_policy"] + ["--temporal"]
+ARM_BUILD = {"jdogo_fresh_info": FRESH_BUILD, "jdogo_fresh_refresh": FRESH_BUILD, "jdogo_fresh_policy": POLICY_BUILD,
+             "jdogo_fresh_temporal": TEMPORAL_BUILD}
 
 
 def build_of(arm):
