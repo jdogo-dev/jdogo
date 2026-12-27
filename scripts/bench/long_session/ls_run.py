@@ -37,7 +37,9 @@ COMPACT_AFTER = 15  # context compaction before turn 16 (section 6)
 ESTIMATE = {
     "codex": {"A": 1.64, "B": 1.36, "C": 0.61, "D": 0.61, "E": 0.75, "F": 0.9,
               # 4.4 RC check (plan section 5): ~2x the L2e Haiku sessions, highest workload of each arm
-              "L2E_A": 1.60, "L2E_D3RC": 1.40},
+              "L2E_A": 1.60, "L2E_D3RC": 1.40,
+              # rc44b rerun (Amendment 1): the first run's per-arm means
+              "RC44B_A": 0.90, "RC44B_D3RC": 1.03},
     # D0..D2 (L2c): the L2b' Haiku D mean per session ($1.61 / 3 = $0.54, highest workload $0.90), raised for refreshes
     "claude-haiku": {"A": 1.31, "B": 0.96, "C": 0.30, "D": 0.30, "E": 0.35, "F": 0.5, "D0": 0.60, "D1": 0.65, "D2": 0.75, "D3": 0.80,
                      # L2e: D3's L2d mean ($0.72) raised for the time notes; D4 adds the larger tool schema and history calls
@@ -67,6 +69,8 @@ class Ledger:
     def estimate(self, model, arm):
         done = [s["cost"] for s in self.data["sessions"] if s["model"] == model and s["arm"] == arm and s.get("complete")]
         key = f"L2E_{arm}" if SESS.QUESTIONS == 3 and f"L2E_{arm}" in ESTIMATE[model] else arm
+        if os.environ.get("RC44_BUILD", "").startswith("rc44-") and os.environ["RC44_BUILD"] != "rc44-b2fa620" and f"RC44B_{arm}" in ESTIMATE[model]:
+            key = f"RC44B_{arm}"
         return sum(done) / len(done) if done else ESTIMATE[model][key]
 
     def add(self, rec):

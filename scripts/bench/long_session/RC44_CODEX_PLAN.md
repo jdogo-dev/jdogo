@@ -38,3 +38,13 @@ accuracy regressions and cost regressions, not a research gate. No rescue runs f
 3. D3RC cost per correct answer no higher than raw JSON.
 
 Any failure blocks the release until it is understood. All sessions and failures are reported as they are.
+
+## Amendment 1: rerun on 1211bef (approved by the user, 2026-12-27, "Approve rerun (≤ $15)"), written before the run
+
+- Same design, both arms again (raw JSON is rerun so each pair runs in the same time window), seeds 210–211, k8s and
+  orders, phase `rc44b-codex`, cap $15, same stop rule (1.5x estimate; estimates are the first run's per-arm means).
+- Candidate build `vendor/jdogo-rc44-1211bef` (#32 at 1211bef: calls kept across reconnects), `RC44_BUILD=rc44-1211bef`.
+- Same three checks per pair. Also reported: refreshed / refresh_failed answers per session (expected: refreshes in
+  turns where Codex answers from a handle without calling the list tool), and the first run next to this one.
+- Command: `RC44_BUILD=rc44-1211bef LS_QUESTIONS=3 python3 ls_run.py --phase rc44b-codex --models codex --arms A,D3RC
+  --workloads k8s,orders --seeds 210,211 --cap 15 --stop-ratio 1.5`
