@@ -10,8 +10,11 @@ Total $0.47.
 | shell | 24/24 | $0.0118 | 23,459 | 3.5 | 59,381 |
 | lens | 24/24 | **$0.0076 (−36%)** | 663 | 2.0 | 48,533 |
 
-Round 17 (4.3.1, three calls per question): lens $0.0133, +2% against the shell. Every lens run here took exactly two
-tool calls and none needed a retry. Why it works: round 17's lens prompt per run was 77,239 tokens, not because of the
+Round 17 (4.3.1, three calls per question): lens $0.0133, +2% against the shell. The lens runs took 2.0 tool calls on
+average and none needed a retry: 19 of 24 took two (`lens_open`, then `jdogo_ctx`), 3 took one (`lens_open` with
+`query`, all on `handoff_sum`) and 2 took three (`lens_open` and two `jdogo_ctx`, on `sec_top_failed_ip` and
+`sec_users_from_ip`). An earlier version of this page said every run took exactly two (corrected 2026-12-27, from
+`raw_runs.jsonl`). Why it works: round 17's lens prompt per run was 77,239 tokens, not because of the
 tool definitions (443 tokens) but because each tool call is a model request that resends about 12,000 tokens of
 context; removing `lens_list` and the separate `jdogo_ctx` removes two requests.
 

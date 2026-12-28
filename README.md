@@ -51,7 +51,18 @@
 - **Exact answers with `ask()`:** Models miscount rows in any format. `ask()` computes answers locally over every row—**250/250** exact (vs. 222 reading rows) with **94% fewer tokens**.
 - **Smaller than gzipped Avro between services:** **−66.0%** raw bytes and **−30.8%** after gzip vs. minified JSON, and **20.5%** smaller than gzipped Avro, with **no schema registry**.
 - **200/200 lossless & zero migration:** Every key, order, 50-digit decimal, and 200-bit integer round-trips exactly. Any valid JSON is valid JDogo, so you can adopt one endpoint at a time.
+- **Exact and current for agents:** the MCP proxy keeps big tool results as handles the agent queries for checked answers, sends only changes, and (opt-in) refreshes data in long sessions: 316 of 432 correct against 182 with raw JSON for Claude Haiku over 24-turn sessions.
 - **Zero-code for agents:** put `npx -y @jdogo/mcp-proxy` in front of an MCP server. With the data in one message, written as the proxy writes it, coding agents answered every question in every format, and JDogo cost **29.0% less** than minified JSON in Claude Code and used **18.6%** and **12.1%** fewer input tokens in Codex and Antigravity.
+
+### What's in JDogo
+
+| Part | What it gives you | Where |
+|---|---|---|
+| **Smaller:** the format | Lossless, JSON-compatible, about half the tokens; the same bytes from 11 languages | [SDKs](https://jdogo.dev/docs/sdks), [format guide](https://jdogo.dev/docs/format) |
+| **Exact:** compute | The model writes a one-line query; JDogo computes it over every row, names the rows and checks the result | Every SDK; [grounded compute](https://jdogo.dev/docs/grounded-compute) |
+| **Current:** deltas and fresh answers | Later calls send only what changed; in long agent sessions, answers say how old their data is and can be refreshed (opt-in) | [Context sync](https://jdogo.dev/docs/context), [fresh answers](https://jdogo.dev/docs/mcp#fresh-answers-in-long-sessions-44-opt-in) |
+| **MCP proxy:** all of it, no code | One command in front of any MCP server: compact results, handles with exact `jdogo_ctx` answers, delta sync, `lens` for data files, `init` / `doctor` / `report` | [jdogo-mcp-proxy](https://github.com/jdogo-dev/jdogo-mcp-proxy), [official MCP registry](https://registry.modelcontextprotocol.io) |
+| **Evidence** | Token and round-trip tests, model and agent benchmarks, long agent sessions, one-command reproduction, a browser playground | [Benchmarks](https://jdogo.dev/benchmarks), [reproduce](https://jdogo.dev/docs/reproduce), [playground](https://jdogo.dev/playground) |
 
 ---
 
@@ -193,6 +204,8 @@ res.check       # "passed" (verified by a second independent evaluator)
 With the data in one message, written exactly as `@jdogo/mcp-proxy` writes it, every format solved every question in all three agents, and JDogo cost or used less than every other format. Records and method: [`benchmarks/agent-tasks/RESULTS-chat.md`](benchmarks/agent-tasks/RESULTS-chat.md).
 
 With real MCP tools that return large tables, the proxy's 4.0 adaptive mode cost 40% to 90% less per correct answer than returning the whole table as TOON or JSON in Codex, Claude Code (Claude Haiku) and Antigravity (Gemini), 720 runs ([results](https://jdogo.dev/docs/benchmarks#mcp-proxy-adaptive-mode-in-agent-clis-december-2026)).
+
+In 24-turn sessions where the data changed every turn, agents using the proxy's handles with the 4.4 refresh policy answered 316 of 432 questions correctly against 182 with raw JSON (Claude Haiku, about half the cost per correct answer) and 90 of 96 against 76 (Codex, about the same cost). Simulated workloads; one pre-registered goal was missed and Gemini was not tested ([results](https://jdogo.dev/benchmarks#lsTitle), [data](https://github.com/jdogo-dev/jdogo/tree/bench/long-session/scripts/bench/long_session/results/l2)).
 
 <p align="center">
   <img src="docs/images/readme/demo-mcp-proxy.gif" alt="Animated demo: @jdogo/mcp-proxy rewriting MCP tool results into JDogo with live savings report" width="100%">
