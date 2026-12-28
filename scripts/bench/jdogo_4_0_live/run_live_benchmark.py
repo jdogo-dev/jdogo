@@ -64,6 +64,9 @@ TOON_MODULE = os.environ.get("TOON_MODULE", str(HERE / "vendor" / "node_modules"
 NODE20 = os.path.expanduser("~/.nvm/versions/node/v20.20.2/bin")
 ENV = {**os.environ, "PATH": f"{os.path.expanduser('~/.local/bin')}:{NODE20}:{os.environ.get('PATH', '')}",
        "PROXY_DIST": PROXY_DIST, "TOON_MODULE": TOON_MODULE, "ENABLE_TOOL_SEARCH": "false",
+       # claude -p starts its first turn before MCP servers connect (init: status "pending"), so an MCP arm's tools
+       # arrive late and the cache is written again; wait for them (found in round 21, 2026-12-28)
+       "MCP_CONNECTION_NONBLOCKING": "false",
        # Claude Code saves an MCP result over 25,000 tokens to a file, and the built-in file tools are off here, so the model
        # would get a path instead of the data. Raised so full-table arms get the whole result inline (the h_fin table is 46k).
        "MAX_MCP_OUTPUT_TOKENS": os.environ.get("MAX_MCP_OUTPUT_TOKENS", "400000")}
@@ -202,6 +205,10 @@ def codex(cfg, run_dir, prompt, srv, resume, name):
          "-c", "mcp_servers.data.env={" + ",".join(f"{k}={json.dumps(v)}" for k, v in env_.items()) + "}",
          "-c", 'mcp_servers.data.default_tools_approval_mode="approve"', "-c", "mcp_servers.data.tool_timeout_sec=300",
          "-c", "mcp_servers.data.startup_timeout_sec=180", "-c", 'web_search="disabled"']
+    # CODEX_MCP_REQUIRED=1 (round 21 on): Codex waits for the server before building its tool list, so it never hides
+    # the tools (discovery_check.py: 14/100 runs saw them without it, 100/100 with it)
+    if os.environ.get("CODEX_MCP_REQUIRED") == "1":
+        f += ["-c", "mcp_servers.data.required=true"]
     for feat in CODEX_OFF:
         f += ["-c", f"features.{feat}=false"]
     if cfg.get("arm") == "headroom":  # the provider block `headroom wrap codex` would write, passed for this call only

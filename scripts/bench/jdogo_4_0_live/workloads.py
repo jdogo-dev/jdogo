@@ -219,6 +219,10 @@ def score(task, text):
     exp = task["expect"]
     if task["type"] == "number":
         unit = re.fullmatch(r"\s*\$?([-+]?[\d,]*\.?\d+)\s*[A-Za-z%]{0,8}\s*\.?\s*", ans or "")  # "1800 ms", "$72,097.77"
+        # round 21 (2026-12-28): the number first, then words ("167 distinct user_id values ..."); never a hedge or a
+        # range ("167 or 168", "160-170", "about 167"): those keep failing
+        lead = None if unit else re.match(r"\s*\$?([-+]?[\d,]*\.?\d+)\s+(?!(?:or|to|and|-|–|~)\b|[-–~])[A-Za-z]", ans or "")
+        unit = unit or lead
         exact = ans is not None and scorers.strict_score(unit.group(1) if unit else ans, exp, "number")
         return exact, exact or scorers.strict_score(text or "", exp, "number")
     norm = lambda s: re.sub(r"[\s`*\"'.]+", " ", (s or "")).strip().lower()  # noqa: E731
