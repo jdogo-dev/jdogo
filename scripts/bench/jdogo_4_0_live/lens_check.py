@@ -27,13 +27,14 @@ import run_live_benchmark as rb  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 # TASKSET=logs: a week of daily request logs (lens_logs/, make_lens_logs.py) and its questions (logs_tasks.json)
+# TASKSET=logs_heldout: round 21's held-out twin of that week (lens_logs_heldout/, logs_heldout_tasks.json)
 TASKSET = os.environ.get("TASKSET", "heldout")
-DATA = HERE / ("lens_logs" if TASKSET == "logs" else "lens_data")
+DATA = HERE / {"logs": "lens_logs", "logs_heldout": "lens_logs_heldout"}.get(TASKSET, "lens_data")
 LENS_BUILD = os.environ.get("LENS_BUILD", "lens-1a2852e792ba")
 NODE22 = Path.home() / ".nvm" / "versions" / "node" / "v22.24.0" / "bin"
 TASK_IDS = ["fin_sum_travel", "fin_top_category", "fin_disputed_accounts", "k8s_billing_failing", "k8s_oom_namespace",
             "sec_top_failed_ip", "sec_users_from_ip", "handoff_sum"]
-TASKS = (json.loads((HERE / "logs_tasks.json").read_text()) if TASKSET == "logs"
+TASKS = (json.loads((HERE / f"{TASKSET}_tasks.json").read_text()) if TASKSET in ("logs", "logs_heldout")
          else [t for t in heldout.tasks() if t["id"] in TASK_IDS])
 PROMPT = ("You answer questions about a company's data exports, which are files you can reach with the tools you are given.\n\n"
           "{q}\n" + rb.workloads.ANSWER_RULE)
@@ -105,8 +106,10 @@ def run_one(arm, task, rep, out_dir, round_, model="codex", attempt=1):
         shutil.copytree(DATA, run_dir / "cwd", dirs_exist_ok=True)
     cmd = [rb.NODE, str(HERE / "arm_proxy.mjs"), "log", str(run_dir / "tool_log.jsonl"), str(run_dir / "state"), "--"] + below
     env = {"PATH": path, "HOME": str(Path.home()), "PROXY_DIST": rb.PROXY_DIST}
+    if model.startswith("gemini"):
+        return run_one_agy(arm, task, rep, run_dir, round_, cfg, cmd, env, attempt, model)
     if model != "codex":
-        return run_one_claude(arm, task, rep, run_dir, round_, cfg, cmd, env, attempt)
+        return run_one_claude(arm, task, rep, run_dir, round_, cfg, cmd, env, attempt, model)
     off = rb.CODEX_OFF
     if arm == "shell":
         rb.CODEX_OFF = [f for f in off if f not in ("shell_tool", "unified_exec")]
@@ -139,7 +142,7 @@ def run_one(arm, task, rep, out_dir, round_, model="codex", attempt=1):
             "error": r.get("error"), "latency_ms": r.get("latency_ms")}
 
 
-def run_one_claude(arm, task, rep, run_dir, round_, cfg, cmd, env, attempt):
+def run_one_claude(arm, task, rep, run_dir, round_, cfg, cmd, env, attempt, model="claude-haiku"):
     prompt = PROMPT.format(q=task["turns"][0])
     if arm == "shell":
         r = claude_shell(cfg, run_dir, prompt)
@@ -153,10 +156,78 @@ def run_one_claude(arm, task, rep, run_dir, round_, cfg, cmd, env, attempt):
             tools[e["tool"]] = tools.get(e["tool"], 0) + 1
         calls, out = len(logged), sum(e.get("tokens") or 0 for e in logged)
     exact, _ = rb.workloads.score(task, r.get("answer") or "")
-    return {"round": round_, "model": "claude-haiku", "cli_model": cfg["model"], "arm": arm, "attempt": attempt,
+    return {"round": round_, "model": model, "cli_model": cfg["model"], "arm": arm, "attempt": attempt,
             "build": LENS_BUILD if arm == "lens" else "claude code shell", "task_id": task["id"], "repeat": rep,
             "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "answer": (r.get("answer") or "")[-1500:], "correct": bool(exact),
             "cost": r.get("cost") or 0.0, "cost_source": "provider_reported", "prompt_tokens": r.get("prompt_tokens"),
+            "cached_tokens": r.get("cached_tokens"), "completion_tokens": r.get("completion_tokens"), "tool_calls": calls,
+            "tools_called": tools, "tool_output_tokens": out,
+            "calls": [{"tool": e["tool"], "args": e.get("args"), "tokens": e.get("tokens")} for e in logged][:20],
+            "error": r.get("error"), "latency_ms": r.get("latency_ms")}
+
+
+GEMINI_SHELL = ["head", "tail", "wc", "cat", "ls", "awk", "grep", "cut", "sort", "uniq", "jq", "python3"]
+LENS_TOOLS = ["lens_list", "lens_open", "jdogo_ctx"]
+
+
+def agy_call(cfg, run_dir, prompt, settings, mcp=None, sandbox=False):
+    """One agy call (round 21): the MCP file holds this arm's server for the call only and is emptied after."""
+    rb.AGY_MCP.write_text(json.dumps({"mcpServers": {"data": mcp}}) if mcp else "")
+    try:
+        cmd = ["agy", "-p", prompt, "--output-format", "stream-json", "--print-timeout", f"{rb.TIMEOUT - 30}s",
+               "--model", cfg["model"], "--settings", json.dumps(settings)] + (["--sandbox"] if sandbox else [])
+        out, err, rc, ms = rb.sh(cmd, run_dir, "turn1")
+    finally:
+        rb.AGY_MCP.write_text("")
+    r = {"answer": "", "latency_ms": ms, "prompt_tokens": 0, "cached_tokens": 0, "completion_tokens": 0, "steps": []}
+    for e in rb.jsonl(out):
+        su = e.get("step_update") or {}
+        if su.get("step_type") == "tool" and su.get("state") == "DONE":
+            r["steps"].append(su)
+        res = e.get("result")
+        if res:
+            r["answer"] = res.get("response") or ""
+            u = res.get("usage") or {}
+            r["prompt_tokens"] = u.get("input_tokens", 0) + u.get("cache_read_tokens", 0)
+            r["cached_tokens"] = u.get("cache_read_tokens", 0)
+            r["completion_tokens"] = u.get("output_tokens", 0) + u.get("thinking_tokens", 0)
+            if res.get("status") != "SUCCESS":
+                r["error"] = res.get("status")
+    if not r["answer"] and "error" not in r:
+        r["error"] = (err or out)[-300:]
+    return r
+
+
+def run_one_agy(arm, task, rep, run_dir, round_, cfg, cmd, env, attempt, model):
+    """Gemini through Antigravity. shell: its own command tool limited to read-and-compute commands, reading only
+    this run's copy of the files, in agy's sandbox; lens: the lens tools only, through the logging proxy."""
+    prompt = PROMPT.format(q=task["turns"][0])
+    if arm == "shell":
+        cwd = str((run_dir / "cwd").resolve())
+        settings = {"permissions": {"allow": [f"command({c})" for c in GEMINI_SHELL] + [f"read_file({cwd})"],
+                                    "deny": ["write_file(*)", "read_url(*)"]}}
+        r = agy_call(cfg, run_dir, prompt, settings, sandbox=True)
+        logged = []
+        calls = len(r["steps"])
+        # what each tool returned is in tool_info.output (agy stream-json, checked 2026-12-28)
+        out = sum(rb_tokens(str((s_.get("tool_info") or {}).get("output") or "")) for s_ in r["steps"])
+        tools = {}
+        for s_ in r["steps"]:
+            n = s_.get("tool_name") or "tool"
+            tools[n] = tools.get(n, 0) + 1
+    else:
+        settings = {"permissions": {"allow": [f"mcp(data/{n})" for n in LENS_TOOLS], "deny": ["command(*)", "read_url(*)", "write_file(*)"]}}
+        r = agy_call(cfg, run_dir, prompt, settings, mcp={"command": cmd[0], "args": cmd[1:], "env": env})
+        logged = [e for e in rb.read_log(run_dir) if e.get("tool")]
+        tools = {}
+        for e in logged:
+            tools[e["tool"]] = tools.get(e["tool"], 0) + 1
+        calls, out = len(logged), sum(e.get("tokens") or 0 for e in logged)
+    exact, _ = rb.workloads.score(task, r.get("answer") or "")
+    return {"round": round_, "model": model, "cli_model": cfg["model"], "arm": arm, "attempt": attempt,
+            "build": LENS_BUILD if arm == "lens" else "agy own tools (read-and-compute commands, sandbox)", "task_id": task["id"], "repeat": rep,
+            "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "answer": (r.get("answer") or "")[-1500:], "correct": bool(exact),
+            "cost": rb.list_price(cfg, r), "cost_source": "list_price", "prompt_tokens": r.get("prompt_tokens"),
             "cached_tokens": r.get("cached_tokens"), "completion_tokens": r.get("completion_tokens"), "tool_calls": calls,
             "tools_called": tools, "tool_output_tokens": out,
             "calls": [{"tool": e["tool"], "args": e.get("args"), "tokens": e.get("tokens")} for e in logged][:20],
@@ -172,7 +243,7 @@ def main():
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--round", required=True)
     ap.add_argument("--budget-usd", type=float, default=0)
-    ap.add_argument("--model", default="codex", choices=["codex", "claude-haiku"])
+    ap.add_argument("--model", default="codex", choices=["codex", "claude-haiku", "claude-sonnet", "gemini-hydrogen"])
     a = ap.parse_args()
     out = HERE / "results" / "rounds" / a.round
     raw = out / "raw_runs.jsonl"

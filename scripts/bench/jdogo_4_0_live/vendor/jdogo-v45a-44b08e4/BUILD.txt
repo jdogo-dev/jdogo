@@ -1,0 +1,1 @@
+@jdogo/mcp-proxy branch feat/lens-union (commit 44b08e4, draft PR #36): proxy 4.5A lens -- unions, streamed unions, checked multi-column group-by, hour/day/month buckets, cancellation. Built with Node 22 from a clean clone; production dependencies from package-lock.json.
