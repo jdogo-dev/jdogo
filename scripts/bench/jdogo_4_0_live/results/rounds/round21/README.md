@@ -92,13 +92,13 @@ before any tool call, in nearly every run, and the query still has to be worked 
 
 ## Spend
 
-$59.43 recorded in this round's folders (`REPORT.txt` lists every folder), plus about $0.55 in Claude diagnostic
+$59.43 recorded in this round's folders (`SUMMARY.txt` lists every folder), plus about $0.55 in Claude diagnostic
 runs outside them. By model: Sonnet $33.12, Gemini $13.95, Haiku $12.21, Codex $0.15. Caps approved during the
 round: Codex $3, Haiku $13.70, Sonnet $35, Gemini $15.
 
 ## Files
 
-- `REPORT.txt`: every round 21 folder with its build, spend, correct answers, cost per correct and calls.
+- `SUMMARY.txt`: every round 21 folder with its build, spend, correct answers, cost per correct and calls.
 - Folders, by build: `round21-*-lens45a-*` and `round21-smoke-*` (44b08e4), `round21b-*` (2e13aa2), `round21c-*`
   (6d88187), `round21d-*` (1bcb8d9), `round21e-*` (515a42b), `round21f-*` and `round21g-*` (4ab89f9), `round21h-*`
   (4dcb128), `round21i-*` and `round21j-*` (e9836d9), `round21k-*` (cd216fa). Each has `raw_runs.jsonl` and, where a run had no tool call,
