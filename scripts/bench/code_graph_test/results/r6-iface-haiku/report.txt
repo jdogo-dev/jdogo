@@ -1,0 +1,32 @@
+arm               correct      cost  $/correct  tool out/run   calls/run (native+mcp)
+jdogo_code        20/20   $  0.5422    $0.0271           257           0.3 + 2.6
+t1_short          19/20   $  0.7609    $0.0400           504           1.2 + 2.3
+t1_long           19/20   $  0.5930    $0.0312           246           0.3 + 2.4
+t5_short          20/20   $  0.5779    $0.0289           276           0.3 + 2.6
+t5_long           20/20   $  0.5624    $0.0281           244           0.3 + 2.4
+
+arm              model req/run graph used p95 task $ $/correct w/o top task  p50 s  p95 s   (top task by total cost: ts_most_imported)
+jdogo_code                 4.0       100% $   0.0509                $0.0245      9     20
+t1_short                   4.5        85% $   0.0821                $0.0381     12     39
+t1_long                    3.8        90% $   0.0563                $0.0283      9     23
+t5_short                   3.9        90% $   0.0496                $0.0277      9     18
+t5_long                    3.7        90% $   0.0495                $0.0267     10     18
+
+paired task-level bootstrap, 10,000 resamples of the questions (95% interval):
+  t5_short      vs t1_short        $/correct -27.8% [-50.3%, -5.4%]   accuracy +5.0 pt [+0.0, +15.0]
+  t5_long       vs t1_long         $/correct -9.9% [-21.2%, +0.4%]   accuracy +5.0 pt [+0.0, +15.0]
+  t1_long       vs t1_short        $/correct -22.1% [-51.3%, +8.6%]   accuracy +0.0 pt [-15.0, +15.0]
+  t5_long       vs t5_short        $/correct -2.7% [-8.2%, +1.6%]   accuracy +0.0 pt [+0.0, +0.0]
+  jdogo_code    vs t1_short        $/correct -32.3% [-55.7%, -4.1%]   accuracy +5.0 pt [+0.0, +15.0]
+  jdogo_code    vs t1_long         $/correct -13.1% [-29.1%, +2.1%]   accuracy +5.0 pt [+0.0, +15.0]
+
+ts_record_importers        jdogo_code: 2/2 $0.0222  t1_short: 2/2 $0.0604  t1_long: 2/2 $0.0494  t5_short: 2/2 $0.0496  t5_long: 2/2 $0.0495
+ts_tokens_impact           jdogo_code: 2/2 $0.0262  t1_short: 1/2 $0.0821  t1_long: 2/2 $0.0222  t5_short: 2/2 $0.0276  t5_long: 2/2 $0.0223
+ts_most_imported           jdogo_code: 2/2 $0.0509  t1_short: 2/2 $0.0565  t1_long: 2/2 $0.0563  t5_short: 2/2 $0.0397  t5_long: 2/2 $0.0409
+ts_counttokens_callers     jdogo_code: 2/2 $0.0228  t1_short: 2/2 $0.0224  t1_long: 2/2 $0.0230  t5_short: 2/2 $0.0224  t5_long: 2/2 $0.0222
+ts_counttokens_sites       jdogo_code: 2/2 $0.0253  t1_short: 2/2 $0.0236  t1_long: 2/2 $0.0228  t5_short: 2/2 $0.0235  t5_long: 2/2 $0.0235
+ts_cli_to_aggregate        jdogo_code: 2/2 $0.0217  t1_short: 2/2 $0.0219  t1_long: 2/2 $0.0214  t5_short: 2/2 $0.0210  t5_long: 2/2 $0.0211
+java_formatcodec_impls     jdogo_code: 2/2 $0.0247  t1_short: 2/2 $0.0309  t1_long: 2/2 $0.0250  t5_short: 2/2 $0.0298  t5_long: 2/2 $0.0247
+java_registry_get_sites    jdogo_code: 2/2 $0.0227  t1_short: 2/2 $0.0227  t1_long: 2/2 $0.0250  t5_short: 2/2 $0.0226  t5_long: 2/2 $0.0224
+java_mcp_module_deps       jdogo_code: 2/2 $0.0320  t1_short: 2/2 $0.0302  t1_long: 1/2 $0.0289  t5_short: 2/2 $0.0298  t5_long: 2/2 $0.0303
+java_mcpserver_users       jdogo_code: 2/2 $0.0228  t1_short: 2/2 $0.0297  t1_long: 2/2 $0.0226  t5_short: 2/2 $0.0230  t5_long: 2/2 $0.0244

@@ -1,0 +1,1704 @@
+[
+ {
+  "id": "gson_canonicalize_callsites",
+  "repo": "gson",
+  "kind": "callsites",
+  "type": "number",
+  "split": "locked",
+  "q": "How many call sites of GsonTypes.canonicalize(Type) are there in gson/src/main/java, including unqualified recursive/internal calls inside GsonTypes.java itself? Do not count the method definition; tests excluded.",
+  "expect": 9,
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/GsonTypes.java:107",
+   "gson/src/main/java/com/google/gson/internal/GsonTypes.java:526",
+   "gson/src/main/java/com/google/gson/internal/GsonTypes.java:527",
+   "gson/src/main/java/com/google/gson/internal/GsonTypes.java:532",
+   "gson/src/main/java/com/google/gson/internal/GsonTypes.java:590",
+   "gson/src/main/java/com/google/gson/internal/GsonTypes.java:640",
+   "gson/src/main/java/com/google/gson/internal/GsonTypes.java:647",
+   "gson/src/main/java/com/google/gson/reflect/TypeToken.java:82",
+   "gson/src/main/java/com/google/gson/reflect/TypeToken.java:100"
+  ],
+  "note": "rg -n 'canonicalize\\(' gson/src/main/java: 10 hits minus definition GsonTypes.java:104 = 9 (7 in GsonTypes, 2 in TypeToken). No other module/main file calls it."
+ },
+ {
+  "id": "gson_class_forname_literals",
+  "repo": "gson",
+  "kind": "literal",
+  "type": "set",
+  "split": "locked",
+  "q": "Which classes are loaded reflectively by Class.forName(\"...\") with a string-literal class name in the main sources (src/main/java of all modules)? Answer as the fully qualified class names given in the literals.",
+  "expect": [
+   "sun.misc.Unsafe",
+   "java.sql.Date",
+   "java.lang.reflect.RecordComponent"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/UnsafeAllocator.java:54",
+   "gson/src/main/java/com/google/gson/internal/sql/SqlTypesSupport.java:55",
+   "gson/src/main/java/com/google/gson/internal/reflect/ReflectionHelper.java:242"
+  ],
+  "note": "rg -n 'forName|loadClass\\(' --glob '*.java' | grep -v src/test -> 3 hits, all Class.forName with literals."
+ },
+ {
+  "id": "gson_exclude_field_impact",
+  "repo": "gson",
+  "kind": "impact",
+  "type": "set",
+  "split": "locked",
+  "q": "Changing the behavior of Excluder.excludeField(Field, boolean) affects which methods in the main sources (src/main/java of all modules) that call it directly or transitively? Follow only direct (statically resolved) call edges, not calls through the TypeAdapterFactory interface. Answer as Class.method.",
+  "expect": [
+   "ReflectiveTypeAdapterFactory.includeField",
+   "ReflectiveTypeAdapterFactory.getBoundFields",
+   "ReflectiveTypeAdapterFactory.create"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:81",
+   "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:372",
+   "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:159",
+   "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:165"
+  ],
+  "note": "rg -n 'excludeField\\b' -> only caller RTAF.includeField (line 80-81); rg 'includeField' -> called in getBoundFields (def 341, calls 372-373); rg 'getBoundFields' -> called only in create (def 110, calls 159, 165). create is only invoked via the TypeAdapterFactory interface (excluded)."
+ },
+ {
+  "id": "gson_excludefield_owner_tests",
+  "repo": "gson",
+  "kind": "multistep",
+  "type": "set",
+  "split": "locked",
+  "q": "Find the main-source class that declares the method excludeField(Field, boolean). Which test files under gson/src/test/java reference that class by name in code? Answer as file names without directory.",
+  "expect": [
+   "VersionExclusionStrategyTest.java",
+   "GsonTest.java",
+   "ExposeAnnotationExclusionStrategyTest.java",
+   "InnerClassExclusionStrategyTest.java"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/Excluder.java:158",
+   "gson/src/test/java/com/google/gson/VersionExclusionStrategyTest.java:24",
+   "gson/src/test/java/com/google/gson/GsonTest.java:23",
+   "gson/src/test/java/com/google/gson/ExposeAnnotationExclusionStrategyTest.java:22",
+   "gson/src/test/java/com/google/gson/InnerClassExclusionStrategyTest.java:21"
+  ],
+  "note": "Step 1: rg -n 'boolean excludeField\\(' -> Excluder (Excluder.java:158). Step 2: rg -lw Excluder gson/src/test/java -> 4 files, each imports and uses Excluder."
+ },
+ {
+  "id": "gson_get_delegate_adapter_callers",
+  "repo": "gson",
+  "kind": "callers",
+  "type": "set",
+  "split": "dev",
+  "q": "Which top-level classes in the main sources (src/main/java of all modules) contain a call to Gson.getDelegateAdapter(...)? Count a call inside a nested or anonymous class toward its enclosing top-level class. Exclude javadoc/comments and tests.",
+  "expect": [
+   "Excluder",
+   "TreeTypeAdapter",
+   "RuntimeTypeAdapterFactory",
+   "PostConstructAdapterFactory",
+   "InterceptorFactory"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/Excluder.java:151",
+   "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java:126",
+   "extras/src/main/java/com/google/gson/typeadapters/RuntimeTypeAdapterFactory.java:259",
+   "extras/src/main/java/com/google/gson/typeadapters/PostConstructAdapterFactory.java:40",
+   "extras/src/main/java/com/google/gson/interceptors/InterceptorFactory.java:36"
+  ],
+  "note": "rg -n 'getDelegateAdapter\\(' --glob '*.java' | grep -v src/test, minus the definition Gson.java:472 and javadoc lines. Excluder call is in an anonymous TypeAdapter's delegate() inside Excluder.create."
+ },
+ {
+  "id": "gson_jsonelement_subclasses",
+  "repo": "gson",
+  "kind": "hierarchy",
+  "type": "set",
+  "split": "locked",
+  "q": "Which classes in gson/src/main/java directly extend com.google.gson.JsonElement? Answer as simple class names.",
+  "expect": [
+   "JsonNull",
+   "JsonPrimitive",
+   "JsonObject",
+   "JsonArray"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/JsonNull.java:26",
+   "gson/src/main/java/com/google/gson/JsonPrimitive.java:35",
+   "gson/src/main/java/com/google/gson/JsonObject.java:40",
+   "gson/src/main/java/com/google/gson/JsonArray.java:42"
+  ],
+  "note": "rg -n 'extends JsonElement\\b' --glob '*.java'; the only other hit is a test-local class in JsonTreeReaderTest.java:211 (excluded by scope)."
+ },
+ {
+  "id": "gson_lazily_parsed_number_tests",
+  "repo": "gson",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which test files under gson/src/test/java reference the class LazilyParsedNumber by name in code (not only in comments)? Answer as file names without directory (e.g. FooTest.java).",
+  "expect": [
+   "ToNumberPolicyTest.java",
+   "JsonPrimitiveTest.java",
+   "JsonWriterTest.java",
+   "ToNumberPolicyFunctionalTest.java",
+   "NumberLimitsTest.java",
+   "LazilyParsedNumberTest.java",
+   "PrimitiveTest.java",
+   "JsonElementTypeAdapterTest.java",
+   "JsonTreeWriterTest.java"
+  ],
+  "evidence": [
+   "gson/src/test/java/com/google/gson/ToNumberPolicyTest.java:53",
+   "gson/src/test/java/com/google/gson/JsonPrimitiveTest.java:390",
+   "gson/src/test/java/com/google/gson/stream/JsonWriterTest.java:365",
+   "gson/src/test/java/com/google/gson/functional/ToNumberPolicyFunctionalTest.java:51",
+   "gson/src/test/java/com/google/gson/functional/NumberLimitsTest.java:163",
+   "gson/src/test/java/com/google/gson/internal/LazilyParsedNumberTest.java:34",
+   "gson/src/test/java/com/google/gson/functional/PrimitiveTest.java:533",
+   "gson/src/test/java/com/google/gson/internal/bind/JsonElementTypeAdapterTest.java:90",
+   "gson/src/test/java/com/google/gson/internal/bind/JsonTreeWriterTest.java:275"
+  ],
+  "note": "rg -lw LazilyParsedNumber gson/src/test/java; every hit file has code usage (new LazilyParsedNumber(...) or casts)."
+ },
+ {
+  "id": "gson_prejava9_impact",
+  "repo": "gson",
+  "kind": "impact",
+  "type": "set",
+  "split": "dev",
+  "q": "If the API of com.google.gson.internal.PreJava9DateFormatProvider changes, which classes in gson/src/main/java are affected within two hops: classes that reference PreJava9DateFormatProvider in code (imports or usages, not comments), plus classes that reference one of those classes in code? Exclude PreJava9DateFormatProvider itself; answer as simple top-level class names.",
+  "expect": [
+   "DefaultDateTypeAdapter",
+   "GsonBuilder",
+   "SqlTypesSupport"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/bind/DefaultDateTypeAdapter.java:24",
+   "gson/src/main/java/com/google/gson/internal/bind/DefaultDateTypeAdapter.java:134",
+   "gson/src/main/java/com/google/gson/GsonBuilder.java:27",
+   "gson/src/main/java/com/google/gson/internal/sql/SqlTypesSupport.java:20"
+  ],
+  "note": "rg -lw PreJava9DateFormatProvider gson/src/main/java -> DefaultDateTypeAdapter only; rg -lw DefaultDateTypeAdapter gson/src/main/java -> GsonBuilder (import line 27, uses 978/1048/1057) and SqlTypesSupport (import of DefaultDateTypeAdapter.DateType line 20)."
+ },
+ {
+  "id": "gson_rtaf_internal_imports",
+  "repo": "gson",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "locked",
+  "q": "Which classes from the package com.google.gson.internal itself (not its subpackages such as internal.reflect) does gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java import? Answer as simple class names.",
+  "expect": [
+   "ConstructorConstructor",
+   "Excluder",
+   "GsonTypes",
+   "ObjectConstructor",
+   "Primitives",
+   "ReflectionAccessFilterHelper",
+   "TroubleshootingGuide"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:30",
+   "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:36"
+  ],
+  "note": "grep -n '^import com.google.gson.internal\\.[A-Z]' ReflectiveTypeAdapterFactory.java -> lines 30-36; internal.reflect.ReflectionHelper (line 37) excluded as subpackage."
+ },
+ {
+  "id": "gson_single_type_factory_def",
+  "repo": "gson",
+  "kind": "symbols",
+  "type": "string",
+  "split": "dev",
+  "q": "Where is the nested class SingleTypeFactory declared? Answer as repo-relative path:line of its class declaration line.",
+  "expect": "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java:162",
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java:162"
+  ],
+  "note": "rg -n 'class SingleTypeFactory' (only one declaration in the repo)."
+ },
+ {
+  "id": "gson_streams_importers",
+  "repo": "gson",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "dev",
+  "q": "Which files in gson/src/main/java import com.google.gson.internal.Streams? Answer as repo-relative paths.",
+  "expect": [
+   "gson/src/main/java/com/google/gson/JsonParser.java",
+   "gson/src/main/java/com/google/gson/JsonStreamParser.java",
+   "gson/src/main/java/com/google/gson/Gson.java",
+   "gson/src/main/java/com/google/gson/JsonElement.java",
+   "gson/src/main/java/com/google/gson/TypeAdapter.java",
+   "gson/src/main/java/com/google/gson/internal/bind/MapTypeAdapterFactory.java",
+   "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/JsonParser.java:19",
+   "gson/src/main/java/com/google/gson/JsonElement.java:20",
+   "gson/src/main/java/com/google/gson/TypeAdapter.java:19",
+   "gson/src/main/java/com/google/gson/Gson.java:26"
+  ],
+  "note": "rg -l 'import com.google.gson.internal.Streams;' gson/src/main/java -> 7 files. (JsonReader.java only mentions the word 'Streams' in javadoc and does not import it.)"
+ },
+ {
+  "id": "gson_streams_tests",
+  "repo": "gson",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which test files (any module's src/test/java) reference the class com.google.gson.internal.Streams by name in code (import or usage; a same-package test needs no import)? Answer as repo-relative paths.",
+  "expect": [
+   "gson/src/test/java/com/google/gson/internal/StreamsTest.java",
+   "gson/src/test/java/com/google/gson/JsonParserTest.java",
+   "gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java",
+   "gson/src/test/java/com/google/gson/functional/RuntimeTypeAdapterFactoryFunctionalTest.java"
+  ],
+  "evidence": [
+   "gson/src/test/java/com/google/gson/internal/StreamsTest.java:71",
+   "gson/src/test/java/com/google/gson/JsonParserTest.java:164",
+   "gson/src/test/java/com/google/gson/stream/JsonReaderPathTest.java:496",
+   "gson/src/test/java/com/google/gson/functional/RuntimeTypeAdapterFactoryFunctionalTest.java:180"
+  ],
+  "note": "rg -nw 'Streams' --glob '*.java' | grep src/test. StreamsTest is in package com.google.gson.internal and uses Streams.writerForAppendable without an import."
+ },
+ {
+  "id": "gson_streams_write_callers",
+  "repo": "gson",
+  "kind": "callers",
+  "type": "set",
+  "split": "locked",
+  "q": "Which methods call com.google.gson.internal.Streams.write(JsonElement, JsonWriter) in the main sources (src/main/java of all modules)? Answer as Class.method (use the declaring class's simple name; for a nested class use Outer.Inner.method). Tests excluded.",
+  "expect": [
+   "Gson.toJson",
+   "TreeTypeAdapter.write",
+   "MapTypeAdapterFactory.Adapter.write",
+   "JsonElement.toString"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/Gson.java:767",
+   "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java:118",
+   "gson/src/main/java/com/google/gson/internal/bind/MapTypeAdapterFactory.java:271",
+   "gson/src/main/java/com/google/gson/JsonElement.java:430"
+  ],
+  "note": "rg -n 'Streams\\.write\\(' --glob '*.java' | grep -v src/test. Gson.toJson is the overload toJson(JsonElement, JsonWriter) (line 751); MapTypeAdapterFactory call is inside private inner class Adapter (line 161) method write."
+ },
+ {
+  "id": "gson_troubleshooting_ids",
+  "repo": "gson",
+  "kind": "literal",
+  "type": "set",
+  "split": "locked",
+  "q": "Which troubleshooting ids are passed as string literals directly to TroubleshootingGuide.createUrl(...) in gson/src/main/java? (Ignore calls whose argument is a variable.) Answer as the distinct id strings.",
+  "expect": [
+   "type-token-raw",
+   "typetoken-type-variable",
+   "duplicate-fields",
+   "malformed-json",
+   "r8-abstract-class",
+   "java-lang-class-unsupported"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/reflect/TypeToken.java:114",
+   "gson/src/main/java/com/google/gson/reflect/TypeToken.java:130",
+   "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:338",
+   "gson/src/main/java/com/google/gson/stream/JsonReader.java:1979",
+   "gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java:86",
+   "gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java:79",
+   "gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java:87"
+  ],
+  "note": "rg -n 'createUrl\\(\"' gson/src/main/java -> 7 literal calls, 6 distinct ids (java-lang-class-unsupported twice). Variable-arg calls at ReflectionHelper.java:54 and JsonReader.java:1993 ignored."
+ },
+ {
+  "id": "gson_typeadapterfactory_impls",
+  "repo": "gson",
+  "kind": "hierarchy",
+  "type": "set",
+  "split": "locked",
+  "q": "Which named classes in gson/src/main/java directly implement the interface com.google.gson.TypeAdapterFactory (include nested classes; exclude anonymous classes, lambdas, and examples inside javadoc)? Answer as simple class names.",
+  "expect": [
+   "Excluder",
+   "JavaTimeTypeAdapterFactory",
+   "JsonAdapterAnnotationTypeAdapterFactory",
+   "DummyTypeAdapterFactory",
+   "CollectionTypeAdapterFactory",
+   "ReflectiveTypeAdapterFactory",
+   "MapTypeAdapterFactory",
+   "SingleTypeFactory"
+  ],
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/Excluder.java:49",
+   "gson/src/main/java/com/google/gson/internal/bind/JavaTimeTypeAdapterFactory.java:57",
+   "gson/src/main/java/com/google/gson/internal/bind/JsonAdapterAnnotationTypeAdapterFactory.java:37",
+   "gson/src/main/java/com/google/gson/internal/bind/JsonAdapterAnnotationTypeAdapterFactory.java:38",
+   "gson/src/main/java/com/google/gson/internal/bind/CollectionTypeAdapterFactory.java:35",
+   "gson/src/main/java/com/google/gson/internal/bind/ReflectiveTypeAdapterFactory.java:60",
+   "gson/src/main/java/com/google/gson/internal/bind/MapTypeAdapterFactory.java:115",
+   "gson/src/main/java/com/google/gson/internal/bind/TreeTypeAdapter.java:162"
+  ],
+  "note": "rg -n 'implements TypeAdapterFactory' gson/src/main/java minus javadoc examples (Gson.java:423, TypeAdapterFactory.java:34,106). Implementers in extras/proto/test-shrinker are out of scope."
+ },
+ {
+  "id": "gson_typeadapters_factory_fields",
+  "repo": "gson",
+  "kind": "symbols",
+  "type": "number",
+  "split": "locked",
+  "q": "How many fields of type TypeAdapterFactory declared 'public static final' does gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java declare? Count fields only (not the static newFactory*/newTypeHierarchyFactory methods that return TypeAdapterFactory).",
+  "expect": 27,
+  "evidence": [
+   "gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java:91",
+   "gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java:1011"
+  ],
+  "note": "grep -c 'public static final TypeAdapterFactory ' TypeAdapters.java = 27; all are fields (CLASS_FACTORY line 91 ... JDK_OPTIONAL_FACTORY line 1011); checked no multi-line or non-public variants."
+ },
+ {
+  "id": "javalin_already_exists_messages",
+  "repo": "javalin",
+  "kind": "literal",
+  "type": "set",
+  "split": "locked",
+  "q": "Which files in javalin/src/main (Kotlin and Java) contain an exception message string literal that includes the words `already exists`? Answer as repo-relative file paths.",
+  "expect": [
+   "javalin/src/main/java/io/javalin/websocket/WsPathMatcher.kt",
+   "javalin/src/main/java/io/javalin/router/matcher/PathMatcher.kt",
+   "javalin/src/main/java/io/javalin/config/AppDataManager.kt"
+  ],
+  "evidence": [
+   "javalin/src/main/java/io/javalin/websocket/WsPathMatcher.kt:37",
+   "javalin/src/main/java/io/javalin/router/matcher/PathMatcher.kt:27",
+   "javalin/src/main/java/io/javalin/config/AppDataManager.kt:5"
+  ],
+  "note": "rg -n 'already exists' javalin/src/main -> 3 hits: two IllegalArgumentException(\"Handler with type=... already exists.\") and KeyAlreadyExistsException's IllegalStateException(\"Key '$key' already exists\"). (PluginExceptions.kt says 'already registered', not counted.)"
+ },
+ {
+  "id": "javalin_classexists_callsites",
+  "repo": "javalin",
+  "kind": "callsites",
+  "type": "number",
+  "split": "locked",
+  "q": "How many call sites of `Util.classExists(...)` (defined in javalin/src/main/java/io/javalin/util/Util.kt) are there in javalin/src/main (Kotlin and Java)? Count each call expression, qualified (`Util.classExists`) or unqualified; do not count the definition, imports, or test sources.",
+  "expect": 9,
+  "evidence": [
+   "javalin/src/main/java/io/javalin/compression/CompressionStrategy.kt:36",
+   "javalin/src/main/java/io/javalin/compression/CompressionStrategy.kt:50",
+   "javalin/src/main/java/io/javalin/util/Util.kt:52",
+   "javalin/src/main/java/io/javalin/json/JavalinGson.kt:26",
+   "javalin/src/main/java/io/javalin/json/JavalinJackson3.kt:36",
+   "javalin/src/main/java/io/javalin/json/JavalinJackson3.kt:100",
+   "javalin/src/main/java/io/javalin/json/JavalinJackson.kt:31",
+   "javalin/src/main/java/io/javalin/json/JavalinJackson.kt:90",
+   "javalin/src/main/java/io/javalin/jetty/JettyUtil.kt:12"
+  ],
+  "note": "rg -nw classExists javalin/src/main -> 10 lines minus definition Util.kt:35 = 9, one call per line. No usages in other modules' main sources."
+ },
+ {
+  "id": "javalin_concurrencyutil_users",
+  "repo": "javalin",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "locked",
+  "q": "Which source files directly use the Kotlin object `ConcurrencyUtil` (io.javalin.util.ConcurrencyUtil) by name? Scope: main sources of all modules, Kotlin and Java; exclude ConcurrencyUtil.kt itself. Answer as repo-relative file paths.",
+  "expect": [
+   "javalin/src/main/java/io/javalin/config/ConcurrencyConfig.kt",
+   "javalin/src/main/java/io/javalin/jetty/JettyServer.kt",
+   "javalin/src/main/java/io/javalin/json/PipedStreamUtil.kt",
+   "javalin/src/main/java/io/javalin/plugin/bundled/RateLimitPlugin.kt",
+   "javalin/src/main/java/io/javalin/websocket/WsAutomaticPing.kt"
+  ],
+  "evidence": [
+   "javalin/src/main/java/io/javalin/config/ConcurrencyConfig.kt:14",
+   "javalin/src/main/java/io/javalin/jetty/JettyServer.kt:165",
+   "javalin/src/main/java/io/javalin/json/PipedStreamUtil.kt:12",
+   "javalin/src/main/java/io/javalin/plugin/bundled/RateLimitPlugin.kt:19",
+   "javalin/src/main/java/io/javalin/websocket/WsAutomaticPing.kt:13"
+  ],
+  "note": "rg -lw ConcurrencyUtil --glob '*/src/main/**' . ; each file imports io.javalin.util.ConcurrencyUtil and calls it. Only other hit is ConcurrencyUtil.kt itself (excluded). TestConcurrencyUtil.kt is test-only (excluded)."
+ },
+ {
+  "id": "javalin_deprecated_core",
+  "repo": "javalin",
+  "kind": "literal",
+  "type": "set",
+  "split": "locked",
+  "q": "Which declarations in the core module's main sources (javalin/src/main, Kotlin and Java) are annotated with `@Deprecated`? Answer as `Class.member` (enum constants as `Enum.CONSTANT`).",
+  "expect": [
+   "GlobalHeadersConfig.xFrameOptions",
+   "HttpStatus.USE_PROXY"
+  ],
+  "evidence": [
+   "javalin/src/main/java/io/javalin/plugin/bundled/GlobalHeadersPlugin.kt:100",
+   "javalin/src/main/java/io/javalin/http/HttpStatus.kt:46"
+  ],
+  "note": "rg -n '@Deprecated' javalin/src/main -> 2 hits. GlobalHeadersPlugin.kt:100 annotates fun xFrameOptions(domain) inside class GlobalHeadersConfig (declared :44, not GlobalHeadersPlugin). HttpStatus.kt:46 annotates USE_PROXY(305). Other modules (javalin-ssl, javalin-utils) have more but are out of scope."
+ },
+ {
+  "id": "javalin_filerenderer_implementers",
+  "repo": "javalin",
+  "kind": "hierarchy",
+  "type": "set",
+  "split": "locked",
+  "q": "Which named classes implement the interface `io.javalin.rendering.FileRenderer` (javalin/src/main/java/io/javalin/rendering/FileRenderer.kt)? Scope: main sources of all modules including javalin-utils/javalin-rendering/*, Kotlin and Java; no anonymous objects or lambdas, no test sources.",
+  "expect": [
+   "NotImplementedRenderer",
+   "JavalinVelocity",
+   "JavalinHandlebars",
+   "JavalinMustache",
+   "JavalinThymeleaf",
+   "JavalinJte",
+   "JavalinPebble",
+   "JavalinCommonmark",
+   "JavalinFreemarker"
+  ],
+  "evidence": [
+   "javalin/src/main/java/io/javalin/rendering/FileRenderer.kt:21",
+   "javalin-utils/javalin-rendering/javalin-rendering-velocity/src/main/java/io/javalin/rendering/template/JavalinVelocity.kt:18",
+   "javalin-utils/javalin-rendering/javalin-rendering-handlebars/src/main/java/io/javalin/rendering/template/JavalinHandlebars.kt:16",
+   "javalin-utils/javalin-rendering/javalin-rendering-mustache/src/main/java/io/javalin/rendering/template/JavalinMustache.kt:17",
+   "javalin-utils/javalin-rendering/javalin-rendering-thymeleaf/src/main/java/io/javalin/rendering/template/JavalinThymeleaf.kt:19",
+   "javalin-utils/javalin-rendering/javalin-rendering-jte/src/main/java/io/javalin/rendering/template/JavalinJte.kt:20",
+   "javalin-utils/javalin-rendering/javalin-rendering-pebble/src/main/java/io/javalin/rendering/template/JavalinPebble.kt:17",
+   "javalin-utils/javalin-rendering/javalin-rendering-commonmark/src/main/java/io/javalin/rendering/markdown/Commonmark.kt:17",
+   "javalin-utils/javalin-rendering/javalin-rendering-freemarker/src/main/java/io/javalin/rendering/template/JavalinFreemarker.kt:17"
+  ],
+  "note": "rg -n '(\\)|class \\w+) : FileRenderer|implements FileRenderer' --glob '*.{kt,java}' . -> 9 hits (8 are multi-line constructor declarations ending ') : FileRenderer {'). No Java implementers."
+ },
+ {
+  "id": "javalin_findbyclass_other_caller",
+  "repo": "javalin",
+  "kind": "multistep",
+  "type": "string",
+  "split": "dev",
+  "q": "`ExceptionMapper.handleExceptionSafely` (javalin/src/main/java/io/javalin/router/exception/ExceptionMapper.kt) looks up the exception handler through a helper method of the `io.javalin.util.Util` object. Which other method in main sources (all modules) calls that same Util helper? Answer as `Class.method`.",
+  "expect": "WsExceptionMapper.handle",
+  "evidence": [
+   "javalin/src/main/java/io/javalin/router/exception/ExceptionMapper.kt:48",
+   "javalin/src/main/java/io/javalin/util/Util.kt:107",
+   "javalin/src/main/java/io/javalin/websocket/WsExceptionMapper.kt:26"
+  ],
+  "note": "Step 1: ExceptionMapper.kt:48 calls Util.findByClass(handlers, exception.javaClass). Step 2: rg -nw findByClass --glob '*/src/main/**' . -> definition Util.kt:107, ExceptionMapper.kt:48, WsExceptionMapper.kt:26 (inside fun handle, :25). Test usages in TestUtil.kt excluded by scope."
+ },
+ {
+  "id": "javalin_findhttphandlerentries_rename_impact",
+  "repo": "javalin",
+  "kind": "impact",
+  "type": "set",
+  "split": "locked",
+  "q": "If the public method `InternalRouter.findHttpHandlerEntries` (javalin/src/main/java/io/javalin/router/InternalRouter.kt) were renamed, which other source files would have to be edited because they call it? Scope: all modules, main and test sources, Kotlin and Java; exclude InternalRouter.kt itself.",
+  "expect": [
+   "javalin-micrometer/src/main/kotlin/io/javalin/micrometer/MicrometerPlugin.kt",
+   "javalin/src/main/java/io/javalin/plugin/bundled/DevLoggerPlugin.kt",
+   "javalin/src/main/java/io/javalin/http/servlet/DefaultTasks.kt",
+   "javalin/src/main/java/io/javalin/jetty/JavalinJettyServlet.kt"
+  ],
+  "evidence": [
+   "javalin-micrometer/src/main/kotlin/io/javalin/micrometer/MicrometerPlugin.kt:142",
+   "javalin/src/main/java/io/javalin/plugin/bundled/DevLoggerPlugin.kt:41",
+   "javalin/src/main/java/io/javalin/http/servlet/DefaultTasks.kt:17",
+   "javalin/src/main/java/io/javalin/jetty/JavalinJettyServlet.kt:81"
+  ],
+  "note": "rg -lw findHttpHandlerEntries --glob '*.{kt,java}' . -> 5 files incl. definition (InternalRouter.kt:70). No overrides, no test usages. Cross-module hit in javalin-micrometer."
+ },
+ {
+  "id": "javalin_handlehttpexception_callers",
+  "repo": "javalin",
+  "kind": "callers",
+  "type": "set",
+  "split": "locked",
+  "q": "Which methods call `InternalRouter.handleHttpException(ctx, throwable)` (defined in javalin/src/main/java/io/javalin/router/InternalRouter.kt)? Consider main and test sources of all modules, Kotlin and Java. Give the enclosing named method of each call site as `Class.method` (calls inside lambdas count for the enclosing named method).",
+  "expect": [
+   "JavalinServlet.handleUserFuture",
+   "JavalinServlet.handleTask",
+   "JavalinJettyServlet.serviceWebSocketRequest"
+  ],
+  "evidence": [
+   "javalin/src/main/java/io/javalin/http/servlet/JavalinServlet.kt:91",
+   "javalin/src/main/java/io/javalin/http/servlet/JavalinServlet.kt:112",
+   "javalin/src/main/java/io/javalin/jetty/JavalinJettyServlet.kt:98"
+  ],
+  "note": "rg -nw handleHttpException --glob '*.{kt,java}' . -> 3 call sites + definition InternalRouter.kt:109. Enclosing functions: handleUserFuture (JavalinServlet.kt:80-94), handleTask (:106-114, extension fun on JavalinServletContext declared in JavalinServlet), serviceWebSocketRequest (JavalinJettyServlet.kt:54-107). No test usages."
+ },
+ {
+  "id": "javalin_handlertype_nonhttp_count",
+  "repo": "javalin",
+  "kind": "symbols",
+  "type": "number",
+  "split": "locked",
+  "q": "The Java record `HandlerType` (javalin/src/main/java/io/javalin/http/HandlerType.java) declares `public static final HandlerType` constants. How many of these constants are created with `isHttpMethod = false` (i.e. the Javalin-specific, non-HTTP handler types)?",
+  "expect": 6,
+  "evidence": [
+   "javalin/src/main/java/io/javalin/http/HandlerType.java:46",
+   "javalin/src/main/java/io/javalin/http/HandlerType.java:47",
+   "javalin/src/main/java/io/javalin/http/HandlerType.java:48",
+   "javalin/src/main/java/io/javalin/http/HandlerType.java:49",
+   "javalin/src/main/java/io/javalin/http/HandlerType.java:50",
+   "javalin/src/main/java/io/javalin/http/HandlerType.java:51"
+  ],
+  "note": "grep -n 'public static final HandlerType' HandlerType.java | grep -c 'false)' = 6 (BEFORE, BEFORE_MATCHED, AFTER_MATCHED, WEBSOCKET_BEFORE_UPGRADE, WEBSOCKET_AFTER_UPGRADE, AFTER). 16 constants total, 10 HTTP."
+ },
+ {
+  "id": "javalin_isclientabort_callers",
+  "repo": "javalin",
+  "kind": "callers",
+  "type": "set",
+  "split": "locked",
+  "q": "Which methods call the internal top-level Kotlin function `isClientAbortException(t: Throwable)` declared in javalin/src/main/java/io/javalin/router/exception/ExceptionMapper.kt? All modules, main and test sources, Kotlin and Java. Answer as `Class.method` of the enclosing method.",
+  "expect": [
+   "ExceptionMapper.handle",
+   "ExceptionMapper.handleUnexpectedThrowable",
+   "JavalinStaticResourceHandler.handle"
+  ],
+  "evidence": [
+   "javalin/src/main/java/io/javalin/router/exception/ExceptionMapper.kt:39",
+   "javalin/src/main/java/io/javalin/router/exception/ExceptionMapper.kt:64",
+   "javalin/src/main/java/io/javalin/http/staticfiles/JavalinStaticResourceHandler.kt:55"
+  ],
+  "note": "rg -nw isClientAbortException . -> definition ExceptionMapper.kt:76, import in JavalinStaticResourceHandler.kt:7, calls at ExceptionMapper.kt:39 (in handle, :34), :64 (in handleUnexpectedThrowable, :60), JavalinStaticResourceHandler.kt:55 (in override fun handle, :45)."
+ },
+ {
+  "id": "javalin_jettyservlet_servlet_imports",
+  "repo": "javalin",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "dev",
+  "q": "Which declarations from the package `io.javalin.http.servlet` does javalin/src/main/java/io/javalin/jetty/JavalinJettyServlet.kt import? Give the simple names as they appear in its import statements.",
+  "expect": [
+   "JavalinServlet",
+   "JavalinServletContextConfig",
+   "JavalinWsServletContext",
+   "Task"
+  ],
+  "evidence": [
+   "javalin/src/main/java/io/javalin/jetty/JavalinJettyServlet.kt:12",
+   "javalin/src/main/java/io/javalin/jetty/JavalinJettyServlet.kt:13",
+   "javalin/src/main/java/io/javalin/jetty/JavalinJettyServlet.kt:14",
+   "javalin/src/main/java/io/javalin/jetty/JavalinJettyServlet.kt:15"
+  ],
+  "note": "grep -n '^import io.javalin.http.servlet' JavalinJettyServlet.kt -> 4 imports."
+ },
+ {
+  "id": "javalin_pathparser_instantiation_impact",
+  "repo": "javalin",
+  "kind": "impact",
+  "type": "set",
+  "split": "dev",
+  "q": "Consider the class `PathParser` (javalin/src/main/java/io/javalin/router/matcher/PathParser.kt). Define the relation 'A instantiates B' as: some code in class A calls B's constructor directly. In javalin/src/main (Kotlin and Java), which classes directly or transitively instantiate PathParser (i.e. instantiate PathParser, or instantiate a class that does, and so on)? Exclude PathParser itself; companion/static factory code counts for its enclosing class.",
+  "expect": [
+   "RedirectToLowercasePathPlugin",
+   "ParsedEndpoint",
+   "WsHandlerEntry",
+   "BundledPluginsConfig",
+   "InternalRouter",
+   "WsRouter",
+   "JavalinState",
+   "Javalin"
+  ],
+  "evidence": [
+   "javalin/src/main/java/io/javalin/plugin/bundled/RedirectToLowercasePathPlugin.kt:32",
+   "javalin/src/main/java/io/javalin/router/ParsedEndpoint.kt:12",
+   "javalin/src/main/java/io/javalin/websocket/WsPathMatcher.kt:21",
+   "javalin/src/main/java/io/javalin/config/BundledPluginsConfig.kt:63",
+   "javalin/src/main/java/io/javalin/router/InternalRouter.kt:43",
+   "javalin/src/main/java/io/javalin/websocket/WsRouter.kt:15",
+   "javalin/src/main/java/io/javalin/config/JavalinState.kt:63",
+   "javalin/src/main/java/io/javalin/config/JavalinState.kt:72",
+   "javalin/src/main/java/io/javalin/config/JavalinState.kt:73",
+   "javalin/src/main/java/io/javalin/Javalin.java:65"
+  ],
+  "note": "rg -n 'PathParser\\(' -> RedirectToLowercasePathPlugin (:32,:66), ParsedEndpoint (:12), WsHandlerEntry (WsPathMatcher.kt:21, inside data class WsHandlerEntry). Then rg constructor calls: RedirectToLowercasePathPlugin( <- BundledPluginsConfig:63; ParsedEndpoint( <- InternalRouter:43 (main); WsHandlerEntry( <- WsRouter:15; BundledPluginsConfig( <- JavalinState:63; InternalRouter( and WsRouter( <- JavalinState:72-73; new JavalinState() <- Javalin.create (Javalin.java:65); new Javalin( only in Javalin.java:67 (self). Fixpoint reached."
+ },
+ {
+  "id": "javalin_plugin_direct_subclasses",
+  "repo": "javalin",
+  "kind": "hierarchy",
+  "type": "set",
+  "split": "locked",
+  "q": "Which named classes directly extend the abstract class `io.javalin.plugin.Plugin` (javalin/src/main/java/io/javalin/plugin/PluginApi.kt)? Scope: main sources of all modules (javalin, javalin-ssl, javalin-micrometer, javalin-utils, ...), Kotlin and Java; direct subclasses only: the abstract ContextPlugin counts (it extends Plugin directly), its own subclasses do not, no anonymous objects, no test classes.",
+  "expect": [
+   "ContextPlugin",
+   "BasicAuthPlugin",
+   "CorsPlugin",
+   "DevLoggingPlugin",
+   "GlobalHeadersPlugin",
+   "HttpAllowedMethodsPlugin",
+   "JavalinVuePlugin",
+   "RedirectToLowercasePathPlugin",
+   "RouteOverviewPlugin",
+   "SslRedirectPlugin",
+   "MicrometerPlugin",
+   "SslPlugin"
+  ],
+  "evidence": [
+   "javalin/src/main/java/io/javalin/plugin/PluginApi.kt:56",
+   "javalin/src/main/java/io/javalin/plugin/bundled/BasicAuthPlugin.kt:19",
+   "javalin/src/main/java/io/javalin/plugin/bundled/CorsPlugin.kt:72",
+   "javalin/src/main/java/io/javalin/plugin/bundled/DevLoggerPlugin.kt:20",
+   "javalin/src/main/java/io/javalin/plugin/bundled/GlobalHeadersPlugin.kt:20",
+   "javalin/src/main/java/io/javalin/plugin/bundled/HttpAllowedMethodsPlugin.kt:23",
+   "javalin/src/main/java/io/javalin/plugin/bundled/JavalinVuePlugin.kt:16",
+   "javalin/src/main/java/io/javalin/plugin/bundled/RedirectToLowercasePathPlugin.kt:24",
+   "javalin/src/main/java/io/javalin/plugin/bundled/RouteOverviewPlugin.kt:15",
+   "javalin/src/main/java/io/javalin/plugin/bundled/SslRedirectPlugin.kt:14",
+   "javalin-micrometer/src/main/kotlin/io/javalin/micrometer/MicrometerPlugin.kt:42",
+   "javalin-ssl/src/main/kotlin/io/javalin/community/ssl/SslPlugin.kt:24"
+  ],
+  "note": "rg -n ':\\s*Plugin<|extends Plugin<' --glob '*.{kt,java}' . excluding /test/ and parameter types. ContextPlugin declared at PluginApi.kt:56 with supertype at :59. RateLimitPlugin extends ContextPlugin (excluded, not direct). DevLoggingPlugin lives in DevLoggerPlugin.kt. No 'extends Plugin' in Java main sources."
+ },
+ {
+  "id": "javalin_tests_compressionstrategy",
+  "repo": "javalin",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which test source files reference the class `CompressionStrategy` (io.javalin.compression.CompressionStrategy) by name (import or usage)? Scope: test sources of all modules, Kotlin and Java. Answer as repo-relative paths.",
+  "expect": [
+   "javalin/src/test/java/io/javalin/TestCompression.kt",
+   "javalin/src/test/java/io/javalin/TestConfiguration.kt",
+   "javalin/src/test/java/io/javalin/TestJavalinInstanceAndConfigApi.kt",
+   "javalin/src/test/java/io/javalin/TestJavalinInstanceAndConfigApi_Java.java",
+   "javalin/src/test/java/io/javalin/TestWebBrowser.kt",
+   "javalin/src/test/java/io/javalin/staticfiles/TestStaticFilesPrecompressor.kt"
+  ],
+  "evidence": [
+   "javalin/src/test/java/io/javalin/TestCompression.kt:12",
+   "javalin/src/test/java/io/javalin/TestConfiguration.kt:9",
+   "javalin/src/test/java/io/javalin/TestJavalinInstanceAndConfigApi.kt:4",
+   "javalin/src/test/java/io/javalin/TestJavalinInstanceAndConfigApi_Java.java:4",
+   "javalin/src/test/java/io/javalin/TestWebBrowser.kt:10",
+   "javalin/src/test/java/io/javalin/staticfiles/TestStaticFilesPrecompressor.kt:13"
+  ],
+  "note": "rg -lw CompressionStrategy --glob '**/src/test/**' . -> 6 files, all import io.javalin.compression.CompressionStrategy and use it in code."
+ },
+ {
+  "id": "javalin_tests_devloggingplugin",
+  "repo": "javalin",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which test source files reference the bundled plugin class `DevLoggingPlugin` (io.javalin.plugin.bundled.DevLoggingPlugin) by name? Scope: test sources of all modules (including javalin/src/test/kotlin examples), Kotlin and Java. Calls to the config shortcut `bundledPlugins.enableDevLogging()` do not count.",
+  "expect": [
+   "javalin/src/test/java/io/javalin/TestLogging.kt",
+   "javalin/src/test/java/io/javalin/TestWebBrowser.kt",
+   "javalin/src/test/java/io/javalin/staticfiles/TestStaticFiles.kt",
+   "javalin/src/test/java/io/javalin/websocket/TestWsLogging.kt",
+   "javalin/src/test/kotlin/io/javalin/examples/HelloWorldAsync.kt",
+   "javalin/src/test/kotlin/io/javalin/examples/HelloWorldWebSockets.kt"
+  ],
+  "evidence": [
+   "javalin/src/test/java/io/javalin/TestLogging.kt:9",
+   "javalin/src/test/java/io/javalin/TestWebBrowser.kt:14",
+   "javalin/src/test/java/io/javalin/staticfiles/TestStaticFiles.kt:20",
+   "javalin/src/test/java/io/javalin/websocket/TestWsLogging.kt:11",
+   "javalin/src/test/kotlin/io/javalin/examples/HelloWorldAsync.kt:11",
+   "javalin/src/test/kotlin/io/javalin/examples/HelloWorldWebSockets.kt:10"
+  ],
+  "note": "rg -lw DevLoggingPlugin --glob '**/src/test/**' . -> 6 files. Note the class is declared in DevLoggerPlugin.kt (searching 'DevLoggerPlugin' finds nothing in tests)."
+ },
+ {
+  "id": "javalin_wshandlerentry_def",
+  "repo": "javalin",
+  "kind": "symbols",
+  "type": "string",
+  "split": "dev",
+  "q": "In the javalin repository, where is the Kotlin data class `WsHandlerEntry` declared? Answer as repo-relative `path:line` of the line containing `data class WsHandlerEntry(`. Main sources only.",
+  "expect": "javalin/src/main/java/io/javalin/websocket/WsPathMatcher.kt:14",
+  "evidence": [
+   "javalin/src/main/java/io/javalin/websocket/WsPathMatcher.kt:14"
+  ],
+  "note": "rg -n 'class WsHandlerEntry' --type-add 'k:*.kt' . -> single declaration; file name does not match the class name (trap)."
+ },
+ {
+  "id": "express_callers_res_send",
+  "repo": "express",
+  "kind": "callers",
+  "type": "set",
+  "split": "locked",
+  "q": "Which res methods defined in lib/response.js call res.send (as `this.send(...)` or `self.send(...)`, including calls inside a callback defined within the method)? Answer with res.<name> names; do not count res.send itself.",
+  "expect": [
+   "res.json",
+   "res.jsonp",
+   "res.sendStatus",
+   "res.render"
+  ],
+  "evidence": [
+   "lib/response.js:249",
+   "lib/response.js:307",
+   "lib/response.js:331",
+   "lib/response.js:916"
+  ],
+  "note": "grep -n '\\.send(' lib/*.js (excluding comment lines); line 916 is the default done callback inside res.render. No other lib/ file calls .send()."
+ },
+ {
+  "id": "express_callers_res_type",
+  "repo": "express",
+  "kind": "callers",
+  "type": "set",
+  "split": "locked",
+  "q": "Which res methods in lib/ call res.type (via `this.type(...)`; also count calls through its alias res.contentType)? Answer with res.<name> names.",
+  "expect": [
+   "res.send",
+   "res.sendStatus",
+   "res.attachment"
+  ],
+  "evidence": [
+   "lib/response.js:143",
+   "lib/response.js:153",
+   "lib/response.js:329",
+   "lib/response.js:612"
+  ],
+  "note": "grep -n 'this\\.type(\\|this\\.contentType(' lib/*.js -> lines 143,153 (res.send), 329 (res.sendStatus), 612 (res.attachment). mime.contentType(...) calls are the mime-types package, not res.contentType."
+ },
+ {
+  "id": "express_download_to_stream_chain",
+  "repo": "express",
+  "kind": "multistep",
+  "type": "chain",
+  "split": "dev",
+  "q": "Starting at res.download in lib/response.js, follow the calls to reach the module-private function in lib/response.js that pipes the `send` file stream to the response. Give the ordered chain of function names, starting with res.download.",
+  "expect": [
+   "res.download",
+   "res.sendFile",
+   "sendfile"
+  ],
+  "evidence": [
+   "lib/response.js:485",
+   "lib/response.js:408",
+   "lib/response.js:924"
+  ],
+  "note": "res.download returns this.sendFile(...) at 485; res.sendFile calls sendfile(res, file, opts, ...) at 408; sendfile defined at 924 with comment 'pipe the send file stream'."
+ },
+ {
+  "id": "express_examples_untested",
+  "repo": "express",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which example directories under examples/ are not required by any file in test/ (acceptance tests load examples with require('../../examples/<name>'))? Answer with directory names.",
+  "expect": [
+   "online",
+   "route-middleware",
+   "search",
+   "session",
+   "static-files",
+   "view-constructor",
+   "view-locals"
+  ],
+  "evidence": [
+   "test/acceptance/auth.js:1",
+   "test/acceptance/web-service.js:3"
+  ],
+  "note": "ls -d examples/*/ (25 dirs) minus names matched by rg \"examples/\" test (18 acceptance files, one per example). No non-acceptance test references examples/."
+ },
+ {
+  "id": "express_impact_lib_utils",
+  "repo": "express",
+  "kind": "impact",
+  "type": "set",
+  "split": "locked",
+  "q": "Which files in lib/ require lib/utils.js directly, or transitively through another lib/ file (follow only require() edges between lib/ files)? Exclude lib/utils.js itself.",
+  "expect": [
+   "lib/application.js",
+   "lib/response.js",
+   "lib/express.js"
+  ],
+  "evidence": [
+   "lib/application.js:20",
+   "lib/response.js:27",
+   "lib/express.js:18",
+   "lib/express.js:21"
+  ],
+  "note": "grep -n \"require('./\" lib/*.js: application->view,utils; response->utils; express->application,request,response. request.js and view.js require no lib/ files."
+ },
+ {
+  "id": "express_impact_lib_view",
+  "repo": "express",
+  "kind": "impact",
+  "type": "set",
+  "split": "locked",
+  "q": "Which files in lib/ require lib/view.js directly, or transitively through another lib/ file (follow only require() edges between lib/ files)? Exclude lib/view.js itself.",
+  "expect": [
+   "lib/application.js",
+   "lib/express.js"
+  ],
+  "evidence": [
+   "lib/application.js:18",
+   "lib/express.js:18"
+  ],
+  "note": "grep -n \"require('./view')\" lib/*.js -> application.js only; express.js requires ./application. Nothing in lib/ requires express.js."
+ },
+ {
+  "id": "express_most_required_lib_file",
+  "repo": "express",
+  "kind": "architecture",
+  "type": "string",
+  "split": "locked",
+  "q": "Which file in lib/ is required (via require('./...')) by the largest number of distinct other lib/ files?",
+  "expect": "lib/utils.js",
+  "evidence": [
+   "lib/application.js:20",
+   "lib/response.js:27",
+   "lib/application.js:18",
+   "lib/express.js:18",
+   "lib/express.js:20",
+   "lib/express.js:21"
+  ],
+  "note": "grep -n \"require('./\" lib/*.js: utils by 2 files (application, response); view, application, request, response by 1 each."
+ },
+ {
+  "id": "express_redirect_deprecations",
+  "repo": "express",
+  "kind": "literal",
+  "type": "set",
+  "split": "locked",
+  "q": "What are the exact messages passed to deprecate(...) calls in lib/ (the depd instance created in lib/response.js)?",
+  "expect": [
+   "Provide a url argument",
+   "Url must be a string",
+   "Status must be a number"
+  ],
+  "evidence": [
+   "lib/response.js:827",
+   "lib/response.js:831",
+   "lib/response.js:835"
+  ],
+  "note": "rg -n 'deprecate\\(' lib/ -> 3 calls, all in res.redirect; line 17 is the depd setup."
+ },
+ {
+  "id": "express_res_method_count",
+  "repo": "express",
+  "kind": "symbols",
+  "type": "number",
+  "split": "dev",
+  "q": "How many properties does lib/response.js assign on the `res` prototype object with top-level statements of the form `res.NAME = ...`? Count each assigned name separately, including aliases in chained assignments (e.g. `res.contentType = res.type = function ...` counts as 2). Ignore comments.",
+  "expect": 22,
+  "evidence": [
+   "lib/response.js:65",
+   "lib/response.js:507",
+   "lib/response.js:508",
+   "lib/response.js:670",
+   "lib/response.js:671",
+   "lib/response.js:897"
+  ],
+  "note": "grep -c '^res\\.[A-Za-z]* *=' lib/response.js -> 22: status, links, send, json, jsonp, sendStatus, sendFile, download, contentType, type, format, attachment, append, set, header, get, clearCookie, cookie, location, redirect, vary, render."
+ },
+ {
+  "id": "express_response_imports_from_utils",
+  "repo": "express",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "locked",
+  "q": "Which named exports does lib/response.js take from its require('./utils') calls?",
+  "expect": [
+   "normalizeType",
+   "normalizeTypes",
+   "setCharset"
+  ],
+  "evidence": [
+   "lib/response.js:27",
+   "lib/response.js:28",
+   "lib/response.js:29"
+  ],
+  "note": "grep -n \"require('./utils')\" lib/response.js"
+ },
+ {
+  "id": "express_sendfile_absolute_error",
+  "repo": "express",
+  "kind": "literal",
+  "type": "string",
+  "split": "locked",
+  "q": "Where in lib/ is the error 'path must be absolute or specify root to res.sendFile' thrown? Answer as path:line.",
+  "expect": "lib/response.js:397",
+  "evidence": [
+   "lib/response.js:397"
+  ],
+  "note": "rg -n 'must be absolute or specify root' lib/"
+ },
+ {
+  "id": "express_shared_npm_packages",
+  "repo": "express",
+  "kind": "architecture",
+  "type": "set",
+  "split": "dev",
+  "q": "Which external npm packages (not node: built-ins, not relative paths, not dynamic require(variable)) are required by two or more different files in lib/?",
+  "expect": [
+   "debug",
+   "router",
+   "proxy-addr",
+   "mime-types"
+  ],
+  "evidence": [
+   "lib/application.js:17",
+   "lib/view.js:16",
+   "lib/application.js:26",
+   "lib/express.js:19",
+   "lib/request.js:23",
+   "lib/utils.js:19",
+   "lib/response.js:22",
+   "lib/utils.js:18"
+  ],
+  "note": "grep -n 'require(' lib/*.js, per-file package lists compared; all other packages appear in exactly one lib/ file."
+ },
+ {
+  "id": "express_test_support_utils_users",
+  "repo": "express",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "dev",
+  "q": "Which files under test/ (including subdirectories) require the test helper module test/support/utils.js?",
+  "expect": [
+   "test/acceptance/cookies.js",
+   "test/app.router.js",
+   "test/express.static.js",
+   "test/req.fresh.js",
+   "test/res.download.js",
+   "test/res.jsonp.js",
+   "test/res.redirect.js",
+   "test/res.send.js",
+   "test/res.sendFile.js",
+   "test/res.vary.js"
+  ],
+  "evidence": [
+   "test/acceptance/cookies.js:4",
+   "test/app.router.js:9",
+   "test/express.static.js:9",
+   "test/req.fresh.js:5",
+   "test/res.download.js:11",
+   "test/res.jsonp.js:6",
+   "test/res.redirect.js:5",
+   "test/res.send.js:8",
+   "test/res.sendFile.js:13",
+   "test/res.vary.js:5"
+  ],
+  "note": "rg -n 'support/utils' test examples -> 11 lines in 10 files (res.send.js requires it twice)."
+ },
+ {
+  "id": "express_tests_trust_proxy",
+  "repo": "express",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which test files directly in test/ (not in test/acceptance or test/support) contain the setting name 'trust proxy'?",
+  "expect": [
+   "test/config.js",
+   "test/req.host.js",
+   "test/req.hostname.js",
+   "test/req.ip.js",
+   "test/req.ips.js",
+   "test/req.protocol.js",
+   "test/req.secure.js",
+   "test/req.subdomains.js"
+  ],
+  "evidence": [
+   "test/config.js",
+   "test/req.ip.js",
+   "test/req.protocol.js"
+  ],
+  "note": "grep -rl 'trust proxy' test -> 8 files, all directly in test/."
+ },
+ {
+  "id": "express_this_set_callsites",
+  "repo": "express",
+  "kind": "callsites",
+  "type": "number",
+  "split": "locked",
+  "q": "How many call sites of `this.set(` (i.e. res.set called on the response itself) are there in lib/response.js? Count code only, not comments; count each occurrence (there is at most one per line).",
+  "expect": 17,
+  "evidence": [
+   "lib/response.js:101",
+   "lib/response.js:141",
+   "lib/response.js:183",
+   "lib/response.js:191",
+   "lib/response.js:208",
+   "lib/response.js:246",
+   "lib/response.js:275",
+   "lib/response.js:276",
+   "lib/response.js:286",
+   "lib/response.js:287",
+   "lib/response.js:513",
+   "lib/response.js:588",
+   "lib/response.js:615",
+   "lib/response.js:646",
+   "lib/response.js:688",
+   "lib/response.js:798",
+   "lib/response.js:860"
+  ],
+  "note": "grep -c 'this\\.set(' lib/response.js -> 17; comment examples use `res.set(` and are not matched. The recursive call inside res.set (line 688) counts."
+ },
+ {
+  "id": "express_tryrender_def",
+  "repo": "express",
+  "kind": "symbols",
+  "type": "string",
+  "split": "locked",
+  "q": "In lib/, where is the module-private function tryRender defined? Answer as path:line of its `function tryRender(` declaration.",
+  "expect": "lib/application.js:625",
+  "evidence": [
+   "lib/application.js:625",
+   "lib/application.js:574"
+  ],
+  "note": "rg -n 'function tryRender' lib/"
+ },
+ {
+  "id": "zod_classic_deserialize_names",
+  "repo": "zod",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "dev",
+  "q": "Which names does packages/zod/src/v4/classic/deserialize.ts import from packages/zod/src/v4/core/serialize.ts? Include type-qualified (`type X`) names.",
+  "expect": [
+   "DeserializeParams",
+   "SerializableClass",
+   "SerializedSchema",
+   "_deserialize"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/classic/deserialize.ts:1",
+   "packages/zod/src/v4/classic/deserialize.ts:6"
+  ],
+  "note": "sed -n 1,7p packages/zod/src/v4/classic/deserialize.ts: import { type DeserializeParams, type SerializableClass, type SerializedSchema, _deserialize } from \"../core/serialize.js\"."
+ },
+ {
+  "id": "zod_compile_isvalid_imports",
+  "repo": "zod",
+  "kind": "multistep",
+  "type": "set",
+  "split": "locked",
+  "q": "Find the file that defines `isValidJWT` in packages/zod/src/v4. Which names whose name starts with `isValid` does packages/zod/src/v4/core/compile.ts import from that file?",
+  "expect": [
+   "isValidBase64",
+   "isValidBase64URL",
+   "isValidCIDRv6",
+   "isValidCreditCard",
+   "isValidIBAN",
+   "isValidIPv6",
+   "isValidJWT"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/core/schemas.ts:1221",
+   "packages/zod/src/v4/core/compile.ts:7",
+   "packages/zod/src/v4/core/compile.ts:22"
+  ],
+  "note": "Step 1: rg -n 'function isValidJWT' -> core/schemas.ts. Step 2: sed -n 7,23p core/compile.ts: the multi-line import from \"./schemas.js\" lists isValidBase64, isValidBase64URL, isValidCIDRv6, isValidCreditCard, isValidIBAN, isValidIPv6, isValidJWT (plus handleArrayResult, handlePropertyResult, mergeValues, stripTabAndNewline, urlHostnameOk, urlProtocolOk, validateURL); the type import on line 23 has no isValid names."
+ },
+ {
+  "id": "zod_core_error_subclasses",
+  "repo": "zod",
+  "kind": "hierarchy",
+  "type": "set",
+  "split": "locked",
+  "q": "Which named classes in non-test files under packages/zod/src/v4/core directly extend the built-in `Error` class? Include non-exported classes.",
+  "expect": [
+   "$ZodAsyncError",
+   "$ZodEncodeError",
+   "$ZodCyclicError",
+   "ZodCompileAsyncError",
+   "ZodCompileUnsupportedError",
+   "Unserializable"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/core/core.ts:171",
+   "packages/zod/src/v4/core/core.ts:177",
+   "packages/zod/src/v4/core/memoizer.ts:5",
+   "packages/zod/src/v4/core/compile.ts:55",
+   "packages/zod/src/v4/core/compile.ts:68",
+   "packages/zod/src/v4/core/serialize.ts:255"
+  ],
+  "note": "rg -n '\\bclass\\s' packages/zod/src/v4/core -g '!**/tests/**'. Other classes (Doc, $ZodRegistry, JSONSchemaGenerator, Cached, Class, anonymous `class extends params.Parent` at core.ts:116) do not extend Error."
+ },
+ {
+  "id": "zod_core_most_imported",
+  "repo": "zod",
+  "kind": "architecture",
+  "type": "string",
+  "split": "dev",
+  "q": "Among non-test files in packages/zod/src/v4/core, excluding core/index.ts as an importer, which core file is imported by the largest number of distinct other core files? Count type-only imports (`import type`) as imports; a file counts once per importer.",
+  "expect": "packages/zod/src/v4/core/schemas.ts",
+  "evidence": [
+   "packages/zod/src/v4/core/api.ts:5",
+   "packages/zod/src/v4/core/checks.ts:6",
+   "packages/zod/src/v4/core/compile.ts:23",
+   "packages/zod/src/v4/core/core.ts:2",
+   "packages/zod/src/v4/core/errors.ts:3",
+   "packages/zod/src/v4/core/json-schema-generator.ts:4",
+   "packages/zod/src/v4/core/json-schema-processors.ts:6",
+   "packages/zod/src/v4/core/memoizer.ts:2",
+   "packages/zod/src/v4/core/parse.ts:3",
+   "packages/zod/src/v4/core/registries.ts:2",
+   "packages/zod/src/v4/core/serialize.ts:4",
+   "packages/zod/src/v4/core/to-json-schema.ts:4",
+   "packages/zod/src/v4/core/util.ts:5",
+   "packages/zod/src/v4/core/visit.ts:3"
+  ],
+  "note": "grep -nE 'from \"\\./' packages/zod/src/v4/core/*.ts. schemas.ts has 14 importers (api, checks, compile, core, errors, json-schema-generator, json-schema-processors, memoizer, parse, registries, serialize, to-json-schema, util, visit); util.ts has 13 (api, checks, compile, core, errors, json-schema-processors, memoizer, parse, regexes, schemas, serialize, to-json-schema, visit). Without type-only imports util.ts would win, hence the explicit rule."
+ },
+ {
+  "id": "zod_core_parse_impact",
+  "repo": "zod",
+  "kind": "impact",
+  "type": "set",
+  "split": "dev",
+  "q": "Consider only value imports (import statements that are NOT `import type ...`) between non-test files in packages/zod/src/v4/core, excluding core/index.ts. Which files would be affected by a change to packages/zod/src/v4/core/parse.ts, i.e. files that value-import parse.ts directly, or value-import a file that does, transitively? Do not include parse.ts itself.",
+  "expect": [
+   "packages/zod/src/v4/core/schemas.ts",
+   "packages/zod/src/v4/core/api.ts",
+   "packages/zod/src/v4/core/compile.ts",
+   "packages/zod/src/v4/core/json-schema-processors.ts",
+   "packages/zod/src/v4/core/visit.ts",
+   "packages/zod/src/v4/core/serialize.ts",
+   "packages/zod/src/v4/core/json-schema-generator.ts"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/core/schemas.ts:8",
+   "packages/zod/src/v4/core/api.ts:5",
+   "packages/zod/src/v4/core/compile.ts:22",
+   "packages/zod/src/v4/core/json-schema-processors.ts:5",
+   "packages/zod/src/v4/core/visit.ts:3",
+   "packages/zod/src/v4/core/serialize.ts:1",
+   "packages/zod/src/v4/core/json-schema-generator.ts:1"
+  ],
+  "note": "grep -nE '^(import|export) .* from |^\\} from ' packages/zod/src/v4/core/*.ts. parse.js <- schemas.ts:8 (value). schemas.js value importers: api.ts:5, compile.ts:7-22, json-schema-processors.ts:5, visit.ts:3 (checks/core/errors/memoizer/parse/registries/serialize/to-json-schema/util/json-schema-generator import schemas type-only). api.js <- serialize.ts:1. json-schema-processors.js <- json-schema-generator.ts:1. compile/visit/serialize/generator have no core importers except index.ts."
+ },
+ {
+  "id": "zod_finalizeissue_callsites",
+  "repo": "zod",
+  "kind": "callsites",
+  "type": "number",
+  "split": "locked",
+  "q": "How many call sites of `finalizeIssue` (singular; the function exported from packages/zod/src/v4/core/util.ts, usually called as `util.finalizeIssue(...)`) are there in non-test files under packages/zod/src/v4? Do not count the definition, and do not count calls to the different function `finalizeIssues` (plural) in core/parse.ts.",
+  "expect": 9,
+  "evidence": [
+   "packages/zod/src/v4/core/util.ts:1021",
+   "packages/zod/src/v4/core/parse.ts:114",
+   "packages/zod/src/v4/core/schemas.ts:335",
+   "packages/zod/src/v4/core/schemas.ts:2485",
+   "packages/zod/src/v4/core/schemas.ts:2576",
+   "packages/zod/src/v4/core/schemas.ts:3337",
+   "packages/zod/src/v4/core/schemas.ts:3425",
+   "packages/zod/src/v4/core/schemas.ts:3571",
+   "packages/zod/src/v4/core/schemas.ts:3586",
+   "packages/zod/src/v4/core/schemas.ts:4398"
+  ],
+  "note": "rg -nw finalizeIssue packages/zod/src/v4 -g '!**/tests/**' | grep -v 'function finalizeIssue' -> 1 in core/parse.ts + 8 in core/schemas.ts, one per line = 9. Nothing outside v4 (v3) uses it."
+ },
+ {
+  "id": "zod_invalid_element_literal",
+  "repo": "zod",
+  "kind": "literal",
+  "type": "set",
+  "split": "locked",
+  "q": "Which non-test files under packages/zod/src/v4, excluding the packages/zod/src/v4/locales folder, contain the issue-code string literal \"invalid_element\" (in double or single quotes)?",
+  "expect": [
+   "packages/zod/src/v4/core/errors.ts",
+   "packages/zod/src/v4/core/schemas.ts",
+   "packages/zod/src/v4/classic/compat.ts"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/core/errors.ts:118",
+   "packages/zod/src/v4/core/errors.ts:366",
+   "packages/zod/src/v4/core/schemas.ts:3581",
+   "packages/zod/src/v4/classic/compat.ts:23"
+  ],
+  "note": "rg -l \"[\\\"']invalid_element[\\\"']\" packages/zod/src/v4 -g '!**/tests/**' -g '!**/locales/**'."
+ },
+ {
+  "id": "zod_isplainobject_callers_util",
+  "repo": "zod",
+  "kind": "callers",
+  "type": "set",
+  "split": "locked",
+  "q": "Which functions declared in packages/zod/src/v4/core/util.ts call `isPlainObject` (defined in the same file)?",
+  "expect": [
+   "shallowClone",
+   "extend",
+   "safeExtend"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/core/util.ts:576",
+   "packages/zod/src/v4/core/util.ts:598",
+   "packages/zod/src/v4/core/util.ts:846",
+   "packages/zod/src/v4/core/util.ts:874"
+  ],
+  "note": "rg -n 'isPlainObject\\(' packages/zod/src/v4/core/util.ts -> 576 (definition), 598 in shallowClone (597), 846 in extend (845), 874 in safeExtend (873)."
+ },
+ {
+  "id": "zod_isvalidjwt_def",
+  "repo": "zod",
+  "kind": "symbols",
+  "type": "string",
+  "split": "locked",
+  "q": "Where is the function `isValidJWT` (the JWT token validity check used by the $ZodJWT string format) defined in packages/zod/src/v4? Answer as repo-relative path:line of the `export function` declaration.",
+  "expect": "packages/zod/src/v4/core/schemas.ts:1221",
+  "evidence": [
+   "packages/zod/src/v4/core/schemas.ts:1221",
+   "packages/zod/src/v4/core/schemas.ts:1253",
+   "packages/zod/src/v4/core/compile.ts:16"
+  ],
+  "note": "rg -n 'function isValidJWT' packages/zod/src -> single definition at core/schemas.ts:1221 (compile.ts only imports it)."
+ },
+ {
+  "id": "zod_mergevalues_callers",
+  "repo": "zod",
+  "kind": "callers",
+  "type": "set",
+  "split": "locked",
+  "q": "In non-test files under packages/zod/src/v4, which named functions contain a direct call expression `mergeValues(...)` (the object/array merge helper exported from core/schemas.ts)? Passing the function as a value without calling it does not count; include a function that calls itself.",
+  "expect": [
+   "mergeValues",
+   "handleIntersectionResults"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/core/schemas.ts:2865",
+   "packages/zod/src/v4/core/schemas.ts:2902",
+   "packages/zod/src/v4/core/schemas.ts:2914",
+   "packages/zod/src/v4/core/schemas.ts:2980",
+   "packages/zod/src/v4/core/compile.ts:2285"
+  ],
+  "note": "rg -nw mergeValues packages/zod/src/v4 -g '!**/tests/**': calls at schemas.ts:2902 (inside mergeValues, recursive) and schemas.ts:2980 (inside handleIntersectionResults, starts 2914). compile.ts:2285 is addConstant(ctx, mergeValues) = reference, not a call; compile.ts:17 is the import."
+ },
+ {
+  "id": "zod_overwrite_keys_error_fn",
+  "repo": "zod",
+  "kind": "literal",
+  "type": "string",
+  "split": "dev",
+  "q": "Which function in packages/zod/src/v4 (non-test) throws an Error whose message begins \"Cannot overwrite keys on object schemas containing refinements\"? Give the function name.",
+  "expect": "extend",
+  "evidence": [
+   "packages/zod/src/v4/core/util.ts:845",
+   "packages/zod/src/v4/core/util.ts:857"
+  ],
+  "note": "rg -n 'Cannot overwrite keys on object schemas containing refinements' packages/zod/src/v4 -g '!**/tests/**' -> only core/util.ts:857, inside `export function extend` (line 845). safeExtend (873) does not throw it."
+ },
+ {
+  "id": "zod_parse_type_alias_count",
+  "repo": "zod",
+  "kind": "symbols",
+  "type": "number",
+  "split": "locked",
+  "q": "How many exported type aliases (`export type X = ...` declarations) does packages/zod/src/v4/core/parse.ts declare?",
+  "expect": 15,
+  "evidence": [
+   "packages/zod/src/v4/core/parse.ts:6",
+   "packages/zod/src/v4/core/parse.ts:15",
+   "packages/zod/src/v4/core/parse.ts:319"
+  ],
+  "note": "grep -c '^export type ' packages/zod/src/v4/core/parse.ts = 15 ($ZodErrorClass, $Parse, $ParseAsync, $SafeParse, $SafeParseAsync, $Validate, $ValidateAsync, $Encode, $Decode, $EncodeAsync, $DecodeAsync, $SafeEncode, $SafeDecode, $SafeEncodeAsync, $SafeDecodeAsync). No `export interface` in the file."
+ },
+ {
+  "id": "zod_safeextend_tests",
+  "repo": "zod",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which test files (*.test.ts) under packages/zod/src/v4 mention the identifier `safeExtend` (whole word)?",
+  "expect": [
+   "packages/zod/src/v4/core/tests/extend.test.ts",
+   "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+   "packages/zod/src/v4/classic/tests/object.test.ts",
+   "packages/zod/src/v4/classic/tests/assignability.test.ts",
+   "packages/zod/src/v4/classic/tests/recursive-types.test.ts",
+   "packages/zod/src/v4/classic/tests/discriminated-unions.test.ts",
+   "packages/zod/src/v4/mini/tests/object.test.ts"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/core/util.ts:873"
+  ],
+  "note": "grep -rlw safeExtend --include=*.test.ts packages/zod/src/v4 -> 7 files."
+ },
+ {
+  "id": "zod_serialize_importers",
+  "repo": "zod",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "locked",
+  "q": "Which non-test files under packages/zod/src/v4 import from or re-export from packages/zod/src/v4/core/serialize.ts (module specifier ending in `serialize.js`, not `deserialize.js`)? Count `export ... from` re-exports as importing.",
+  "expect": [
+   "packages/zod/src/v4/core/index.ts",
+   "packages/zod/src/v4/classic/deserialize.ts",
+   "packages/zod/src/v4/classic/external.ts",
+   "packages/zod/src/v4/mini/deserialize.ts",
+   "packages/zod/src/v4/mini/external.ts"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/core/index.ts:20",
+   "packages/zod/src/v4/classic/deserialize.ts:6",
+   "packages/zod/src/v4/classic/external.ts:39",
+   "packages/zod/src/v4/mini/deserialize.ts:6",
+   "packages/zod/src/v4/mini/external.ts:37"
+  ],
+  "note": "rg -n 'serialize\\.js\"' packages/zod/src -g '!**/tests/**', dropping lines whose specifier is ./deserialize.js (external.ts:40, mini/external.ts:38). deserialize.ts imports are multi-line, closing at line 6."
+ },
+ {
+  "id": "zod_tests_import_core_util",
+  "repo": "zod",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which test files (*.test.ts) under packages/zod/src/v4 import directly from packages/zod/src/v4/core/util.ts via a relative path (not via a package entry point such as \"zod/v4/core\")?",
+  "expect": [
+   "packages/zod/src/v4/core/tests/locales/en.test.ts",
+   "packages/zod/src/v4/core/tests/locales/tr.test.ts",
+   "packages/zod/src/v4/core/tests/locales/tk.test.ts"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/core/tests/locales/en.test.ts:2",
+   "packages/zod/src/v4/core/tests/locales/tr.test.ts:3",
+   "packages/zod/src/v4/core/tests/locales/tk.test.ts:3"
+  ],
+  "note": "rg -n 'util\\.js\"' -g '*.test.ts' packages/zod/src/v4 -> three locale tests importing { parsedType } from \"../../util.js\" (= core/util.ts). cached.test.ts uses `import { util } from \"zod/v4/core\"` (entry point, excluded). v3 tests import v3/helpers/util.js (out of scope)."
+ },
+ {
+  "id": "zod_visit_impact_v4",
+  "repo": "zod",
+  "kind": "impact",
+  "type": "set",
+  "split": "locked",
+  "q": "Which non-test files under packages/zod/src/v4 would be affected by changing packages/zod/src/v4/core/visit.ts, i.e. files that import or re-export from visit.ts directly, or import/re-export a file that does, transitively? Count type-only imports and `export ... from` re-exports; follow only files inside packages/zod/src/v4; do not include visit.ts itself.",
+  "expect": [
+   "packages/zod/src/v4/classic/deep-partial.ts",
+   "packages/zod/src/v4/classic/in-out.ts",
+   "packages/zod/src/v4/classic/external.ts",
+   "packages/zod/src/v4/classic/index.ts",
+   "packages/zod/src/v4/index.ts",
+   "packages/zod/src/v4/mini/deep-partial.ts",
+   "packages/zod/src/v4/mini/in-out.ts",
+   "packages/zod/src/v4/mini/external.ts",
+   "packages/zod/src/v4/mini/index.ts"
+  ],
+  "evidence": [
+   "packages/zod/src/v4/classic/deep-partial.ts:2",
+   "packages/zod/src/v4/classic/in-out.ts:3",
+   "packages/zod/src/v4/mini/deep-partial.ts:2",
+   "packages/zod/src/v4/mini/in-out.ts:3",
+   "packages/zod/src/v4/classic/external.ts:41",
+   "packages/zod/src/v4/classic/external.ts:43",
+   "packages/zod/src/v4/mini/external.ts:5",
+   "packages/zod/src/v4/mini/external.ts:6",
+   "packages/zod/src/v4/classic/index.ts:1",
+   "packages/zod/src/v4/mini/index.ts:1",
+   "packages/zod/src/v4/index.ts:1"
+  ],
+  "note": "rg -n 'visit\\.js' packages/zod/src/v4 -g '!**/tests/**' -> classic/mini deep-partial.ts and in-out.ts (core/index.ts does not re-export visit). Those are imported only by classic/external.ts and mini/external.ts; external.ts imported by classic/index.ts, mini/index.ts and v4/index.ts (imports classic/external.js and classic/index.js). No core or locales file imports visit or these. Files outside v4 (src/index.ts, src/mini/index.ts, src/v4-mini/index.ts) are out of scope."
+ },
+ {
+  "id": "flask_app_imports_from_helpers",
+  "repo": "flask",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "locked",
+  "q": "Which names does src/flask/app.py import from src/flask/helpers.py (via `from .helpers import ...`)?",
+  "expect": [
+   "_CollectErrors",
+   "get_debug_flag",
+   "get_flashed_messages",
+   "get_load_dotenv",
+   "send_from_directory"
+  ],
+  "evidence": [
+   "src/flask/app.py:38",
+   "src/flask/app.py:42"
+  ],
+  "note": "rg -n 'from \\.helpers import' src/flask/app.py -> lines 38-42; no function-local helpers imports in app.py."
+ },
+ {
+  "id": "flask_collect_errors_def",
+  "repo": "flask",
+  "kind": "symbols",
+  "type": "string",
+  "split": "locked",
+  "q": "In src/flask, where is the class _CollectErrors defined? Answer as repo-relative path:line of the `class` statement.",
+  "expect": "src/flask/helpers.py:654",
+  "evidence": [
+   "src/flask/helpers.py:654"
+  ],
+  "note": "rg -n 'class _CollectErrors' src/flask -> single hit."
+ },
+ {
+  "id": "flask_config_impact",
+  "repo": "flask",
+  "kind": "impact",
+  "type": "set",
+  "split": "locked",
+  "q": "Consider the module-level (top-of-file, not inside functions) import graph of src/flask, excluding imports inside `if TYPE_CHECKING:` blocks; relative imports count, and `from .. import X` where X is a submodule counts as importing submodule X (not the package __init__). Which src/flask modules import src/flask/config.py directly or transitively through other src/flask modules under this relation? Exclude config.py itself.",
+  "expect": [
+   "src/flask/__init__.py",
+   "src/flask/sansio/app.py",
+   "src/flask/app.py",
+   "src/flask/debughelpers.py"
+  ],
+  "evidence": [
+   "src/flask/__init__.py:4",
+   "src/flask/sansio/app.py:22",
+   "src/flask/app.py:43",
+   "src/flask/debughelpers.py:10"
+  ],
+  "note": "Direct importers of config: __init__.py:4, sansio/app.py:22 (rg -n 'config import' src/flask). Module-level importers of sansio.app: app.py:43, debughelpers.py:10 (others templating/logging/config/json/provider/sansio/blueprints are TYPE_CHECKING). app.py imported at module level only by __init__.py:2 (others TYPE_CHECKING/local). debughelpers imported only function-locally (templating.py:80, app.py:590, wrappers.py:208). __init__ imported nowhere at module level (cli.py:45/124 `from . import Flask` are function-local)."
+ },
+ {
+  "id": "flask_ensure_sync_callsites",
+  "repo": "flask",
+  "kind": "callsites",
+  "type": "number",
+  "split": "locked",
+  "q": "How many call sites of ensure_sync are there in src/flask? Count call expressions `<receiver>.ensure_sync(...)` on any receiver (self, app, ctx.app, current_app). Do not count the definition, nor places where ensure_sync is passed uncalled as `_async_wrapper=...ensure_sync`.",
+  "expect": 14,
+  "evidence": [
+   "src/flask/app.py:625",
+   "src/flask/app.py:1021",
+   "src/flask/app.py:1535",
+   "src/flask/ctx.py:204",
+   "src/flask/views.py:110",
+   "src/flask/views.py:116",
+   "src/flask/views.py:191"
+  ],
+  "note": "rg -no 'ensure_sync\\(' src/flask minus def at app.py:1108 -> 14 (app.py 10: 625,878,914,969,1021,1434,1459,1464,1502,1535; ctx.py 204; views.py 110,116,191). One match per line."
+ },
+ {
+  "id": "flask_flask_base_module_importers",
+  "repo": "flask",
+  "kind": "multistep",
+  "type": "set",
+  "split": "dev",
+  "q": "Find the module that defines the direct base class of flask.Flask (class Flask in src/flask/app.py). Which other src/flask modules import that module in any form (module-level, function-local, or inside TYPE_CHECKING; relative imports count)? Answer repo-relative paths.",
+  "expect": [
+   "src/flask/app.py",
+   "src/flask/templating.py",
+   "src/flask/json/provider.py",
+   "src/flask/config.py",
+   "src/flask/logging.py",
+   "src/flask/debughelpers.py",
+   "src/flask/sansio/blueprints.py"
+  ],
+  "evidence": [
+   "src/flask/app.py:108",
+   "src/flask/sansio/app.py:60",
+   "src/flask/app.py:43",
+   "src/flask/templating.py:17",
+   "src/flask/json/provider.py:16",
+   "src/flask/config.py:14",
+   "src/flask/logging.py:12",
+   "src/flask/debughelpers.py:10",
+   "src/flask/sansio/blueprints.py:15"
+  ],
+  "note": "Step 1: app.py:108 `class Flask(App)`, App imported from .sansio.app (app.py:43), defined at sansio/app.py:60. Step 2: rg -n 'sansio.app' src/flask plus rg -n 'from \\.app' src/flask/sansio -> 7 importers (templating, json/provider, config, logging, sansio/blueprints under TYPE_CHECKING)."
+ },
+ {
+  "id": "flask_get_debug_flag_callers",
+  "repo": "flask",
+  "kind": "callers",
+  "type": "set",
+  "split": "locked",
+  "q": "Which functions/methods in src/flask contain a call to get_debug_flag() (defined in src/flask/helpers.py)? Use Class.method for methods.",
+  "expect": [
+   "Flask.run",
+   "ScriptInfo.load_app",
+   "run_command",
+   "App.make_config"
+  ],
+  "evidence": [
+   "src/flask/app.py:723",
+   "src/flask/cli.py:369",
+   "src/flask/cli.py:972",
+   "src/flask/sansio/app.py:493"
+  ],
+  "note": "rg -nw get_debug_flag src/flask; enclosing defs: app.py:641 Flask.run, cli.py:333 ScriptInfo.load_app, cli.py:934 run_command (top-level), sansio/app.py:480 App.make_config. Import lines excluded."
+ },
+ {
+  "id": "flask_json_tag_impact",
+  "repo": "flask",
+  "kind": "impact",
+  "type": "set",
+  "split": "dev",
+  "q": "Using the module-level (not inside functions), non-TYPE_CHECKING import graph of src/flask (relative imports count; an import statement counts as importing exactly the module it names), which src/flask modules import src/flask/json/tag.py directly or transitively through other src/flask modules? Exclude tag.py itself.",
+  "expect": [
+   "src/flask/sessions.py",
+   "src/flask/app.py",
+   "src/flask/testing.py",
+   "src/flask/__init__.py"
+  ],
+  "evidence": [
+   "src/flask/sessions.py:14",
+   "src/flask/app.py:44",
+   "src/flask/testing.py:18",
+   "src/flask/__init__.py:2"
+  ],
+  "note": "rg -n 'json.tag|from \\.tag' src/flask -> only sessions.py:14 (tag.py:26 is a docstring). sessions importers module-level: app.py:44, testing.py:18 (globals/ctx/app TC are TYPE_CHECKING). app.py -> __init__.py:2. testing imported only under TYPE_CHECKING (app.py:59, sansio/app.py:40) or function-locally (app.py:819,837,1616)."
+ },
+ {
+  "id": "flask_jsontag_subclasses",
+  "repo": "flask",
+  "kind": "hierarchy",
+  "type": "set",
+  "split": "locked",
+  "q": "Which classes defined (as real code, not in docstrings) in src/flask/json/tag.py directly subclass JSONTag?",
+  "expect": [
+   "TagDict",
+   "PassDict",
+   "TagTuple",
+   "PassList",
+   "TagBytes",
+   "TagMarkup",
+   "TagUUID",
+   "TagDateTime"
+  ],
+  "evidence": [
+   "src/flask/json/tag.py:93",
+   "src/flask/json/tag.py:119",
+   "src/flask/json/tag.py:133",
+   "src/flask/json/tag.py:147",
+   "src/flask/json/tag.py:159",
+   "src/flask/json/tag.py:173",
+   "src/flask/json/tag.py:191",
+   "src/flask/json/tag.py:205"
+  ],
+  "note": "rg -n '^class \\w+\\(JSONTag\\)' src/flask/json/tag.py -> 8. TagOrderedDict at tag.py:28 is inside the module docstring (excluded)."
+ },
+ {
+  "id": "flask_most_imported_module",
+  "repo": "flask",
+  "kind": "architecture",
+  "type": "string",
+  "split": "locked",
+  "q": "Which module in src/flask is imported by the largest number of distinct other src/flask modules (count each importing file once; relative imports of any kind count, including function-local and TYPE_CHECKING imports; docstring examples do not)? Answer the repo-relative path.",
+  "expect": "src/flask/globals.py",
+  "evidence": [
+   "src/flask/app.py:33",
+   "src/flask/helpers.py:17",
+   "src/flask/json/__init__.py:6",
+   "src/flask/views.py:6"
+  ],
+  "note": "Parsed all `from .X import`/`from ..X import` lines: globals 12 importers (templating, ctx, logging, __init__, wrappers, views, json/__init__, blueprints, debughelpers, helpers, cli, app); next wrappers 9, helpers 9. Unique maximum under module-level-only counting too."
+ },
+ {
+  "id": "flask_sessions_config_keys",
+  "repo": "flask",
+  "kind": "literal",
+  "type": "set",
+  "split": "locked",
+  "q": "Which app.config keys does src/flask/sessions.py read with the subscript form app.config[\"KEY\"] in code (ignore docstrings)?",
+  "expect": [
+   "SESSION_COOKIE_NAME",
+   "SESSION_COOKIE_DOMAIN",
+   "SESSION_COOKIE_PATH",
+   "APPLICATION_ROOT",
+   "SESSION_COOKIE_HTTPONLY",
+   "SESSION_COOKIE_SECURE",
+   "SESSION_COOKIE_SAMESITE",
+   "SESSION_COOKIE_PARTITIONED",
+   "SESSION_REFRESH_EACH_REQUEST",
+   "SECRET_KEY_FALLBACKS"
+  ],
+  "evidence": [
+   "src/flask/sessions.py:173",
+   "src/flask/sessions.py:185",
+   "src/flask/sessions.py:193",
+   "src/flask/sessions.py:200",
+   "src/flask/sessions.py:206",
+   "src/flask/sessions.py:213",
+   "src/flask/sessions.py:221",
+   "src/flask/sessions.py:246",
+   "src/flask/sessions.py:309"
+  ],
+  "note": "rg -o 'config\\[\"[A-Z_]+\"\\]' src/flask/sessions.py; line 172 is a docstring repeating SESSION_COOKIE_NAME. No other config access forms in the file."
+ },
+ {
+  "id": "flask_setupmethod_count",
+  "repo": "flask",
+  "kind": "literal",
+  "type": "number",
+  "split": "locked",
+  "q": "How many methods in src/flask (all files, including src/flask/sansio) are decorated with @setupmethod?",
+  "expect": 44,
+  "evidence": [
+   "src/flask/sansio/scaffold.py:42",
+   "src/flask/sansio/app.py:35",
+   "src/flask/sansio/blueprints.py:12"
+  ],
+  "note": "rg -c '^\\s*@setupmethod$' src/flask -> sansio/scaffold.py 17, sansio/blueprints.py 17, sansio/app.py 10; all are code (4-space indented decorators)."
+ },
+ {
+  "id": "flask_signal_count",
+  "repo": "flask",
+  "kind": "symbols",
+  "type": "number",
+  "split": "locked",
+  "q": "How many signal objects does src/flask/signals.py declare (module-level names assigned from _signals.signal(...))?",
+  "expect": 10,
+  "evidence": [
+   "src/flask/signals.py:8",
+   "src/flask/signals.py:17"
+  ],
+  "note": "grep -c '_signals.signal(' src/flask/signals.py -> 10 (template_rendered .. message_flashed)."
+ },
+ {
+  "id": "flask_signals_importers",
+  "repo": "flask",
+  "kind": "dependencies",
+  "type": "set",
+  "split": "dev",
+  "q": "Which modules in src/flask import names directly from src/flask/signals.py (relative imports count, e.g. `from .signals import ...`)? Answer repo-relative file paths.",
+  "expect": [
+   "src/flask/__init__.py",
+   "src/flask/app.py",
+   "src/flask/ctx.py",
+   "src/flask/helpers.py",
+   "src/flask/templating.py"
+  ],
+  "evidence": [
+   "src/flask/__init__.py:24",
+   "src/flask/app.py:46",
+   "src/flask/ctx.py:14",
+   "src/flask/helpers.py:22",
+   "src/flask/templating.py:13"
+  ],
+  "note": "rg -n 'signals import' src/flask; no `from . import signals` exists. All are module-level, non-TYPE_CHECKING."
+ },
+ {
+  "id": "flask_split_bp_path_callers",
+  "repo": "flask",
+  "kind": "callers",
+  "type": "set",
+  "split": "dev",
+  "q": "Which functions/methods in src/flask call _split_blueprint_path (defined in src/flask/helpers.py), excluding its own recursive self-call? Use Class.method for methods.",
+  "expect": [
+   "Request.blueprints",
+   "App.inject_url_defaults"
+  ],
+  "evidence": [
+   "src/flask/wrappers.py:195",
+   "src/flask/sansio/app.py:974",
+   "src/flask/helpers.py:649"
+  ],
+  "note": "rg -nw _split_blueprint_path src/flask; wrappers.py:195 inside Request.blueprints (property, def at 181); sansio/app.py:974 inside App.inject_url_defaults (def at 961); helpers.py:649 is the recursive call (excluded)."
+ },
+ {
+  "id": "flask_tests_methodview_subclass",
+  "repo": "flask",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which test files under tests/ define at least one class that directly subclasses flask's MethodView (written as MethodView or flask.views.MethodView)?",
+  "expect": [
+   "tests/test_async.py",
+   "tests/test_helpers.py",
+   "tests/test_views.py"
+  ],
+  "evidence": [
+   "tests/test_async.py:30",
+   "tests/test_helpers.py:138",
+   "tests/test_views.py:29"
+  ],
+  "note": "rg -n '\\((flask\\.views\\.)?MethodView\\)' tests -> 3 files."
+ },
+ {
+  "id": "flask_tests_session_transaction",
+  "repo": "flask",
+  "kind": "tests",
+  "type": "set",
+  "split": "locked",
+  "q": "Which test files under tests/ call the test client's session_transaction() method?",
+  "expect": [
+   "tests/test_signals.py",
+   "tests/test_testing.py"
+  ],
+  "evidence": [
+   "tests/test_signals.py:153",
+   "tests/test_testing.py:163"
+  ],
+  "note": "rg -lw session_transaction tests -> 2 files; all hits are `with client.session_transaction(...)` calls."
+ }
+]

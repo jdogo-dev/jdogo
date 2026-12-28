@@ -1,0 +1,34 @@
+arm               correct      cost  $/correct  tool out/run   calls/run (native+mcp)
+native            19/20   $  1.0381    $0.0546         1,485           5.2 + 0.0
+graphify          20/20   $  1.4756    $0.0738         4,404           6.8 + 2.4
+jdogo_code        18/20   $  1.1787    $0.0655         1,784           5.2 + 3.2
+
+arm              model req/run graph used p95 task $ $/correct w/o top task  p50 s  p95 s   (top task by total cost: flask_json_tag_impact)
+native                     5.2          - $   0.1108                $0.0518     14     39
+graphify                   9.2        85% $   0.1541                $0.0671     19     45
+jdogo_code                 8.4        85% $   0.1439                $0.0606     16     46
+
+paired task-level bootstrap, 10,000 resamples of the questions (95% interval):
+  jdogo_code    vs native          $/correct +19.9% [+2.2%, +45.7%]   accuracy -5.0 pt [-15.0, +0.0]
+  jdogo_code    vs graphify        $/correct -11.2% [-28.1%, +13.3%]   accuracy -10.0 pt [-25.0, +0.0]
+
+gson_get_delegate_adapter_callers native: 1/1 $0.0322  graphify: 1/1 $0.0907  jdogo_code: 0/1 $0.0520
+gson_prejava9_impact       native: 1/1 $0.0689  graphify: 1/1 $0.0676  jdogo_code: 1/1 $0.0600
+gson_single_type_factory_def native: 1/1 $0.0204  graphify: 1/1 $0.0311  jdogo_code: 1/1 $0.0256
+gson_streams_importers     native: 1/1 $0.0261  graphify: 1/1 $0.0696  jdogo_code: 1/1 $0.0324
+javalin_findbyclass_other_caller native: 1/1 $0.0327  graphify: 1/1 $0.0652  jdogo_code: 1/1 $0.0352
+javalin_jettyservlet_servlet_imports native: 1/1 $0.0192  graphify: 1/1 $0.0212  jdogo_code: 1/1 $0.0206
+javalin_pathparser_instantiation_impact native: 1/1 $0.1108  graphify: 1/1 $0.1541  jdogo_code: 1/1 $0.1329
+javalin_wshandlerentry_def native: 1/1 $0.0199  graphify: 1/1 $0.0300  jdogo_code: 1/1 $0.0257
+express_download_to_stream_chain native: 1/1 $0.0617  graphify: 1/1 $0.0574  jdogo_code: 1/1 $0.0756
+express_res_method_count   native: 1/1 $0.0398  graphify: 1/1 $0.0716  jdogo_code: 1/1 $0.0546
+express_shared_npm_packages native: 1/1 $0.0364  graphify: 1/1 $0.0510  jdogo_code: 1/1 $0.0585
+express_test_support_utils_users native: 1/1 $0.0282  graphify: 1/1 $0.0779  jdogo_code: 1/1 $0.0281
+zod_classic_deserialize_names native: 1/1 $0.0281  graphify: 1/1 $0.0327  jdogo_code: 1/1 $0.0324
+zod_core_most_imported     native: 1/1 $0.0725  graphify: 1/1 $0.1493  jdogo_code: 1/1 $0.0897
+zod_core_parse_impact      native: 1/1 $0.1533  graphify: 1/1 $0.0801  jdogo_code: 1/1 $0.1439
+zod_overwrite_keys_error_fn native: 1/1 $0.0288  graphify: 1/1 $0.0603  jdogo_code: 1/1 $0.0309
+flask_flask_base_module_importers native: 0/1 $0.0727  graphify: 1/1 $0.0727  jdogo_code: 0/1 $0.0677
+flask_json_tag_impact      native: 1/1 $0.1055  graphify: 1/1 $0.2004  jdogo_code: 1/1 $0.1481
+flask_signals_importers    native: 1/1 $0.0197  graphify: 1/1 $0.0415  jdogo_code: 1/1 $0.0354
+flask_split_bp_path_callers native: 1/1 $0.0614  graphify: 1/1 $0.0512  jdogo_code: 1/1 $0.0292
