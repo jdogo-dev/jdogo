@@ -1,0 +1,42 @@
+[
+ {
+  "model": "codex",
+  "arm": "C",
+  "workload": "k8s",
+  "checked": 8,
+  "errors": [],
+  "unresolved_handles": 11
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "k8s",
+  "checked": 16,
+  "errors": [],
+  "unresolved_handles": 1
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "C",
+  "workload": "k8s",
+  "checked": 6,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D",
+  "workload": "k8s",
+  "checked": 4,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "gemini-neon",
+  "arm": "D",
+  "workload": "k8s",
+  "checked": 21,
+  "errors": [],
+  "unresolved_handles": 1
+ }
+]

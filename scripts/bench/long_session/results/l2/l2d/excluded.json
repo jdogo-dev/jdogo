@@ -1,0 +1,37 @@
+[
+ {
+  "arm": "D3",
+  "workload": "orders",
+  "seed": 204,
+  "started": "2026-12-26T23:58:13",
+  "reason": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once"
+ },
+ {
+  "arm": "D3",
+  "workload": "orders",
+  "seed": 204,
+  "started": "2026-12-27T00:01:18",
+  "reason": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once"
+ },
+ {
+  "arm": "A",
+  "workload": "stats",
+  "seed": 204,
+  "started": "2026-12-27T00:04:29",
+  "reason": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once"
+ },
+ {
+  "arm": "A",
+  "workload": "stats",
+  "seed": 204,
+  "started": "2026-12-27T00:09:06",
+  "reason": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once"
+ },
+ {
+  "arm": "D2",
+  "workload": "stats",
+  "seed": 204,
+  "started": "2026-12-27T00:16:01",
+  "reason": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once"
+ }
+]

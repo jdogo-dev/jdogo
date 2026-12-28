@@ -1,0 +1,77 @@
+{
+ "total": 7.672376,
+ "sessions": [
+  {
+   "model": "codex",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 210,
+   "cost": 1.045617,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D3RC",
+   "workload": "k8s",
+   "seed": 210,
+   "cost": 1.281274,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 210,
+   "cost": 0.80772,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D3RC",
+   "workload": "orders",
+   "seed": 210,
+   "cost": 1.137401,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 211,
+   "cost": 0.938908,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D3RC",
+   "workload": "k8s",
+   "seed": 211,
+   "cost": 0.628812,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 211,
+   "cost": 0.788792,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "codex",
+   "arm": "D3RC",
+   "workload": "orders",
+   "seed": 211,
+   "cost": 1.043852,
+   "complete": true,
+   "stopped_at_cap": false
+  }
+ ]
+}

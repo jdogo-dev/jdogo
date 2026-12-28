@@ -1,0 +1,328 @@
+{
+ "total": 27.085471,
+ "sessions": [
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 204,
+   "cost": 0.820467,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 204,
+   "cost": 0.0707804,
+   "complete": false,
+   "stopped_at_cap": false,
+   "aborted": "harness error after turn 1 (UnboundLocalError: re); rerun once per PREREGISTRATION_L2D.md section 7"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 204,
+   "cost": 0.718047,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "k8s",
+   "seed": 204,
+   "cost": 0.52864,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 204,
+   "cost": 0.823488,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 204,
+   "cost": 0.424818,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 204,
+   "cost": 0.660312,
+   "complete": false,
+   "stopped_at_cap": false,
+   "invalid": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 1.183668,
+   "complete": false,
+   "stopped_at_cap": false,
+   "invalid": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 0.649263,
+   "complete": false,
+   "stopped_at_cap": false,
+   "invalid": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 204,
+   "cost": 0.834,
+   "complete": false,
+   "stopped_at_cap": false,
+   "invalid": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once (second runner; missing from the ledger because the two runners overwrote spend.json)"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 1.158,
+   "complete": false,
+   "stopped_at_cap": false,
+   "invalid": "CONTAMINATED: two runners ran at once in the same run dir (operator pause killed the shell, not the python runner); excluded, rerun once (second runner; missing from the ledger, same cause)"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 0.752087,
+   "complete": false,
+   "stopped_at_cap": false,
+   "invalid": "first runner stopped by the operator at turn 18 (turns 1-17 cost from turn*.out); rerun"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 0.0,
+   "complete": false,
+   "stopped_at_cap": false,
+   "invalid": "second runner, turn 1 timed out (no cost reported), then the runner crashed (list_price KeyError)"
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 204,
+   "cost": 0.479037,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 0.90774,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 1.033315,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 204,
+   "cost": 1.037659,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 205,
+   "cost": 0.717017,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 205,
+   "cost": 0.421508,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "k8s",
+   "seed": 205,
+   "cost": 0.51859,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 205,
+   "cost": 0.862752,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 205,
+   "cost": 0.455057,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 205,
+   "cost": 0.5761,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 205,
+   "cost": 1.320742,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 205,
+   "cost": 1.410942,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 205,
+   "cost": 1.269271,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 206,
+   "cost": 0.805488,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 206,
+   "cost": 0.419985,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "k8s",
+   "seed": 206,
+   "cost": 0.584768,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 206,
+   "cost": 0.82689,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 206,
+   "cost": 0.603757,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "orders",
+   "seed": 206,
+   "cost": 0.573449,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 206,
+   "cost": 1.252182,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 206,
+   "cost": 1.045474,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D3",
+   "workload": "stats",
+   "seed": 206,
+   "cost": 1.340178,
+   "complete": true,
+   "stopped_at_cap": false
+  }
+ ]
+}

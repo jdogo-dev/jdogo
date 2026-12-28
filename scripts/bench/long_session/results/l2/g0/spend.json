@@ -1,0 +1,14 @@
+{
+ "total": 10.484769,
+ "sessions": [
+  {
+   "model": "gemini-neon",
+   "arm": "D",
+   "workload": "k8s",
+   "seed": 101,
+   "cost": 10.484769,
+   "complete": true,
+   "stopped_at_cap": false
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "cells": 9,
+ "arms": {
+  "A": {
+   "accuracy": 0.4166666666666667,
+   "historical": 0.125,
+   "unavailable": 1.0,
+   "expired": 1.0,
+   "post_stale": 0.2222222222222222,
+   "cost_per_correct": 0.09863373333333333,
+   "requests_per_session": 32.333333333333336,
+   "refreshes_per_session": 0.0
+  },
+  "D3": {
+   "accuracy": 0.7546296296296297,
+   "historical": 0.4444444444444444,
+   "unavailable": 1.0,
+   "expired": 1.0,
+   "post_stale": 0.05555555555555555,
+   "cost_per_correct": 0.049160674846625764,
+   "requests_per_session": 60.44444444444444,
+   "refreshes_per_session": 13.777777777777779
+  },
+  "D4": {
+   "accuracy": 0.7685185185185185,
+   "historical": 0.5277777777777778,
+   "unavailable": 0.8888888888888888,
+   "expired": 1.0,
+   "post_stale": 0.0,
+   "cost_per_correct": 0.049137939759036145,
+   "requests_per_session": 67.44444444444444,
+   "refreshes_per_session": 14.444444444444445
+  }
+ },
+ "D4_minus_D3": {
+  "accuracy": {
+   "point": 0.01388888888888884,
+   "ci95": [
+    -0.0833,
+    0.1157
+   ]
+  },
+  "historical": {
+   "point": 0.08333333333333337,
+   "ci95": [
+    -0.0417,
+    0.1944
+   ]
+  },
+  "unavailable": {
+   "point": -0.11111111111111116,
+   "ci95": [
+    -0.2778,
+    0.0
+   ]
+  },
+  "expired": {
+   "point": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "post_stale": {
+   "point": -0.05555555555555555,
+   "ci95": [
+    -0.1667,
+    0.0
+   ]
+  },
+  "requests_per_session": {
+   "point": 7.0,
+   "ci95": [
+    0.1111,
+    13.2222
+   ]
+  },
+  "refreshes_per_session": {
+   "point": 0.6666666666666661,
+   "ci95": [
+    -4.7778,
+    6.0
+   ]
+  },
+  "cost_per_correct_rel": {
+   "point": -0.00046246492060064703,
+   "ci95": [
+    -0.2808,
+    0.5291
+   ]
+  }
+ },
+ "proxy_over_raw": {
+  "D3": {
+   "accuracy_pp": {
+    "point": 0.33796296296296297,
+    "ci95": [
+     0.2407,
+     0.4213
+    ]
+   },
+   "historical_pp": {
+    "point": 0.3194444444444444,
+    "ci95": [
+     0.1944,
+     0.4583
+    ]
+   },
+   "cost_per_correct_rel": {
+    "point": -0.5015835537676856,
+    "ci95": [
+     -0.6426,
+     -0.3177
+    ]
+   }
+  },
+  "D4": {
+   "accuracy_pp": {
+    "point": 0.3518518518518518,
+    "ci95": [
+     0.2639,
+     0.4213
+    ]
+   },
+   "historical_pp": {
+    "point": 0.4027777777777778,
+    "ci95": [
+     0.2639,
+     0.5556
+    ]
+   },
+   "cost_per_correct_rel": {
+    "point": -0.5018140538899185,
+    "ci95": [
+     -0.629,
+     -0.3422
+    ]
+   }
+  }
+ },
+ "per_workload": {
+  "k8s": {
+   "A": {
+    "accuracy": 0.4583333333333333,
+    "historical": 0.20833333333333334,
+    "cost_per_correct": 0.08030590909090908
+   },
+   "D3": {
+    "accuracy": 0.8611111111111112,
+    "historical": 0.5833333333333334,
+    "cost_per_correct": 0.027426758064516128
+   },
+   "D4": {
+    "accuracy": 0.8055555555555556,
+    "historical": 0.5,
+    "cost_per_correct": 0.02955865517241379
+   }
+  },
+  "orders": {
+   "A": {
+    "accuracy": 0.4444444444444444,
+    "historical": 0.08333333333333333,
+    "cost_per_correct": 0.071711125
+   },
+   "D3": {
+    "accuracy": 0.8611111111111112,
+    "historical": 0.5833333333333334,
+    "cost_per_correct": 0.030028032258064514
+   },
+   "D4": {
+    "accuracy": 0.8888888888888888,
+    "historical": 0.75,
+    "cost_per_correct": 0.028503031249999998
+   }
+  },
+  "stats": {
+   "A": {
+    "accuracy": 0.3472222222222222,
+    "historical": 0.08333333333333333,
+    "cost_per_correct": 0.1572874
+   },
+   "D3": {
+    "accuracy": 0.5416666666666666,
+    "historical": 0.16666666666666666,
+    "cost_per_correct": 0.11412802564102566
+   },
+   "D4": {
+    "accuracy": 0.6111111111111112,
+    "historical": 0.3333333333333333,
+    "cost_per_correct": 0.10496140909090909
+   }
+  }
+ },
+ "temporal_adoption": {
+  "D4_time_questions": 99,
+  "D4_time_questions_using_temporal": 76,
+  "D4_new_selector_calls": 102,
+  "D4_history_or_checkpoint_calls": 38,
+  "D4_version_param_calls": 4,
+  "D3_version_param_calls": 53
+ },
+ "D4_resolution_classes": {
+  "last_observed_before": 30,
+  "label_or_version": 62,
+  "exact": 3
+ }
+}

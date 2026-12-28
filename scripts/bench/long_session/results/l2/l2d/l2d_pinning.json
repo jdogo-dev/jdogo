@@ -1,0 +1,91 @@
+{
+ "causes": {
+  "A": {
+   "no_tool_call": 43,
+   "called_source": 1
+  },
+  "D2": {
+   "pinned_version": 22,
+   "no_tool_call": 20,
+   "unrefreshed_ctx": 16
+  },
+  "D3": {
+   "pinned_version": 22,
+   "no_tool_call": 17,
+   "unrefreshed_ctx": 1,
+   "refreshed_still": 1
+  }
+ },
+ "causes_after_compaction": {
+  "A": {
+   "no_tool_call": 21
+  },
+  "D2": {
+   "no_tool_call": 6,
+   "pinned_version": 13,
+   "unrefreshed_ctx": 10
+  },
+  "D3": {
+   "pinned_version": 15,
+   "no_tool_call": 8,
+   "refreshed_still": 1
+  }
+ },
+ "pinned_turns": {
+  "D2": 22,
+  "D3": 22
+ },
+ "pinned_recoverable": {
+  "D3": 1,
+  "D2": 1
+ },
+ "pinned_recoverable_after_compaction": {
+  "D3": 1,
+  "D2": 1
+ },
+ "pinned_after_compaction": {
+  "D2": 13,
+  "D3": 15
+ },
+ "pinned_kinds": {
+  "A": {},
+  "D2": {
+   "live_end": 4,
+   "temporal_baseline": 9,
+   "current_from_pinned": 9
+  },
+  "D3": {
+   "live_end": 6,
+   "temporal_baseline": 12,
+   "current_from_pinned": 4
+  }
+ },
+ "pinned_kinds_after_compaction": {
+  "A": {},
+  "D2": {
+   "temporal_baseline": 7,
+   "current_from_pinned": 6
+  },
+  "D3": {
+   "temporal_baseline": 11,
+   "current_from_pinned": 4
+  }
+ },
+ "replayed_calls": 84,
+ "recoverable_turns": {
+  "D3": [
+   [
+    "orders",
+    204,
+    20
+   ]
+  ],
+  "D2": [
+   [
+    "orders",
+    206,
+    20
+   ]
+  ]
+ }
+}

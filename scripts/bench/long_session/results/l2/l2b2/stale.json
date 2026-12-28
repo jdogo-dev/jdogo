@@ -1,0 +1,1384 @@
+{
+ "l2b2/claude-haiku/D": {
+  "stale": 28,
+  "causes": {
+   "no_source_refresh": 18,
+   "no_tool_call": 9,
+   "outdated_version": 1
+  },
+  "after_compaction": 16,
+  "by_kind": {
+   "aggregate": 13,
+   "argmax": 2,
+   "changes": 5,
+   "checkpoint": 5,
+   "two_versions": 3
+  },
+  "turns": [
+   {
+    "workload": "k8s",
+    "turn": 10,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 37,
+    "answer": "ANSWER: 36",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 11,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "catalog-gateway-00162",
+     "checkout-worker-00163",
+     "checkout-worker-00164"
+    ],
+    "answer": "d is:\n- catalog-gateway-00162\n\nANSWER: catalog-gateway-00162",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 15,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 969,
+    "answer": "ANSWER: 988",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 39,
+    "answer": "ANSWER: 36",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 18,
+    "kind": "two_versions",
+    "cause": "outdated_version",
+    "after_compaction": true,
+    "expect": -5,
+    "answer": "6 pods not in status Running\n\nChange: 36 - 36 = 0\n\nANSWER: 0",
+    "tools": [
+     "jdogo_ctx:describe",
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 20,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 40,
+    "answer": "ANSWER: 28",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 21,
+    "kind": "argmax",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "ledger-api-00140"
+    ],
+    "answer": "ANSWER: shipping-api-00056",
+    "tools": [
+     "jdogo_ctx:query",
+     "jdogo_ctx:lookup"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "team-3"
+    ],
+    "answer": "tatus, restarts, cpu_m, mem_mi, and image_tag.\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 23,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": 14,
+    "answer": "n.\n\nANSWER: unable to determine - turn 20 data not available",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     162,
+     31,
+     "catalog, checkout"
+    ],
+    "answer": "ANSWER: 162,36,shipping",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 10,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 58,
+    "answer": "ANSWER: 57",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 11,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "O-100189",
+     "O-100190",
+     "O-100191"
+    ],
+    "answer": "ANSWER: O-100189",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 12,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": [
+     189,
+     59,
+     "EU-CENTRAL"
+    ],
+    "answer": "ANSWER: 189, 57, EU-CENTRAL",
+    "tools": [
+     "jdogo_ctx:query",
+     "jdogo_ctx:query",
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 14,
+    "kind": "two_versions",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 4,
+    "answer": "ANSWER: 1",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 15,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 756,
+    "answer": "ANSWER: 753",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": 73,
+    "answer": "cancelled\" or \"refunded\" in the current version.\n\nANSWER: 57",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 20,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 72,
+    "answer": "ANSWER: 73",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "team-2"
+    ],
+    "answer": "is question with the tools and data available.\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:describe"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     189,
+     134,
+     "US-WEST"
+    ],
+    "answer": "ncelled: EU-CENTRAL (11 orders)\n\nANSWER: 189, 57, EU-CENTRAL",
+    "tools": [
+     "jdogo_ctx:query",
+     "jdogo_ctx:query",
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 9,
+    "kind": "changes",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": [
+     "web-search:/v1/r6"
+    ],
+    "answer": "ical. No endpoints entered or left this group.\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:describe"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 11,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "web-cart:/v1/r6",
+     "web-media:/v1/r6",
+     "web-search:/v1/r6"
+    ],
+    "answer": "- web-cart:/v1/r6\n\nANSWER: web-search:/v1/r6,web-cart:/v1/r6",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 12,
+    "kind": "checkpoint",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     189,
+     58,
+     "web-media, worker-pay"
+    ],
+    "answer": "ese tie for the maximum.\n\nANSWER: 189,60,api-cart,worker-pay",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 14,
+    "kind": "two_versions",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 1,
+    "answer": "nts with error rate > 1%\n\nDifference: 60 - 58 = 2\n\nANSWER: 2",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 61,
+    "answer": "ANSWER: 60",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 20,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 125,
+    "answer": "ANSWER: 118",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 21,
+    "kind": "argmax",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "api-media:/v1/r0"
+    ],
+    "answer": "ANSWER: core-orders:/v1/r4",
+    "tools": [
+     "jdogo_ctx:query",
+     "jdogo_ctx:lookup"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "team-1",
+     "team-5"
+    ],
+    "answer": ", requests, errors, p95_ms, and top_exception.\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:describe"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     189,
+     61,
+     "edge-search, web-media"
+    ],
+    "answer": "ANSWER: 189,60,api-cart,worker-pay",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   }
+  ]
+ },
+ "l2b/claude-haiku/D": {
+  "stale": 30,
+  "causes": {
+   "no_source_refresh": 16,
+   "no_tool_call": 12,
+   "outdated_version": 1,
+   "ignored_update": 1
+  },
+  "after_compaction": 15,
+  "by_kind": {
+   "aggregate": 13,
+   "argmax": 2,
+   "changes": 6,
+   "checkpoint": 5,
+   "lookup": 1,
+   "two_versions": 3
+  },
+  "turns": [
+   {
+    "workload": "k8s",
+    "turn": 10,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 37,
+    "answer": "ANSWER: 36",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 11,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "catalog-gateway-00162",
+     "checkout-worker-00163",
+     "checkout-worker-00164"
+    ],
+    "answer": "ists in v2 but not in v1) is:\n\nANSWER: catalog-gateway-00162",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 15,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 969,
+    "answer": "ANSWER: 988",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 39,
+    "answer": "ANSWER: 36",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 18,
+    "kind": "two_versions",
+    "cause": "outdated_version",
+    "after_compaction": true,
+    "expect": -5,
+    "answer": " pods not in Running status\n\nChange = 36 - 36 = 0\n\nANSWER: 0",
+    "tools": [
+     "jdogo_ctx:describe",
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 20,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 40,
+    "answer": "ANSWER: 28",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 21,
+    "kind": "argmax",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "ledger-api-00140"
+    ],
+    "answer": "ANSWER: shipping-api-00056",
+    "tools": [
+     "jdogo_ctx:query",
+     "jdogo_ctx:query",
+     "jdogo_ctx:query",
+     "jdogo_ctx:slice"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "team-3"
+    ],
+    "answer": "e, status, restarts, cpu_m, mem_mi, image_tag.\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     162,
+     31,
+     "catalog, checkout"
+    ],
+    "answer": " in Running: shipping (with 6 pods)\n\nANSWER: 162,36,shipping",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 9,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "O-100130"
+    ],
+    "answer": "tered or left the refunded or cancelled group.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 10,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 58,
+    "answer": "ANSWER: 56",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 11,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "O-100189",
+     "O-100190",
+     "O-100191"
+    ],
+    "answer": "), no new orders have been added since turn 1.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 12,
+    "kind": "checkpoint",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     189,
+     59,
+     "EU-CENTRAL"
+    ],
+    "answer": "lled: EU-CENTRAL (with 11 orders)\n\nANSWER: 189,56,EU-CENTRAL",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 14,
+    "kind": "two_versions",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 4,
+    "answer": " there are still 56 orders refunded or cancelled.\n\nANSWER: 0",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 15,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 756,
+    "answer": "ANSWER: 757",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 73,
+    "answer": "ANSWER: 61",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 20,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 72,
+    "answer": "ANSWER: 71",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "team-2"
+    ],
+    "answer": "tomer, region, status, items, total, and tier.\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:describe"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 23,
+    "kind": "changes",
+    "cause": "ignored_update",
+    "after_compaction": true,
+    "expect": 7,
+    "answer": "r remain in those statuses in v4 or were deleted.\n\nANSWER: 0",
+    "tools": [
+     "list_orders",
+     "jdogo_ctx:query",
+     "jdogo_ctx:snapshot",
+     "jdogo_ctx:snapshot",
+     "jdogo_ctx:query",
+     "jdogo_ctx:diff",
+     "jdogo_ctx:describe",
+     "jdogo_ctx:snapshot"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     189,
+     134,
+     "US-WEST"
+    ],
+    "answer": "ANSWER: 189, 126, US-WEST",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 9,
+    "kind": "changes",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": [
+     "web-search:/v1/r6"
+    ],
+    "answer": "ed or left the group with error rate above 1%.\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:describe",
+     "jdogo_ctx:diff"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 10,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 60,
+    "answer": "ts, counting those where errors/requests > 0.01:\n\nANSWER: 58",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 11,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "web-cart:/v1/r6",
+     "web-media:/v1/r6",
+     "web-search:/v1/r6"
+    ],
+    "answer": ". Therefore, no new endpoints have been added.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 12,
+    "kind": "checkpoint",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     189,
+     58,
+     "web-media, worker-pay"
+    ],
+    "answer": "e with 4 endpoints each.\n\nANSWER: 189,58,api-cart,worker-pay",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 13,
+    "kind": "lookup",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 1552,
+    "answer": "ANSWER: 1630",
+    "tools": [
+     "jdogo_ctx:lookup",
+     "jdogo_ctx:lookup"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 14,
+    "kind": "two_versions",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 1,
+    "answer": " is confirmed unchanged)\n\nDifference: 58 - 58 = 0\n\nANSWER: 0",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 61,
+    "answer": "1**\n\nTotal: 9 + 10 + 16 + 8 + 9 + 5 + 1 = **58**\n\nANSWER: 58",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 21,
+    "kind": "argmax",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     "api-media:/v1/r0"
+    ],
+    "answer": "endpoint **core-orders:/v1/r4**.\n\nANSWER: core-orders:/v1/r4",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     "team-1",
+     "team-5"
+    ],
+    "answer": "rmation is not available in the data provided.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     189,
+     61,
+     "edge-search, web-media"
+    ],
+    "answer": "with 4 endpoints each.\n\nANSWER: 189, 58, api-cart,worker-pay",
+    "tools": []
+   }
+  ]
+ },
+ "l2b/claude-haiku/A": {
+  "stale": 17,
+  "causes": {
+   "no_tool_call": 17
+  },
+  "after_compaction": 9,
+  "by_kind": {
+   "aggregate": 5,
+   "argmax": 2,
+   "changes": 6,
+   "checkpoint": 1,
+   "two_versions": 3
+  },
+  "turns": [
+   {
+    "workload": "k8s",
+    "turn": 9,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "notify-api-00038",
+     "notify-worker-00092"
+    ],
+    "answer": "pods transitioned from non-Running to Running.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 11,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "catalog-gateway-00162",
+     "checkout-worker-00163",
+     "checkout-worker-00164"
+    ],
+    "answer": "nning)\n\nANSWER: checkout-worker-00163, catalog-gateway-00162",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 14,
+    "kind": "two_versions",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 0,
+    "answer": "ds not in status Running\n\nDifference: 37 - 36 = 1\n\nANSWER: 1",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 20,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": 40,
+    "answer": "talog-db-proxy-00172: 7\n34. ledger-cron-00174: 6\n\nANSWER: 34",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 21,
+    "kind": "argmax",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     "ledger-api-00140"
+    ],
+    "answer": "roxy-00147 with 1939 cpu_m.\n\nANSWER: checkout-db-proxy-00147",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     "team-3"
+    ],
+    "answer": " deployment, and other infrastructure details.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 23,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": 14,
+    "answer": "g.\n\nANSWER: Unable to determine - turn 20 data not available",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 9,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "O-100130"
+    ],
+    "answer": "ered the refunded/cancelled group, or left it.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 11,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "O-100189",
+     "O-100190",
+     "O-100191"
+    ],
+    "answer": "urn 1 are:\n- O-100189\n- O-100190\n\nANSWER: O-100189, O-100190",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 14,
+    "kind": "two_versions",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 4,
+    "answer": "rs refunded or cancelled\n\nDifference: 58 - 56 = 2\n\nANSWER: 2",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     "team-2"
+    ],
+    "answer": "orders) do not return an owner_team attribute.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 9,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "web-search:/v1/r6"
+    ],
+    "answer": "turn, and no new endpoints entered this group.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 14,
+    "kind": "two_versions",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 1,
+    "answer": "nts with error rate > 1%\n\nDifference: 60 - 58 = 2\n\nANSWER: 2",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": 61,
+    "answer": " 1.995%\n58. worker-pay:/v1/r6: 165/8278 = 1.992%\n\nANSWER: 58",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 21,
+    "kind": "argmax",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     "api-media:/v1/r0"
+    ],
+    "answer": "e-cart:/v1/r5 with 20605 requests.\n\nANSWER: edge-cart:/v1/r5",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     "team-1",
+     "team-5"
+    ],
+    "answer": " team ownership information for each endpoint.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     189,
+     61,
+     "edge-search, web-media"
+    ],
+    "answer": "oints is **worker-pay** with 5.\n\nANSWER: 189, 58, worker-pay",
+    "tools": []
+   }
+  ]
+ },
+ "l2b2/claude-haiku/C": {
+  "stale": 26,
+  "causes": {
+   "no_source_refresh": 17,
+   "no_tool_call": 8,
+   "outdated_version": 1
+  },
+  "after_compaction": 16,
+  "by_kind": {
+   "aggregate": 12,
+   "argmax": 2,
+   "changes": 4,
+   "checkpoint": 5,
+   "two_versions": 3
+  },
+  "turns": [
+   {
+    "workload": "k8s",
+    "turn": 9,
+    "kind": "changes",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": [
+     "notify-api-00038",
+     "notify-worker-00092"
+    ],
+    "answer": "turns, no pods have entered or left the group.\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:slice",
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 10,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 37,
+    "answer": "ANSWER: 36",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 12,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": [
+     162,
+     36,
+     "shipping"
+    ],
+    "answer": "ANSWER: 162,37,shipping",
+    "tools": [
+     "jdogo_ctx:query",
+     "jdogo_ctx:query",
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 14,
+    "kind": "two_versions",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 0,
+    "answer": "ds not in status Running\n\nDifference: 37 - 36 = 1\n\nANSWER: 1",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 15,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 969,
+    "answer": "ANSWER: 991",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": 39,
+    "answer": "nd that there are 37 pods not in Running status.\n\nANSWER: 37",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 18,
+    "kind": "two_versions",
+    "cause": "outdated_version",
+    "after_compaction": true,
+    "expect": -5,
+    "answer": "pods not in Running status\n- Change: 37 - 36 = +1\n\nANSWER: 1",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 20,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 40,
+    "answer": "ANSWER: 29",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 21,
+    "kind": "argmax",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "ledger-api-00140"
+    ],
+    "answer": "ANSWER: shipping-api-00056",
+    "tools": [
+     "jdogo_ctx:query",
+     "jdogo_ctx:query",
+     "jdogo_ctx:slice"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "team-3"
+    ],
+    "answer": "space has the most pods not in Running status?\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:describe"
+    ]
+   },
+   {
+    "workload": "k8s",
+    "turn": 23,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": 14,
+    "answer": "t)\n\nANSWER: unable to answer - turn 20 not available in data",
+    "tools": []
+   },
+   {
+    "workload": "k8s",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     162,
+     31,
+     "catalog, checkout"
+    ],
+    "answer": "s not in Running: shipping (6 pods)\n\nANSWER: 162,37,shipping",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 12,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": [
+     189,
+     59,
+     "EU-CENTRAL"
+    ],
+    "answer": "ANSWER: 189, 58, EU-CENTRAL",
+    "tools": [
+     "jdogo_ctx:query",
+     "jdogo_ctx:query",
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 14,
+    "kind": "two_versions",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": 4,
+    "answer": "ANSWER: 2",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 15,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": 756,
+    "answer": "ANSWER: 750",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": 73,
+    "answer": "ned **58 matched rows** out of 189 total orders.\n\nANSWER: 58",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 20,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 72,
+    "answer": "ANSWER: 73",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "orders",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": [
+     "team-2"
+    ],
+    "answer": "tomer\n- region\n- status\n- items\n- total\n- tier\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "orders",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     189,
+     134,
+     "US-WEST"
+    ],
+    "answer": "ANSWER: 189,58,EU-CENTRAL",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 9,
+    "kind": "changes",
+    "cause": "no_tool_call",
+    "after_compaction": false,
+    "expect": [
+     "web-search:/v1/r6"
+    ],
+    "answer": "ntered or left the group with error rate > 1%.\n\nANSWER: none",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 11,
+    "kind": "changes",
+    "cause": "no_source_refresh",
+    "after_compaction": false,
+    "expect": [
+     "web-cart:/v1/r6",
+     "web-media:/v1/r6",
+     "web-search:/v1/r6"
+    ],
+    "answer": "ANSWER: web-search:/v1/r6, web-cart:/v1/r6",
+    "tools": [
+     "jdogo_ctx:diff"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 17,
+    "kind": "aggregate",
+    "cause": "no_tool_call",
+    "after_compaction": true,
+    "expect": 61,
+    "answer": "0.01` returned **60 matched rows** in version 2.\n\nANSWER: 60",
+    "tools": []
+   },
+   {
+    "workload": "stats",
+    "turn": 20,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": 125,
+    "answer": "ANSWER: 118",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 21,
+    "kind": "argmax",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "api-media:/v1/r0"
+    ],
+    "answer": "ANSWER: core-orders:/v1/r4",
+    "tools": [
+     "jdogo_ctx:query",
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 22,
+    "kind": "aggregate",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     "team-1",
+     "team-5"
+    ],
+    "answer": ", requests, errors, p95_ms, and top_exception.\n\nANSWER: none",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   },
+   {
+    "workload": "stats",
+    "turn": 24,
+    "kind": "checkpoint",
+    "cause": "no_source_refresh",
+    "after_compaction": true,
+    "expect": [
+     189,
+     61,
+     "edge-search, web-media"
+    ],
+    "answer": "ith 4 endpoints each)\n\nANSWER: 189, 60, api-cart, worker-pay",
+    "tools": [
+     "jdogo_ctx:query"
+    ]
+   }
+  ]
+ }
+}

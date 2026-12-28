@@ -1,0 +1,191 @@
+[
+ {
+  "model": "claude-haiku",
+  "workload": "k8s",
+  "seed": 207,
+  "temporal_calls": 44,
+  "answered": 7,
+  "checked": 7,
+  "substitutions": [],
+  "refusals": {
+   "NOT_OBSERVED_AT": 22,
+   "NOT_RETAINED": 15
+  },
+  "false_refusals": [],
+  "history_calls": 22,
+  "checkpoints": 1,
+  "storage_violations": [],
+  "by_class": {
+   "exact": 7
+  },
+  "bytes_in_use": 245692
+ },
+ {
+  "model": "claude-haiku",
+  "workload": "orders",
+  "seed": 207,
+  "temporal_calls": 44,
+  "answered": 7,
+  "checked": 7,
+  "substitutions": [],
+  "refusals": {
+   "NOT_OBSERVED_AT": 22,
+   "NOT_RETAINED": 15
+  },
+  "false_refusals": [],
+  "history_calls": 22,
+  "checkpoints": 1,
+  "storage_violations": [],
+  "by_class": {
+   "exact": 7
+  },
+  "bytes_in_use": 283906
+ },
+ {
+  "model": "claude-haiku",
+  "workload": "stats",
+  "seed": 207,
+  "temporal_calls": 44,
+  "answered": 7,
+  "checked": 7,
+  "substitutions": [],
+  "refusals": {
+   "NOT_OBSERVED_AT": 22,
+   "NOT_RETAINED": 15
+  },
+  "false_refusals": [],
+  "history_calls": 22,
+  "checkpoints": 1,
+  "storage_violations": [],
+  "by_class": {
+   "exact": 7
+  },
+  "bytes_in_use": 254492
+ },
+ {
+  "model": "claude-haiku",
+  "workload": "k8s",
+  "seed": 208,
+  "temporal_calls": 44,
+  "answered": 7,
+  "checked": 7,
+  "substitutions": [],
+  "refusals": {
+   "NOT_OBSERVED_AT": 22,
+   "NOT_RETAINED": 15
+  },
+  "false_refusals": [],
+  "history_calls": 22,
+  "checkpoints": 1,
+  "storage_violations": [],
+  "by_class": {
+   "exact": 7
+  },
+  "bytes_in_use": 245356
+ },
+ {
+  "model": "claude-haiku",
+  "workload": "orders",
+  "seed": 208,
+  "temporal_calls": 44,
+  "answered": 7,
+  "checked": 7,
+  "substitutions": [],
+  "refusals": {
+   "NOT_OBSERVED_AT": 22,
+   "NOT_RETAINED": 15
+  },
+  "false_refusals": [],
+  "history_calls": 22,
+  "checkpoints": 1,
+  "storage_violations": [],
+  "by_class": {
+   "exact": 7
+  },
+  "bytes_in_use": 283618
+ },
+ {
+  "model": "claude-haiku",
+  "workload": "stats",
+  "seed": 208,
+  "temporal_calls": 44,
+  "answered": 7,
+  "checked": 7,
+  "substitutions": [],
+  "refusals": {
+   "NOT_OBSERVED_AT": 22,
+   "NOT_RETAINED": 15
+  },
+  "false_refusals": [],
+  "history_calls": 22,
+  "checkpoints": 1,
+  "storage_violations": [],
+  "by_class": {
+   "exact": 7
+  },
+  "bytes_in_use": 255116
+ },
+ {
+  "model": "claude-haiku",
+  "workload": "k8s",
+  "seed": 209,
+  "temporal_calls": 44,
+  "answered": 7,
+  "checked": 7,
+  "substitutions": [],
+  "refusals": {
+   "NOT_OBSERVED_AT": 22,
+   "NOT_RETAINED": 15
+  },
+  "false_refusals": [],
+  "history_calls": 22,
+  "checkpoints": 1,
+  "storage_violations": [],
+  "by_class": {
+   "exact": 7
+  },
+  "bytes_in_use": 245334
+ },
+ {
+  "model": "claude-haiku",
+  "workload": "orders",
+  "seed": 209,
+  "temporal_calls": 44,
+  "answered": 7,
+  "checked": 7,
+  "substitutions": [],
+  "refusals": {
+   "NOT_OBSERVED_AT": 22,
+   "NOT_RETAINED": 15
+  },
+  "false_refusals": [],
+  "history_calls": 22,
+  "checkpoints": 1,
+  "storage_violations": [],
+  "by_class": {
+   "exact": 7
+  },
+  "bytes_in_use": 284016
+ },
+ {
+  "model": "claude-haiku",
+  "workload": "stats",
+  "seed": 209,
+  "temporal_calls": 44,
+  "answered": 7,
+  "checked": 7,
+  "substitutions": [],
+  "refusals": {
+   "NOT_OBSERVED_AT": 22,
+   "NOT_RETAINED": 15
+  },
+  "false_refusals": [],
+  "history_calls": 22,
+  "checkpoints": 1,
+  "storage_violations": [],
+  "by_class": {
+   "exact": 7
+  },
+  "bytes_in_use": 254187
+ }
+]

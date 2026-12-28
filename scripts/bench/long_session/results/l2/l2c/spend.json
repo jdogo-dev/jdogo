@@ -1,0 +1,329 @@
+{
+ "total": 24.397907,
+ "sessions": [
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 201,
+   "cost": 0.5956,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 201,
+   "cost": 0.495642,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 201,
+   "cost": 0.32893,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 201,
+   "cost": 0.473429,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 201,
+   "cost": 0.702861,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 201,
+   "cost": 0.322077,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 201,
+   "cost": 0.354941,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 201,
+   "cost": 0.612928,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 201,
+   "cost": 1.19184,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 201,
+   "cost": 0.914477,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 201,
+   "cost": 0.928624,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 201,
+   "cost": 0.745528,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 202,
+   "cost": 0.714877,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 202,
+   "cost": 0.319911,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 202,
+   "cost": 0.752011,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 202,
+   "cost": 0.537671,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 202,
+   "cost": 0.99702,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 202,
+   "cost": 0.326597,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 202,
+   "cost": 0.506226,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 202,
+   "cost": 0.537197,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 202,
+   "cost": 1.469568,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 202,
+   "cost": 0.716611,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 202,
+   "cost": 0.950755,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 202,
+   "cost": 0.878724,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "k8s",
+   "seed": 203,
+   "cost": 0.595279,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D0",
+   "workload": "k8s",
+   "seed": 203,
+   "cost": 0.370622,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D1",
+   "workload": "k8s",
+   "seed": 203,
+   "cost": 0.335246,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "k8s",
+   "seed": 203,
+   "cost": 0.65452,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "orders",
+   "seed": 203,
+   "cost": 0.736082,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D0",
+   "workload": "orders",
+   "seed": 203,
+   "cost": 0.388203,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D1",
+   "workload": "orders",
+   "seed": 203,
+   "cost": 0.583991,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "orders",
+   "seed": 203,
+   "cost": 0.572423,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "A",
+   "workload": "stats",
+   "seed": 203,
+   "cost": 1.020475,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D0",
+   "workload": "stats",
+   "seed": 203,
+   "cost": 1.020477,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D1",
+   "workload": "stats",
+   "seed": 203,
+   "cost": 0.713932,
+   "complete": true,
+   "stopped_at_cap": false
+  },
+  {
+   "model": "claude-haiku",
+   "arm": "D2",
+   "workload": "stats",
+   "seed": 203,
+   "cost": 1.032612,
+   "complete": true,
+   "stopped_at_cap": false
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+done B k8s const:0.01:unset_some@5
+done C k8s const:0.01:unset_some@5
+done D k8s const:0.01:unset_some@5
+done F k8s const:0.01:unset_some@5
+done B orders const:0.01:unset_some@5
+done C orders const:0.01:unset_some@5
+done D orders const:0.01:unset_some@5
+done F orders const:0.01:unset_some@5
+done B stats const:0.01:unset_some@5
+done C stats const:0.01:unset_some@5
+done D stats const:0.01:unset_some@5
+done F stats const:0.01:unset_some@5
+done B ci const:0.01:unset_some@5
+done C ci const:0.01:unset_some@5
+done D ci const:0.01:unset_some@5
+done F ci const:0.01:unset_some@5
+done B k8s const:0.01:null_some@5
+done C k8s const:0.01:null_some@5
+done D k8s const:0.01:null_some@5
+done F k8s const:0.01:null_some@5
+done B orders const:0.01:null_some@5
+done C orders const:0.01:null_some@5
+done D orders const:0.01:null_some@5
+done F orders const:0.01:null_some@5
+done B stats const:0.01:null_some@5
+done C stats const:0.01:null_some@5
+done D stats const:0.01:null_some@5
+done F stats const:0.01:null_some@5
+done B ci const:0.01:null_some@5
+done C ci const:0.01:null_some@5
+done D ci const:0.01:null_some@5
+done F ci const:0.01:null_some@5
+done B k8s const:0.01:drop_col@5
+done C k8s const:0.01:drop_col@5
+done D k8s const:0.01:drop_col@5
+done F k8s const:0.01:drop_col@5
+done B orders const:0.01:drop_col@5
+done C orders const:0.01:drop_col@5
+done D orders const:0.01:drop_col@5
+done F orders const:0.01:drop_col@5
+done B stats const:0.01:drop_col@5
+done C stats const:0.01:drop_col@5
+done D stats const:0.01:drop_col@5
+done F stats const:0.01:drop_col@5
+done B ci const:0.01:drop_col@5
+done C ci const:0.01:drop_col@5
+done D ci const:0.01:drop_col@5
+done F ci const:0.01:drop_col@5
+done B k8s const:0.01:dup_id@5:undup_id@6
+done C k8s const:0.01:dup_id@5:undup_id@6
+done D k8s const:0.01:dup_id@5:undup_id@6
+done F k8s const:0.01:dup_id@5:undup_id@6
+done B orders const:0.01:dup_id@5:undup_id@6
+done C orders const:0.01:dup_id@5:undup_id@6
+done D orders const:0.01:dup_id@5:undup_id@6
+done F orders const:0.01:dup_id@5:undup_id@6
+done B stats const:0.01:dup_id@5:undup_id@6
+done C stats const:0.01:dup_id@5:undup_id@6
+done D stats const:0.01:dup_id@5:undup_id@6
+done F stats const:0.01:dup_id@5:undup_id@6
+done B ci const:0.01:dup_id@5:undup_id@6
+done C ci const:0.01:dup_id@5:undup_id@6
+done D ci const:0.01:dup_id@5:undup_id@6
+done F ci const:0.01:dup_id@5:undup_id@6
+done B k8s const:0.01:add_col@5
+done C k8s const:0.01:add_col@5
+done D k8s const:0.01:add_col@5
+done F k8s const:0.01:add_col@5
+done B orders const:0.01:add_col@5
+done C orders const:0.01:add_col@5
+done D orders const:0.01:add_col@5
+done F orders const:0.01:add_col@5
+done B stats const:0.01:add_col@5
+done C stats const:0.01:add_col@5
+done D stats const:0.01:add_col@5
+done F stats const:0.01:add_col@5
+done B ci const:0.01:add_col@5
+done C ci const:0.01:add_col@5
+done D ci const:0.01:add_col@5
+done F ci const:0.01:add_col@5
+done B k8s const:0.01:reorder@5
+done C k8s const:0.01:reorder@5
+done D k8s const:0.01:reorder@5
+done F k8s const:0.01:reorder@5
+done B orders const:0.01:reorder@5
+done C orders const:0.01:reorder@5
+done D orders const:0.01:reorder@5
+done F orders const:0.01:reorder@5
+done B stats const:0.01:reorder@5
+done C stats const:0.01:reorder@5
+done D stats const:0.01:reorder@5
+done F stats const:0.01:reorder@5
+done B ci const:0.01:reorder@5
+done C ci const:0.01:reorder@5
+done D ci const:0.01:reorder@5
+done F ci const:0.01:reorder@5
+
+2880 calls, 200 state errors
+  D k8s const:0.01:unset_some@5 turn 5 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 6 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 7 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 8 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 9 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 10 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 11 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 12 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 13 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 14 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 15 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 16 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 17 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 18 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 19 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 20 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 21 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 22 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 23 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}
+  D k8s const:0.01:unset_some@5 turn 24 list_pods patch {'missing': 0, 'extra': 0, 'wrong': 3, 'example': {'key': 'billing-api-00022', 'view': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860, 'image_tag': None}, 'truth': {'name': 'billing-api-00022', 'namespace': 'billing', 'deployment': 'billing-api', 'node': 'node-18', 'status': 'Running', 'restarts': 2, 'cpu_m': 1560, 'mem_mi': 1860}}}

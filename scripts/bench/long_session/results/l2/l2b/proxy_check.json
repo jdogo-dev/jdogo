@@ -1,0 +1,122 @@
+[
+ {
+  "model": "codex",
+  "arm": "C",
+  "workload": "k8s",
+  "checked": 8,
+  "errors": [],
+  "unresolved_handles": 10
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "k8s",
+  "checked": 16,
+  "errors": [],
+  "unresolved_handles": 1
+ },
+ {
+  "model": "codex",
+  "arm": "C",
+  "workload": "orders",
+  "checked": 8,
+  "errors": [],
+  "unresolved_handles": 9
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "orders",
+  "checked": 16,
+  "errors": [],
+  "unresolved_handles": 1
+ },
+ {
+  "model": "codex",
+  "arm": "C",
+  "workload": "stats",
+  "checked": 8,
+  "errors": [],
+  "unresolved_handles": 4
+ },
+ {
+  "model": "codex",
+  "arm": "D",
+  "workload": "stats",
+  "checked": 23,
+  "errors": [],
+  "unresolved_handles": 1
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "C",
+  "workload": "k8s",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D",
+  "workload": "k8s",
+  "checked": 2,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "C",
+  "workload": "orders",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D",
+  "workload": "orders",
+  "checked": 5,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "C",
+  "workload": "stats",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "claude-haiku",
+  "arm": "D",
+  "workload": "stats",
+  "checked": 1,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "F",
+  "workload": "k8s",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "F",
+  "workload": "orders",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 0
+ },
+ {
+  "model": "codex",
+  "arm": "F",
+  "workload": "stats",
+  "checked": 0,
+  "errors": [],
+  "unresolved_handles": 0
+ }
+]

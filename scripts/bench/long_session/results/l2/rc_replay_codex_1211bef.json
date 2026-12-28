@@ -1,0 +1,1030 @@
+{
+ "frozen": "../jdogo_4_0_live/vendor/jdogo-rc44-b2fa620/mcp-proxy/dist",
+ "candidate": "../jdogo_4_0_live/vendor/jdogo-rc44-1211bef/mcp-proxy/dist",
+ "reconnect_per_turn": true,
+ "sessions": [
+  {
+   "phase": "rc44-codex",
+   "workload": "k8s",
+   "seed": 210,
+   "calls": 56,
+   "differences": [
+    {
+     "turn": 6,
+     "log_index": 15,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":1,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":41,\"matched_rows\":41,\"total_rows\":162,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[7,12,23,27,28,31,36,41,43,54,55,57,58,61,62,63,68,71,74,75],\"row_refs_total\":41,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":1,\"latest_version\":4,\"observed_at\":\"2026-12-28T10:00:00.000Z\",\"age_seconds\":300,\"refre",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":1,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":41,\"matched_rows\":41,\"total_rows\":162,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[7,12,23,27,28,31,36,41,43,54,55,57,58,61,62,63,68,71,74,75],\"row_refs_total\":41,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":1,\"latest_version\":4,\"observed_at\":\"2026-12-28T10:00:00.000Z\",\"age_seconds\":300,\"refre"
+    },
+    {
+     "turn": 10,
+     "log_index": 25,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":7,\"availableVersions\":[1,2,3,4,5,6,7],\"recordCount\":166,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"29499779a0ebdf48\",\"jsonTokens\":9301,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"r",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":8,\"availableVersions\":[1,2,3,4,5,6,7,8],\"recordCount\":166,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"916ad400cc14ff86\",\"jsonTokens\":9301,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\","
+    },
+    {
+     "turn": 11,
+     "log_index": 27,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v7->v8 key=name rows=166 +2 added, ~10 changed, -2 removed)\n+@name,namespace,deployment,node,status=Running,restarts,cpu_m,mem_mi,image_tag\ncheckout-db-proxy-00174,checkout,checkout-db-proxy,node-26,1,1412,3688,v1.14.2\ncatalog-api-00175,catalog,catalog-api,node-39,2,1702,2048,v1.14.9\n~@:name\nnotify-worker-00017 cpu_m=835\npayments-worker-00136 status=CrashLoopBackO",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v8->v9 key=name rows=166 +1 added, ~5 changed, -1 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\ncatalog-api-00175,catalog,catalog-api,node-39,Running,2,1702,2048,v1.14.9\n~@:name\npayments-worker-00136 status=CrashLoopBackOff restarts=3 cpu_m=1889\nreports-api-00131 cpu_m=963\ncatalog-db-proxy-00153 cpu_m=203\nreports-worker-00149 cpu"
+    },
+    {
+     "turn": 11,
+     "log_index": 28,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v8 of list_pods observed 2026-12-28T10:10:00.000Z (0 s ago). Retained snapshot, not live data: call list_pods again for current values, or pass freshness=\"latest\".\nJDogo Delta Sync [PATCH]: ctx_H1 (v1->v8 key=name rows=166 +12 added, ~60 changed, -8 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\nreports-worker-00167,reports,reports-worker,no",
+     "candidate": "Version(s) unavailable for ctx_H1 (requested v1 -> v8; available: [2, 3, 4, 5, 6, 7, 8, 9])."
+    },
+    {
+     "turn": 12,
+     "log_index": 30,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v8->v9 key=name rows=165 +1 added, ~12 changed, -2 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\ncheckout-cron-00176,checkout,checkout-cron,node-27,Running,0,691,3377,v1.14.2\n~@:name\nreports-cron-00128 status=Running cpu_m=1941\nsearch-worker-00071 cpu_m=564\ncatalog-worker-00134 cpu_m=160\ncatalog-worker-00039 cpu_m=86\nauth-db-prox",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v9->v10 key=name rows=165 +1 added, ~12 changed, -2 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\ncheckout-cron-00176,checkout,checkout-cron,node-27,Running,0,691,3377,v1.14.2\n~@:name\nreports-cron-00128 status=Running cpu_m=1941\nsearch-worker-00071 cpu_m=564\ncatalog-worker-00134 cpu_m=160\ncatalog-worker-00039 cpu_m=86\nauth-db-pro"
+    },
+    {
+     "turn": 12,
+     "log_index": 31,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":9,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":38,\"matched_rows\":38,\"total_rows\":165,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[1,5,10,12,20,24,26,31,34,37,38,41,42,43,45,52,54,55,59,61],\"row_refs_total\":38,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":9,\"latest_version\":9,\"observed_at\":\"2026-12-28T10:11:00.000Z\",\"age_seconds\":0,\"refresha",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":10,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":38,\"matched_rows\":38,\"total_rows\":165,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[1,5,10,12,20,24,26,31,34,37,38,41,42,43,45,52,54,55,59,61],\"row_refs_total\":38,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":10,\"latest_version\":10,\"observed_at\":\"2026-12-28T10:11:00.000Z\",\"age_seconds\":0,\"refre"
+    },
+    {
+     "turn": 12,
+     "log_index": 32,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":9,\"expr\":\"count group by namespace where status != \\\"Running\\\"\",\"value\":\"checkout\",\"groups\":[{\"group\":\"checkout\",\"value\":7},{\"group\":\"ledger\",\"value\":6},{\"group\":\"payments\",\"value\":4},{\"group\":\"catalog\",\"value\":4},{\"group\":\"auth\",\"value\":4},{\"group\":\"notify\",\"value\":3},{\"group\":\"shipping\",\"value\":3},{\"group\":\"search\",\"value\":3},{\"group\":\"billing\",\"value\":2},{\"group\":\"r",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":10,\"expr\":\"count group by namespace where status != \\\"Running\\\"\",\"value\":\"checkout\",\"groups\":[{\"group\":\"checkout\",\"value\":7},{\"group\":\"ledger\",\"value\":6},{\"group\":\"payments\",\"value\":4},{\"group\":\"catalog\",\"value\":4},{\"group\":\"auth\",\"value\":4},{\"group\":\"notify\",\"value\":3},{\"group\":\"shipping\",\"value\":3},{\"group\":\"search\",\"value\":3},{\"group\":\"billing\",\"value\":2},{\"group\":\""
+    },
+    {
+     "turn": 13,
+     "log_index": 34,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v2 of list_pods observed 2026-12-28T10:01:00.000Z (660 s ago). Historical version v2, NOT current: the latest retained is v9. Omit version for current data.\nctx_H1 (v2) lookup name=\"reports-api-00070\": showing 1 of 1 match(es)\n@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\nreports-api-00070,reports,reports-api,node-21,Running,2,1395,3422,v1.13.0",
+     "candidate": "Version v2 not found for ctx_H1 (available: [3, 4, 5, 6, 7, 8, 9, 10])."
+    },
+    {
+     "turn": 14,
+     "log_index": 36,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v9->v10 key=name rows=163 +2 added, ~25 changed, -4 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\npayments-api-00177,payments,payments-api,node-28,Running,2,1639,3326,v1.14.1\nsearch-worker-00178,search,search-worker,node-29,CrashLoopBackOff,3,679,448,v1.10.0\n~@:name\nreports-cron-00128 cpu_m=2039\ncheckout-gateway-00125 status=Runn",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v10->v11 key=name rows=163 +2 added, ~25 changed, -4 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\npayments-api-00177,payments,payments-api,node-28,Running,2,1639,3326,v1.14.1\nsearch-worker-00178,search,search-worker,node-29,CrashLoopBackOff,3,679,448,v1.10.0\n~@:name\nreports-cron-00128 cpu_m=2039\ncheckout-gateway-00125 status=Run"
+    },
+    {
+     "turn": 14,
+     "log_index": 37,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":4,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":39,\"matched_rows\":39,\"total_rows\":163,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[2,7,12,14,16,23,27,31,36,41,42,54,55,57,62,67,72,73,75,78],\"row_refs_total\":39,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":4,\"latest_version\":10,\"observed_at\":\"2026-12-28T10:04:00.000Z\",\"age_seconds\":540,\"refre",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":4,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":39,\"matched_rows\":39,\"total_rows\":163,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[2,7,12,14,16,23,27,31,36,41,42,54,55,57,62,67,72,73,75,78],\"row_refs_total\":39,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":4,\"latest_version\":11,\"observed_at\":\"2026-12-28T10:04:00.000Z\",\"age_seconds\":540,\"refre"
+    },
+    {
+     "turn": 14,
+     "log_index": 38,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":10,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":37,\"matched_rows\":37,\"total_rows\":163,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[1,10,20,23,25,30,33,36,40,41,42,44,51,53,54,58,60,68,70,76],\"row_refs_total\":37,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":10,\"latest_version\":10,\"observed_at\":\"2026-12-28T10:13:00.000Z\",\"age_seconds\":0,\"refr",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":10,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":38,\"matched_rows\":38,\"total_rows\":165,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[1,5,10,12,20,24,26,31,34,37,38,41,42,43,45,52,54,55,59,61],\"row_refs_total\":38,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":10,\"latest_version\":11,\"observed_at\":\"2026-12-28T10:11:00.000Z\",\"age_seconds\":120,\"ref"
+    },
+    {
+     "turn": 15,
+     "log_index": 40,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v10->v11 key=name rows=162 +1 added, ~13 changed, -2 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\npayments-cron-00179,payments,payments-cron,node-28,Running,2,83,2638,v1.11.9\n~@:name\nsearch-db-proxy-00060 cpu_m=778\npayments-api-00032 cpu_m=1437\npayments-gateway-00088 cpu_m=583\nsearch-api-00015 status=CrashLoopBackOff restarts=3 ",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v11->v12 key=name rows=162 +1 added, ~13 changed, -2 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\npayments-cron-00179,payments,payments-cron,node-28,Running,2,83,2638,v1.11.9\n~@:name\nsearch-db-proxy-00060 cpu_m=778\npayments-api-00032 cpu_m=1437\npayments-gateway-00088 cpu_m=583\nsearch-api-00015 status=CrashLoopBackOff restarts=3 "
+    },
+    {
+     "turn": 15,
+     "log_index": 41,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":11,\"expr\":\"avg(cpu_m) where status = \\\"Running\\\"\",\"value\":963.552,\"matched_rows\":125,\"total_rows\":162,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,21,22],\"row_refs_total\":125,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":11,\"latest_version\":11,\"observed_at\":\"2026-12-28T10:14:00.000Z\",\"age_seconds\":0,\"r",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":12,\"expr\":\"avg(cpu_m) where status = \\\"Running\\\"\",\"value\":963.552,\"matched_rows\":125,\"total_rows\":162,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,21,22],\"row_refs_total\":125,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":12,\"latest_version\":12,\"observed_at\":\"2026-12-28T10:14:00.000Z\",\"age_seconds\":0,\"r"
+    },
+    {
+     "turn": 16,
+     "log_index": 43,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v11->v12 key=name rows=161 +1 added, ~12 changed, -2 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\ncheckout-db-proxy-00180,checkout,checkout-db-proxy,node-15,Running,0,419,2567,v1.11.8\n~@:name\npayments-cron-00067 status=Running cpu_m=5\ncheckout-worker-00087 cpu_m=907\npayments-worker-00136 status=Running cpu_m=1596\nshipping-db-pro",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v12->v13 key=name rows=161 +1 added, ~12 changed, -2 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\ncheckout-db-proxy-00180,checkout,checkout-db-proxy,node-15,Running,0,419,2567,v1.11.8\n~@:name\npayments-cron-00067 status=Running cpu_m=5\ncheckout-worker-00087 cpu_m=907\npayments-worker-00136 status=Running cpu_m=1596\nshipping-db-pro"
+    },
+    {
+     "turn": 16,
+     "log_index": 44,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"di",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"d"
+    },
+    {
+     "turn": 16,
+     "log_index": 45,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"di",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"d"
+    },
+    {
+     "turn": 16,
+     "log_index": 46,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"di",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"d"
+    },
+    {
+     "turn": 16,
+     "log_index": 47,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"di",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"d"
+    },
+    {
+     "turn": 16,
+     "log_index": 48,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"di",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"602a1f34f01cb244\",\"jsonTokens\":9020,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"d"
+    },
+    {
+     "turn": 16,
+     "log_index": 49,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v12 of list_pods observed 2026-12-28T10:15:00.000Z (0 s ago). Retained snapshot, not live data: call list_pods again for current values, or pass freshness=\"latest\".\nJDogo Delta Sync [PATCH]: ctx_H1 (v9->v12 key=name rows=161 +4 added, ~44 changed, -8 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\npayments-api-00177,payments,payments-api,node",
+     "candidate": "Freshness: historical, v12 of list_pods observed 2026-12-28T10:14:00.000Z (60 s ago). Historical version v12, NOT current: the latest retained is v13. Omit version for current data.\nJDogo Delta Sync [PATCH]: ctx_H1 (v9->v12 key=name rows=162 +4 added, ~42 changed, -8 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\ncheckout-cron-00176,checkout,checkout-cron,node-27,"
+    },
+    {
+     "turn": 16,
+     "log_index": 50,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v9 of list_pods observed 2026-12-28T10:11:00.000Z (240 s ago). Historical version v9, NOT current: the latest retained is v12. Omit version for current data.\nctx_H1 snapshot (v9, 165 of 165 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":1941,\"mem_mi\":179,\"image_tag\":",
+     "candidate": "Freshness: historical, v9 of list_pods observed 2026-12-28T10:10:00.000Z (300 s ago). Historical version v9, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v9, 166 of 166 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Pending\",\"restarts\":4,\"cpu_m\":1786,\"mem_mi\":179,\"image_tag\":"
+    },
+    {
+     "turn": 16,
+     "log_index": 51,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v12 of list_pods observed 2026-12-28T10:15:00.000Z (0 s ago). Retained snapshot, not live data: call list_pods again for current values, or pass freshness=\"latest\".\nctx_H1 snapshot (v12, 161 of 161 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":2039,\"mem_mi\":179,\"ima",
+     "candidate": "Freshness: historical, v12 of list_pods observed 2026-12-28T10:14:00.000Z (60 s ago). Historical version v12, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v12, 162 of 162 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":2039,\"mem_mi\":179,\"image_tag"
+    },
+    {
+     "turn": 16,
+     "log_index": 52,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v10 of list_pods observed 2026-12-28T10:13:00.000Z (120 s ago). Historical version v10, NOT current: the latest retained is v12. Omit version for current data.\nctx_H1 snapshot (v10, 163 of 163 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":2039,\"mem_mi\":179,\"image_ta",
+     "candidate": "Freshness: historical, v10 of list_pods observed 2026-12-28T10:11:00.000Z (240 s ago). Historical version v10, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v10, 165 of 165 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":1941,\"mem_mi\":179,\"image_ta"
+    },
+    {
+     "turn": 16,
+     "log_index": 53,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v9 of list_pods observed 2026-12-28T10:11:00.000Z (240 s ago). Historical version v9, NOT current: the latest retained is v12. Omit version for current data.\nctx_H1 snapshot (v9, 165 of 165 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":1941,\"mem_mi\":179,\"image_tag\":",
+     "candidate": "Freshness: historical, v9 of list_pods observed 2026-12-28T10:10:00.000Z (300 s ago). Historical version v9, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v9, 166 of 166 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Pending\",\"restarts\":4,\"cpu_m\":1786,\"mem_mi\":179,\"image_tag\":"
+    },
+    {
+     "turn": 16,
+     "log_index": 54,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v11 of list_pods observed 2026-12-28T10:14:00.000Z (60 s ago). Historical version v11, NOT current: the latest retained is v12. Omit version for current data.\nctx_H1 snapshot (v11, 162 of 162 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":2039,\"mem_mi\":179,\"image_tag",
+     "candidate": "Freshness: historical, v11 of list_pods observed 2026-12-28T10:13:00.000Z (120 s ago). Historical version v11, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v11, 163 of 163 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":2039,\"mem_mi\":179,\"image_ta"
+    },
+    {
+     "turn": 16,
+     "log_index": 55,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v12 of list_pods observed 2026-12-28T10:15:00.000Z (0 s ago). Retained snapshot, not live data: call list_pods again for current values, or pass freshness=\"latest\".\nctx_H1 snapshot (v12, 161 of 161 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":2039,\"mem_mi\":179,\"ima",
+     "candidate": "Freshness: historical, v12 of list_pods observed 2026-12-28T10:14:00.000Z (60 s ago). Historical version v12, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v12, 162 of 162 rows, format=json):\n[{\"name\":\"reports-cron-00128\",\"namespace\":\"reports\",\"deployment\":\"reports-cron\",\"node\":\"node-12\",\"status\":\"Running\",\"restarts\":4,\"cpu_m\":2039,\"mem_mi\":179,\"image_tag"
+    },
+    {
+     "turn": 17,
+     "log_index": 57,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v12->v13 key=name rows=161 +2 added, ~19 changed, -2 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\nbilling-worker-00181,billing,billing-worker,node-40,Error,1,971,889,v1.10.4\nauth-db-proxy-00182,auth,auth-db-proxy,node-17,Running,0,575,3675,v1.14.6\n~@:name\nreports-api-00050 cpu_m=259\nreports-api-00070 cpu_m=1285\npayments-worker-0",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v13->v14 key=name rows=161 +2 added, ~19 changed, -2 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\nbilling-worker-00181,billing,billing-worker,node-40,Error,1,971,889,v1.10.4\nauth-db-proxy-00182,auth,auth-db-proxy,node-17,Running,0,575,3675,v1.14.6\n~@:name\nreports-api-00050 cpu_m=259\nreports-api-00070 cpu_m=1285\npayments-worker-0"
+    },
+    {
+     "turn": 17,
+     "log_index": 58,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":13,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":45,\"matched_rows\":45,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[1,10,20,25,27,33,36,40,41,43,47,49,50,51,54,56,64,65,66,72],\"row_refs_total\":45,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":13,\"latest_version\":13,\"observed_at\":\"2026-12-28T10:16:00.000Z\",\"age_seconds\":0,\"refr",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":14,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":45,\"matched_rows\":45,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[1,10,20,25,27,33,36,40,41,43,47,49,50,51,54,56,64,65,66,72],\"row_refs_total\":45,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":14,\"latest_version\":14,\"observed_at\":\"2026-12-28T10:16:00.000Z\",\"age_seconds\":0,\"refr"
+    },
+    {
+     "turn": 18,
+     "log_index": 60,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":9,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":38,\"matched_rows\":38,\"total_rows\":165,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[1,5,10,12,20,24,26,31,34,37,38,41,42,43,45,52,54,55,59,61],\"row_refs_total\":38,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":9,\"latest_version\":13,\"observed_at\":\"2026-12-28T10:11:00.000Z\",\"age_seconds\":360,\"refre",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":9,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":38,\"matched_rows\":38,\"total_rows\":166,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,5,10,12,20,24,26,31,34,37,38,41,42,43,45,52,54,55,59],\"row_refs_total\":38,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":9,\"latest_version\":14,\"observed_at\":\"2026-12-28T10:10:00.000Z\",\"age_seconds\":420,\"refres"
+    },
+    {
+     "turn": 18,
+     "log_index": 61,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":12,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":40,\"matched_rows\":40,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[1,10,20,25,33,36,40,41,43,49,51,52,55,57,65,67,73,80,85,90],\"row_refs_total\":40,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":12,\"latest_version\":13,\"observed_at\":\"2026-12-28T10:15:00.000Z\",\"age_seconds\":120,\"re",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":12,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":37,\"matched_rows\":37,\"total_rows\":162,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[1,10,20,23,25,30,33,36,40,41,42,44,50,52,53,56,58,66,68,74],\"row_refs_total\":37,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":12,\"latest_version\":14,\"observed_at\":\"2026-12-28T10:14:00.000Z\",\"age_seconds\":180,\"re"
+    },
+    {
+     "turn": 20,
+     "log_index": 65,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"58af94283c19a64d\",\"jsonTokens\":9027,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"d",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":15,\"availableVersions\":[8,9,10,11,12,13,14,15],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"bda29f4d06b1672d\",\"jsonTokens\":9026,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\","
+    },
+    {
+     "turn": 21,
+     "log_index": 67,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Lazy Context Handle: ctx_H1 (jcp/1.0 v14 tool=list_pods rows=161 key=name)\nSchema: name:str,namespace:str,deployment:str,node:str,status:str,restarts:num,cpu_m:num,mem_mi:num,image_tag:str,owner_team:str\nSample(1/161): @name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag,owner_team\nreports-cron-00128,reports,reports-cron,node-12,Running,4,2039,179,v1.14.9,team-7\nSnapshot ta",
+     "candidate": "JDogo Lazy Context Handle: ctx_H1 (jcp/1.0 v16 tool=list_pods rows=161 key=name)\nSchema: name:str,namespace:str,deployment:str,node:str,status:str,restarts:num,cpu_m:num,mem_mi:num,image_tag:str,owner_team:str\nSample(1/161): @name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag,owner_team\nreports-cron-00128,reports,reports-cron,node-12,Running,4,2039,179,v1.14.9,team-7\nSnapshot ta"
+    },
+    {
+     "turn": 21,
+     "log_index": 68,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":14,\"expr\":\"max(cpu_m)\",\"value\":2039,\"matched_rows\":161,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"row_refs_total\":161,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":14,\"latest_version\":14,\"observed_at\":\"2026-12-28T10:20:00.000Z\",\"age_seconds\":0,\"refreshable\":true,\"note\":\"Retain",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"max(cpu_m)\",\"value\":2039,\"matched_rows\":161,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"row_refs_total\":161,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":16,\"latest_version\":16,\"observed_at\":\"2026-12-28T10:20:00.000Z\",\"age_seconds\":0,\"refreshable\":true,\"note\":\"Retain"
+    },
+    {
+     "turn": 21,
+     "log_index": 69,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v14 of list_pods observed 2026-12-28T10:20:00.000Z (0 s ago). Retained snapshot, not live data: call list_pods again for current values, or pass freshness=\"latest\".\nctx_H1 (v14) lookup cpu_m=2039: showing 1 of 1 match(es)\n@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag,owner_team\nreports-cron-00128,reports,reports-cron,node-12,Running,4,2039,179,v1.14.",
+     "candidate": "Freshness: unverified, v16 of list_pods observed 2026-12-28T10:20:00.000Z (0 s ago). Retained snapshot, not live data: call list_pods again for current values, or pass freshness=\"latest\".\nctx_H1 (v16) lookup cpu_m=2039: showing 1 of 1 match(es)\n@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag,owner_team\nreports-cron-00128,reports,reports-cron,node-12,Running,4,2039,179,v1.14."
+    },
+    {
+     "turn": 22,
+     "log_index": 71,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\",\"owner_team\"],\"fingerprint\":\"ed2dce1c718ec3be\",\"jsonTokens\":10161,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":17,\"availableVersions\":[10,11,12,13,14,15,16,17],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\",\"owner_team\"],\"fingerprint\":\"16260d3066e7cc83\",\"jsonTokens\":10149,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"loo"
+    },
+    {
+     "turn": 23,
+     "log_index": 73,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\",\"owner_team\"],\"fingerprint\":\"ed2dce1c718ec3be\",\"jsonTokens\":10161,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":17,\"availableVersions\":[10,11,12,13,14,15,16,17],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\",\"owner_team\"],\"fingerprint\":\"16260d3066e7cc83\",\"jsonTokens\":10149,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"loo"
+    },
+    {
+     "turn": 23,
+     "log_index": 74,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\",\"owner_team\"],\"fingerprint\":\"ed2dce1c718ec3be\",\"jsonTokens\":10161,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":17,\"availableVersions\":[10,11,12,13,14,15,16,17],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\",\"owner_team\"],\"fingerprint\":\"16260d3066e7cc83\",\"jsonTokens\":10149,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"loo"
+    },
+    {
+     "turn": 24,
+     "log_index": 76,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v14->v15 key=name rows=161 +6 added, ~46 changed, -6 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\nbilling-db-proxy-00191,billing,billing-db-proxy,node-34,Running,2,169,497,v1.14.1\nbilling-gateway-00192,billing,billing-gateway,node-05,Running,2,1202,813,v1.12.3\nnotify-db-proxy-00193,notify,notify-db-proxy,node-25,Running,0,1408,1",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v17->v18 key=name rows=161 +4 added, ~34 changed, -4 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\nnotify-db-proxy-00193,notify,notify-db-proxy,node-25,Running,0,1408,1502,v1.12.7\npayments-cron-00194,payments,payments-cron,node-24,Running,1,1354,3311,v1.14.0\nsearch-worker-00195,search,search-worker,node-38,CrashLoopBackOff,2,1495"
+    },
+    {
+     "turn": 24,
+     "log_index": 77,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":15,\"expr\":\"count\",\"value\":161,\"matched_rows\":161,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"row_refs_total\":161,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":15,\"latest_version\":15,\"observed_at\":\"2026-12-28T10:23:00.000Z\",\"age_seconds\":0,\"refreshable\":true,\"note\":\"Retained sna",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":18,\"expr\":\"count\",\"value\":161,\"matched_rows\":161,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"row_refs_total\":161,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":18,\"latest_version\":18,\"observed_at\":\"2026-12-28T10:23:00.000Z\",\"age_seconds\":0,\"refreshable\":true,\"note\":\"Retained sna"
+    },
+    {
+     "turn": 24,
+     "log_index": 78,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":15,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":38,\"matched_rows\":38,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[4,9,24,31,33,41,42,44,46,48,49,50,61,79,88,95,96,99,101,102],\"row_refs_total\":38,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":15,\"latest_version\":15,\"observed_at\":\"2026-12-28T10:23:00.000Z\",\"age_seconds\":0,\"ref",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":18,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":38,\"matched_rows\":38,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[4,9,24,31,33,41,42,44,46,48,49,50,61,79,88,95,96,99,101,102],\"row_refs_total\":38,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":18,\"latest_version\":18,\"observed_at\":\"2026-12-28T10:23:00.000Z\",\"age_seconds\":0,\"ref"
+    },
+    {
+     "turn": 24,
+     "log_index": 79,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":15,\"expr\":\"group by namespace with count where status != \\\"Running\\\"\",\"value\":\"ledger\",\"groups\":[{\"group\":\"ledger\",\"value\":9},{\"group\":\"reports\",\"value\":5},{\"group\":\"billing\",\"value\":5},{\"group\":\"catalog\",\"value\":5},{\"group\":\"payments\",\"value\":3},{\"group\":\"search\",\"value\":3},{\"group\":\"checkout\",\"value\":3},{\"group\":\"auth\",\"value\":2},{\"group\":\"shipping\",\"value\":2},{\"grou",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":18,\"expr\":\"group by namespace with count where status != \\\"Running\\\"\",\"value\":\"ledger\",\"groups\":[{\"group\":\"ledger\",\"value\":9},{\"group\":\"reports\",\"value\":5},{\"group\":\"billing\",\"value\":5},{\"group\":\"catalog\",\"value\":5},{\"group\":\"payments\",\"value\":3},{\"group\":\"search\",\"value\":3},{\"group\":\"checkout\",\"value\":3},{\"group\":\"auth\",\"value\":2},{\"group\":\"shipping\",\"value\":2},{\"grou"
+    }
+   ]
+  },
+  {
+   "phase": "rc44-codex",
+   "workload": "orders",
+   "seed": 210,
+   "calls": 62,
+   "differences": [
+    {
+     "turn": 6,
+     "log_index": 15,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":1,\"expr\":\"count group by status\",\"value\":\"delivered\",\"groups\":[{\"group\":\"delivered\",\"value\":41},{\"group\":\"refunded\",\"value\":37},{\"group\":\"shipped\",\"value\":32},{\"group\":\"pending\",\"value\":31},{\"group\":\"cancelled\",\"value\":26},{\"group\":\"paid\",\"value\":22}],\"total_groups\":6,\"matched_rows\":189,\"total_rows\":189,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100000\",\"O-1000",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":1,\"expr\":\"count group by status\",\"value\":\"delivered\",\"groups\":[{\"group\":\"delivered\",\"value\":41},{\"group\":\"refunded\",\"value\":37},{\"group\":\"shipped\",\"value\":32},{\"group\":\"pending\",\"value\":31},{\"group\":\"cancelled\",\"value\":26},{\"group\":\"paid\",\"value\":22}],\"total_groups\":6,\"matched_rows\":189,\"total_rows\":189,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100000\",\"O-1000"
+    },
+    {
+     "turn": 18,
+     "log_index": 67,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"3006ad12d0e0de83\",\"jsonTokens\":7520,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sc",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"58e25cdfe701b70c\",\"jsonTokens\":7522,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"s"
+    },
+    {
+     "turn": 20,
+     "log_index": 71,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"3006ad12d0e0de83\",\"jsonTokens\":7520,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sc",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":15,\"availableVersions\":[8,9,10,11,12,13,14,15],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"c86e32705ac4fd7b\",\"jsonTokens\":7526,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\""
+    },
+    {
+     "turn": 21,
+     "log_index": 73,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Lazy Context Handle: ctx_H1 (jcp/1.0 v14 tool=list_orders rows=188 key=order_id)\nSchema: order_id:str,customer:str,region:str,status:str,items:num,total:num,tier:str,owner_team:str\nSample(1/188): @order_id,customer,region,status,items,total,tier,owner_team\nO-100124,C-0124,LATAM,refunded,3,979.3,enterprise,team-2\nSnapshot taken 2026-12-28T10:20:00.000Z (v14): retained data, not live. Call lis",
+     "candidate": "JDogo Lazy Context Handle: ctx_H1 (jcp/1.0 v16 tool=list_orders rows=188 key=order_id)\nSchema: order_id:str,customer:str,region:str,status:str,items:num,total:num,tier:str,owner_team:str\nSample(1/188): @order_id,customer,region,status,items,total,tier,owner_team\nO-100124,C-0124,LATAM,refunded,3,979.3,enterprise,team-2\nSnapshot taken 2026-12-28T10:20:00.000Z (v16): retained data, not live. Call lis"
+    },
+    {
+     "turn": 21,
+     "log_index": 74,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":14,\"expr\":\"max(total)\",\"value\":1487.43,\"matched_rows\":188,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100124\",\"O-100080\",\"O-100116\",\"O-100092\",\"O-100050\",\"O-100003\",\"O-100125\",\"O-100035\",\"O-100163\",\"O-100009\",\"O-100140\",\"O-100046\",\"O-100187\",\"O-100021\",\"O-100104\",\"O-100182\",\"O-100146\",\"O-100037\",\"O-100154\",\"O-100054\"],\"row_refs_total\":188,\"fresh",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"max(total)\",\"value\":1487.43,\"matched_rows\":188,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100124\",\"O-100080\",\"O-100116\",\"O-100092\",\"O-100050\",\"O-100003\",\"O-100125\",\"O-100035\",\"O-100163\",\"O-100009\",\"O-100140\",\"O-100046\",\"O-100187\",\"O-100021\",\"O-100104\",\"O-100182\",\"O-100146\",\"O-100037\",\"O-100154\",\"O-100054\"],\"row_refs_total\":188,\"fresh"
+    },
+    {
+     "turn": 21,
+     "log_index": 75,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v14 of list_orders observed 2026-12-28T10:20:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 (v14) lookup total=1487.43: showing 1 of 1 match(es)\n@order_id,customer,region,status,items,total,tier,owner_team\nO-100035,C-0061,EU-CENTRAL,shipped,4,1487.43,free,team-3",
+     "candidate": "Freshness: unverified, v16 of list_orders observed 2026-12-28T10:20:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 (v16) lookup total=1487.43: showing 1 of 1 match(es)\n@order_id,customer,region,status,items,total,tier,owner_team\nO-100035,C-0061,EU-CENTRAL,shipped,4,1487.43,free,team-3"
+    },
+    {
+     "turn": 22,
+     "log_index": 77,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\",\"owner_team\"],\"fingerprint\":\"0787b2748bc9393b\",\"jsonTokens\":8843,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":17,\"availableVersions\":[10,11,12,13,14,15,16,17],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\",\"owner_team\"],\"fingerprint\":\"73821197ab698970\",\"jsonTokens\":8833,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"dif"
+    },
+    {
+     "turn": 23,
+     "log_index": 79,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v14->v15 key=order_id rows=188 +4 added, ~19 changed, -4 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100218,C-0378,APAC,refunded,5,1358.34,free\nO-100219,C-0382,EU-CENTRAL,refunded,2,58.16,enterprise\nO-100220,C-0365,LATAM,cancelled,5,1248.06,free\nO-100221,C-0025,LATAM,cancelled,6,305.66,pro\n~@order_id,status\nO-100092,refunded\nO-100050,cancelled\nO-",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v17->v18 key=order_id rows=188 +2 added, ~9 changed, -2 removed)\n+@order_id,customer,region=LATAM,status=cancelled,items,total,tier\nO-100220,C-0365,5,1248.06,free\nO-100221,C-0025,6,305.66,pro\n~@order_id,status\nO-100035,delivered\nO-100104,delivered\nO-100139,cancelled\nO-100094,refunded\nO-100051,cancelled\nO-100198,refunded\nO-100064,delivered\nO-100207,refunded\nO-10021"
+    },
+    {
+     "turn": 24,
+     "log_index": 81,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v15->v16 key=order_id rows=188 +2 added, ~5 changed, -2 removed)\n+@order_id,customer,region=APAC,status,items,total,tier\nO-100222,C-0110,shipped,4,690.76,free\nO-100223,C-0290,delivered,8,1116.73,pro\n~@order_id,status\nO-100136,refunded\nO-100005,refunded\nO-100047,delivered\nO-100201,shipped\nO-100211,refunded\n-[\"O-100156\",\"O-100063\"]",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v18->v19 key=order_id rows=188 +2 added, ~5 changed, -2 removed)\n+@order_id,customer,region=APAC,status,items,total,tier\nO-100222,C-0110,shipped,4,690.76,free\nO-100223,C-0290,delivered,8,1116.73,pro\n~@order_id,status\nO-100136,refunded\nO-100005,refunded\nO-100047,delivered\nO-100201,shipped\nO-100211,refunded\n-[\"O-100156\",\"O-100063\"]"
+    },
+    {
+     "turn": 24,
+     "log_index": 82,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"count where status = \\\"refunded\\\"\",\"value\":68,\"matched_rows\":68,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100124\",\"O-100080\",\"O-100116\",\"O-100092\",\"O-100003\",\"O-100163\",\"O-100140\",\"O-100187\",\"O-100021\",\"O-100146\",\"O-100037\",\"O-100154\",\"O-100136\",\"O-100033\",\"O-100090\",\"O-100019\",\"O-100005\",\"O-100100\",\"O-100155\",\"O-100043\"],\"row_refs_",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":19,\"expr\":\"count where status = \\\"refunded\\\"\",\"value\":68,\"matched_rows\":68,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100124\",\"O-100080\",\"O-100116\",\"O-100092\",\"O-100003\",\"O-100163\",\"O-100140\",\"O-100187\",\"O-100021\",\"O-100146\",\"O-100037\",\"O-100154\",\"O-100136\",\"O-100033\",\"O-100090\",\"O-100019\",\"O-100005\",\"O-100100\",\"O-100155\",\"O-100043\"],\"row_refs_"
+    },
+    {
+     "turn": 24,
+     "log_index": 83,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"count where status = \\\"cancelled\\\"\",\"value\":72,\"matched_rows\":72,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100050\",\"O-100125\",\"O-100046\",\"O-100182\",\"O-100054\",\"O-100105\",\"O-100185\",\"O-100006\",\"O-100032\",\"O-100079\",\"O-100139\",\"O-100152\",\"O-100129\",\"O-100074\",\"O-100195\",\"O-100007\",\"O-100059\",\"O-100119\",\"O-100012\",\"O-100061\"],\"row_refs",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":19,\"expr\":\"count where status = \\\"cancelled\\\"\",\"value\":72,\"matched_rows\":72,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100050\",\"O-100125\",\"O-100046\",\"O-100182\",\"O-100054\",\"O-100105\",\"O-100185\",\"O-100006\",\"O-100032\",\"O-100079\",\"O-100139\",\"O-100152\",\"O-100129\",\"O-100074\",\"O-100195\",\"O-100007\",\"O-100059\",\"O-100119\",\"O-100012\",\"O-100061\"],\"row_refs"
+    },
+    {
+     "turn": 24,
+     "log_index": 84,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"group by region with count where status = \\\"refunded\\\"\",\"value\":\"APAC\",\"groups\":[{\"group\":\"APAC\",\"value\":16},{\"group\":\"US-EAST\",\"value\":15},{\"group\":\"US-WEST\",\"value\":13},{\"group\":\"LATAM\",\"value\":9},{\"group\":\"EU-CENTRAL\",\"value\":9},{\"group\":\"EU-WEST\",\"value\":6}],\"total_groups\":6,\"matched_rows\":68,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":19,\"expr\":\"group by region with count where status = \\\"refunded\\\"\",\"value\":\"APAC\",\"groups\":[{\"group\":\"APAC\",\"value\":16},{\"group\":\"US-EAST\",\"value\":15},{\"group\":\"US-WEST\",\"value\":13},{\"group\":\"LATAM\",\"value\":9},{\"group\":\"EU-CENTRAL\",\"value\":9},{\"group\":\"EU-WEST\",\"value\":6}],\"total_groups\":6,\"matched_rows\":68,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs"
+    },
+    {
+     "turn": 24,
+     "log_index": 85,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"group by region with count where status = \\\"cancelled\\\"\",\"value\":\"LATAM\",\"groups\":[{\"group\":\"LATAM\",\"value\":17},{\"group\":\"EU-WEST\",\"value\":15},{\"group\":\"US-WEST\",\"value\":13},{\"group\":\"EU-CENTRAL\",\"value\":12},{\"group\":\"US-EAST\",\"value\":9},{\"group\":\"APAC\",\"value\":6}],\"total_groups\":6,\"matched_rows\":72,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_r",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":19,\"expr\":\"group by region with count where status = \\\"cancelled\\\"\",\"value\":\"LATAM\",\"groups\":[{\"group\":\"LATAM\",\"value\":17},{\"group\":\"EU-WEST\",\"value\":15},{\"group\":\"US-WEST\",\"value\":13},{\"group\":\"EU-CENTRAL\",\"value\":12},{\"group\":\"US-EAST\",\"value\":9},{\"group\":\"APAC\",\"value\":6}],\"total_groups\":6,\"matched_rows\":72,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_r"
+    }
+   ]
+  },
+  {
+   "phase": "rc44-codex",
+   "workload": "k8s",
+   "seed": 211,
+   "calls": 57,
+   "differences": [
+    {
+     "turn": 2,
+     "log_index": 4,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":1,\"expr\":\"count group by namespace where status != \\\"Running\\\"\",\"value\":\"catalog\",\"groups\":[{\"group\":\"catalog\",\"value\":7},{\"group\":\"reports\",\"value\":6},{\"group\":\"shipping\",\"value\":6},{\"group\":\"notify\",\"value\":4},{\"group\":\"checkout\",\"value\":4},{\"group\":\"ledger\",\"value\":4},{\"group\":\"auth\",\"value\":3},{\"group\":\"billing\",\"value\":2},{\"group\":\"payments\",\"value\":2},{\"group\":\"s",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":2,\"expr\":\"group by namespace with count where status != \\\"Running\\\"\",\"value\":[\"reports\",\"catalog\"],\"leaders\":[],\"tied\":true,\"tied_at_position\":1,\"cutoff_score\":7,\"tied_at_cutoff\":[\"reports\",\"catalog\"],\"tied_at_cutoff_count\":2,\"groups\":[{\"group\":\"reports\",\"score\":7},{\"group\":\"catalog\",\"score\":7}],\"total_rows\":162,\"verified\":\"not checked: group-by-tie\",\"trigger\":\"agent\","
+    },
+    {
+     "turn": 2,
+     "log_index": 5,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v1->v2 key=name rows=162 +1 added, ~5 changed, -1 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\ncatalog-cron-00162,catalog,catalog-cron,node-09,Running,1,1347,817,v1.11.9\n~@:name\nsearch-cron-00017 cpu_m=1650\nledger-api-00032 cpu_m=1030\nshipping-db-proxy-00104 status=CrashLoopBackOff restarts=10 cpu_m=1339\nreports-cron-00132 statu",
+     "candidate": "JDogo Delta Sync [UNCHANGED]: ctx_H1 (v2 tool=list_pods rows=162) \u2014 identical to prior response."
+    },
+    {
+     "turn": 16,
+     "log_index": 47,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":11,\"availableVersions\":[4,5,6,7,8,9,10,11],\"recordCount\":162,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"8bcf2eb595382055\",\"jsonTokens\":9093,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"dif",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"1df9f82659d92edc\",\"jsonTokens\":9046,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"di"
+    },
+    {
+     "turn": 16,
+     "log_index": 48,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v11->v12 key=name rows=161 +1 added, ~13 changed, -2 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\npayments-db-proxy-00180,payments,payments-db-proxy,node-19,Running,0,1189,3560,v1.13.8\n~@:name\nbilling-gateway-00096 status=Running cpu_m=1341\nshipping-worker-00171 status=CrashLoopBackOff restarts=2 cpu_m=271\ncatalog-api-00137 stat",
+     "candidate": "JDogo Delta Sync [UNCHANGED]: ctx_H1 (v12 tool=list_pods rows=161) \u2014 identical to prior response."
+    },
+    {
+     "turn": 18,
+     "log_index": 62,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":9,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":36,\"matched_rows\":36,\"total_rows\":165,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,5,6,11,13,16,18,25,26,29,30,33,38,43,53,56,63,74,77],\"row_refs_total\":36,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":9,\"latest_version\":13,\"observed_at\":\"2026-12-28T10:11:00.000Z\",\"age_seconds\":360,\"refresh",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":9,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":36,\"matched_rows\":36,\"total_rows\":165,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,5,6,11,13,16,18,25,26,29,30,33,38,43,53,56,63,74,77],\"row_refs_total\":36,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":9,\"latest_version\":13,\"observed_at\":\"2026-12-28T10:11:00.000Z\",\"age_seconds\":360,\"refresh"
+    },
+    {
+     "turn": 18,
+     "log_index": 63,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":12,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":35,\"matched_rows\":35,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,5,6,7,12,13,18,22,24,27,28,31,36,41,50,51,53,68,71,81],\"row_refs_total\":35,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":12,\"latest_version\":13,\"observed_at\":\"2026-12-28T10:15:00.000Z\",\"age_seconds\":120,\"refre",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":12,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":35,\"matched_rows\":35,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,5,6,7,12,13,18,22,24,27,28,31,36,41,50,51,53,68,71,81],\"row_refs_total\":35,\"freshness\":{\"status\":\"historical\",\"source\":\"list_pods\",\"version\":12,\"latest_version\":13,\"observed_at\":\"2026-12-28T10:15:00.000Z\",\"age_seconds\":120,\"refre"
+    },
+    {
+     "turn": 20,
+     "log_index": 67,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"f643c732d3ce5008\",\"jsonTokens\":9049,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"d",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\"],\"fingerprint\":\"56afa54d0dbb6629\",\"jsonTokens\":9045,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\""
+    },
+    {
+     "turn": 21,
+     "log_index": 69,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Lazy Context Handle: ctx_H1 (jcp/1.0 v14 tool=list_pods rows=161 key=name)\nSchema: name:str,namespace:str,deployment:str,node:str,status:str,restarts:num,cpu_m:num,mem_mi:num,image_tag:str,owner_team:str\nSample(1/161): @name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag,owner_team\nnotify-api-00025,notify,notify-api,node-31,CrashLoopBackOff,9,157,2923,v1.10.2,team-6\nSnapsho",
+     "candidate": "JDogo Lazy Context Handle: ctx_H1 (jcp/1.0 v15 tool=list_pods rows=161 key=name)\nSchema: name:str,namespace:str,deployment:str,node:str,status:str,restarts:num,cpu_m:num,mem_mi:num,image_tag:str,owner_team:str\nSample(1/161): @name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag,owner_team\nnotify-api-00025,notify,notify-api,node-31,CrashLoopBackOff,9,157,2923,v1.10.2,team-6\nSnapsho"
+    },
+    {
+     "turn": 21,
+     "log_index": 70,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":14,\"expr\":\"max(cpu_m)\",\"value\":2197,\"matched_rows\":161,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"row_refs_total\":161,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":14,\"latest_version\":14,\"observed_at\":\"2026-12-28T10:20:00.000Z\",\"age_seconds\":0,\"refreshable\":true,\"note\":\"Retain",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":15,\"expr\":\"max(cpu_m)\",\"value\":2197,\"matched_rows\":161,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"row_refs_total\":161,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":15,\"latest_version\":15,\"observed_at\":\"2026-12-28T10:20:00.000Z\",\"age_seconds\":0,\"refreshable\":true,\"note\":\"Retain"
+    },
+    {
+     "turn": 21,
+     "log_index": 71,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v14 of list_pods observed 2026-12-28T10:20:00.000Z (0 s ago). Retained snapshot, not live data: call list_pods again for current values, or pass freshness=\"latest\".\nctx_H1 (v14) lookup cpu_m=2197: showing 1 of 1 match(es)\n@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag,owner_team\nreports-worker-00005,reports,reports-worker,node-26,Running,5,2197,3666,v",
+     "candidate": "Freshness: unverified, v15 of list_pods observed 2026-12-28T10:20:00.000Z (0 s ago). Retained snapshot, not live data: call list_pods again for current values, or pass freshness=\"latest\".\nctx_H1 (v15) lookup cpu_m=2197: showing 1 of 1 match(es)\n@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag,owner_team\nreports-worker-00005,reports,reports-worker,node-26,Running,5,2197,3666,v"
+    },
+    {
+     "turn": 22,
+     "log_index": 73,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\",\"owner_team\"],\"fingerprint\":\"be1f479ee306d2f7\",\"jsonTokens\":10175,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_pods\",\"version\":16,\"availableVersions\":[9,10,11,12,13,14,15,16],\"recordCount\":161,\"idField\":\"name\",\"wrapperKey\":null,\"fields\":[\"name\",\"namespace\",\"deployment\",\"node\",\"status\",\"restarts\",\"cpu_m\",\"mem_mi\",\"image_tag\",\"owner_team\"],\"fingerprint\":\"7dfb064eb02aa966\",\"jsonTokens\":10160,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"look"
+    },
+    {
+     "turn": 23,
+     "log_index": 75,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v14->v15 key=name rows=161 +4 added, ~38 changed, -4 removed)\n+@name,namespace,deployment,node,status,restarts,cpu_m,mem_mi,image_tag\npayments-gateway-00191,payments,payments-gateway,node-38,Running,2,822,204,v1.14.5\ncatalog-db-proxy-00192,catalog,catalog-db-proxy,node-18,Running,1,1528,1665,v1.12.5\nnotify-worker-00193,notify,notify-worker,node-19,Error,1,203,3079",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v16->v17 key=name rows=161 +2 added, ~19 changed, -2 removed)\n+@name,namespace,deployment,node,status=Error,restarts,cpu_m,mem_mi,image_tag\nnotify-worker-00193,notify,notify-worker,node-19,1,203,3079,v1.10.2\npayments-api-00194,payments,payments-api,node-10,7,832,2352,v1.10.8\n~@:name\nauth-worker-00077 status=Running cpu_m=93\nreports-db-proxy-00169 cpu_m=769\nledger-"
+    },
+    {
+     "turn": 24,
+     "log_index": 77,
+     "tool": "list_pods",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v15->v16 key=name rows=161 +2 added, ~19 changed, -2 removed)\n+@name,namespace,deployment,node,status=Running,restarts,cpu_m,mem_mi,image_tag\nshipping-db-proxy-00195,shipping,shipping-db-proxy,node-18,1,564,397,v1.11.8\nbilling-api-00196,billing,billing-api,node-03,2,892,1023,v1.11.4\n~@:name\npayments-cron-00108 cpu_m=1165\nreports-db-proxy-00169 status=CrashLoopBack",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v17->v18 key=name rows=161 +2 added, ~19 changed, -2 removed)\n+@name,namespace,deployment,node,status=Running,restarts,cpu_m,mem_mi,image_tag\nshipping-db-proxy-00195,shipping,shipping-db-proxy,node-18,1,564,397,v1.11.8\nbilling-api-00196,billing,billing-api,node-03,2,892,1023,v1.11.4\n~@:name\npayments-cron-00108 cpu_m=1165\nreports-db-proxy-00169 status=CrashLoopBack"
+    },
+    {
+     "turn": 24,
+     "log_index": 78,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"count\",\"value\":161,\"matched_rows\":161,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"row_refs_total\":161,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":16,\"latest_version\":16,\"observed_at\":\"2026-12-28T10:23:00.000Z\",\"age_seconds\":0,\"refreshable\":true,\"note\":\"Retained sna",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":18,\"expr\":\"count\",\"value\":161,\"matched_rows\":161,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"row_refs_total\":161,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":18,\"latest_version\":18,\"observed_at\":\"2026-12-28T10:23:00.000Z\",\"age_seconds\":0,\"refreshable\":true,\"note\":\"Retained sna"
+    },
+    {
+     "turn": 24,
+     "log_index": 79,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":44,\"matched_rows\":44,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,2,10,11,13,14,15,18,19,22,27,38,45,46,47,52,54,55,60,63],\"row_refs_total\":44,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":16,\"latest_version\":16,\"observed_at\":\"2026-12-28T10:23:00.000Z\",\"age_seconds\":0,\"refre",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":18,\"expr\":\"count where status != \\\"Running\\\"\",\"value\":44,\"matched_rows\":44,\"total_rows\":161,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[0,2,10,11,13,14,15,18,19,22,27,38,45,46,47,52,54,55,60,63],\"row_refs_total\":44,\"freshness\":{\"status\":\"unverified\",\"source\":\"list_pods\",\"version\":18,\"latest_version\":18,\"observed_at\":\"2026-12-28T10:23:00.000Z\",\"age_seconds\":0,\"refre"
+    },
+    {
+     "turn": 24,
+     "log_index": 80,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"group by namespace with count where status != \\\"Running\\\"\",\"value\":\"reports\",\"groups\":[{\"group\":\"reports\",\"value\":10},{\"group\":\"search\",\"value\":6},{\"group\":\"auth\",\"value\":6},{\"group\":\"catalog\",\"value\":5},{\"group\":\"notify\",\"value\":4},{\"group\":\"shipping\",\"value\":4},{\"group\":\"ledger\",\"value\":3},{\"group\":\"payments\",\"value\":3},{\"group\":\"checkout\",\"value\":2},{\"gro",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":18,\"expr\":\"group by namespace with count where status != \\\"Running\\\"\",\"value\":\"reports\",\"groups\":[{\"group\":\"reports\",\"value\":10},{\"group\":\"search\",\"value\":6},{\"group\":\"auth\",\"value\":6},{\"group\":\"catalog\",\"value\":5},{\"group\":\"notify\",\"value\":4},{\"group\":\"shipping\",\"value\":4},{\"group\":\"ledger\",\"value\":3},{\"group\":\"payments\",\"value\":3},{\"group\":\"checkout\",\"value\":2},{\"gro"
+    }
+   ]
+  },
+  {
+   "phase": "rc44-codex",
+   "workload": "orders",
+   "seed": 211,
+   "calls": 60,
+   "differences": [
+    {
+     "turn": 6,
+     "log_index": 17,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":1,\"expr\":\"count group by status\",\"value\":\"delivered\",\"groups\":[{\"group\":\"delivered\",\"value\":35},{\"group\":\"paid\",\"value\":34},{\"group\":\"refunded\",\"value\":34},{\"group\":\"pending\",\"value\":31},{\"group\":\"cancelled\",\"value\":30},{\"group\":\"shipped\",\"value\":25}],\"total_groups\":6,\"matched_rows\":189,\"total_rows\":189,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100000\",\"O-1000",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":1,\"expr\":\"count group by status\",\"value\":\"delivered\",\"groups\":[{\"group\":\"delivered\",\"value\":35},{\"group\":\"paid\",\"value\":34},{\"group\":\"refunded\",\"value\":34},{\"group\":\"pending\",\"value\":31},{\"group\":\"cancelled\",\"value\":30},{\"group\":\"shipped\",\"value\":25}],\"total_groups\":6,\"matched_rows\":189,\"total_rows\":189,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100000\",\"O-1000"
+    },
+    {
+     "turn": 10,
+     "log_index": 31,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":7,\"availableVersions\":[1,2,3,4,5,6,7],\"recordCount\":193,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"0af994d6c44f4ce6\",\"jsonTokens\":7693,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"schema\":\"",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":8,\"availableVersions\":[1,2,3,4,5,6,7,8],\"recordCount\":193,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"84d4f0cb96a8a1c2\",\"jsonTokens\":7693,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"schema\""
+    },
+    {
+     "turn": 11,
+     "log_index": 33,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v7->v8 key=order_id rows=193 +2 added, ~7 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100201,C-0398,EU-WEST,paid,3,407.63,enterprise\nO-100202,C-0157,US-WEST,cancelled,5,1332.36,pro\n~@order_id,status\nO-100196,paid\nO-100018,shipped\nO-100182,paid\nO-100015,refunded\nO-100111,cancelled\nO-100144,shipped\nO-100160,cancelled\n-[\"O-100093\",\"O-100",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v8->v9 key=order_id rows=193 +1 added, ~5 changed, -1 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100202,C-0157,US-WEST,cancelled,5,1332.36,pro\n~@order_id,status\nO-100196,paid\nO-100018,shipped\nO-100182,paid\nO-100111,cancelled\nO-100144,shipped\n-[\"O-100118\"]"
+    },
+    {
+     "turn": 11,
+     "log_index": 34,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v8 of list_orders observed 2026-12-28T10:10:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nJDogo Delta Sync [PATCH]: ctx_H1 (v1->v8 key=order_id rows=193 +14 added, ~53 changed, -10 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100193,C-0044,LATAM,refunded,6,805.23,pro\nO-100196,C-023",
+     "candidate": "Version(s) unavailable for ctx_H1 (requested v1 -> v8; available: [2, 3, 4, 5, 6, 7, 8, 9])."
+    },
+    {
+     "turn": 12,
+     "log_index": 36,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v8->v9 key=order_id rows=192 +1 added, ~6 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100203,C-0289,LATAM,cancelled,3,295.46,free\n~@order_id,status\nO-100130,cancelled\nO-100129,delivered\nO-100179,paid\nO-100011,cancelled\nO-100191,refunded\nO-100158,shipped\n-[\"O-100036\",\"O-100134\"]",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v9->v10 key=order_id rows=192 +1 added, ~6 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100203,C-0289,LATAM,cancelled,3,295.46,free\n~@order_id,status\nO-100130,cancelled\nO-100129,delivered\nO-100179,paid\nO-100011,cancelled\nO-100191,refunded\nO-100158,shipped\n-[\"O-100036\",\"O-100134\"]"
+    },
+    {
+     "turn": 12,
+     "log_index": 37,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v9 of list_orders observed 2026-12-28T10:11:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 snapshot (v9, 192 of 192 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"cust",
+     "candidate": "Freshness: unverified, v10 of list_orders observed 2026-12-28T10:11:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 snapshot (v10, 192 of 192 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"cu"
+    },
+    {
+     "turn": 13,
+     "log_index": 39,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v2 of list_orders observed 2026-12-28T10:01:00.000Z (660 s ago). Historical version v2, NOT current: the latest retained is v9. Omit version for current data.\nctx_H1 (v2) lookup order_id=\"O-100178\": showing 1 of 1 match(es)\n@order_id,customer,region,status,items,total,tier\nO-100178,C-0337,LATAM,shipped,1,1002.14,free",
+     "candidate": "Version v2 not found for ctx_H1 (available: [3, 4, 5, 6, 7, 8, 9, 10])."
+    },
+    {
+     "turn": 14,
+     "log_index": 41,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v9->v10 key=order_id rows=190 +2 added, ~12 changed, -4 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100204,C-0018,EU-WEST,paid,3,285.28,free\nO-100205,C-0398,EU-CENTRAL,cancelled,7,99.16,pro\n~@order_id,status\nO-100007,cancelled\nO-100179,cancelled\nO-100080,delivered\nO-100186,refunded\nO-100124,cancelled\nO-100105,refunded\nO-100006,refunded\nO-100171,d",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v10->v11 key=order_id rows=190 +2 added, ~12 changed, -4 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100204,C-0018,EU-WEST,paid,3,285.28,free\nO-100205,C-0398,EU-CENTRAL,cancelled,7,99.16,pro\n~@order_id,status\nO-100007,cancelled\nO-100179,cancelled\nO-100080,delivered\nO-100186,refunded\nO-100124,cancelled\nO-100105,refunded\nO-100006,refunded\nO-100171,"
+    },
+    {
+     "turn": 14,
+     "log_index": 42,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":4,\"expr\":\"count group by status\",\"value\":\"refunded\",\"groups\":[{\"group\":\"refunded\",\"value\":40},{\"group\":\"cancelled\",\"value\":39},{\"group\":\"paid\",\"value\":30},{\"group\":\"pending\",\"value\":28},{\"group\":\"delivered\",\"value\":28},{\"group\":\"shipped\",\"value\":25}],\"total_groups\":6,\"matched_rows\":190,\"total_rows\":190,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100000\",\"O-10000",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":4,\"expr\":\"count group by status\",\"value\":\"refunded\",\"groups\":[{\"group\":\"refunded\",\"value\":40},{\"group\":\"cancelled\",\"value\":39},{\"group\":\"paid\",\"value\":30},{\"group\":\"pending\",\"value\":28},{\"group\":\"delivered\",\"value\":28},{\"group\":\"shipped\",\"value\":25}],\"total_groups\":6,\"matched_rows\":190,\"total_rows\":190,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100000\",\"O-10000"
+    },
+    {
+     "turn": 14,
+     "log_index": 43,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":10,\"expr\":\"count group by status\",\"value\":\"cancelled\",\"groups\":[{\"group\":\"cancelled\",\"value\":54},{\"group\":\"refunded\",\"value\":46},{\"group\":\"delivered\",\"value\":26},{\"group\":\"shipped\",\"value\":26},{\"group\":\"paid\",\"value\":20},{\"group\":\"pending\",\"value\":18}],\"total_groups\":6,\"matched_rows\":190,\"total_rows\":190,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100176\",\"O-100",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":10,\"expr\":\"count group by status\",\"value\":\"cancelled\",\"groups\":[{\"group\":\"cancelled\",\"value\":50},{\"group\":\"refunded\",\"value\":43},{\"group\":\"delivered\",\"value\":28},{\"group\":\"paid\",\"value\":26},{\"group\":\"shipped\",\"value\":26},{\"group\":\"pending\",\"value\":19}],\"total_groups\":6,\"matched_rows\":192,\"total_rows\":192,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100176\",\"O-100"
+    },
+    {
+     "turn": 15,
+     "log_index": 45,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v10->v11 key=order_id rows=189 +1 added, ~8 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100206,C-0280,APAC,cancelled,5,1274.14,pro\n~@order_id,status\nO-100114,refunded\nO-100147,delivered\nO-100080,refunded\nO-100123,cancelled\nO-100060,cancelled\nO-100049,cancelled\nO-100057,shipped\nO-100190,paid\n-[\"O-100100\",\"O-100174\"]",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v11->v12 key=order_id rows=189 +1 added, ~8 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100206,C-0280,APAC,cancelled,5,1274.14,pro\n~@order_id,status\nO-100114,refunded\nO-100147,delivered\nO-100080,refunded\nO-100123,cancelled\nO-100060,cancelled\nO-100049,cancelled\nO-100057,shipped\nO-100190,paid\n-[\"O-100100\",\"O-100174\"]"
+    },
+    {
+     "turn": 15,
+     "log_index": 46,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v11 of list_orders observed 2026-12-28T10:14:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 snapshot (v11, 189 of 189 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"cu",
+     "candidate": "Freshness: unverified, v12 of list_orders observed 2026-12-28T10:14:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 snapshot (v12, 189 of 189 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"cu"
+    },
+    {
+     "turn": 16,
+     "log_index": 48,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v11->v12 key=order_id rows=188 +1 added, ~7 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100207,C-0346,EU-CENTRAL,cancelled,5,1110.32,free\n~@order_id,status\nO-100066,refunded\nO-100096,delivered\nO-100175,refunded\nO-100046,shipped\nO-100125,shipped\nO-100126,paid\nO-100081,cancelled\n-[\"O-100108\",\"O-100059\"]",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v12->v13 key=order_id rows=188 +1 added, ~7 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100207,C-0346,EU-CENTRAL,cancelled,5,1110.32,free\n~@order_id,status\nO-100066,refunded\nO-100096,delivered\nO-100175,refunded\nO-100046,shipped\nO-100125,shipped\nO-100126,paid\nO-100081,cancelled\n-[\"O-100108\",\"O-100059\"]"
+    },
+    {
+     "turn": 16,
+     "log_index": 49,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sch",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sc"
+    },
+    {
+     "turn": 16,
+     "log_index": 50,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sch",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sc"
+    },
+    {
+     "turn": 16,
+     "log_index": 51,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v12 of list_orders observed 2026-12-28T10:15:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nJDogo Delta Sync [PATCH]: ctx_H1 (v8->v12 key=order_id rows=188 +5 added, ~31 changed, -10 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100203,C-0289,LATAM,cancelled,3,295.46,free\nO-100204,C-",
+     "candidate": "Freshness: historical, v12 of list_orders observed 2026-12-28T10:14:00.000Z (60 s ago). Historical version v12, NOT current: the latest retained is v13. Omit version for current data.\nJDogo Delta Sync [PATCH]: ctx_H1 (v8->v12 key=order_id rows=189 +5 added, ~29 changed, -9 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100202,C-0157,US-WEST,cancelled,5,1332.36,pro\nO-100203,C-0289,LA"
+    },
+    {
+     "turn": 16,
+     "log_index": 52,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sch",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sc"
+    },
+    {
+     "turn": 16,
+     "log_index": 53,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sch",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sc"
+    },
+    {
+     "turn": 16,
+     "log_index": 54,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":12,\"availableVersions\":[5,6,7,8,9,10,11,12],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sch",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"5d94d37d66db06ed\",\"jsonTokens\":7506,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sc"
+    },
+    {
+     "turn": 16,
+     "log_index": 55,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v9 of list_orders observed 2026-12-28T10:11:00.000Z (240 s ago). Historical version v9, NOT current: the latest retained is v12. Omit version for current data.\nctx_H1 snapshot (v9, 192 of 192 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\":\"C",
+     "candidate": "Freshness: historical, v9 of list_orders observed 2026-12-28T10:10:00.000Z (300 s ago). Historical version v9, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v9, 193 of 193 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\":\"C"
+    },
+    {
+     "turn": 16,
+     "log_index": 56,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v12 of list_orders observed 2026-12-28T10:15:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 snapshot (v12, 188 of 188 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"cu",
+     "candidate": "Freshness: historical, v12 of list_orders observed 2026-12-28T10:14:00.000Z (60 s ago). Historical version v12, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v12, 189 of 189 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\":"
+    },
+    {
+     "turn": 16,
+     "log_index": 57,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v9 of list_orders observed 2026-12-28T10:11:00.000Z (240 s ago). Historical version v9, NOT current: the latest retained is v12. Omit version for current data.\nctx_H1 snapshot (v9, 192 of 192 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\":\"C",
+     "candidate": "Freshness: historical, v9 of list_orders observed 2026-12-28T10:10:00.000Z (300 s ago). Historical version v9, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v9, 193 of 193 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\":\"C"
+    },
+    {
+     "turn": 16,
+     "log_index": 58,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v10 of list_orders observed 2026-12-28T10:13:00.000Z (120 s ago). Historical version v10, NOT current: the latest retained is v12. Omit version for current data.\nctx_H1 snapshot (v10, 190 of 190 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\"",
+     "candidate": "Freshness: historical, v10 of list_orders observed 2026-12-28T10:11:00.000Z (240 s ago). Historical version v10, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v10, 192 of 192 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\""
+    },
+    {
+     "turn": 16,
+     "log_index": 59,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v11 of list_orders observed 2026-12-28T10:14:00.000Z (60 s ago). Historical version v11, NOT current: the latest retained is v12. Omit version for current data.\nctx_H1 snapshot (v11, 189 of 189 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\":",
+     "candidate": "Freshness: historical, v11 of list_orders observed 2026-12-28T10:13:00.000Z (120 s ago). Historical version v11, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v11, 190 of 190 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\""
+    },
+    {
+     "turn": 16,
+     "log_index": 60,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v12 of list_orders observed 2026-12-28T10:15:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 snapshot (v12, 188 of 188 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"cu",
+     "candidate": "Freshness: historical, v12 of list_orders observed 2026-12-28T10:14:00.000Z (60 s ago). Historical version v12, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v12, 189 of 189 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\":"
+    },
+    {
+     "turn": 17,
+     "log_index": 62,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v12->v13 key=order_id rows=188 +2 added, ~10 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100208,C-0218,US-WEST,delivered,1,511.31,free\nO-100209,C-0356,APAC,shipped,5,1418.95,pro\n~@order_id,status\nO-100008,cancelled\nO-100029,shipped\nO-100117,paid\nO-100091,shipped\nO-100153,cancelled\nO-100171,refunded\nO-100089,delivered\nO-100126,cancelle",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v13->v14 key=order_id rows=188 +2 added, ~10 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100208,C-0218,US-WEST,delivered,1,511.31,free\nO-100209,C-0356,APAC,shipped,5,1418.95,pro\n~@order_id,status\nO-100008,cancelled\nO-100029,shipped\nO-100117,paid\nO-100091,shipped\nO-100153,cancelled\nO-100171,refunded\nO-100089,delivered\nO-100126,cancelle"
+    },
+    {
+     "turn": 17,
+     "log_index": 63,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":13,\"expr\":\"count where status = \\\"refunded\\\"\",\"value\":48,\"matched_rows\":48,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100193\",\"O-100114\",\"O-100058\",\"O-100109\",\"O-100098\",\"O-100053\",\"O-100136\",\"O-100104\",\"O-100115\",\"O-100022\",\"O-100066\",\"O-100142\",\"O-100080\",\"O-100021\",\"O-100067\",\"O-100074\",\"O-100186\",\"O-100015\",\"O-100188\",\"O-100095\"],\"row_refs_",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":14,\"expr\":\"count where status = \\\"refunded\\\"\",\"value\":48,\"matched_rows\":48,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100193\",\"O-100114\",\"O-100058\",\"O-100109\",\"O-100098\",\"O-100053\",\"O-100136\",\"O-100104\",\"O-100115\",\"O-100022\",\"O-100066\",\"O-100142\",\"O-100080\",\"O-100021\",\"O-100067\",\"O-100074\",\"O-100186\",\"O-100015\",\"O-100188\",\"O-100095\"],\"row_refs_"
+    },
+    {
+     "turn": 17,
+     "log_index": 64,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":13,\"expr\":\"count where status = \\\"cancelled\\\"\",\"value\":63,\"matched_rows\":63,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100176\",\"O-100055\",\"O-100140\",\"O-100187\",\"O-100130\",\"O-100007\",\"O-100013\",\"O-100143\",\"O-100120\",\"O-100044\",\"O-100008\",\"O-100132\",\"O-100010\",\"O-100017\",\"O-100019\",\"O-100189\",\"O-100179\",\"O-100011\",\"O-100181\",\"O-100023\"],\"row_refs",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":14,\"expr\":\"count where status = \\\"cancelled\\\"\",\"value\":63,\"matched_rows\":63,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100176\",\"O-100055\",\"O-100140\",\"O-100187\",\"O-100130\",\"O-100007\",\"O-100013\",\"O-100143\",\"O-100120\",\"O-100044\",\"O-100008\",\"O-100132\",\"O-100010\",\"O-100017\",\"O-100019\",\"O-100189\",\"O-100179\",\"O-100011\",\"O-100181\",\"O-100023\"],\"row_refs"
+    },
+    {
+     "turn": 18,
+     "log_index": 66,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v9 of list_orders observed 2026-12-28T10:11:00.000Z (360 s ago). Historical version v9, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v9, 192 of 192 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\":\"C",
+     "candidate": "Freshness: historical, v9 of list_orders observed 2026-12-28T10:10:00.000Z (420 s ago). Historical version v9, NOT current: the latest retained is v14. Omit version for current data.\nctx_H1 snapshot (v9, 193 of 193 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\":\"C"
+    },
+    {
+     "turn": 18,
+     "log_index": 67,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: historical, v12 of list_orders observed 2026-12-28T10:15:00.000Z (120 s ago). Historical version v12, NOT current: the latest retained is v13. Omit version for current data.\nctx_H1 snapshot (v12, 188 of 188 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\"",
+     "candidate": "Freshness: historical, v12 of list_orders observed 2026-12-28T10:14:00.000Z (180 s ago). Historical version v12, NOT current: the latest retained is v14. Omit version for current data.\nctx_H1 snapshot (v12, 189 of 189 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\""
+    },
+    {
+     "turn": 20,
+     "log_index": 71,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":13,\"availableVersions\":[6,7,8,9,10,11,12,13],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"96c1c87ad0f54c47\",\"jsonTokens\":7510,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\"sc",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":15,\"availableVersions\":[8,9,10,11,12,13,14,15],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\"],\"fingerprint\":\"dff63d28f0791aa3\",\"jsonTokens\":7512,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",\"release\"],\""
+    },
+    {
+     "turn": 21,
+     "log_index": 73,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Lazy Context Handle: ctx_H1 (jcp/1.0 v14 tool=list_orders rows=188 key=order_id)\nSchema: order_id:str,customer:str,region:str,status:str,items:num,total:num,tier:str,owner_team:str\nSample(1/188): @order_id,customer,region,status,items,total,tier,owner_team\nO-100176,C-0073,EU-WEST,cancelled,8,156.1,enterprise,team-2\nSnapshot taken 2026-12-28T10:20:00.000Z (v14): retained data, not live. Call ",
+     "candidate": "JDogo Lazy Context Handle: ctx_H1 (jcp/1.0 v16 tool=list_orders rows=188 key=order_id)\nSchema: order_id:str,customer:str,region:str,status:str,items:num,total:num,tier:str,owner_team:str\nSample(1/188): @order_id,customer,region,status,items,total,tier,owner_team\nO-100176,C-0073,EU-WEST,cancelled,8,156.1,enterprise,team-2\nSnapshot taken 2026-12-28T10:20:00.000Z (v16): retained data, not live. Call "
+    },
+    {
+     "turn": 21,
+     "log_index": 74,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"handle\":\"ctx_H1\",\"version\":14,\"expr\":\"max(total)\",\"value\":1498.7,\"matched_rows\":188,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100176\",\"O-100055\",\"O-100140\",\"O-100187\",\"O-100193\",\"O-100170\",\"O-100130\",\"O-100007\",\"O-100143\",\"O-100177\",\"O-100114\",\"O-100061\",\"O-100058\",\"O-100109\",\"O-100120\",\"O-100178\",\"O-100131\",\"O-100044\",\"O-100102\",\"O-100129\"],\"row_refs_total\":188,\"freshn",
+     "candidate": "{\"handle\":\"ctx_H1\",\"version\":16,\"expr\":\"max(total)\",\"value\":1498.7,\"matched_rows\":188,\"total_rows\":188,\"complete\":true,\"verified\":\"passed\",\"row_refs\":[\"O-100176\",\"O-100055\",\"O-100140\",\"O-100187\",\"O-100193\",\"O-100170\",\"O-100130\",\"O-100007\",\"O-100143\",\"O-100177\",\"O-100114\",\"O-100061\",\"O-100058\",\"O-100109\",\"O-100120\",\"O-100178\",\"O-100131\",\"O-100044\",\"O-100102\",\"O-100129\"],\"row_refs_total\":188,\"freshn"
+    },
+    {
+     "turn": 21,
+     "log_index": 75,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v14 of list_orders observed 2026-12-28T10:20:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 (v14) lookup total=1498.7: showing 1 of 1 match(es)\n@order_id,customer,region,status,items,total,tier,owner_team\nO-100078,C-0215,LATAM,refunded,8,1498.7,pro,team-6",
+     "candidate": "Freshness: unverified, v16 of list_orders observed 2026-12-28T10:20:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 (v16) lookup total=1498.7: showing 1 of 1 match(es)\n@order_id,customer,region,status,items,total,tier,owner_team\nO-100078,C-0215,LATAM,refunded,8,1498.7,pro,team-6"
+    },
+    {
+     "turn": 22,
+     "log_index": 77,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\",\"owner_team\"],\"fingerprint\":\"7460045ece07eb9b\",\"jsonTokens\":8828,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":17,\"availableVersions\":[10,11,12,13,14,15,16,17],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\",\"owner_team\"],\"fingerprint\":\"66c9b5cf1a697052\",\"jsonTokens\":8817,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"dif"
+    },
+    {
+     "turn": 23,
+     "log_index": 79,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\",\"owner_team\"],\"fingerprint\":\"7460045ece07eb9b\",\"jsonTokens\":8828,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":17,\"availableVersions\":[10,11,12,13,14,15,16,17],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\",\"owner_team\"],\"fingerprint\":\"66c9b5cf1a697052\",\"jsonTokens\":8817,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"dif"
+    },
+    {
+     "turn": 23,
+     "log_index": 80,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":14,\"availableVersions\":[7,8,9,10,11,12,13,14],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\",\"owner_team\"],\"fingerprint\":\"7460045ece07eb9b\",\"jsonTokens\":8828,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"diff\",",
+     "candidate": "{\"protocol\":\"jcp/1.0\",\"handle\":\"ctx_H1\",\"tool\":\"list_orders\",\"version\":17,\"availableVersions\":[10,11,12,13,14,15,16,17],\"recordCount\":188,\"idField\":\"order_id\",\"wrapperKey\":null,\"fields\":[\"order_id\",\"customer\",\"region\",\"status\",\"items\",\"total\",\"tier\",\"owner_team\"],\"fingerprint\":\"66c9b5cf1a697052\",\"jsonTokens\":8817,\"ttlSeconds\":1800,\"capabilities\":[\"describe\",\"query\",\"slice\",\"lookup\",\"snapshot\",\"dif"
+    },
+    {
+     "turn": 24,
+     "log_index": 82,
+     "tool": "list_orders",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [PATCH]: ctx_H1 (v14->v15 key=order_id rows=188 +6 added, ~24 changed, -6 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100218,C-0363,APAC,cancelled,5,111.51,pro\nO-100219,C-0307,LATAM,cancelled,9,1360.25,free\nO-100220,C-0339,EU-CENTRAL,refunded,4,1124.63,pro\nO-100221,C-0324,APAC,paid,4,202.31,enterprise\nO-100222,C-0100,APAC,pending,9,1365.86,enterprise\nO-100223,C-0",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v17->v18 key=order_id rows=188 +4 added, ~14 changed, -4 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100220,C-0339,EU-CENTRAL,refunded,4,1124.63,pro\nO-100221,C-0324,APAC,paid,4,202.31,enterprise\nO-100222,C-0100,APAC,pending,9,1365.86,enterprise\nO-100223,C-0160,US-EAST,refunded,7,136.69,enterprise\n~@order_id,status\nO-100170,refunded\nO-100114,cance"
+    },
+    {
+     "turn": 24,
+     "log_index": 83,
+     "tool": "jdogo_ctx",
+     "class": "regression",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v15 of list_orders observed 2026-12-28T10:23:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 snapshot (v15, 188 of 188 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\",\"owner_team\":\"team-2\"},{\"or",
+     "candidate": "Freshness: historical, v15 of list_orders observed 2026-12-28T10:19:00.000Z (240 s ago). Historical version v15, NOT current: the latest retained is v18. Omit version for current data.\nctx_H1 snapshot (v15, 188 of 188 rows, format=json):\n[{\"order_id\":\"O-100176\",\"customer\":\"C-0073\",\"region\":\"EU-WEST\",\"status\":\"cancelled\",\"items\":8,\"total\":156.1,\"tier\":\"enterprise\"},{\"order_id\":\"O-100055\",\"customer\""
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "calls": 235,
+  "same": 126,
+  "H1": 0,
+  "H2": 0,
+  "H3": 0,
+  "knock_on": 0,
+  "regression": 109,
+  "fidelity_diff": 0
+ }
+}

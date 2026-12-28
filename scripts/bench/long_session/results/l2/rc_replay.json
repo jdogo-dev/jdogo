@@ -1,0 +1,190 @@
+{
+ "frozen": "~/__Z/Workspaces/Dogo_Workspace/jdogo-github/jdogo/scripts/bench/jdogo_4_0_live/vendor/jdogo-v431fix-policy-3ecbe0d/mcp-proxy/dist",
+ "candidate": "~/__Z/Workspaces/Dogo_Workspace/jdogo-github/wt/proxy-harden/dist",
+ "sessions": [
+  {
+   "phase": "l2d",
+   "workload": "k8s",
+   "seed": 204,
+   "calls": 35,
+   "differences": []
+  },
+  {
+   "phase": "l2d",
+   "workload": "orders",
+   "seed": 204,
+   "calls": 40,
+   "differences": []
+  },
+  {
+   "phase": "l2d",
+   "workload": "stats",
+   "seed": 204,
+   "calls": 36,
+   "differences": []
+  },
+  {
+   "phase": "l2d",
+   "workload": "k8s",
+   "seed": 205,
+   "calls": 56,
+   "differences": []
+  },
+  {
+   "phase": "l2d",
+   "workload": "orders",
+   "seed": 205,
+   "calls": 57,
+   "differences": []
+  },
+  {
+   "phase": "l2d",
+   "workload": "stats",
+   "seed": 205,
+   "calls": 25,
+   "differences": []
+  },
+  {
+   "phase": "l2d",
+   "workload": "k8s",
+   "seed": 206,
+   "calls": 41,
+   "differences": []
+  },
+  {
+   "phase": "l2d",
+   "workload": "orders",
+   "seed": 206,
+   "calls": 42,
+   "differences": []
+  },
+  {
+   "phase": "l2d",
+   "workload": "stats",
+   "seed": 206,
+   "calls": 27,
+   "differences": []
+  },
+  {
+   "phase": "l2e",
+   "workload": "k8s",
+   "seed": 207,
+   "calls": 39,
+   "differences": []
+  },
+  {
+   "phase": "l2e",
+   "workload": "orders",
+   "seed": 207,
+   "calls": 45,
+   "differences": []
+  },
+  {
+   "phase": "l2e",
+   "workload": "stats",
+   "seed": 207,
+   "calls": 36,
+   "differences": [
+    {
+     "turn": 16,
+     "log_index": 34,
+     "tool": "jdogo_ctx",
+     "class": "H2",
+     "replay_matches_live_log": true,
+     "frozen": "jdogo_query error on ctx_H1 (v12): Parse error: Expected aggregate function at pos 0",
+     "candidate": "jdogo_query error on ctx_H1 (v11): Parse error: Expected aggregate function at pos 0\nNo refresh was made: the call is not valid on any data, so list_service_stats was not called again."
+    }
+   ]
+  },
+  {
+   "phase": "l2e",
+   "workload": "k8s",
+   "seed": 208,
+   "calls": 33,
+   "differences": []
+  },
+  {
+   "phase": "l2e",
+   "workload": "orders",
+   "seed": 208,
+   "calls": 34,
+   "differences": [
+    {
+     "turn": 16,
+     "log_index": 29,
+     "tool": "jdogo_ctx",
+     "class": "H2",
+     "replay_matches_live_log": true,
+     "frozen": "jdogo_query error on ctx_H1 (v10): Parse error: Expected aggregate function at pos 0",
+     "candidate": "jdogo_query error on ctx_H1 (v9): Parse error: Expected aggregate function at pos 0\nNo refresh was made: the call is not valid on any data, so list_orders was not called again."
+    },
+    {
+     "turn": 16,
+     "log_index": 30,
+     "tool": "list_orders",
+     "class": "knock_on",
+     "replay_matches_live_log": true,
+     "frozen": "JDogo Delta Sync [UNCHANGED]: ctx_H1 (v10 tool=list_orders rows=188) \u2014 identical to prior response.",
+     "candidate": "JDogo Delta Sync [PATCH]: ctx_H1 (v9->v10 key=order_id rows=188 +1 added, ~7 changed, -2 removed)\n+@order_id,customer,region,status,items,total,tier\nO-100207,C-0375,APAC,shipped,2,1108.09,pro\n~@order_id,status\nO-100111,delivered\nO-100057,shipped\nO-100194,cancelled\nO-100128,shipped\nO-100110,refunded\nO-100072,cancelled\nO-100206,refunded\n-[\"O-100196\",\"O-100002\"]"
+    }
+   ]
+  },
+  {
+   "phase": "l2e",
+   "workload": "stats",
+   "seed": 208,
+   "calls": 30,
+   "differences": []
+  },
+  {
+   "phase": "l2e",
+   "workload": "k8s",
+   "seed": 209,
+   "calls": 33,
+   "differences": []
+  },
+  {
+   "phase": "l2e",
+   "workload": "orders",
+   "seed": 209,
+   "calls": 46,
+   "differences": [
+    {
+     "turn": 16,
+     "log_index": 45,
+     "tool": "jdogo_ctx",
+     "class": "H2",
+     "replay_matches_live_log": true,
+     "frozen": "jdogo_query error on ctx_H1 (v11): Parse error: Expected aggregate function at pos 0",
+     "candidate": "jdogo_query error on ctx_H1 (v10): Parse error: Expected aggregate function at pos 0\nNo refresh was made: the call is not valid on any data, so list_orders was not called again."
+    },
+    {
+     "turn": 16,
+     "log_index": 46,
+     "tool": "jdogo_ctx",
+     "class": "knock_on",
+     "replay_matches_live_log": true,
+     "frozen": "Freshness: unverified, v11 of list_orders observed 2026-12-28T10:15:00.000Z (0 s ago). Retained snapshot, not live data: call list_orders again for current values, or pass freshness=\"latest\".\nctx_H1 (v11) lookup status=\"cancelled\": showing 20 of 45 match(es)\n@order_id,customer,region,status=cancelled,items,total,tier\nO-100148,C-0375,EU-WEST,2,519.52,pro\nO-100151,C-0392,LATAM,7,1323.01,pro\nO-100038",
+     "candidate": "Freshness: refreshed, v11 of list_orders observed 2026-12-28T10:15:00.000Z (0 s ago). list_orders was called again for this answer. {\"trigger\":\"policy\"}\nctx_H1 (v11) lookup status=\"cancelled\": showing 20 of 45 match(es)\n@order_id,customer,region,status=cancelled,items,total,tier\nO-100148,C-0375,EU-WEST,2,519.52,pro\nO-100151,C-0392,LATAM,7,1323.01,pro\nO-100038,C-0297,LATAM,7,1063.68,free\nO-100137,C"
+    }
+   ]
+  },
+  {
+   "phase": "l2e",
+   "workload": "stats",
+   "seed": 209,
+   "calls": 32,
+   "differences": []
+  }
+ ],
+ "totals": {
+  "calls": 687,
+  "same": 682,
+  "H1": 0,
+  "H2": 3,
+  "H3": 0,
+  "knock_on": 2,
+  "regression": 0,
+  "fidelity_diff": 0
+ }
+}
