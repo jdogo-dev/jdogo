@@ -54,7 +54,14 @@ public class MultiAgentContextSyncDemo {
         SimulationResult result = new SimulationResult();
         String tenantId = "tenant-wealth-global";
         String contextId = "ctx-portfolio-alpha-9";
-        byte[] secretKey = "enterprise-multi-agent-secret-key-32b!".getBytes(StandardCharsets.UTF_8);
+        String envSecret = System.getenv("JDOGO_SYNC_SECRET");
+        byte[] secretKey;
+        if (envSecret != null && !envSecret.isBlank()) {
+            secretKey = envSecret.getBytes(StandardCharsets.UTF_8);
+        } else {
+            secretKey = new byte[32];
+            new java.security.SecureRandom().nextBytes(secretKey);
+        }
 
         // 1. Initialize Distributed or Embedded Context Store
         RedisContextStore store = RedisContextStore.connectOrFallback(redisHost, redisPort, 3600);

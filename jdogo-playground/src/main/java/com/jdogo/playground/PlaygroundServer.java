@@ -957,6 +957,8 @@ public class PlaygroundServer {
         }
     }
 
+    private static final java.util.regex.Pattern MODEL_NAME_PATTERN = java.util.regex.Pattern.compile("^[a-zA-Z0-9._-]+$");
+
     private class LlmCompareHandler implements HttpHandler {
         private final java.net.http.HttpClient httpClient = java.net.http.HttpClient.newBuilder()
                 .connectTimeout(java.time.Duration.ofSeconds(15))
@@ -975,6 +977,9 @@ public class PlaygroundServer {
                 String provider = req.path("provider").asText("simulated").toLowerCase();
                 String apiKey = req.path("apiKey").asText("").trim();
                 String model = req.path("model").asText("gemini-1.5-flash");
+                if (!MODEL_NAME_PATTERN.matcher(model).matches()) {
+                    throw new IllegalArgumentException("Invalid model name");
+                }
                 String taskPrompt = req.path("prompt").asText("Analyze this data and return the top 2 records:");
 
                 Object dataObj;
@@ -1008,15 +1013,15 @@ public class PlaygroundServer {
 
                 if (!apiKey.isEmpty() && !"simulated".equals(provider)) {
                     if (provider.contains("gemini") || model.contains("gemini")) {
-                        String geminiUrl = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + apiKey;
+                        String geminiUrl = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
                         long t0 = System.currentTimeMillis();
-                        var resJson = callGemini(geminiUrl, promptJson);
+                        var resJson = callGemini(geminiUrl, apiKey, promptJson);
                         jsonLatencyMs = System.currentTimeMillis() - t0;
                         jsonResponseText = resJson.text;
                         if (resJson.promptTokens > 0) jsonTokens = resJson.promptTokens;
 
                         long t1 = System.currentTimeMillis();
-                        var resJdogo = callGemini(geminiUrl, promptJdogo);
+                        var resJdogo = callGemini(geminiUrl, apiKey, promptJdogo);
                         jdogoLatencyMs = System.currentTimeMillis() - t1;
                         jdogoResponseText = resJdogo.text;
                         if (resJdogo.promptTokens > 0) jdogoTokens = resJdogo.promptTokens;
@@ -1081,7 +1086,7 @@ public class PlaygroundServer {
 
         private record LlmCallResult(String text, int promptTokens) {}
 
-        private LlmCallResult callGemini(String url, String promptText) throws Exception {
+        private LlmCallResult callGemini(String url, String apiKey, String promptText) throws Exception {
             Map<String, Object> body = Map.of(
                 "contents", java.util.List.of(
                     Map.of("parts", java.util.List.of(Map.of("text", promptText)))
@@ -1091,11 +1096,12 @@ public class PlaygroundServer {
             var req = java.net.http.HttpRequest.newBuilder()
                 .uri(java.net.URI.create(url))
                 .header("Content-Type", "application/json")
+                .header("x-goog-api-key", apiKey)
                 .POST(java.net.http.HttpRequest.BodyPublishers.ofString(bodyJson))
                 .build();
             var res = httpClient.send(req, java.net.http.HttpResponse.BodyHandlers.ofString());
             if (res.statusCode() != 200) {
-                throw new IOException("Gemini API error (HTTP " + res.statusCode() + "): " + res.body());
+                throw new IOException("Gemini API error (HTTP " + res.statusCode() + ")");
             }
             var root = service.getObjectMapper().readTree(res.body());
             String text = root.path("candidates").path(0).path("content").path("parts").path(0).path("text").asText("");
@@ -1119,7 +1125,7 @@ public class PlaygroundServer {
                 .build();
             var res = httpClient.send(req, java.net.http.HttpResponse.BodyHandlers.ofString());
             if (res.statusCode() != 200) {
-                throw new IOException("OpenAI API error (HTTP " + res.statusCode() + "): " + res.body());
+                throw new IOException("OpenAI API error (HTTP " + res.statusCode() + ")");
             }
             var root = service.getObjectMapper().readTree(res.body());
             String text = root.path("choices").path(0).path("message").path("content").asText("");

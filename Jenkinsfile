@@ -10,9 +10,10 @@
 // Pull-request and non-main builds stop after the scans; only main deploys.
 //
 // Credentials (configured in Jenkins > Manage Jenkins > Credentials):
-//   docker-registry-cred   Username and password for Docker container registry
-//   coolify-api-token      Secret text: Coolify API token
-//   github-jdogo-dev       (Optional) GitHub credential for private submodule checkout
+//   docker-registry-cred      Username and password for Docker container registry
+//   coolify-api-token         Secret text: Coolify API token
+//   github-jdogo-dev          (Optional) GitHub credential for private submodule checkout
+//   sonarqube-analysis-token  (Optional) Secret text: SonarQube token (used when SONAR_HOST_URL is set)
 pipeline {
   agent any
 
@@ -41,10 +42,13 @@ pipeline {
     LATEST_IMAGE = "${env.REGISTRY ?: 'registry.example.com'}/${env.IMAGE_NAME}:latest"
     DEPLOY_COMPOSE_FILE = "docker-compose.coolify.yml"
     SHARED_M2_VOLUME = "jenkins-shared-m2"
+    SHARED_SONAR_CACHE_VOLUME = "jenkins-sonar-cache"
+    SONAR_HOST_URL = "${env.SONAR_HOST_URL ?: ''}"
     DOCKER_BUILDKIT = "1"
     MAVEN_IMAGE = "maven:3.9.12-eclipse-temurin-17@sha256:a0603aab698040d9c94259f379ec0487da1678560748d6c7508483034033c53d"
     ALPINE_IMAGE = "alpine:3.23@sha256:fd791d74b68913cbb027c6546007b3f0d3bc45125f797758156952bc2d6daf40"
     GITLEAKS_IMAGE = "ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+    SONAR_SCANNER_IMAGE = "sonarsource/sonar-scanner-cli:11@sha256:46341f2c2dc560381414e90347885f5cddc716db080adcbafc1cac13e1473094"
     TRIVY_IMAGE = "aquasec/trivy:0.74.0@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969"
     SYFT_IMAGE = "anchore/syft:v1.51.1@sha256:95fe0835e5bebc6f8b1f8acef68d47d63d594ef4c0f25c097ff853b23cbac74c"
   }
@@ -104,7 +108,7 @@ pipeline {
       steps {
         sh '''
           docker run --rm -v "$HOST_WORKSPACE":/workspace "$ALPINE_IMAGE" \
-            sh -c 'find /workspace -maxdepth 3 -type d -name target -prune -exec rm -rf {} +; rm -f /workspace/app.jar.sha256'
+            sh -c 'find /workspace -maxdepth 3 -type d -name target -prune -exec rm -rf {} +; rm -rf /workspace/app.jar.sha256 /workspace/sonar-work'
           docker images "$REGISTRY/$IMAGE_NAME" --format '{{.Repository}}:{{.Tag}}' | grep -v ':latest$' | xargs -r docker image rm -f 2>/dev/null || true
         '''
       }
@@ -131,6 +135,39 @@ pipeline {
           echo "Workspace commit: $(git rev-parse HEAD), jar sha256: $(cat app.jar.sha256)"
         '''
         junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
+      }
+    }
+
+    stage('SonarQube Analysis & Quality Gate') {
+      when { expression { env.SONAR_HOST_URL?.trim() } }
+      steps {
+        withCredentials([string(credentialsId: 'sonarqube-analysis-token', variable: 'SONAR_TOKEN')]) {
+          sh '''
+            set -eu
+            trap 'rm -rf sonar-work' EXIT
+            rm -rf sonar-work && mkdir -p sonar-work
+            docker run --rm -v "$SHARED_SONAR_CACHE_VOLUME":/tmp/sonar-cache "$ALPINE_IMAGE" \
+              sh -c "mkdir -p /tmp/sonar-cache && chown -R $(id -u):$(id -g) /tmp/sonar-cache"
+            docker run --rm --network coolify --user "$(id -u):$(id -g)" \
+              -e HOME=/tmp/sonar-work \
+              -e SONAR_USER_HOME=/tmp/sonar-cache \
+              -e SONAR_HOST_URL="$SONAR_HOST_URL" \
+              -e SONAR_TOKEN="$SONAR_TOKEN" \
+              -v "$HOST_WORKSPACE":/usr/src:ro \
+              -v "$HOST_WORKSPACE/sonar-work":/tmp/sonar-work \
+              -v "$SHARED_SONAR_CACHE_VOLUME":/tmp/sonar-cache \
+              -w /usr/src \
+              "$SONAR_SCANNER_IMAGE" \
+              -Dsonar.projectKey="$IMAGE_NAME" \
+              -Dsonar.projectName="$IMAGE_NAME" \
+              -Dsonar.projectVersion="$IMAGE_TAG" \
+              -Dsonar.working.directory=/tmp/sonar-work/.scannerwork \
+              -Dsonar.qualitygate.wait=true \
+              -Dsonar.qualitygate.timeout=300 \
+              -Dsonar.sources=jdogo-playground/src/main,jdogo-examples/src/main,jdogo-benchmarks/src/main \
+              -Dsonar.java.binaries=jdogo-playground/target/classes,jdogo-examples/target/classes,jdogo-benchmarks/target/classes
+          '''
+        }
       }
     }
 
@@ -620,7 +657,7 @@ pipeline {
     always {
       sh '''
         docker run --rm -v "$HOST_WORKSPACE":/workspace "$ALPINE_IMAGE" \
-          sh -c 'rm -f /workspace/app.jar.sha256' 2>/dev/null || true
+          sh -c 'rm -rf /workspace/app.jar.sha256 /workspace/sonar-work' 2>/dev/null || true
         docker images "$REGISTRY/$IMAGE_NAME" --format '{{.Repository}}:{{.Tag}}' | \
           grep -v "^$FULL_IMAGE$" | grep -v ':latest$' | xargs -r docker image rm -f 2>/dev/null || true
         docker builder prune -af --filter "until=168h" 2>/dev/null || true
