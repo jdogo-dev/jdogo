@@ -117,9 +117,9 @@ pipeline {
     stage('Scan Repository for Secrets') {
       steps {
         sh '''
-          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -w /repo \
             -v "$HOST_WORKSPACE":/repo:ro "$GITLEAKS_IMAGE" \
-            dir /repo --config=/repo/.gitleaks.toml --no-banner --no-color --redact
+            dir . --config=/repo/.gitleaks.toml --no-banner --no-color --redact
         '''
       }
     }
