@@ -152,6 +152,8 @@ public class LiveTestItemGenerator {
 
     // --- Item Builder ---
 
+    // Deterministic seeded PRNG for reproducible benchmark datasets (non-security context).
+    @SuppressWarnings("java:S2245")
     public static List<TestItem> generateAllItems(long seed) {
         Random rng = new Random(seed);
         List<TestItem> allItems = new ArrayList<>(182);
