@@ -23,6 +23,7 @@ import java.util.*;
 public class MultiAgentContextSyncDemo {
 
     private static final Logger log = LoggerFactory.getLogger(MultiAgentContextSyncDemo.class);
+    private static final java.security.SecureRandom SECURE_RANDOM = new java.security.SecureRandom();
 
     public record AgentMandate(String tenantId, String agentId, Set<String> capabilities) {}
 
@@ -60,7 +61,7 @@ public class MultiAgentContextSyncDemo {
             secretKey = envSecret.getBytes(StandardCharsets.UTF_8);
         } else {
             secretKey = new byte[32];
-            new java.security.SecureRandom().nextBytes(secretKey);
+            SECURE_RANDOM.nextBytes(secretKey);
         }
 
         // 1. Initialize Distributed or Embedded Context Store
