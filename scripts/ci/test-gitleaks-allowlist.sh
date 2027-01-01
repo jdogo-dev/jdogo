@@ -18,8 +18,10 @@ mkdir -p "$(dirname "$SESSIONS")" other
 # a simulated name list, as in the real records (these matched generic-api-key before the allowlist)
 # (built at run time, so this script itself holds no such list)
 NAMES="$(python3 -c 'import json; print(json.dumps({"answer": [f"{d}-{r}-{n:05d}" for d, r, n in [("auth", "worker", 122), ("billing", "cron", 118), ("ledger", "api", 20), ("ledger", "cron", 143), ("notify", "api", 76), ("notify", "cron", 153)]]}))')"
-# a credential-shaped dummy value, made at run time so this script itself holds no key-like literal
-SECRET="$(python3 -c 'import secrets,string; a=string.ascii_letters+string.digits; print("".join(secrets.choice(a) for _ in range(31)))')"
+# a credential-shaped dummy value, made at run time so this script itself holds no key-like literal. It is the same
+# on every run (seeded): a fresh random value was missed about 1 time in 60 (all letters, or an English word inside,
+# both of which generic-api-key skips), which failed this check at random. This value is reported by the pinned image.
+SECRET="$(python3 -c 'import random,string; r=random.Random(20270101); a=string.ascii_letters+string.digits; print("".join(r.choice(a) for _ in range(31)))')"
 DUMMY="{\"note\": \"notify_api_key = $SECRET\"}"
 printf '%s\n%s\n' "$NAMES" "$DUMMY" > "$SESSIONS"
 printf '%s\n' "$NAMES" > other/sessions.jsonl
