@@ -29,12 +29,14 @@ HERE = Path(__file__).resolve().parent
 # TASKSET=logs: a week of daily request logs (lens_logs/, make_lens_logs.py) and its questions (logs_tasks.json)
 # TASKSET=logs_heldout: round 21's held-out twin of that week (lens_logs_heldout/, logs_heldout_tasks.json)
 TASKSET = os.environ.get("TASKSET", "heldout")
-DATA = HERE / {"logs": "lens_logs", "logs_heldout": "lens_logs_heldout"}.get(TASKSET, "lens_data")
+# TASKSET=recon / recon_test: round 22's reconciliation dev and test sets (make_recon_data.py, recon_answers.py)
+FILESETS = {"logs": "lens_logs", "logs_heldout": "lens_logs_heldout", "recon": "lens_recon", "recon_test": "lens_recon_test", "recon_test2": "lens_recon_test2", "recon_test3": "lens_recon_test3", "recon_test4": "lens_recon_test4"}
+DATA = HERE / FILESETS.get(TASKSET, "lens_data")
 LENS_BUILD = os.environ.get("LENS_BUILD", "lens-1a2852e792ba")
 NODE22 = Path.home() / ".nvm" / "versions" / "node" / "v22.24.0" / "bin"
 TASK_IDS = ["fin_sum_travel", "fin_top_category", "fin_disputed_accounts", "k8s_billing_failing", "k8s_oom_namespace",
             "sec_top_failed_ip", "sec_users_from_ip", "handoff_sum"]
-TASKS = (json.loads((HERE / f"{TASKSET}_tasks.json").read_text()) if TASKSET in ("logs", "logs_heldout")
+TASKS = (json.loads((HERE / f"{TASKSET}_tasks.json").read_text()) if TASKSET in FILESETS
          else [t for t in heldout.tasks() if t["id"] in TASK_IDS])
 PROMPT = ("You answer questions about a company's data exports, which are files you can reach with the tools you are given.\n\n"
           "{q}\n" + rb.workloads.ANSWER_RULE)

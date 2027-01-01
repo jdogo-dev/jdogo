@@ -217,6 +217,20 @@ def score(task, text):
         exact = all(got[k] == exp[k] for k in exp)
         return exact, exact or parse(text) == exp
     exp = task["expect"]
+    if task["type"] == "money":  # round 22: exact to the cent ("$1,145,939.26", "1145939.26 USD"); no tolerance
+        from decimal import Decimal, InvalidOperation
+
+        def cents(s):
+            m = re.fullmatch(r"\s*(?:USD|\$)?\s*([-+]?[\d,]*\.?\d+)\s*(?:USD|dollars)?\s*\.?\s*", s or "", flags=re.I)
+            try:
+                return Decimal(m.group(1).replace(",", "")) if m else None
+            except InvalidOperation:
+                return None
+        # as for numbers: the amount first, then words or a note in brackets ("$203,553.89 (across 820 invoices)",
+        # fixed after the round 22 pilot); never a hedge or a range ("about ...", "... or ...", "... to ...")
+        lead = re.match(r"\s*((?:USD|\$)?\s*[-+]?[\d,]*\.?\d+)(?:\s*(?:USD|dollars))?(?=\s*(?:\(|[A-Za-z]|$))(?!\s+(?:or|to|and)\b|\s*[-–~])", ans or "")
+        exact = ans is not None and (cents(ans) == Decimal(exp) or bool(lead) and cents(lead.group(1)) == Decimal(exp))
+        return exact, exact
     if task["type"] == "number":
         unit = re.fullmatch(r"\s*\$?([-+]?[\d,]*\.?\d+)\s*[A-Za-z%]{0,8}\s*\.?\s*", ans or "")  # "1800 ms", "$72,097.77"
         # round 21 (2026-12-28): the number first, then words ("167 distinct user_id values ..."); never a hedge or a

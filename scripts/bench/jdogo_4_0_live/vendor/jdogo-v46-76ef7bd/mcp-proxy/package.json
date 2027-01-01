@@ -1,0 +1,42 @@
+{
+  "name": "@jdogo/mcp-proxy",
+  "version": "4.5.0",
+  "description": "Put JDogo in front of any MCP server: large JSON tool results become compact JDogo when that is lossless and saves tokens. Byte for byte the same rules as the Java proxy (spec 2.4).",
+  "mcpName": "io.github.jdogo-dev/mcp-proxy",
+  "license": "Apache-2.0",
+  "homepage": "https://jdogo.dev/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jdogo-dev/jdogo-mcp-proxy.git"
+  },
+  "type": "commonjs",
+  "main": "dist/proxy.js",
+  "types": "dist/proxy.d.ts",
+  "bin": {
+    "jdogo-mcp-proxy": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/vendor-tokenizer.js",
+    "test": "node tests/vectors.test.js && node tests/python.test.js && node tests/process.test.js && node tests/spawn.test.js && node tests/backpressure.test.js && node tests/adaptive.test.js && node tests/arith.test.js && node tests/arith-exact.test.js && node tests/listing.test.js && node tests/freshness.test.js && node tests/freshness-cli.test.js && node tests/freshness-policy.test.js && node tests/freshness-policy-cli.test.js && node tests/refresh-hardening.test.js && node tests/refresh-realclock.test.js && node tests/refresh-config.test.js && node tests/refresh-off.test.js && node tests/context-dir.test.js && node tests/lens.test.js && node tests/lens-union.test.js && node tests/lens-join.test.js && node tests/annotations.test.js && node tests/lens-server.test.js && node tests/buckets.test.js && node tests/query-spellings.test.js && node tests/lens-compact.test.js && node tests/init.test.js && node tests/doctor.test.js && node tests/registry.test.js && node tests/version-bytes.test.js && node tests/delta-roundtrip.test.js",
+    "prepublishOnly": "node scripts/check-publishable.js"
+  },
+  "dependencies": {
+    "base64-js": "^1.5.1",
+    "jdogo": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "js-tiktoken": "1.0.21",
+    "typescript": "^7.0.2"
+  },
+  "bugs": {
+    "url": "https://github.com/jdogo-dev/jdogo-mcp-proxy/issues"
+  }
+}

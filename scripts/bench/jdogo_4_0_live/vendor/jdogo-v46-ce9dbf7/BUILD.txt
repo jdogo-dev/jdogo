@@ -1,0 +1,1 @@
+jdogo-mcp-proxy ce9dbf7 (feat/lens-join), clean clone, npm ci, npm run build, npm ci --omit=dev, 2027-01-01

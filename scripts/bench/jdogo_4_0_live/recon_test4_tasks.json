@@ -1,0 +1,95 @@
+[
+ {
+  "id": "recon_region_invoiced",
+  "scenario": "recon",
+  "workload": "lens_recon_test4",
+  "type": "money",
+  "turns": [
+   "What is the total amount invoiced in 2026 to customers in region LATAM? Count each invoice once."
+  ],
+  "expect": "12729262.99"
+ },
+ {
+  "id": "recon_top_outstanding",
+  "scenario": "recon",
+  "workload": "lens_recon_test4",
+  "type": "idset",
+  "turns": [
+   "Which 5 customers have the largest outstanding balance, where a customer's balance is the sum of their invoice amounts minus the sum of the payments made against those invoices? Give the 5 customer IDs."
+  ],
+  "expect": [
+   "CUS-00479",
+   "CUS-00549",
+   "CUS-00373",
+   "CUS-01536",
+   "CUS-00409"
+  ],
+  "id_pattern": "CUS-\\d{5}"
+ },
+ {
+  "id": "recon_invoices_no_customer",
+  "scenario": "recon",
+  "workload": "lens_recon_test4",
+  "type": "number",
+  "turns": [
+   "How many invoices name a customer_id that does not appear in the customer list?"
+  ],
+  "expect": 23
+ },
+ {
+  "id": "recon_orphan_payments_total",
+  "scenario": "recon",
+  "workload": "lens_recon_test4",
+  "type": "money",
+  "turns": [
+   "Some payments reference an invoice_id that does not exist in any invoice file. What is the total amount of those payments?"
+  ],
+  "expect": "22495.29"
+ },
+ {
+  "id": "recon_duplicate_customers",
+  "scenario": "recon",
+  "workload": "lens_recon_test4",
+  "type": "idset",
+  "turns": [
+   "Which customer IDs appear more than once in the customer list?"
+  ],
+  "expect": [
+   "CUS-00242",
+   "CUS-00709",
+   "CUS-01493",
+   "CUS-01604"
+  ],
+  "id_pattern": "CUS-\\d{5}"
+ },
+ {
+  "id": "recon_overpaid_total",
+  "scenario": "recon",
+  "workload": "lens_recon_test4",
+  "type": "money",
+  "turns": [
+   "Some invoices received more in payments than the invoice amount. Summed over those invoices, by how much were they overpaid in total (payments minus invoice amount)?"
+  ],
+  "expect": "203597.69"
+ },
+ {
+  "id": "recon_tier_paid_month",
+  "scenario": "recon",
+  "workload": "lens_recon_test4",
+  "type": "money",
+  "turns": [
+   "What is the total of payments received in 2026-07 (by payment date, UTC) against invoices of pro-tier customers?"
+  ],
+  "expect": "1906044.25"
+ },
+ {
+  "id": "recon_unpaid_region",
+  "scenario": "recon",
+  "workload": "lens_recon_test4",
+  "type": "string",
+  "turns": [
+   "Among invoices of pro-tier customers that have received no payment at all, which region has the most?"
+  ],
+  "expect": "APAC"
+ }
+]
