@@ -71,9 +71,7 @@ Sonnet $11.84). Total $27.39 of the $30 cap, plus one Haiku run lost when the fi
   5,400 characters, twelve monthly files listed one by one). ce9dbf7: files grouped as patterns, join grammar in
   the instructions (neutral names), `passed` needs no second query. Test set 4 (seed 2525, LATAM / 2026-07 / pro,
   DuckDB 8/8) and vendor/jdogo-v46-ce9dbf7 ready.
-- Open question: the harness adds agy's `thinking_tokens` to `output_tokens`; per-turn numbers suggest output
-  already includes thinking (a ~60-token tool call reports output 443, thinking 384). If so, Gemini costs are
-  overstated for both arms; counted once, lens vs shell is +5% (set 1), +16% (set 2), +8% (set 3).
+- Thinking counted once (see the last section): +5% (set 1), +16% (set 2), +8% (set 3).
 - Test set 4 (seed 2525), ce9dbf7, Gemini, 3 repeats: lens 24/24, shell 24/24; $/correct lens $0.0412 vs shell
   $0.0437 (-6% as recorded; -16% with thinking counted once); calls/q lens 1.9 vs shell 4.2 (5 of 8 questions in
   one call); thinking/run 1,026 vs 523. By repeat: +1%, -4%, -13%. Spend $2.04. Still before the first call:
@@ -93,3 +91,25 @@ at 3.1. Every plan criterion holds on all three models (lens >= shell correct, 0
 invoices with no customer r3 (10, not 23) and tier paid in month r3. Spend: Haiku $3.93, Sonnet $8.01.
 Caveat: the fixes after round 22 were found by reading test sets 1-3; test set 4 was unseen by every model and
 the build was frozen before it ran, but this is one set of 8 questions, 3 repeats.
+
+## Gemini costs: thinking counted twice (found 2027-01-01)
+
+agy's `output_tokens` already includes `thinking_tokens`: in a probe with no tools, "OK" was 29 output tokens of which
+27 thinking, and a counted answer 2,052 of which 2,049 (`total_tokens` = input + output). The harness added
+`thinking_tokens` to `output_tokens` from rounds 2-9 on, so every recorded agy cost holds its thinking twice, in both
+arms. Claude costs are not affected. `raw_runs.jsonl` is left as recorded; `../../restate_agy_thinking.py` subtracts
+each run's thinking once, from its trace, and the harness counts it once from now on (`lens_check.py`,
+`run_live_benchmark.py`). Gemini, lens vs shell per correct answer:
+
+| Set | Recorded | Thinking counted once |
+|---|---:|---:|
+| Round 21, round 19 log week | -4% | -9% |
+| Round 21, held-out week | -10% | -17% |
+| Round 22, test set 1 (2969d7c) | +14% | +5% |
+| Round 22, test set 2 (b4f147a, stopped) | +27% | +16% |
+| Round 22, test set 3 (ad89eb7) | +20% | +8% |
+| Round 22, test set 4 (ce9dbf7, unseen) | -6% | -16% |
+
+The lens arm thinks more than the shell arm, so counting thinking once favours the lens everywhere, but no
+verdict changes: sets 1-3 stay dearer with the lens, set 4 and round 21 cheaper. Gemini results of rounds 2-9
+have the same double count and are not restated here.

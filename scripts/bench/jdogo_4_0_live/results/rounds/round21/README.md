@@ -68,6 +68,10 @@ before any tool call, in nearly every run, and the query still has to be worked 
 
 ## What a reader should know
 
+- **Gemini costs hold thinking twice.** Counted once, Gemini's lens is -9% (round 19 set) and -17% (held-out)
+  against its shell on build cd216fa (round 21l), against -4% and -10% as recorded. See the last section of
+  [round 22](../round22/README.md#gemini-costs-thinking-counted-twice-found-2027-01-01).
+
 - **The held-out set is no longer held out.** It was frozen before the first run and first used on build 2e13aa2.
   From build 1bcb8d9 on, changes were made from the runs on both sets, held-out included. The last build was tuned
   on both, so a claim about unseen questions needs a new set.

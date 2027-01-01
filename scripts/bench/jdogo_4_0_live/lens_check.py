@@ -192,7 +192,7 @@ def agy_call(cfg, run_dir, prompt, settings, mcp=None, sandbox=False):
             u = res.get("usage") or {}
             r["prompt_tokens"] = u.get("input_tokens", 0) + u.get("cache_read_tokens", 0)
             r["cached_tokens"] = u.get("cache_read_tokens", 0)
-            r["completion_tokens"] = u.get("output_tokens", 0) + u.get("thinking_tokens", 0)
+            r["completion_tokens"] = u.get("output_tokens", 0)  # agy's output_tokens already includes thinking_tokens (checked 2027-01-01)
             if res.get("status") != "SUCCESS":
                 r["error"] = res.get("status")
     if not r["answer"] and "error" not in r:
