@@ -1,0 +1,1 @@
+jdogo-mcp-proxy feat/lens-join at 76ef7bd (4.6 steps B, C, E: joins, totals, unmatched, duplicates, --max-memory-mb bounds joins), built 2026-12-31 from a clean clone with Node 22; npm ci --omit=dev

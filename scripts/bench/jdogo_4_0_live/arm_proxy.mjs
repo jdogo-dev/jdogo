@@ -251,15 +251,22 @@ createInterface({ input: child.stdout, crlfDelay: Infinity }).on("line", (line) 
   if (call && m.result) {
     pending.delete(key);
     const blocks = Array.isArray(m.result.content) ? m.result.content : [];
+    // one entry per call (2026-12-31: entries were per text block, and a lens answer has two, so calls counted twice)
+    const parts = [];
     for (const b of blocks) {
       if (b?.type !== "text" || typeof b.text !== "string") continue;
       const before = b.text;
       const r = rewrite(before, call.tool, call.args);
       b.text = r.text;
       if (r.text !== before && m.result.structuredContent !== undefined) delete m.result.structuredContent;
+      parts.push({ before, r });
+    }
+    if (parts.length) {
       const virtual = /^jdogo_/.test(call.tool || "");
-      log({ tool: call.tool, args: call.args, virtual, route: r.route, chars: r.text.length, tokens: tok(r.text),
-            in_chars: before.length, isError: !!m.result.isError, ms: Date.now() - call.t, text: r.text });
+      const text = parts.map((p) => p.r.text).join("\n");
+      log({ tool: call.tool, args: call.args, virtual, route: parts.map((p) => p.r.route).join("+"), blocks: parts.length,
+            chars: text.length, tokens: parts.reduce((n, p) => n + tok(p.r.text), 0),
+            in_chars: parts.reduce((n, p) => n + p.before.length, 0), isError: !!m.result.isError, ms: Date.now() - call.t, text });
     }
     if (mode === "log") process.stdout.write(line + "\n"); // the bytes as the layer below wrote them
     else send(m);

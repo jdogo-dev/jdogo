@@ -1,0 +1,1 @@
+jdogo-mcp-proxy feat/lens-join at 2969d7c (76ef7bd plus round 22 pilot fixes: fan-out note on counted tables, several aggregates over joins, aggregate arithmetic hint, no decimal join keys), built 2026-12-31 from a clean clone with Node 22; npm ci --omit=dev
